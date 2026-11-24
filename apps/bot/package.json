@@ -1,0 +1,14 @@
+{
+  "name": "sahir-fyi-bot",
+  "private": true,
+  "type": "module",
+  "description": "Discord bot that edits sahir.fyi through GitHub pull requests",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "register": "node scripts/register-commands.mjs",
+    "test": "node test/run-tests.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^2.0.0"
+  }
+}

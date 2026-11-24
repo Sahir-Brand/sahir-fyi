@@ -1,0 +1,39 @@
+# When Vercel finishes a preview of a bot/* branch, post the preview link to Discord.
+name: Site bot preview link
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  preview:
+    # Only the website project's previews, not the bot project's own.
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      contains(github.event.deployment.environment, 'Preview') &&
+      !contains(github.event.deployment.environment, 'bot')
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ github.event.deployment.sha }}
+      PREVIEW_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Find the bot pull request for this commit
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/pulls" \
+                --jq '[.[] | select(.state == "open" and (.head.ref | startswith("bot/")))][0].number // empty')
+          if [[ -z "$pr" ]]; then echo "Not a bot change; nothing to post."; exit 0; fi
+          [[ "$PREVIEW_URL" =~ ^https:// ]] || { echo "No preview URL"; exit 0; }
+          echo "PR_NUMBER=$pr" >> "$GITHUB_ENV"
+      - name: Post the preview link
+        if: env.PR_NUMBER != ''
+        run: node .github/scripts/discord-notify.mjs preview

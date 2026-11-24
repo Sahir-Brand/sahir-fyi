@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahir.FYI setup guide (browser only): GitHub, Vercel and the Discord site bot</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1d1b; --muted: #5d5b55; --line: #e4e1d8;
+    --accent: #2f5d8a; --accent-soft: #e8eff6; --warn: #8a5a00; --warn-soft: #fff4dc;
+    --ok: #2e6b3a; --ok-soft: #e7f3e9; --code: #f3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --panel: #1f1f1c; --ink: #ecebe6; --muted: #a9a69c; --line: #34332e;
+      --accent: #8cb6e0; --accent-soft: #1f2c39; --warn: #f0c36b; --warn-soft: #33290f;
+      --ok: #8fd19e; --ok-soft: #1b2e20; --code: #262622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+  nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  nav h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+  nav ol { margin: 0 0 16px; padding-left: 22px; }
+  nav ul.plain { list-style: none; margin: 0 0 16px; padding: 0; }
+  nav h2 + ul, nav h2 + ol { margin-top: 0; }
+  nav li { margin: 4px 0; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  nav .progress { margin-top: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  main { min-width: 0; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  .howto { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; margin: 0 0 24px; }
+  section h2 { font-size: 22px; margin: 0 0 4px; display: flex; gap: 12px; align-items: baseline; }
+  section h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+  section .time { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p { margin: 0 0 12px; }
+  ol.steps { padding-left: 22px; }
+  ol.steps > li { margin: 0 0 12px; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 14px; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .cmd { position: relative; margin: 8px 0 14px; }
+  .cmd pre { margin: 0; background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 12px 84px 12px 14px; overflow-x: auto; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre; }
+  .cmd button { position: absolute; top: 8px; right: 8px; font: 13px system-ui, sans-serif; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .cmd button.done { color: var(--ok); border-color: var(--ok); }
+  .note, .warn, .good { border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .note { background: var(--accent-soft); }
+  .warn { background: var(--warn-soft); }
+  .good { background: var(--ok-soft); }
+  .note strong, .warn strong, .good strong { display: block; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 15px; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .done-box { display: flex; gap: 10px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 600; }
+  .done-box input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 4px; }
+  .flow div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 14px; background: var(--bg); }
+  .flow b { display: block; font-size: 14px; }
+  kbd { font: 13px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--panel); }
+  .secret { font-weight: 600; color: var(--warn); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav { position: static; } .flow { grid-template-columns: 1fr; } }
+  @media print { nav, .cmd button { display: none; } .wrap { display: block; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <h2>Start here</h2>
+  <ul class="plain"><li><a href="#overview">How it works</a></li></ul>
+  <h2>Setup steps</h2>
+  <ol>
+    <li><a href="#s1">Open a cloud terminal</a></li>
+    <li><a href="#s2">Upload the repo</a></li>
+    <li><a href="#s3">Put it on GitHub</a></li>
+    <li><a href="#s4">Anthropic API key</a></li>
+    <li><a href="#s5">GitHub token for the bot</a></li>
+    <li><a href="#s6">Create the Discord bot</a></li>
+    <li><a href="#s7">Vercel: the website</a></li>
+    <li><a href="#s8">Vercel: the bot</a></li>
+    <li><a href="#s9">Connect Discord to Vercel</a></li>
+    <li><a href="#s10">Add /site to your server</a></li>
+    <li><a href="#s11">First test from your phone</a></li>
+  </ol>
+  <h2>Afterwards</h2>
+  <ul class="plain">
+    <li><a href="#use">Daily use on your phone</a></li>
+    <li><a href="#live">Going live on sahir.fyi</a></li>
+    <li><a href="#trouble">If something goes wrong</a></li>
+    <li><a href="#safety">Keys, costs and safety</a></li>
+  </ul>
+  <div class="progress" id="progress">0 of 11 steps done</div>
+</nav>
+
+<main>
+<h1>Set up the sahir.fyi site bot</h1>
+<p class="lead">This guide runs once, in a web browser on any computer. Nothing needs installing, so it works on a locked down company laptop. Afterwards you edit the website from your phone by talking to a bot in Discord. Allow about 90 minutes. Nothing here changes the live sahir.fyi: it stays on Dad's server until you choose to move it.</p>
+
+<div class="warn"><strong>Before you start</strong>
+You will create several keys and tokens. Paste each one straight into the place this guide says, and nowhere else: not into WhatsApp, Discord, email or a saved file. If you need somewhere to hold one for a minute, use an unsaved Notepad window and close it without saving at the end. This guide itself contains no secrets, so it is safe to send around.</div>
+
+<section id="overview">
+  <h2>How it works</h2>
+  <div class="flow">
+    <div><b>1. You, in Discord</b>Type <code>/site edit</code> and describe the change, optionally with a photo.</div>
+    <div><b>2. The bot (Vercel)</b>Checks it is really you, then asks GitHub to start the work.</div>
+    <div><b>3. Claude (GitHub Actions)</b>Edits only the website folder, runs the checks, opens a pull request.</div>
+    <div><b>4. Back in Discord</b>A summary, then a preview link, with Tweak, Approve and Discard buttons.</div>
+    <div><b>5. Release</b><code>/site golive</code> publishes approved changes, but only when the checks are green.</div>
+  </div>
+  <p>Changes never go straight to the live site. Each one sits on its own branch until you approve it, and the bot refuses to merge anything whose checks have not passed.</p>
+</section>
+
+<section id="s1" data-step>
+  <h2><span class="n">1</span> Open a cloud terminal (Codespaces)</h2>
+  <p class="time">5 minutes</p>
+  <p>Company laptops often block installers, so nothing gets installed on this laptop. Instead you borrow a small Linux computer from GitHub that runs inside a browser tab. It already has Git, Node and the GitHub CLI.</p>
+  <ol class="steps">
+    <li>In Chrome or Edge, sign in to <b>github.com</b> with your personal account (create one if needed).</li>
+    <li>Go to <b>github.com/codespaces</b>, click <b>Templates</b> (or <b>New codespace</b>, then <b>Templates</b>), and choose <b>Blank</b>, then <b>Use this template</b>.</li>
+    <li>After a minute you see VS Code in the browser: a file list on the left and a <b>Terminal</b> at the bottom. If there is no terminal, press <kbd>Ctrl</kbd>+<kbd>`</kbd>.</li>
+  </ol>
+  <div class="note"><strong>Every command in this guide now goes into that browser terminal</strong>Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> (if the browser asks to allow clipboard access, allow it) and press <kbd>Enter</kbd>. Use the same terminal tab throughout.</div>
+  <label class="done-box"><input type="checkbox"> Step 1 done</label>
+</section>
+
+<section id="s2" data-step>
+  <h2><span class="n">2</span> Upload and unzip the repo</h2>
+  <p class="time">3 minutes</p>
+  <ol class="steps">
+    <li>Save <code>sahir-fyi-repo.zip</code> from WhatsApp Web into the laptop's Downloads folder.</li>
+    <li>Open the Downloads folder in File Explorer and <b>drag the zip onto the file list on the left of the codespace</b>. (Or right click in that file list, <b>Upload...</b>, and pick the zip.)</li>
+    <li>In the terminal:
+      <div class="cmd"><pre>ZIP=$(find /workspaces ~ -name sahir-fyi-repo.zip 2>/dev/null | head -1)
+echo "Found: $ZIP"
+mkdir -p ~/work && cd ~/work && unzip -q -o "$ZIP" && cd sahir-fyi
+git log --oneline --all</pre></div>
+      You should see <i>Found:</i> followed by a path, then three commits.
+    </li>
+  </ol>
+  <p>If you open a new terminal later, run <code>cd ~/work/sahir-fyi</code> first.</p>
+  <label class="done-box"><input type="checkbox"> Step 2 done</label>
+</section>
+
+<section id="s3" data-step>
+  <h2><span class="n">3</span> Put it on GitHub</h2>
+  <p class="time">5 minutes</p>
+  <p>The codespace comes with a limited built in login. Swap it for your own so it can create the repo:</p>
+  <div class="cmd"><pre>unset GITHUB_TOKEN
+gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow
+gh auth setup-git</pre></div>
+  <p>It prints a one time code. Copy it, open <b>github.com/login/device</b> in a new tab, paste the code and approve. Back in the terminal, create the repo and upload everything:</p>
+  <div class="cmd"><pre>gh repo create sahir-fyi --private --source . --remote origin --push
+git push -u origin dev
+gh api user --jq .login</pre></div>
+  <p>The last line prints your GitHub username; note it for step 8. Now open <b>github.com/YOUR-USERNAME/sahir-fyi</b>, click the <b>Actions</b> tab, and a run called <b>CI</b> should turn green within a few minutes.</p>
+  <div class="note"><strong>If it says the repo already exists</strong>Delete the empty one on GitHub (Settings, scroll to the bottom, Delete this repository) and run the command again, or ask Claude for help.</div>
+  <label class="done-box"><input type="checkbox"> Step 3 done</label>
+</section>
+
+<section id="s4" data-step>
+  <h2><span class="n">4</span> Anthropic API key (Claude for the bot)</h2>
+  <p class="time">10 minutes</p>
+  <p>The bot uses Claude through the Anthropic API. This is a separate account from your Claude subscription and is billed per use.</p>
+  <ol class="steps">
+    <li>Go to <b>console.anthropic.com</b> and sign in or sign up.</li>
+    <li><b>Billing</b>: add a small amount of credit, for example $10.</li>
+    <li><b>Limits</b>: set a monthly spend limit you are comfortable with, so a mistake can never cost much.</li>
+    <li><b>API Keys</b>, <b>Create Key</b>, name it <code>sahir-fyi-bot</code>, and copy it. It is shown only once.</li>
+    <li>Store it as a GitHub secret named <code>ANTHROPIC_API_KEY</code>.
+      <p class="howto">How to add a GitHub secret: open your repo on github.com, <b>Settings</b>, <b>Secrets and variables</b>, <b>Actions</b>, <b>New repository secret</b>. Type the name exactly as shown, paste the value, <b>Add secret</b>.</p>
+    </li>
+  </ol>
+  <label class="done-box"><input type="checkbox"> Step 4 done</label>
+</section>
+
+<section id="s5" data-step>
+  <h2><span class="n">5</span> GitHub token for the bot</h2>
+  <p class="time">5 minutes</p>
+  <p>The bot needs its own key to open pull requests and merge approved changes. This one only works on the sahir-fyi repo.</p>
+  <ol class="steps">
+    <li>Open <b>github.com/settings/personal-access-tokens/new</b> (Settings, Developer settings, Fine-grained tokens, Generate new token).</li>
+    <li>Name: <code>sahir-fyi-bot</code>. Expiration: <b>90 days</b> (put a reminder in your calendar to renew it).</li>
+    <li>Repository access: <b>Only select repositories</b>, pick <b>sahir-fyi</b>.</li>
+    <li>Repository permissions:
+      <table>
+        <tr><th>Permission</th><th>Access</th></tr>
+        <tr><td>Contents</td><td>Read and write</td></tr>
+        <tr><td>Pull requests</td><td>Read and write</td></tr>
+        <tr><td>Checks</td><td>Read only</td></tr>
+        <tr><td>Metadata</td><td>Read only (added automatically)</td></tr>
+      </table>
+    </li>
+    <li><b>Generate token</b> and copy it. Store it as a GitHub secret named <code>BOT_GITHUB_TOKEN</code> (same place as step 4).
+      Keep the token in your unsaved Notepad for now; Vercel needs it in step 8.
+    </li>
+  </ol>
+  <label class="done-box"><input type="checkbox"> Step 5 done</label>
+</section>
+
+<section id="s6" data-step>
+  <h2><span class="n">6</span> Create the Discord bot</h2>
+  <p class="time">15 minutes</p>
+  <h3>Create the application</h3>
+  <ol class="steps">
+    <li>Go to <b>discord.com/developers/applications</b>, <b>New Application</b>, name it <code>Sahir Site Bot</code>.</li>
+    <li>On <b>General Information</b>, copy the <b>Application ID</b> and the <b>Public Key</b> into your Notepad. These two are not secret.</li>
+    <li>Open the <b>Bot</b> tab, click <b>Reset Token</b>, confirm, and copy the token. Store it right away as a GitHub secret named <code>DISCORD_BOT_TOKEN</code>.
+      Keep it in Notepad too; step 10 needs it once more.
+    </li>
+  </ol>
+  <h3>Add it to your server</h3>
+  <ol class="steps">
+    <li>Open the <b>Installation</b> tab. Under <b>Guild Install</b>, scopes: <code>applications.commands</code> and <code>bot</code>. Permissions: <b>View Channels</b>, <b>Send Messages</b>, <b>Embed Links</b>, <b>Read Message History</b>.</li>
+    <li>Copy the <b>Install Link</b>, open it, choose your server, and <b>Authorize</b>.</li>
+    <li>Optional but sensible: back on the <b>Bot</b> tab, turn <b>Public Bot</b> off so nobody else can add it to their server. (If Discord complains, first set Install Link to None on the Installation tab.)</li>
+  </ol>
+  <h3>Make a channel and copy three IDs</h3>
+  <ol class="steps">
+    <li>In Discord, <b>User Settings</b>, <b>Advanced</b>, turn on <b>Developer Mode</b>.</li>
+    <li>Create a text channel, for example <code>#website</code>. If you make it private, open its settings, <b>Permissions</b>, and add <b>Sahir Site Bot</b> with View Channel and Send Messages.</li>
+    <li>Right click the channel, <b>Copy Channel ID</b>, and store it as a GitHub secret named <code>DISCORD_CHANNEL_ID</code>.</li>
+    <li>Right click the server icon, <b>Copy Server ID</b>, into Notepad (step 10).</li>
+    <li>Right click your own name, <b>Copy User ID</b>, into Notepad (step 8). This is how the bot knows it is you.</li>
+  </ol>
+  <p>Check the repo's <b>Settings, Secrets and variables, Actions</b> page lists four secrets: ANTHROPIC_API_KEY, BOT_GITHUB_TOKEN, DISCORD_BOT_TOKEN and DISCORD_CHANNEL_ID. The names must match exactly.</p>
+  <label class="done-box"><input type="checkbox"> Step 6 done</label>
+</section>
+
+<section id="s7" data-step>
+  <h2><span class="n">7</span> Vercel: the website</h2>
+  <p class="time">10 minutes</p>
+  <p>This creates a copy of the site on Vercel for previews. It does <b>not</b> touch sahir.fyi, Porkbun or Dad's server.</p>
+  <ol class="steps">
+    <li>Go to <b>vercel.com</b> and sign up with <b>Continue with GitHub</b>. Choose the free Hobby plan.</li>
+    <li><b>Add New</b>, <b>Project</b>, find <b>sahir-fyi</b> and click <b>Import</b>. If it is not listed, click the link to adjust GitHub app permissions and give Vercel access to the sahir-fyi repo.</li>
+    <li>Project Name: <code>sahir-fyi</code>.</li>
+    <li><b>Root Directory</b>: click <b>Edit</b> and choose <code>apps/site</code>. This matters: it keeps everything else out of the public site.</li>
+    <li>Framework Preset: <b>Other</b>. Leave the build settings empty. Click <b>Deploy</b>.</li>
+    <li>When it finishes, open the <code>.vercel.app</code> link and click through a few pages to make sure it looks like your site.</li>
+  </ol>
+  <label class="done-box"><input type="checkbox"> Step 7 done</label>
+</section>
+
+<section id="s8" data-step>
+  <h2><span class="n">8</span> Vercel: the bot</h2>
+  <p class="time">10 minutes</p>
+  <p>The bot is a second, separate Vercel project from the same repo.</p>
+  <ol class="steps">
+    <li><b>Add New</b>, <b>Project</b>, import <b>sahir-fyi</b> again.</li>
+    <li>Project Name: <code>sahir-fyi-bot</code>. Root Directory: <code>apps/bot</code>. Framework Preset: <b>Other</b>.</li>
+    <li>Open <b>Environment Variables</b> and add these four before deploying:
+      <table>
+        <tr><th>Name</th><th>Value</th></tr>
+        <tr><td><code>DISCORD_PUBLIC_KEY</code></td><td>Public Key from step 6</td></tr>
+        <tr><td><code>ALLOWED_USER_IDS</code></td><td>Your Discord User ID from step 6</td></tr>
+        <tr><td><code>GITHUB_TOKEN</code></td><td><span class="secret">The GitHub token from step 5</span></td></tr>
+        <tr><td><code>GITHUB_REPO</code></td><td>Your GitHub username, a slash, then sahir-fyi. For example <code>sahirsharma/sahir-fyi</code></td></tr>
+      </table>
+    </li>
+    <li>Click <b>Deploy</b>.</li>
+    <li>On the project page, note the domain under <b>Domains</b> (usually <code>sahir-fyi-bot.vercel.app</code>; Vercel adds a suffix if the name is taken). Open <code>https://THAT-DOMAIN/api/interactions</code> in the browser. It should say <i>sahir.fyi site bot is running.</i></li>
+    <li>If instead it asks you to log in to Vercel: <b>Settings</b>, <b>Deployment Protection</b>, turn <b>Vercel Authentication</b> off for this bot project only, save, and try again. The bot checks Discord's signature on every request itself, so this is safe. Keep protection on for the website project.</li>
+  </ol>
+  <label class="done-box"><input type="checkbox"> Step 8 done</label>
+</section>
+
+<section id="s9" data-step>
+  <h2><span class="n">9</span> Connect Discord to Vercel</h2>
+  <p class="time">2 minutes</p>
+  <ol class="steps">
+    <li>Back in the Discord developer portal, <b>General Information</b>.</li>
+    <li><b>Interactions Endpoint URL</b>: <code>https://THAT-DOMAIN/api/interactions</code> (the bot domain from step 8).</li>
+    <li><b>Save Changes</b>. Discord tests the URL before saving. If it saves, the bot is connected.</li>
+  </ol>
+  <div class="note"><strong>If Discord says the URL could not be verified</strong>Check DISCORD_PUBLIC_KEY in Vercel has no spaces, then on the bot project open <b>Deployments</b>, the three dots on the latest one, <b>Redeploy</b> (environment variable changes only apply after a redeploy). Also make sure step 8, point 6 is done.</div>
+  <label class="done-box"><input type="checkbox"> Step 9 done</label>
+</section>
+
+<section id="s10" data-step>
+  <h2><span class="n">10</span> Add the /site command to your server</h2>
+  <p class="time">2 minutes</p>
+  <p>Back in the codespace terminal:</p>
+  <div class="cmd"><pre>cd ~/work/sahir-fyi/apps/bot
+node scripts/register-commands.mjs</pre></div>
+  <p>It asks for the Application ID, the Server ID and the Bot Token (all from step 6). When it prints <i>Done</i>, the command is live in your server.</p>
+  <div class="good"><strong>You can now clear your Notepad</strong>Close it without saving. Everything is stored where it belongs.</div>
+  <div class="note"><strong>Delete the codespace when you are finished</strong>Go to <b>github.com/codespaces</b>, click the three dots next to it, <b>Delete</b>. Your repo is safe on GitHub; the codespace was only a temporary terminal, and deleting it stops it using your free monthly allowance. You can always start a fresh one the same way.</div>
+  <label class="done-box"><input type="checkbox"> Step 10 done</label>
+</section>
+
+<section id="s11" data-step>
+  <h2><span class="n">11</span> First test from your phone</h2>
+  <p class="time">10 minutes</p>
+  <ol class="steps">
+    <li>In your <code>#website</code> channel, type <code>/site help</code>. Only you see the reply.</li>
+    <li>Type <code>/site status</code>. It should say nothing is waiting.</li>
+    <li>Try a small, safe change, for example:<br>
+      <code>/site edit request: On the 404 page, change the button text to "Take me back home"</code></li>
+    <li>The bot replies <i>Working on it</i>. In 2 to 5 minutes it posts what changed, then a <b>Preview ready</b> link (sign in to Vercel on your phone once to open previews).</li>
+    <li>Press <b>Approve to dev</b>. If it says the checks are still running, wait a minute and press it again.</li>
+  </ol>
+  <p>If that worked, the whole pipeline works. On any computer you can watch each run under the repo's <b>Actions</b> tab on github.com.</p>
+  <label class="done-box"><input type="checkbox"> Step 11 done</label>
+</section>
+
+<section id="use">
+  <h2>Daily use on your phone</h2>
+  <table>
+    <tr><th>You want to</th><th>Do this</th></tr>
+    <tr><td>Change something</td><td><code>/site edit request:</code> and describe it the way you would to a person. Be specific about the page.</td></tr>
+    <tr><td>Add a photo</td><td>Same command, and use the <code>image</code> option to attach it. Say where it goes and what it shows.</td></tr>
+    <tr><td>Adjust a proposed change</td><td>Press <b>Tweak</b> under it and describe the adjustment. The same pull request is updated.</td></tr>
+    <tr><td>Accept it</td><td><b>Approve to dev</b>. It only merges when the checks are green.</td></tr>
+    <tr><td>Throw it away</td><td><b>Discard</b>. Nothing changes on the site.</td></tr>
+    <tr><td>See what is pending</td><td><code>/site status</code></td></tr>
+    <tr><td>Publish approved changes</td><td><code>/site golive</code>. If the checks are still running it tells you; run it again a minute later.</td></tr>
+  </table>
+  <h3>Requests that work well</h3>
+  <p>"On the News page, add a post dated 2 December 2026 titled ... with this text: ...". "On About, replace the second paragraph with: ...". "Add my new paper to Portfolio: title ..., venue ..., year ..., link ...". The bot is told never to invent facts, so give it the real details; if something is missing it leaves a visible TODO and tells you.</p>
+  <h3>What it will not do</h3>
+  <p>It only edits the website folder. It will not change the Vercel settings, the workflows, the bot itself or anything outside the site, and it undoes any such edit automatically. Bigger structural work (new sections, design changes) is better done in a proper editing session with Claude Code.</p>
+</section>
+
+<section id="live">
+  <h2>Going live on sahir.fyi</h2>
+  <p>Right now sahir.fyi is still served by Dad's server. Until that changes, <code>/site golive</code> updates the Vercel copy of the site (the <code>sahir-fyi....vercel.app</code> address), not sahir.fyi itself.</p>
+  <p>When you are ready, and once Dad has agreed, follow <b>docs/MIGRATION.md</b> in the repo, steps 6 to 8: it adds <code>dev.sahir.fyi</code>, moves the domain to Vercel at Porkbun, checks everything, and explains how to roll back in minutes if needed. After that, every <code>/site golive</code> publishes straight to sahir.fyi.</p>
+</section>
+
+<section id="trouble">
+  <h2>If something goes wrong</h2>
+  <table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td><code>/site</code> does not appear in Discord</td><td>Re-run step 10. Close and reopen the Discord app.</td></tr>
+    <tr><td>"The application did not respond"</td><td>The bot project on Vercel is not reachable. Check step 8 points 5 and 6, then step 9.</td></tr>
+    <tr><td>"This bot only takes instructions from the site owner"</td><td>ALLOWED_USER_IDS in Vercel does not match your Discord User ID. Fix it, then Redeploy the bot project.</td></tr>
+    <tr><td>Something went wrong: Bad credentials, or Not Found</td><td>The GITHUB_TOKEN or GITHUB_REPO value in the bot project is wrong or the token expired. Fix and Redeploy.</td></tr>
+    <tr><td>Working on it, then nothing for 10 minutes</td><td>On GitHub, <b>Actions</b>, open the latest <b>Site bot</b> run to see which step failed. Usually a missing or misspelt secret (step 4 to 6).</td></tr>
+    <tr><td>"The edit did not finish"</td><td>Tap the link in the message to see the run. Often the Anthropic credit ran out or the API key is wrong.</td></tr>
+    <tr><td>No preview link appears</td><td>Check the pull request on GitHub: Vercel comments there with a preview link even if the Discord message is missing.</td></tr>
+    <tr><td>Approve keeps saying the checks failed</td><td>Open the PR to read the error, then use Tweak, for example "fix the HTML error the checks reported".</td></tr>
+  </table>
+  <p>For anything else, ask Claude, or open a codespace on the sahir-fyi repo (Code, Codespaces) and work there; the repo's <code>CLAUDE.md</code> explains the whole setup.</p>
+</section>
+
+<section id="safety">
+  <h2>Keys, costs and safety</h2>
+  <table>
+    <tr><th>Key</th><th>Lives in</th><th>Renew</th></tr>
+    <tr><td>Anthropic API key</td><td>GitHub secret ANTHROPIC_API_KEY</td><td>Only if leaked</td></tr>
+    <tr><td>GitHub fine-grained token</td><td>GitHub secret BOT_GITHUB_TOKEN and Vercel GITHUB_TOKEN (bot project)</td><td>Every 90 days, in both places, then Redeploy the bot</td></tr>
+    <tr><td>Discord bot token</td><td>GitHub secret DISCORD_BOT_TOKEN</td><td>Only if leaked (Reset Token, then update the secret)</td></tr>
+  </table>
+  <p><b>If a key ever leaks</b> (pasted in a chat, shown on screen in a recording): revoke it where it was created, make a new one, and update it in the places above.</p>
+  <p><b>Costs.</b> Vercel Hobby and GitHub's free Actions allowance cover normal personal use. The Anthropic API is the one running cost: a typical small edit uses a modest amount, and the spend limit from step 4 caps it. You can see usage at any time in the Anthropic Console.</p>
+  <p><b>Who can control it.</b> Only the Discord account in ALLOWED_USER_IDS. Anyone else in the server gets a polite refusal. To let Manav use it too, add his User ID with a comma: <code>111111,222222</code>, then Redeploy.</p>
+</section>
+</main>
+</div>
+<script>
+  // Copy buttons on every command block
+  document.querySelectorAll('.cmd').forEach(function (box) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      var text = box.querySelector('pre').innerText;
+      var ok = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { fallback(text); ok(); });
+      } else { fallback(text); ok(); }
+    });
+    box.appendChild(btn);
+  });
+  function fallback(text) {
+    var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+  }
+  // Remember ticked steps (stays on this laptop only)
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('section[data-step] .done-box input'));
+  var KEY = 'sahir-fyi-setup-steps';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  function update() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('progress').textContent = n + ' of ' + boxes.length + ' steps done';
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (b) { return b.checked; }))); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener('change', update); });
+  update();
+</script>
+</body>
+</html>

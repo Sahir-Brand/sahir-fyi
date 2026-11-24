@@ -1,0 +1,197 @@
+# The site bot's hands. The Discord bot sends a "site-edit" event; this workflow
+# lets Claude Code edit apps/site, runs the checks, opens or updates a pull
+# request into dev, and posts the result back to Discord with review buttons.
+#
+# Nothing here can reach production: changes only ever land on a bot/* branch.
+name: Site bot
+
+on:
+  repository_dispatch:
+    types: [site-edit]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-bot-${{ github.event.client_payload.branch }}
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Untrusted text stays in environment variables, never inside ${{ }} in a script.
+      REQUEST: ${{ github.event.client_payload.request }}
+      MODE: ${{ github.event.client_payload.mode }}
+      BRANCH: ${{ github.event.client_payload.branch }}
+      PAYLOAD_PR: ${{ github.event.client_payload.pr }}
+      IMAGE_URL: ${{ github.event.client_payload.image_url }}
+      IMAGE_NAME: ${{ github.event.client_payload.image_name }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+      GH_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
+    steps:
+      - name: Validate the request
+        run: |
+          set -euo pipefail
+          [[ "$MODE" == "new" || "$MODE" == "tweak" ]] || { echo "Bad mode"; exit 1; }
+          [[ "$BRANCH" =~ ^bot/[a-z0-9-]{1,40}$ ]] || { echo "Bad branch name"; exit 1; }
+          if [[ "$MODE" == "tweak" ]]; then [[ "$PAYLOAD_PR" =~ ^[0-9]+$ ]] || { echo "Bad PR number"; exit 1; }; fi
+          [[ -n "$REQUEST" ]] || { echo "Empty request"; exit 1; }
+          mkdir -p /tmp/bot
+
+      - uses: actions/checkout@v4
+        with:
+          # A personal token (not GITHUB_TOKEN) so the push triggers CI and Vercel previews.
+          token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          ref: ${{ github.event.client_payload.mode == 'tweak' && github.event.client_payload.branch || 'dev' }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install tools
+        run: |
+          npm ci
+          npm install -g @anthropic-ai/claude-code
+
+      - name: Fetch the attached image
+        if: env.IMAGE_URL != ''
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE_URL" =~ ^https://(cdn\.discordapp\.com|media\.discordapp\.net)/ ]] || { echo "Image must come from Discord"; exit 1; }
+          base=$(basename "${IMAGE_NAME:-image}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9.]+/-/g; s/^-+//; s/-+$//')
+          base=${base:-image}
+          stamp=${BRANCH#bot/}
+          mkdir -p apps/site/assets/img/uploads
+          curl -fsSL --max-filesize 10485760 -o /tmp/bot/upload "$IMAGE_URL"
+          mime=$(file --brief --mime-type /tmp/bot/upload)
+          case "$mime" in
+            image/png|image/jpeg|image/webp|image/gif) ;;
+            *) echo "Not an image: $mime"; exit 1 ;;
+          esac
+          dest="apps/site/assets/img/uploads/${stamp}-${base}"
+          mv /tmp/bot/upload "$dest"
+          echo "IMAGE_PATH=$dest" >> "$GITHUB_ENV"
+          echo "Saved $dest ($mime)"
+
+      - name: Let Claude make the edit
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -euo pipefail
+          IMAGE_NOTE=""
+          if [[ -n "${IMAGE_PATH:-}" ]]; then
+            IMAGE_NOTE="Sahir attached an image. It is already saved at ${IMAGE_PATH}. Use it where the request says, reference it with a path relative to the page (for example assets/img/uploads/...), and give it meaningful alt text."
+          fi
+          TWEAK_NOTE=""
+          if [[ "$MODE" == "tweak" ]]; then
+            TWEAK_NOTE="This branch already contains an earlier change for the same pull request. The request below is a follow-up adjustment to that change. Look at the current state of the files and adjust them."
+          fi
+          PROMPT=$(cat <<EOF
+          You are the editing assistant for sahir.fyi, the research portfolio of Sahir Sharma.
+          Sahir has sent a request from his phone via Discord. Make the change in the website files.
+
+          Rules:
+          1. First read CLAUDE.md and docs/SITE-README.md. They describe the site, its design system and the writing style.
+          2. Only edit files inside apps/site. Never touch apps/site/vercel.json, workflows, CLAUDE.md or anything outside apps/site.
+          3. Keep the existing design, components and CSS conventions. Prefer editing existing markup over adding new CSS.
+          4. Writing style for visible text: narrative prose, no em dashes or en dashes, minimal hyphens, and "to" for ranges.
+          5. Never invent facts, numbers, dates, titles, people or links. Use only what the request says or what is already on the site. If something essential is missing, leave a clearly visible TODO in the page and mention it in your summary.
+          6. If the request is unclear, unsafe, or would remove large parts of the site, make no changes and explain why in your summary.
+          7. When you add a new page, link it from the relevant existing page and add it to apps/site/sitemap.xml.
+          ${TWEAK_NOTE}
+          ${IMAGE_NOTE}
+
+          When you are done, reply with a short plain text summary (2 to 4 sentences) of exactly what you changed and anything Sahir should check. That reply is posted to Discord.
+
+          Sahir's request:
+          <<<
+          ${REQUEST}
+          >>>
+          EOF
+          )
+          claude -p "$PROMPT" \
+            --allowedTools "Read,Edit,Write,Glob,Grep" \
+            --disallowedTools "Bash,WebFetch,WebSearch" \
+            --permission-mode acceptEdits \
+            --max-turns 40 \
+            --output-format text > /tmp/bot/summary.txt
+          cat /tmp/bot/summary.txt
+
+      - name: Keep changes inside apps/site
+        run: |
+          set -euo pipefail
+          : > /tmp/bot/reverted.txt
+          git status --porcelain=v1 --untracked-files=all | cut -c4- | while read -r path; do
+            if [[ "$path" != apps/site/* || "$path" == "apps/site/vercel.json" ]]; then
+              echo "$path" >> /tmp/bot/reverted.txt
+              git checkout -- "$path" 2>/dev/null || rm -rf -- "$path"
+            fi
+          done
+          git add -A apps/site
+          git diff --cached --name-only > /tmp/bot/files.txt
+          echo "Files changed:"; cat /tmp/bot/files.txt
+          if [[ -s /tmp/bot/files.txt ]]; then echo "CHANGED=true" >> "$GITHUB_ENV"; else echo "CHANGED=false" >> "$GITHUB_ENV"; fi
+
+      - name: Run the site checks
+        id: checks
+        if: env.CHANGED == 'true'
+        continue-on-error: true
+        run: npm run check
+
+      - name: Commit and open or update the pull request
+        if: env.CHANGED == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "sahir-fyi-bot"
+          git config user.email "sahir-fyi-bot@users.noreply.github.com"
+          title_src=$(printf '%s' "$REQUEST" | tr '\n' ' ' | cut -c1-60)
+          if [[ "$MODE" == "new" ]]; then
+            git switch -c "$BRANCH"
+            git commit -q -m "Site edit from Discord: ${title_src}" -m "$REQUEST"
+            git push -u origin "$BRANCH"
+            {
+              echo "Requested from Discord:"
+              echo
+              printf '%s\n' "$REQUEST" | sed 's/^/> /'
+              echo
+              echo "**Summary from Claude:**"
+              echo
+              cat /tmp/bot/summary.txt
+            } > /tmp/bot/pr-body.md
+            url=$(gh pr create --base dev --head "$BRANCH" --title "Site edit: ${title_src}" --body-file /tmp/bot/pr-body.md)
+            echo "PR_URL=$url" >> "$GITHUB_ENV"
+            echo "PR_NUMBER=${url##*/}" >> "$GITHUB_ENV"
+          else
+            git commit -q -m "Tweak from Discord: ${title_src}" -m "$REQUEST"
+            git push origin "HEAD:$BRANCH"
+            url=$(gh pr view "$PAYLOAD_PR" --json url --jq .url)
+            echo "PR_URL=$url" >> "$GITHUB_ENV"
+            echo "PR_NUMBER=$PAYLOAD_PR" >> "$GITHUB_ENV"
+            {
+              echo "**Tweak requested from Discord:**"
+              echo
+              printf '%s\n' "$REQUEST" | sed 's/^/> /'
+              echo
+              cat /tmp/bot/summary.txt
+            } > /tmp/bot/comment.md
+            gh pr comment "$PAYLOAD_PR" --body-file /tmp/bot/comment.md
+          fi
+
+      - name: Post the result to Discord
+        if: env.CHANGED == 'true'
+        env:
+          CHECKS_OUTCOME: ${{ steps.checks.outcome }}
+        run: node .github/scripts/discord-notify.mjs result
+
+      - name: Tell Discord nothing changed
+        if: env.CHANGED == 'false'
+        run: node .github/scripts/discord-notify.mjs nochange
+
+      - name: Tell Discord it failed
+        if: failure()
+        run: node .github/scripts/discord-notify.mjs failed || true
