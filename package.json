@@ -1,0 +1,13 @@
+{
+  "name": "sahir-fyi",
+  "private": true,
+  "description": "Sahir.FYI website and CI/CD core engine",
+  "scripts": {
+    "serve": "npx --yes serve apps/site -l 3000",
+    "check:html": "html-validate \"apps/site/**/*.html\"",
+    "check": "npm run check:html"
+  },
+  "devDependencies": {
+    "html-validate": "^9.0.0"
+  }
+}

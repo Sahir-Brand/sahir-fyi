@@ -1,0 +1,63 @@
+# Test level: runs on every push and every pull request.
+# Branch protection on `dev` and `main` requires this workflow to pass.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Site checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install tools
+        run: npm ci
+
+      - name: Validate HTML
+        run: npm run check:html
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline
+            --no-progress
+            --root-dir ${{ github.workspace }}/apps/site
+            'apps/site/**/*.html'
+          fail: true
+
+      - name: Guard against secrets and private files in the public folder
+        run: |
+          set -e
+          if find apps/site -name "*.md" -o -name "*.tex" -o -name "*.pem" -o -name ".env*" | grep -q .; then
+            echo "Private or source files found inside apps/site:"; find apps/site -name "*.md" -o -name "*.tex" -o -name "*.pem" -o -name ".env*"; exit 1
+          fi
+          if grep -rIl --exclude-dir=.git --exclude-dir=node_modules -E "BEGIN (OPENSSH|RSA|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{30,}|sk-ant-[A-Za-z0-9-]{20,}" . ; then
+            echo "Something that looks like a secret was committed."; exit 1
+          fi
+          echo "No secrets or private files found."
+
+  bot:
+    name: Bot tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and test the Discord bot
+        working-directory: apps/bot
+        run: |
+          npm ci
+          npm test

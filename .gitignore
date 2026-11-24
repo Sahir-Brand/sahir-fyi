@@ -1,0 +1,19 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+# LaTeX build output
+cv-latex/*.aux
+cv-latex/*.log
+cv-latex/*.out
+cv-latex/template.pdf
+# never commit keys
+*.pem
+*_rsa
+sahir_fyi
+sahir_fyi.pub
+*website-guide*.pdf

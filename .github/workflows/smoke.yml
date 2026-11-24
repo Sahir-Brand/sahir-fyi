@@ -1,0 +1,35 @@
+# Runs after Vercel finishes a Production deployment and confirms the key
+# pages, the CV download and the sitemap all answer 200 on the real domain.
+name: Production smoke test
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production') &&
+       !contains(github.event.deployment.environment, 'bot'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the CDN to settle
+        run: sleep 20
+      - name: Check key URLs on sahir.fyi
+        run: |
+          set -e
+          base="https://sahir.fyi"
+          for path in / /about.html /portfolio.html /projects.html /news.html /cv.html /contact.html \
+                      /assets/docs/Sahir-Sharma-CV.pdf /sitemap.xml /robots.txt; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$base$path")
+            echo "$code  $path"
+            [ "$code" = "200" ] || { echo "FAILED: $path returned $code"; exit 1; }
+          done
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$base/this-page-does-not-exist")
+          echo "$code  /this-page-does-not-exist (expect 404)"
+          [ "$code" = "404" ]
