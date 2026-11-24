@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sahir.fyi/</loc><priority>1.0</priority></url>
+  <url><loc>https://sahir.fyi/about.html</loc><priority>0.9</priority></url>
+  <url><loc>https://sahir.fyi/portfolio.html</loc><priority>0.9</priority></url>
+  <url><loc>https://sahir.fyi/projects.html</loc><priority>0.8</priority></url>
+  <url><loc>https://sahir.fyi/news.html</loc><priority>0.8</priority></url>
+  <url><loc>https://sahir.fyi/cv.html</loc><priority>0.8</priority></url>
+  <url><loc>https://sahir.fyi/contact.html</loc><priority>0.7</priority></url>
+  <url><loc>https://sahir.fyi/news-transfer-viva.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-hackathlone.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-imx-rio.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-mmsys-stellenbosch.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-itag-award.html</loc><priority>0.6</priority></url>
+</urlset>

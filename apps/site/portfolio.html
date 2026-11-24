@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Portfolio | Sahir Sharma</title>
+<meta name="description" content="Six industrial XR case studies with deployment evidence, publications, and research and engineering work beyond the doctorate.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="Research Portfolio | Sahir Sharma">
+<meta property="og:description" content="Six industrial XR case studies with deployment evidence, publications, and research and engineering work beyond the doctorate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/sahir-xr-session.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <svg class="brand__glyph" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4.5" y="4.5" width="23" height="23" rx="3" stroke="currentColor" stroke-width="1.4" opacity=".38"/>
+        <path d="M4.5 20.5h23" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M9 20.5V11l7-4 7 4v9.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M9 20.5h14v4.2H9z" fill="currentColor" opacity=".18"/>
+      </svg>
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <p class="eyebrow" style="margin-bottom:18px">Research Portfolio</p>
+    <h1>Six case studies, three studies, two sites, one question.</h1>
+    <p class="lede">
+      Can an organisation that builds regulated medical equipment author its own extended reality,
+      keep authoring it, and be measurably better off for having done so? Everything below answers
+      part of that.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== CAPABILITY LATTICE ===================== -->
+<section class="section">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <div class="sec-head__top"><p class="eyebrow">The Proposal</p></div>
+      <h2>One CAD source, four delivered capabilities</h2>
+      <p>
+        A mechanical engineer imports a CAD assembly once, then picks the container that suits the
+        review. Four reached the partner as supported offerings. A fifth, multi-user mixed reality,
+        was explored but never packaged.
+      </p>
+    </div>
+
+    <div class="lattice-wrap reveal">
+      <div class="viz" data-scene="lattice" role="img"
+           aria-label="Diagram of a CAD assembly resolving into four delivered extended reality capabilities, single user VR, single user MR, stylus XR and multi-user VR, plus multi-user MR marked as exploratory.">
+        <div class="viz__fallback"><p>CAD assembly to four XR authoring templates</p></div>
+      </div>
+      <div class="lattice-caption">
+        <p>
+          Built on <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>
+          with the <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@latest" target="_blank" rel="noopener" data-ext>XR Interaction Toolkit</a>
+          and the <a class="inline" href="https://developers.meta.com/horizon/develop/unity" target="_blank" rel="noopener" data-ext>Meta XR SDK</a>,
+          fed by an enterprise CAD to mesh translation stage, and targeted at both tethered PC and
+          standalone headsets.
+        </p>
+        <ul class="tag-row">
+          <li class="tag">Unity</li><li class="tag">OpenXR</li><li class="tag">C#</li><li class="tag">SolidWorks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g-2 reveal" style="margin-top:26px">
+      <div class="note">
+        <p>
+          <strong>Twelve builds, four offerings.</strong> Across four years every Unity release, XR
+          Interaction Toolkit update, Meta SDK revision and Meta Link update broke interoperability
+          somewhere in the chain, so templates were rebuilt rather than patched. SUVR came first and
+          was iterated the most. SUMR took over as the primary offering after roughly two years and
+          became the most used. Stylus XR went through three iterations covering both VR and MR. MUVR
+          was drafted once and needs more. Long term support is genuinely hard to promise while four
+          vendors move this fast.
+        </p>
+      </div>
+      <div class="note" style="border-left-color:var(--accent);background:var(--accent-wash)">
+        <p>
+          <strong>A note on redaction.</strong> This work was carried out inside a regulated medical
+          device manufacturer. Equipment designs, internal project names, participant identities and
+          commercial terms are withheld. Metrics are aggregates, and any CAD geometry shown on this
+          site is either generic or already published in a peer reviewed paper.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CASE STUDIES ===================== -->
+<section class="section section--alt">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <div class="sec-head__top"><p class="eyebrow">Case Studies</p></div>
+      <h2>Situation, task, action, result</h2>
+      <p>Open any case for the full account. Hover a figure to see what it counts.</p>
+    </div>
+
+    <div class="grid" style="gap:16px">
+
+      <!-- ============ CASE 01 ============ -->
+      <details class="case reveal" id="case-01" open>
+        <summary>
+          <div class="case__meta">
+            <span class="case__id">CASE 01</span>
+            <span class="tag">2022 to 2024</span>
+            <span class="tag tag--accent pop">
+              <button class="pop__trigger" type="button">ITAG Excellence Award 2023</button>
+              <span class="pop__card" role="tooltip">
+                <img src="assets/img/award-itag-winner.jpg" alt="Boston Scientific Galway team on stage with the ITAG Excellence Award." loading="lazy" width="1400" height="934">
+                <b class="pop__k">Galway, November 2023</b>
+                <p>Boston Scientific Galway nominated the XR design review project and won its category
+                  at the <b>ITAG Excellence Awards</b>. The award belongs to the partner. The work behind
+                  it is case 01.</p>
+              </span>
+            </span>
+          </div>
+          <h3 class="case__title">A no-code CAD to VR workflow for equipment design review</h3>
+          <p class="case__sub">Turning a SolidWorks assembly into a walkable design review that a mechanical engineer builds without writing code.</p>
+          <span class="case__chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="case__body">
+          <div class="star">
+            <div class="star__item"><p class="star__k">Situation</p><div class="star__v">
+              Equipment design reviews ran on 2D CAD screenshares, printed parts and cardboard floor
+              layouts. An earlier augmented reality attempt had stalled on model size. The design group
+              had no XR capability and no programming capacity, and <b>the use case the project was
+              originally scoped around, ergonomic testing, turned out to happen too rarely to justify
+              the investment</b>.
+            </div></div>
+            <div class="star__item"><p class="star__k">Task</p><div class="star__v">
+              Re-scope to an activity that recurs, then deliver something a mechanical engineer can
+              operate unaided: a CAD assembly to a reviewable virtual environment in under thirty
+              minutes for a single model, under an hour for several, with no code.
+            </div></div>
+            <div class="star__item"><p class="star__k">Action</p><div class="star__v">
+              <ul>
+                <li>Produced a state of the art review covering <b>27 XR devices</b>, a dozen sensor classes, ten industry case studies and a market analysis, so the hardware and toolchain choice was on the record.</li>
+                <li>Chose a cross-platform interaction toolkit over a single vendor SDK, and paired it with an enterprise CAD to mesh translation stage that removed third party conversion steps.</li>
+                <li>Built a containerised project with locomotion, teleport anchors, grab and poke interactions, degree of freedom constrained part motion, hinged doors and drawers, and an in-headset tutorial.</li>
+                <li>Iterated on site across successive demonstrations, adding hand tracking and revised locomotion after watching how engineers actually held the controllers.</li>
+                <li>Wrote and versioned a two-part instruction set separating the person who maintains the template from the person who builds an experience with it.</li>
+              </ul>
+            </div></div>
+            <div class="star__item"><p class="star__k">Result</p><div class="star__v">
+              A full facility assembly of roughly 200 MB became walkable at real scale in about seven
+              and a half minutes, against a slower multi-tool route. The workflow became the site's
+              standard entry point into XR, six design groups ran genuine reviews on it, and the
+              partner's nomination won its category at the ITAG Excellence Awards.
+            </div></div>
+          </div>
+
+          <div class="case__media">
+            <div class="media-grid media-grid--2">
+              <figure class="fig">
+                <video src="assets/media/template-authoring.mp4" poster="assets/media/template-authoring.jpg"
+                       muted loop playsinline preload="none" autoplay width="1180" height="656"
+                       aria-label="Screen recording of the single user VR template being operated in the Unity editor."></video>
+                <figcaption>The SUVR template in operation, Unity editor and headset view</figcaption>
+              </figure>
+              <figure class="fig fig--contain">
+                <img src="assets/img/ergonomics-station.jpg" alt="Engineering drawing of a seated ergonomic workstation assessment." loading="lazy" width="336" height="389">
+                <figcaption>The original scope: manual ergonomic assessment, later found too infrequent</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="case__metrics">
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">7.5<span class="metric__unit"> mins</span></span>
+                <span class="metric__label">Full facility CAD assembly to walkable VR</span>
+                <span class="metric__more">Compared to what</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">End to end import</b>
+                <p>A roughly 200 MB SolidWorks assembly of an entire facility, imported directly into
+                  the template and playable at real scale. The previous route went through a separate
+                  visualisation tool first and took longer for the same models.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">1/100<span class="metric__unit">th</span></span>
+                <span class="metric__label">Triangle count after decimation, accepted as visually equivalent</span>
+                <span class="metric__more">The trade-off</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">50 million to 500 thousand</b>
+                <p>Post-import decimation with surface tolerance held. The reviewing mechanical engineer
+                  judged no loss of information that mattered for the review, which is the only test
+                  that counts here.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">72 <span class="metric__unit">FPS</span></span>
+                <span class="metric__label">Sustained through 30 minute stress tests</span>
+                <span class="metric__more">How it was checked</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">In-headset statistics</b>
+                <p>Every experience was run for a full session length before it went in front of a
+                  design group, with frame rate, batch count and triangle load read from the running
+                  build rather than estimated.</p>
+              </span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ CASE 02 ============ -->
+      <details class="case reveal" id="case-02">
+        <summary>
+          <div class="case__meta">
+            <span class="case__id">CASE 02</span>
+            <span class="tag">2024</span>
+            <span class="tag tag--cool">ACM IMX 2025</span>
+          </div>
+          <h3 class="case__title">A three-phase mixed method study of VR process transformation</h3>
+          <p class="case__sub">The tool worked. Nobody yet knew whether it changed how design reviews actually happen.</p>
+          <span class="case__chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="case__body">
+          <div class="star">
+            <div class="star__item"><p class="star__k">Situation</p><div class="star__v">
+              A deployed workflow with enthusiastic anecdotes attached to it and no systematic evidence.
+              The surrounding literature leaned on student participants and short lab tasks, which a
+              manufacturer has no reason to find persuasive.
+            </div></div>
+            <div class="star__item"><p class="star__k">Task</p><div class="star__v">
+              Evidence the process change with practising industry experts, in their own building, on
+              their own equipment designs, under research ethics approval.
+            </div></div>
+            <div class="star__item"><p class="star__k">Action</p><div class="star__v">
+              <ul>
+                <li>Designed three phases: individual pre-exposure interviews, instrumented group design reviews in VR, then post-exposure interviews with the same people.</li>
+                <li>Recruited across equipment design, manufacturing, electrical, controls, computer vision, quality, maintenance, production and engineering leadership.</li>
+                <li>Revised the protocol against ethics committee feedback, including correcting the named supervisory data authority and addressing researcher to participant power imbalance in a co-designed study.</li>
+                <li>Wrote telemetry logging directly into the application and ran four synchronised capture sources per session.</li>
+                <li>Transcribed, anonymised and analysed the interview corpus with reflexive thematic analysis.</li>
+              </ul>
+            </div></div>
+            <div class="star__item"><p class="star__k">Result</p><div class="star__v">
+              <b>28 of 31 participants completed every phase</b>, well beyond typical expert evaluation
+              sample sizes in this literature. The analysis produced a structured account of existing
+              review practice and of what changed: spatial comprehension of assemblies, earlier
+              detection of issues that 2D review missed, cross-functional alignment, and a candid map
+              of adoption barriers including IT constraints, workload and data security.
+            </div></div>
+          </div>
+
+          <div class="case__media">
+            <figure class="fig fig--contain" style="margin-bottom:14px">
+              <img src="assets/img/study-methodology.jpg" alt="Diagram of the three phase study methodology, showing pre-exposure interviews, instrumented VR design reviews and post-exposure interviews." loading="lazy" width="1200" height="1587">
+              <figcaption>The three phase design, as published at ACM IMX 2025</figcaption>
+            </figure>
+            <div class="media-grid media-grid--2">
+              <figure class="fig">
+                <img src="assets/img/study-room-setup.jpg" alt="Composite of the instrumented review room showing two camera angles, the headset wearer and the duplicated screen view." loading="lazy" width="1400" height="662">
+                <figcaption>Room instrumentation, participant faces obscured at source</figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="assets/img/study-capture-views.jpg" alt="Composite of the synchronised capture sources used in each session." loading="lazy" width="1400" height="416">
+                <figcaption>Four synchronised capture sources per session</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="case__metrics">
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">31</span>
+                <span class="metric__label">Stakeholders recruited, 28 completing all three phases</span>
+                <span class="metric__more">Who took part</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Cross-functional by design</b>
+                <p>Equipment design engineers, manufacturing and process engineers, electrical and
+                  controls, computer vision, quality, maintenance, production operators and engineering
+                  leadership, so the findings were not just a designer's view of a designer's problem.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">6</span>
+                <span class="metric__label">Instrumented in-situ VR design review sessions</span>
+                <span class="metric__more">How they ran</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Real reviews, not demonstrations</b>
+                <p>Six equipment design groups each reviewed their own live CAD in VR, with the headset
+                  view duplicated to a large screen so non-wearers could take part. Groups sent their
+                  own models and interaction requirements in advance.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">100 <span class="metric__unit">ms</span></span>
+                <span class="metric__label">Behavioural telemetry resolution, logged from inside the application</span>
+                <span class="metric__more">What was captured</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Three streams, one clock</b>
+                <ul>
+                  <li>Headset position and rotation</li>
+                  <li>Controller position and rotation, plus every button and trigger press</li>
+                  <li>Hand and finger bone tracking for both hands</li>
+                </ul>
+                <p>Written to timestamped CSV alongside two room cameras, a screen recording and the
+                  conference room feed.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">1</span>
+                <span class="metric__label">Full paper, first author, ACM IMX 2025</span>
+                <span class="metric__more">Which paper</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">The methodology paper</b>
+                <p><i>Transforming Design Reviews with XR</i>, presented at IMX 2025 in Niteroi, Brazil,
+                  is the publication that sets out this three phase evaluation. The MMSys 2025 demo
+                  paper covers the stylus work in case 05 instead.</p>
+              </span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ CASE 03 ============ -->
+      <details class="case reveal" id="case-03">
+        <summary>
+          <div class="case__meta">
+            <span class="case__id">CASE 03</span>
+            <span class="tag">2025 to 2026</span>
+            <span class="tag tag--accent">Capstone study</span>
+          </div>
+          <h3 class="case__title">Supervised to unsupervised: can engineers learn to author XR?</h3>
+          <p class="case__sub">Making the authoring workflow itself the object of study, and measuring the learning instead of asserting it.</p>
+          <span class="case__chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="case__body">
+          <div class="star">
+            <div class="star__item"><p class="star__k">Situation</p><div class="star__v">
+              Transfer examiners judged the work to read as an industry report rather than a scientific
+              contribution, and journal reviewers had separately asked for quantitative validation the
+              first study did not carry. Meanwhile the field kept claiming that no-code tools
+              democratise XR authoring <b>without measuring whether anyone learns them</b>.
+            </div></div>
+            <div class="star__item"><p class="star__k">Task</p><div class="star__v">
+              Stop evaluating the experience and start evaluating its creation. Establish whether a
+              mechanical design engineer, given an instruction set and no supervision, can author a
+              mixed reality design review, and what it costs them.
+            </div></div>
+            <div class="star__item"><p class="star__k">Action</p><div class="star__v">
+              <ul>
+                <li>Narrowed scope from four candidate templates to one, so the comparison was between two situational contexts rather than six tools. The scope discipline was itself a finding.</li>
+                <li>Opened with six role-based focus groups covering senior leaders, CAD design engineers and non-CAD supporting engineers, each preceded by an individual objective questionnaire.</li>
+                <li>Ran supervised authoring sessions one engineer at a time, with a step-wise task load instrument after every step and a usability instrument at the end.</li>
+                <li>Repeated unsupervised with the same engineers, working from instructions revised using what the supervised round exposed, and their own choice of model and interactions.</li>
+                <li>Captured every session across two fixed camera angles and a 360 camera, then extracted critical incidents with timestamps by reviewing the 360 footage frame by frame.</li>
+                <li>Closed with a Delphi-inspired consensus round, supported by a personality inventory to test whether interaction style tracks disposition rather than ability.</li>
+              </ul>
+            </div></div>
+            <div class="star__item"><p class="star__k">Result</p><div class="star__v">
+              A defensible account of learnability across the supervised to unsupervised transition,
+              including the uncomfortable finding that <b>supervision can support learning and conceal
+              systemic usability flaws at the same time</b>. Outputs include an ontology for XR
+              equipment design review, an adoption governance framework, an experience creator typology,
+              and a reframing of workflow documentation as a living artefact revised from observed
+              breakdowns.
+            </div></div>
+          </div>
+
+          <div class="case__media">
+            <figure class="fig fig--contain">
+              <img src="assets/img/kit-quest3.jpg" alt="Diagram of the XR kit used in each session: headset, controllers, link cable, XR laptop and large screen duplication." loading="lazy" width="1200" height="798">
+              <figcaption>The kit carried to every session, as specified in the instruction set</figcaption>
+            </figure>
+          </div>
+
+          <div class="case__metrics">
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">29</span>
+                <span class="metric__label">Participants across six role-based focus groups</span>
+                <span class="metric__more">How they were grouped</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Three perspectives</b>
+                <p>Senior leaders who influence adoption, CAD design engineers who would do the
+                  authoring, and non-CAD supporting engineers who attend reviews but do not model. Each
+                  group answered a written baseline questionnaire before the discussion opened.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">27</span>
+                <span class="metric__label">Individual authoring sessions in total</span>
+                <span class="metric__more">The split</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">14 supervised, 13 unsupervised</b>
+                <p>The same engineers wherever attendance allowed, working unsupervised the second time
+                  from instructions revised using the breakdowns seen in the first round.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">33</span>
+                <span class="metric__label">Sessions captured and curated across phases one to three</span>
+                <span class="metric__more">What that produced</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Roughly 3 TB</b>
+                <p>Two DSLR angles and a 360 camera per session, plus the Unity project as it stood at
+                  the end of each one. Three further focus groups followed in phase four.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">4</span>
+                <span class="metric__label">Measurement instruments triangulated per participant</span>
+                <span class="metric__more">Which instruments</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">The instrument set</b>
+                <ul>
+                  <li>Demographics and baseline self-ratings</li>
+                  <li>SIM-TLX task load, captured after each authoring step</li>
+                  <li>System Usability Scale, supervised against unsupervised</li>
+                  <li>BFI-2-S personality, and end-ratings consensus in phase four</li>
+                </ul>
+              </span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ CASE 04 ============ -->
+      <details class="case reveal" id="case-04">
+        <summary>
+          <div class="case__meta">
+            <span class="case__id">CASE 04</span>
+            <span class="tag">2026</span>
+            <span class="tag tag--cool">Second site</span>
+          </div>
+          <h3 class="case__title">Site-neutral replication at a second manufacturing plant</h3>
+          <p class="case__sub">Answering the generalisability objection the only way that counts, by running the protocol somewhere else.</p>
+          <span class="case__chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="case__body">
+          <div class="star">
+            <div class="star__item"><p class="star__k">Situation</p><div class="star__v">
+              Every reviewer raised the same limitation: a single industry partner at a single site. A
+              second plant within the same group had begun acquiring the same infrastructure, but its
+              engineering problems were visibly different.
+            </div></div>
+            <div class="star__item"><p class="star__k">Task</p><div class="star__v">
+              Replicate the four phase protocol without importing the first site's assumptions about
+              what XR is for.
+            </div></div>
+            <div class="star__item"><p class="star__k">Action</p><div class="star__v">
+              <ul>
+                <li>Ported the instruments and protocol with <b>the use case deliberately left unnamed</b>, so the second site's own application could surface rather than be suggested.</li>
+                <li>Ran all four phases inside a single working week, including focus groups, supervised and unsupervised authoring sessions and a closing consensus round.</li>
+                <li>Compared phase by phase against the first site, to separate what is a property of the workflow from what is a property of one plant's culture.</li>
+                <li>Supported the second site's independent setup of the same toolchain, licensing and hardware.</li>
+              </ul>
+            </div></div>
+            <div class="star__item"><p class="star__k">Result</p><div class="star__v">
+              The protocol transferred, and it surfaced a different answer. The second site's dominant
+              demand was <b>line and footprint layout planning of largely vendor-supplied designs</b>,
+              rather than iterative design review of in-house equipment. Same authoring capability,
+              materially different job to be done, which is exactly the distinction a single-site study
+              cannot make.
+            </div></div>
+          </div>
+
+          <div class="case__metrics">
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">15</span>
+                <span class="metric__label">Recruited at the second site, 9 completing the protocol</span>
+                <span class="metric__more">The real numbers</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Attrition is part of the finding</b>
+                <p>Fifteen were recruited and nine completed, of whom <b>only three were mechanical
+                  design engineers</b> and therefore eligible for the authoring phases. Running a study
+                  inside a working plant means reporting who did not show up as well as who did.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">4</span>
+                <span class="metric__label">Phases replicated in a single working week</span>
+                <span class="metric__more">The week</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Compressed by necessity</b>
+                <p>Introduction and focus group on day one, supervised authoring on day two,
+                  unsupervised authoring on day three, closing consensus on day four. The compression
+                  itself tested how portable the protocol is.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value metric__value--text">Layout planning</span>
+                <span class="metric__label">The new use case the same protocol surfaced</span>
+                <span class="metric__more">Why it differs</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Not design review</b>
+                <p>The second site works with vendor designs far more than the first, so its question is
+                  whether equipment fits a line and a footprint, not whether a design should change.
+                  Same templates, different question, different success criteria.</p>
+              </span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ CASE 05 ============ -->
+      <details class="case reveal" id="case-05">
+        <summary>
+          <div class="case__meta">
+            <span class="case__id">CASE 05</span>
+            <span class="tag">2023 to 2026</span>
+            <span class="tag tag--cool">ACM MMSys 2025</span>
+          </div>
+          <h3 class="case__title">Mixed reality at full scale, co-created with the people using it</h3>
+          <p class="case__sub">Passthrough mixed reality, stylus annotation, and templates that were extended and rebuilt with the engineers who relied on them.</p>
+          <span class="case__chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="case__body">
+          <div class="star">
+            <div class="star__item"><p class="star__k">Situation</p><div class="star__v">
+              Leadership needed to judge whether two large equipment assemblies would physically fit a
+              planned cleanroom, at real scale, before committing. Drawings and layout packs were not
+              settling the argument, and a fully virtual environment removed the room they were trying
+              to reason about.
+            </div></div>
+            <div class="star__item"><p class="star__k">Task</p><div class="star__v">
+              Put the geometry into the real space, then make it reviewable: movable, measurable and
+              annotatable by someone who is not a developer.
+            </div></div>
+            <div class="star__item"><p class="star__k">Action</p><div class="star__v">
+              <ul>
+                <li>Characterised both mixed reality routes available to the partner, see-through on a waveguide headset and colour passthrough on a video headset, including where each breaks down on model size and tracking.</li>
+                <li>Built a passthrough template anchoring CAD assemblies in the physical room with hand grab translation, two-handed rotation and constrained part motion, duplicated to a large screen so non-wearers could participate.</li>
+                <li>Extended the template with stylus input for three dimensional drawing and markup during early stage review, across three iterations covering both VR and MR.</li>
+                <li><b>Co-created throughout.</b> Requirements came from the engineers who would use each build, features were added after watching real sessions, and templates were rebuilt rather than patched every time a vendor SDK moved underneath them.</li>
+              </ul>
+            </div></div>
+            <div class="star__item"><p class="star__k">Result</p><div class="star__v">
+              Delivered in the intended cleanroom and used for the planning decision. The stylus work
+              became the ACM MMSys 2025 industry demonstration in Stellenbosch, and the same builds
+              carried the public demonstrations that followed at engineering expos and university
+              symposia. Layout planning later became the primary use case at the group's second site.
+            </div></div>
+          </div>
+
+          <div class="case__media">
+            <div class="media-grid media-grid--2">
+              <figure class="fig">
+                <video src="assets/media/mr-robot-cell.mp4" poster="assets/media/mr-robot-cell.jpg"
+                       muted loop playsinline preload="none" autoplay width="1180" height="656"
+                       aria-label="Mixed reality passthrough view of a CAD robot cell anchored in a real laboratory."></video>
+                <figcaption>Passthrough mixed reality, CAD anchored in the real room</figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="assets/img/mr-dof-interactions.jpg" alt="Mixed reality view with annotations describing one, two and three degree of freedom part motion." loading="lazy" width="1158" height="680">
+                <figcaption>Degree of freedom constrained part motion, taught in the instruction set</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="case__metrics">
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">160<span class="metric__unit">M+</span></span>
+                <span class="metric__label">Source triangles carried into mixed reality for a cleanroom layout</span>
+                <span class="metric__more">Why it was hard</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Two identical assemblies, one real room</b>
+                <p>Three large machines per assembly, more than a hundred square feet each, reviewed at
+                  real scale in the cleanroom they were destined for. The optimisation trade-offs were
+                  documented as workflow constraints rather than hidden.</p>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">10<span class="metric__unit">+</span></span>
+                <span class="metric__label">Public demonstrations of the XR workflows</span>
+                <span class="metric__more">Where</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <img src="assets/img/expo-demo-1.jpg" alt="Sahir Sharma handing a mixed reality headset to a visitor at an engineering expo." loading="lazy" width="1200" height="800">
+                <b class="pop__k">A partial list</b>
+                <ul>
+                  <li>ACM MMSys 2025 industry demo, Stellenbosch</li>
+                  <li>TUS Engineering Expo, 2024 and 2025</li>
+                  <li>TUS symposium on XR in education, 2025</li>
+                  <li>Partner site demonstrations and external industry body visits</li>
+                </ul>
+              </span>
+            </div>
+            <div class="metric pop">
+              <button class="pop__trigger" type="button">
+                <span class="metric__value">3</span>
+                <span class="metric__label">Stylus XR iterations, covering both VR and mixed reality</span>
+                <span class="metric__more">What changed</span>
+              </button>
+              <span class="pop__card" role="tooltip">
+                <b class="pop__k">Drawing, then measuring</b>
+                <p>Three dimensional drawing and markup first, then real-world measurement and local
+                  annotation storage. Each iteration followed a vendor SDK change or a request from an
+                  engineer using the previous build.</p>
+              </span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ CASE 06 ============ -->
+      <details class="case reveal" id="case-06">
+        <summary>
+          <div class="case__meta">
+            <span class="case__id">CASE 06</span>
+            <span class="tag">2023 to 2025</span>
+            <span class="tag">Procurement</span>
+          </div>
+          <h3 class="case__title">Build versus buy: evaluating the commercial XR alternatives</h3>
+          <p class="case__sub">Testing polished competitors to my own work, and reporting honestly where they won.</p>
+          <span class="case__chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></span>
+        </summary>
+        <div class="case__body">
+          <div class="star">
+            <div class="star__item"><p class="star__k">Situation</p><div class="star__v">
+              The partner was weighing commercial enterprise platforms for virtual design review, with
+              substantial recurring cost attached. As the person whose in-house tooling they would
+              displace, I was not a neutral party, and everyone in the room knew it.
+            </div></div>
+            <div class="star__item"><p class="star__k">Task</p><div class="star__v">
+              Produce an assessment leadership could act on, structured tightly enough that my own
+              interest in the outcome could not quietly shape it.
+            </div></div>
+            <div class="star__item"><p class="star__k">Action</p><div class="star__v">
+              <ul>
+                <li>Secured trial access to <b>TheoremXR</b> through a sister site, set it up inside enterprise network constraints, and ran single user and collaborative sessions end to end including save and load across headsets.</li>
+                <li>Evaluated <b>Holo-Light</b> remote rendering on a waveguide headset, working through setup and support escalation until the failure modes were understood.</li>
+                <li>Assessed <b>Mersus Technologies</b> and other vendor offerings surfaced through <a class="inline" href="https://dmi.ie/" target="_blank" rel="noopener" data-ext>Digital Manufacturing Ireland</a> workshops, alongside adjacent digital twin, 3D scanning and aggregation platforms.</li>
+                <li>Tabulated like-for-like comparisons against the in-house templates on customisation, single against multi user, virtual against mixed reality, measurement, staging control, upgrade path, IP control and total cost of ownership.</li>
+              </ul>
+            </div></div>
+            <div class="star__item"><p class="star__k">Result</p><div class="star__v">
+              An internal decision paper rather than an advocacy piece. It recommended a split: the
+              commercial platform suited polished virtual reviews with external customers, while the
+              in-house route held mixed reality, which the platform did not then support, along with
+              cost control, fit to the site's own engineering practice and retained IP. <b>The reports
+              were kept internal</b> and are carried into the thesis as an alternatives analysis rather
+              than published.
+            </div></div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section class="section" id="publications">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <div class="sec-head__top"><p class="eyebrow">Academic Outputs</p></div>
+      <h2>Publications</h2>
+    </div>
+
+    <div class="reveal">
+      <article class="pub">
+        <div>
+          <h3 class="pub__title"><a class="inline" href="https://doi.org/10.1145/3706370.3727860" target="_blank" rel="noopener" data-ext>Transforming Design Reviews with XR: A No-Code Media Experience Creation Strategy for Manufacturing Design</a></h3>
+          <p class="pub__authors"><b>Sharma, S.</b>,
+            <a class="inline" href="https://conorkeighrey.info/" target="_blank" rel="noopener" data-ext>Keighrey, C.</a>,
+            Gilligan, S., Lardner, J., and
+            <a class="inline" href="https://www.niallmurray.info/" target="_blank" rel="noopener" data-ext>Murray, N.</a></p>
+          <p class="pub__venue">IMX '25, Proceedings of the 2025 ACM International Conference on Interactive Media Experiences, pp. 30 to 48. ACM, Niteroi, Brazil.</p>
+        </div>
+        <div class="pub__side">
+          <span class="tag tag--accent">Full paper</span>
+          <a class="link" href="https://doi.org/10.1145/3706370.3727860" target="_blank" rel="noopener" data-ext>DOI</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div>
+          <h3 class="pub__title"><a class="inline" href="https://doi.org/10.1145/3712676.3719265" target="_blank" rel="noopener" data-ext>No Code XR-CAx Experience Creation Workflows for Conducting Equipment Design Reviews</a></h3>
+          <p class="pub__authors"><b>Sharma, S.</b>,
+            <a class="inline" href="https://conorkeighrey.info/" target="_blank" rel="noopener" data-ext>Keighrey, C.</a>,
+            Lardner, J., Gilligan, S., and
+            <a class="inline" href="https://www.niallmurray.info/" target="_blank" rel="noopener" data-ext>Murray, N.</a></p>
+          <p class="pub__venue">MMSys '25, Proceedings of the 16th ACM Multimedia Systems Conference, pp. 322 to 327. ACM, Stellenbosch, South Africa.</p>
+        </div>
+        <div class="pub__side">
+          <span class="tag tag--cool">Industry demo</span>
+          <a class="link" href="https://doi.org/10.1145/3712676.3719265" target="_blank" rel="noopener" data-ext>DOI</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div>
+          <h3 class="pub__title"><a class="inline" href="https://doi.org/10.1145/3788851.3805027" target="_blank" rel="noopener" data-ext>From Parallel Screens to Shared Experiences: Evaluating Audience Engagement in XR Broadcasting</a></h3>
+          <p class="pub__authors">Moharana, B., Hynes, E. P., Dunphy, B.,
+            <a class="inline" href="https://conorkeighrey.info/" target="_blank" rel="noopener" data-ext>Keighrey, C.</a>,
+            Zhang, Y., Luganga, A., <b>Sharma, S.</b>, and others, with
+            <a class="inline" href="https://www.niallmurray.info/" target="_blank" rel="noopener" data-ext>Murray, N.</a></p>
+          <p class="pub__venue">Proceedings of the ACM International Conference on Interactive Media Experiences, pp. 100 to 112. ACM. Arising from the <a class="inline" href="https://transmixr.eu/" target="_blank" rel="noopener" data-ext>TRANSMIXR</a> project.</p>
+        </div>
+        <div class="pub__side">
+          <span class="tag">Co-authored</span>
+          <a class="link" href="https://doi.org/10.1145/3788851.3805027" target="_blank" rel="noopener" data-ext>DOI</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div>
+          <h3 class="pub__title">Bridging the Qualitas and Qualia of XR Experiences for Industrial Manufacturing</h3>
+          <p class="pub__authors"><b>Sharma, S.</b>,
+            <a class="inline" href="https://conorkeighrey.info/" target="_blank" rel="noopener" data-ext>Keighrey, C.</a>, and
+            <a class="inline" href="https://www.niallmurray.info/" target="_blank" rel="noopener" data-ext>Murray, N.</a></p>
+          <p class="pub__venue">Position paper accepted to a workshop at ACM CHI 2025, Yokohama. Attendance withdrawn, manuscript released openly by the author.</p>
+        </div>
+        <div class="pub__side">
+          <span class="tag">Workshop</span>
+          <span class="todo">Manuscript coming</span>
+          <!-- When the PDF is ready, drop it in assets/docs/ and replace the line above with:
+               <a class="link" href="assets/docs/CHI2025-Workshop-Position-Paper.pdf">Manuscript</a> -->
+        </div>
+      </article>
+
+      <article class="pub">
+        <div>
+          <h3 class="pub__title">Learnability of a No-Code XR Authoring Workflow for Mechanical Design Engineers</h3>
+          <p class="pub__authors"><b>Sharma, S.</b>,
+            <a class="inline" href="https://conorkeighrey.info/" target="_blank" rel="noopener" data-ext>Keighrey, C.</a>, and
+            <a class="inline" href="https://www.niallmurray.info/" target="_blank" rel="noopener" data-ext>Murray, N.</a></p>
+          <p class="pub__venue">Journal article in preparation, from the capstone and replication studies.</p>
+        </div>
+        <div class="pub__side"><span class="tag">In preparation</span></div>
+      </article>
+    </div>
+
+    <h3 style="margin-top:clamp(40px,6vw,64px)" class="reveal">Theses and Reports</h3>
+    <div class="rows reveal">
+      <div class="row">
+        <p class="row__k">Doctoral thesis</p>
+        <p class="row__v">
+          A constructivist account of how an XR capability is discovered, authored, learned and
+          governed inside a regulated manufacturer, built on three studies across two sites.
+          <br><span class="mono muted">Submitted 2026, available on request after examination</span>
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__k">Transfer thesis</p>
+        <p class="row__v">
+          Industry transfer report covering the no-code virtual reality workflow and the three phase
+          process transformation study, with the IMX and MMSys papers appended.
+          <br><span class="mono muted">2025, redacted copy on request</span>
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__k">State of the art report</p>
+        <p class="row__v">
+          Partner deliverable reviewing 27 extended reality devices, sensor and tracking technologies,
+          ten industrial case studies and the XR market, with a structured comparison framework for
+          device selection.
+          <br><span class="mono muted">2023, partner deliverable, redacted summary on request</span>
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__k">Instruction sets</p>
+        <p class="row__v">
+          Co-created instruction sets representing the no-code Experience Creation Process, versioned
+          per template and revised from observed breakdowns rather than assumptions, plus headset
+          setup, software onboarding and standalone build documentation.
+          <br><span class="mono muted">2023 to 2026, partner property, method described in the publications</span>
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:clamp(40px,6vw,64px)" class="reveal">Posters, Talks and Service</h3>
+    <ul class="checklist reveal" style="margin-top:20px">
+      <li><strong>2026:</strong> invited participant, <a class="inline" href="https://imx.acm.org/2026/" target="_blank" rel="noopener" data-ext>ACM IMX 2026</a> Early Career Track, including the early career pitch, mentor lunch and fireside session.</li>
+      <li><strong>2025:</strong> industry demonstration, <a class="inline" href="https://doi.org/10.1145/3712676.3719265" target="_blank" rel="noopener" data-ext>ACM MMSys 2025</a>, Stellenbosch, on stylus driven mixed reality for early stage CAD design review.</li>
+      <li><strong>2025:</strong> research poster and live demonstration, TUS symposium on XR in education.</li>
+      <li><strong>2025:</strong> peer reviewer for a virtual reality research journal.</li>
+      <li><strong>2024 and 2025:</strong> demonstrations at the TUS Engineering Expo, and on-site workshops for engineering teams, external industry bodies and visiting leadership.</li>
+      <li><strong>2023:</strong> short paper and poster on a data collection framework for evaluating state of the art XR devices across sensor capability and quality of experience.</li>
+      <li><strong>2022:</strong> poster, Confirm Smart Manufacturing Conference, Galway, on quality of experience evaluation of AR devices for ergonomic testing of manual equipment.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== OTHER PROJECTS ===================== -->
+<section class="section section--alt" id="beyond">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <div class="sec-head__top"><p class="eyebrow">Beyond the Doctorate</p></div>
+      <h2>Other research and engineering work</h2>
+      <p>Projects run alongside the PhD, mostly because they were interesting and someone needed them done.</p>
+    </div>
+
+    <div class="grid g-2">
+      <article class="card card--link reveal">
+        <p class="tag tag--cool" style="margin-bottom:14px"><a href="https://transmixr.eu/" target="_blank" rel="noopener" data-ext style="text-decoration:none">TRANSMIXR &middot; Horizon Europe</a></p>
+        <h3>Multi-user XR broadcast studio</h3>
+        <p class="small" style="color:var(--text-2)">
+          Took over and advanced a virtual news production tool in which a director, producer and
+          journalist collaborate inside a shared XR environment. Delivered virtual studio lighting
+          control, virtual camera output into a live production switcher, synchronised live video and
+          audio over NDI, a built virtual studio environment, and WebSocket control of audio, scene
+          transitions and on-screen graphics.
+        </p>
+        <ul class="tag-row" style="margin:14px 0 0"><li class="tag">Unity Netcode</li><li class="tag">NDI</li><li class="tag">OBS</li><li class="tag">Multi-user</li></ul>
+        <a class="readmore" href="projects.html#broadcast-studio">Read more
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+
+      <article class="card card--link reveal">
+        <p class="tag tag--cool" style="margin-bottom:14px">TRANSMIXR &middot; Partner integration</p>
+        <h3>Volumetric capture integration</h3>
+        <p class="small" style="color:var(--text-2)">
+          Worked on site with a European research centre partner to configure a multi-camera volumetric
+          capture rig for two simultaneous captures with audio, streamed into the Unity production
+          environment, and unit-tested the plugin integration against the broadcast studio project.
+        </p>
+        <ul class="tag-row" style="margin:14px 0 0"><li class="tag">Volumetric capture</li><li class="tag">Integration testing</li></ul>
+        <a class="readmore" href="projects.html#volumetric">Read more
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+
+      <article class="card card--link reveal">
+        <p class="tag tag--accent" style="margin-bottom:14px"><a href="https://www.spaceappschallenge.org/" target="_blank" rel="noopener" data-ext style="text-decoration:none">NASA Space Apps Challenge</a></p>
+        <h3>Location lead, HackAthlone</h3>
+        <p class="small" style="color:var(--text-2)">
+          Pitched the hackathon to the faculty dean, built and defended the budget, secured the venue,
+          and ran HackAthlone in 2023, 2024 and 2025. The objective was to spread the hackathon
+          movement in Ireland, and by every measure the campaign worked. Previously location lead in
+          Limerick in 2021 and Vellore in 2017.
+        </p>
+        <ul class="tag-row" style="margin:14px 0 0"><li class="tag">Event lead</li><li class="tag">Public engagement</li></ul>
+        <a class="readmore" href="projects.html#hackathlone">Read more
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+
+      <article class="card card--link reveal">
+        <p class="tag" style="margin-bottom:14px">Vendor and technology evaluation</p>
+        <h3>Enterprise XR landscape assessment</h3>
+        <p class="small" style="color:var(--text-2)">
+          A continuous activity across four years rather than a single report: commercial XR design
+          review platforms, remote rendering, digital twin toolchains, 3D scanning, and the vendors
+          surfaced through Digital Manufacturing Ireland workshops, all translated into
+          recommendations the partner could act on.
+        </p>
+        <ul class="tag-row" style="margin:14px 0 0"><li class="tag">Digital twin</li><li class="tag">Remote rendering</li><li class="tag">3D scanning</li></ul>
+        <a class="readmore" href="projects.html#xr-landscape">Read more
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+
+      <article class="card reveal">
+        <p class="tag" style="margin-bottom:14px">Teaching and supervision</p>
+        <h3>University of Limerick, 2019 to 2022</h3>
+        <p class="small" style="color:var(--text-2);margin-bottom:0">
+          Module leader for undergraduate computer science modules in big data and security, operating
+          systems, computer graphics and games modelling design, plus tutorial and laboratory delivery
+          across more than ten modules and an exchange lecturing engagement at
+          <a class="inline" href="https://en.sdut.edu.cn/" target="_blank" rel="noopener" data-ext>Shandong University of Technology</a>.
+          During the PhD, supervised co-op students on documentation and testing work.
+        </p>
+      </article>
+
+      <article class="card card--link reveal">
+        <p class="tag" style="margin-bottom:14px">Earlier work</p>
+        <h3>Before the doctorate</h3>
+        <p class="small" style="color:var(--text-2)">
+          A masters dissertation building a Unity tool that gives game designers live resource
+          telemetry for balancing in-game economies during prototyping, an undergraduate thesis on
+          augmented reality guidance for twelve-lead ECG electrode placement, augmented reality
+          operating manuals and product design work for medical devices, and two published games.
+        </p>
+        <a class="readmore" href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="noopener" data-ext>Check LinkedIn for the full history
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="btn-row reveal">
+      <a class="btn btn--primary" href="contact.html">Discuss this work
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a class="btn" href="assets/docs/Sahir-Sharma-CV.pdf" download>Download full CV</a>
+      <a class="btn btn--ghost" href="news.html">Latest news</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <svg class="brand__glyph" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4.5" y="4.5" width="23" height="23" rx="3" stroke="currentColor" stroke-width="1.4" opacity=".38"/>
+        <path d="M4.5 20.5h23" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M9 20.5V11l7-4 7 4v9.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M9 20.5h14v4.2H9z" fill="currentColor" opacity=".18"/>
+      </svg>
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no trackers &middot; no cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/scenes.js" data-three="assets/vendor/three.min.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Twenty Seconds Resume/CV - LaTeX Template
+% Original authors: Carmine Spagnuolo, Vel, Harsh Gadgil. MIT License.
+%
+% Sahir Sharma, two page research CV.
+% Build with:  xelatex template.tex
+% Requires:    the fonts/ folder next to this file (Clear Sans, Segoe UI Bold,
+%              FontAwesome) and the twentysecondcv.cls in the same folder.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a4paper]{twentysecondcv}
+
+%----------------------------------------------------------------------------------------
+%  SIDEBAR: SKILL BUBBLES
+%----------------------------------------------------------------------------------------
+\newcommand\skills{
+~
+	\smartdiagram[bubble diagram]{
+        \textbf{~~~XR~~~}\\\textbf{Researcher},
+        \textbf{No-Code}\\\textbf{Authoring},
+        \textbf{Mixed}\\\textbf{~Methods~},
+        \textbf{Industry}\\\textbf{Delivery},
+        \textbf{Human}\\\textbf{~Factors~},
+        \textbf{Unity \&}\\\textbf{~~C\#~~},
+        \textbf{~~CAD~~}\\\textbf{Pipelines}
+    }
+}
+
+% Programming skill bars
+\programming{{C $\textbullet$ R $\textbullet$ SQL / 3}, {HTML $\textbullet$ CSS $\textbullet$ JS $\textbullet$ Python / 4.5}, {C\# $\textbullet$ Unity $\textbullet$ OpenXR / 6}}
+
+%----------------------------------------------------------------------------------------
+%  SIDEBAR: EDUCATION
+%----------------------------------------------------------------------------------------
+\education{
+\textbf{PhD, Extended Reality for Regulated Manufacturing}\\
+Industry co-funded with Boston Scientific\\
+Thesis submitted 2026\\
+TUS Midlands Midwest, Athlone\\
+2022 - 2026 | Athlone, Ireland
+
+\textbf{MSc. Computer Science}\\
+Specialization: Data Science\\
+Trinity College Dublin, University of Dublin\\
+2018 - 2019 | Dublin, Ireland
+
+\textbf{B.Tech, Information Technology}\\
+Cumulative GPA: 8.36/10.00\\
+Vellore Institute of Technology\\
+2014 - 2018 | Vellore, India
+}
+
+%----------------------------------------------------------------------------------------
+%  SIDEBAR: PUBLICATIONS AND AWARDS
+%----------------------------------------------------------------------------------------
+\achieve{
+\textbf{\\Publications}\\
+\underline{ACM IMX 2025}, full paper, first
+author. Transforming Design Reviews
+with XR. \href{https://doi.org/10.1145/3706370.3727860}{[doi]}
+\\[3pt]
+\underline{ACM MMSys 2025}, industry demo,
+first author. No Code XR-CAx
+Experience Creation Workflows. \href{https://doi.org/10.1145/3712676.3719265}{[doi]}
+\\[3pt]
+\underline{ACM IMX}, co-author. From Parallel
+Screens to Shared Experiences,
+from TRANSMIXR. \href{https://doi.org/10.1145/3788851.3805027}{[doi]}
+\\[3pt]
+\underline{ACM CHI 2025 Workshop}, accepted
+position paper. Bridging the Qualitas
+and Qualia of XR Experiences for
+Industrial Manufacturing.
+
+\textbf{Awards}\\
+\underline{ITAG Excellence Awards 2023}: category win for the doctoral XR design review project,
+nominated by Boston Scientific Galway.
+\\[2pt]
+\underline{ACM IMX 2026}: invited to the Early Career Track.
+\\[2pt]
+\underline{NASA Space Apps 2016}: global nominee for an open source VR Mars simulator with custom
+haptics.
+\\[2pt]
+\underline{Google DevFest 2016}: first prize
+for an AR newspaper application.
+\\[3pt]
+\underline{Marico Innovation Foundation}: first
+prize for a non-invasive glucometer.
+}
+
+%----------------------------------------------------------------------------------------
+%  SIDEBAR: OTHERS
+%----------------------------------------------------------------------------------------
+\others{
+\textbf{Research Methods}\\
+Reflexive thematic analysis, Critical\\
+Incident Technique, Delphi, focus groups,\\
+SIM-TLX, SUS, BFI-2-S, ethics and GDPR
+
+\textbf{Technical}\\
+Unity, C\#, OpenXR, XR Interaction Toolkit,\\
+Meta XR SDK, Netcode for GameObjects,\\
+MRTK, CAD to mesh translation, SolidWorks\\
+interop, 3DS Max, Blender, Python, R, SQL
+
+\textbf{Hardware}\\
+Meta Quest Pro, Quest 3 and 3S, HoloLens 2,\\
+XR stylus, 360 capture, wireless casting
+
+\textbf{Service}\\
+NASA Space Apps location lead:\\
+HackAthlone 2023, 2024, 2025;\\
+Limerick 2021; Vellore 2017.\\
+Reviewer, virtual reality research journal.\\
+TUS Engineering Expo 2024 and 2025,\\
+TUS Lego League, Code4Fun,\\
+Graphic Medicine Conference 2024.
+
+\textbf{Languages}\\
+English (IELTS: 7/9), Hindi (Native)
+}
+
+%----------------------------------------------------------------------------------------
+%  PERSONAL INFORMATION
+%----------------------------------------------------------------------------------------
+\cvname{Sahir Sharma}
+\cvjobtitle{XR Researcher and Engineer}
+
+\cvlinkedin{in/sahir-sharma}
+\cvgithub{ORCID 0009-0000-3322-6733}
+\cvnumberphone{(+353) 833 750 317}
+\cvsite{scholar.google.com | Sahir Sharma}
+\cvmail{sharma.sahir@gmail.com}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\makeprofile
+
+%----------------------------------------------------------------------------------------
+%  RESEARCH EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+\section{Research Experience}
+
+\begin{twenty}
+    \twentyitem
+        {Oct 2022 -}
+        {Present}
+        {Doctoral Researcher, XR for Smart Manufacturing}
+        {\href{https://www.tus.ie}{TUS Athlone}}
+        {Industry co-funded doctorate embedded with Boston Scientific in Ireland. Years 1 and 2
+        co-funded with the \underline{SFI Confirm Centre}; years 3 and 4 with the
+        \underline{Research Ireland ADAPT Centre}. Supervised by Dr Niall Murray and Dr Conor Keighrey.
+        \begin{itemize}
+            \item Delivered \textbf{4 no-code XR authoring templates} (SUVR, SUMR, Stylus XR, MUVR) to the partner, drawn from more than 12 builds forced by Unity, XRI and Meta SDK version churn.
+            \item Ran \textbf{3 studies with 75 industry practitioners across 2 manufacturing sites}, under research ethics approval and enterprise data policy.
+            \item Built the measurement apparatus: in-application telemetry at 100 ms, multi-angle and 360 session capture, step-wise task load and usability instruments, and a curated 3 TB qualitative dataset.
+            \item Delivered a state of the art review of 27 XR devices, a transfer thesis, and a commercial platform evaluation as partner deliverables.
+            \item Ran hands-on workshops for mechanical engineering teams and supported capability transfer to a second site that procured the infrastructure independently.
+        \end{itemize}}
+        {}
+    \twentyitem
+        {Apr 2025 -}
+        {Jul 2025}
+        {Research Assistant, TRANSMIXR}
+        {\href{https://transmixr.eu/}{Horizon Europe}}
+        {Advanced a multi-user XR broadcast authoring platform towards demonstration readiness.
+        Implemented virtual studio lighting control, virtual camera output into a live production
+        switcher, and WebSocket control of audio, scene transitions and on-screen graphics. Resolved
+        live video and audio synchronisation over NDI. Configured a CERTH volumetric capture rig for
+        two simultaneous captures with audio into Unity and unit-tested the plugin integration.}
+        {}
+\end{twenty}
+
+%----------------------------------------------------------------------------------------
+%  TEACHING
+%----------------------------------------------------------------------------------------
+
+\section{Teaching Experience}
+
+\begin{twenty}
+    \twentyitem
+        {Jan 2021 -}
+        {Jan 2022}
+        {University Teacher, Computer Science}
+        {\href{http://www.ul.ie}{University of Limerick}}
+        {Module leader with end to end responsibility from planning through delivery to grading:
+        \underline{CS4337} Big Data and Security, \underline{CS4023} Operating Systems,
+        \underline{CS4043} Games Modelling and Design, \underline{CS4815} Computer Graphics.
+        Exchange lecturer, Shandong University of Technology, China.}
+        {}
+    \twentyitem
+        {Nov 2019 -}
+        {Jan 2021}
+        {Teaching Assistant (Full Time)}
+        {\href{http://www.ul.ie}{University of Limerick}}
+        {Developed content for 10+ Computer Science modules across tutorials, laboratories, grading
+        and partial lectures, including \underline{CS4182} Foundations of Computer Science 2 and
+        \underline{CS6502} Applied Big Data Visualization. Technical speaker at the 3D Printing Expo,
+        National Manufacturing and Supply Chain Conference 2020.}
+        {}
+\end{twenty}
+
+\newpage
+\makeother
+
+%----------------------------------------------------------------------------------------
+%  DOCTORAL RESEARCH
+%----------------------------------------------------------------------------------------
+
+\section{Doctoral Research}
+
+\begin{twenty}
+    \twentyitem
+        {2022 -}
+        {2024}
+        {No-Code CAD to VR Design Review Workflow}
+        {Boston Scientific}
+        {Re-scoped the project from ergonomic testing to equipment design review after four months of
+        on-site observation. Built a containerised Unity template with locomotion, teleport anchors,
+        grab and poke interactions, constrained part motion and an in-headset tutorial, plus a
+        versioned two-part instruction set. A \textbf{200 MB full facility assembly became walkable in
+        7.5 minutes}; decimation held quality at \textbf{1/100th} of the source triangle count;
+        experiences sustained \textbf{72 FPS} through 30 minute stress tests.}
+        {}
+    \twentyitem
+        {2024}
+        {}
+        {Three-Phase Study of VR Process Transformation}
+        {Galway site}
+        {Pre-exposure interviews, six instrumented in-situ VR design reviews and post-exposure
+        interviews with the same people. \textbf{31 stakeholders recruited, 28 completed all phases.}
+        Four synchronised capture sources per session plus 100 ms headset, controller and hand
+        telemetry. Reflexive thematic analysis. Published as a full paper at ACM IMX 2025.}
+        {}
+    \twentyitem
+        {2025 -}
+        {2026}
+        {Capstone: Supervised to Unsupervised Co-Creation}
+        {Galway site}
+        {Made the authoring workflow itself the object of study. Six role-based focus groups with 29
+        participants, then \textbf{27 individual authoring sessions} (14 supervised, 13 unsupervised)
+        with step-wise SIM-TLX and SUS. \textbf{33 sessions and roughly 3 TB} captured across two DSLR
+        angles and a 360 camera, with critical incidents coded from the 360 footage. Closed with a
+        Delphi-inspired consensus round and BFI-2-S personality measures.}
+        {}
+    \twentyitem
+        {2026}
+        {}
+        {Site-Neutral Replication}
+        {Cork site}
+        {Ported the four-phase protocol to a second plant with the use case deliberately unnamed.
+        15 recruited, 9 completed, of whom 3 were mechanical design engineers eligible for the
+        authoring phases. Surfaced \textbf{line and footprint layout planning} as the second site's
+        dominant demand, distinct from equipment design review at the first.}
+        {}
+    \twentyitem
+        {2023 -}
+        {2026}
+        {Mixed Reality at Full Scale, and Build vs Buy}
+        {Both sites}
+        {Passthrough MR template anchoring CAD in the real room, extended over three iterations with
+        stylus drawing, markup and measurement. Carried a \textbf{160M+ triangle} cleanroom layout in
+        situ. Separately evaluated TheoremXR, Mersus Technologies and Holo-Light against the in-house
+        route and wrote the internal build versus buy decision paper.}
+        {}
+\end{twenty}
+
+%----------------------------------------------------------------------------------------
+%  EARLIER EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+\section{Earlier Experience}
+
+\begin{twenty}
+    \twentyitem
+   		{Dec 2015 -}
+		{Jan 2018}
+        {Product Designer and Freelance Developer}
+        {\href{https://www.thelattice.in/}{Lattice Innovations}}
+        {AR operating manual for an ICU patient monitor; enclosure design for a GSM patient monitor
+        using CNC and laser cutting; packaging design for a portable health kiosk; front-end work on a
+        clinician search application.}
+        {}
+    \twentyitem
+        {Jan 2015 -}
+        {Apr 2017}
+        {Undergraduate Researcher and acting P.R.O.}
+        {\href{https://www.creationlabs.in/}{C.Labs}}
+        {Rapid prototyping across web, mobile, games, wearables and electronics. Led teams covering
+        recruitment, logistics, inventory, marketing and finance, and organised two university
+        hackathons.}
+        {}
+    \twentyitem
+    	{May 2016 -}
+		{Jun 2016}
+        {Summer Intern}
+        {\href{http://igp.com}{IGP.Com}}
+        {Front-end work on an inventory management system in Bangalore, alongside a parallel machine
+        learning placement.}
+        {}
+\end{twenty}
+
+\end{document}
