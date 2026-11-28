@@ -16,11 +16,12 @@ The owner is learning this stack. Explain what you are about to do in plain lang
 ## Hosting facts (do not assume otherwise)
 
 - Domain `sahir.fyi` is registered at Porkbun. DNS is managed at Porkbun, not Vercel.
-- The site is being migrated from Dad's shared server (SFTP only, `3.109.208.241`) to Vercel. `docs/MIGRATION.md` is the runbook and records where the migration stands. Until step 7 of that runbook is done, the live site is still on Dad's server; never change the two A records unless Sahir confirms Dad has agreed.
+- The site moved from Dad's shared server (SFTP only, `3.109.208.241`) to Vercel on 27 November 2026, following `docs/MIGRATION.md`. sahir.fyi is now served by Vercel. Never change the DNS records at Porkbun; that is Sahir's to do (hard rule 5).
+- The GitHub repo is `Sahir-Brand/sahir-fyi` (an organization owned by Sahir's `sahir-xr-dev` account). Older docs may still say `sahirsharma/sahir-fyi`.
 - After migration, production is Vercel only. There is no SFTP deploy. Do not ask for, read, or use Sahir's personal key `~/.ssh/sahir_fyi`.
 - The Vercel project's Root Directory is `apps/site`. Settings for headers, caching and redirects live in `apps/site/vercel.json`. Nothing outside `apps/site` is deployed, so private material (`docs/`, `cv-latex/`) must stay outside it.
 - The site has no build step. Do not introduce a bundler or framework into `apps/site` without asking.
-- Vercel Hobby plan: personal, non commercial use. Previews and `dev.sahir.fyi` are behind Vercel Authentication (Standard Protection).
+- Vercel Hobby plan: personal, non commercial use. Previews and `test.sahir.fyi` are behind Vercel Authentication (Standard Protection).
 
 ## The Discord site bot
 
@@ -32,14 +33,15 @@ Sahir edits the site from his phone through Discord. The moving parts:
 - The bot only merges after the `Site checks` CI job is green on the PR's latest commit: Approve merges `bot/*` into `dev`; `/site golive` merges `dev` into `main`.
 - Secrets: GitHub Actions (`ANTHROPIC_API_KEY`, `BOT_GITHUB_TOKEN`, `DISCORD_BOT_TOKEN`, `DISCORD_CHANNEL_ID`) and Vercel env for the bot project (`DISCORD_PUBLIC_KEY`, `ALLOWED_USER_IDS`, `GITHUB_TOKEN`, `GITHUB_REPO`).
 - Run `npm test` in `apps/bot` after any change to the bot; CI runs it as `Bot tests`.
+- The cloud bot above is now the backup. The main bot runs on Sahir's PC as a Claude Code session with the Discord plugin; `docs/PC-BOT.md` explains it. Its files live in `.pc-bot/`, which is ignored through `.git/info/exclude` on that PC only and is never committed.
 
 ## Environments
 
 | Level | Branch | Target | Gate |
 | --- | --- | --- | --- |
 | Test | any branch, every PR | none | all checks green |
-| Dev | `dev` | `dev.sahir.fyi` on Vercel (login protected) | checks green |
-| Prod | `main` | `sahir.fyi` on Vercel | PR from `dev`, checks green, smoke test passes after deploy |
+| Dev (Sahir says "test") | `dev` | `test.sahir.fyi` on Vercel (login protected) | checks green |
+| Prod (Sahir says "live") | `main` | `sahir.fyi` on Vercel | PR from `dev`, checks green, smoke test passes after deploy |
 
 `main` is protected. Never push directly to `main` or `dev`; always work on a feature branch and open a PR with `gh pr create`.
 
