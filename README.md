@@ -20,7 +20,7 @@ Source for [sahir.fyi](https://sahir.fyi), the research portfolio of Sahir Sharm
 | Level | Branch | Where |
 | --- | --- | --- |
 | Test | any branch, every PR | GitHub Actions + a Vercel preview link |
-| Dev | `dev` | dev.sahir.fyi (login protected) |
+| Dev (test) | `dev` | test.sahir.fyi (login protected) |
 | Prod | `main` | sahir.fyi |
 
 ## Run locally

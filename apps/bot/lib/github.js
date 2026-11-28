@@ -71,7 +71,7 @@ export async function approve(prNumber) {
     commit_title: `${pr.title} (#${prNumber})`,
   });
   await deleteBranch(pr.head.ref).catch(() => {});
-  return { ok: true, message: `Merged into dev. It will be on dev.sahir.fyi in about a minute.` };
+  return { ok: true, message: `Merged into test. It will be on test.sahir.fyi in about a minute.` };
 }
 
 export async function discard(prNumber, branch) {
