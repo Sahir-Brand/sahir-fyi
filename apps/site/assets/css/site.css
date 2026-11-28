@@ -810,11 +810,18 @@ a[data-ext]::after{
   .case__sub{padding-right:0}
 }
 
-/* Anchored jumps clear the sticky header, and media tiles size to their
-   own content instead of stretching to match the tallest sibling. */
+/* Anchored jumps clear the sticky header. */
 html{scroll-padding-top:96px}
 .case,.pub,.section,[id]{scroll-margin-top:96px}
-.media-grid{align-items:start}
+
+/* Side by side media share one frame height, whatever the format (video,
+   GIF, photo or drawing). Each fits inside the frame, so nothing is cropped. */
+.media-grid{align-items:stretch}
+.media-grid>.fig{display:flex;flex-direction:column}
+.media-grid>.fig>img,.media-grid>.fig>video{aspect-ratio:16/10;height:auto;object-fit:contain;background:var(--bg-deep)}
+.media-grid>.fig--contain{padding:0}
+.media-grid>.fig--contain>img{box-sizing:border-box;padding:14px;border-radius:0;background:var(--surface)}
+.media-grid>.fig>figcaption{flex:1}
 
 /* Inline tags sit at the top of a card, so their explainer opens downward. */
 .tag.pop .pop__card{bottom:auto;top:calc(100% + 12px)}
