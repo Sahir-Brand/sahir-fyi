@@ -16,34 +16,35 @@
 /* --- 2. Tokens ----------------------------------------------------------- */
 :root{
   /* Light palette is the base definition; dark overrides below. */
-  --bg:#F6F7F9;
-  --bg-deep:#EDEFF3;
+  --bg:#F5F7FA;          /* Paper */
+  --bg-deep:#EAF0FD;     /* Blue Tint */
   --surface:#FFFFFF;
   --raised:#FFFFFF;
-  --line:rgba(12,18,28,.12);
-  --line-soft:rgba(12,18,28,.07);
-  --text:#0D1219;
-  --text-2:#3D4855;
-  --muted:#5E6B7A;
-  --accent:#C8481A;
+  --line:rgba(13,21,38,.12);
+  --line-soft:rgba(13,21,38,.07);
+  --text:#0D1526;        /* Ink */
+  --text-2:#3A4659;
+  --muted:#5E6B7A;       /* Slate */
+  --accent:#1F4FD8;      /* Blueprint: links, buttons, focus */
   --accent-ink:#FFFFFF;
-  --accent-wash:rgba(200,72,26,.09);
-  --cool:#14708E;
-  --cool-wash:rgba(20,112,142,.10);
-  --shadow:0 1px 2px rgba(12,18,28,.06),0 10px 30px -12px rgba(12,18,28,.18);
-  --shadow-lg:0 2px 4px rgba(12,18,28,.06),0 24px 60px -20px rgba(12,18,28,.25);
-  --grid-line:rgba(12,18,28,.055);
+  --accent-wash:rgba(31,79,216,.08);
+  --cool:#8F6400;        /* Gold Text: small highlights on light */
+  --cool-wash:rgba(168,123,18,.10);
+  --gold:#A87B12;        /* Deep Gold: data points and rules on light */
+  --shadow:0 1px 2px rgba(13,21,38,.06),0 10px 30px -12px rgba(13,21,38,.18);
+  --shadow-lg:0 2px 4px rgba(13,21,38,.06),0 24px 60px -20px rgba(13,21,38,.25);
+  --grid-line:rgba(31,79,216,.07);
 
   --font-display:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-body:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
   /* WebGL scene palette - plain hex only, read by assets/js/scenes.js */
   --viz-solid:#8592A2;
-  --viz-wire:#0F6B88;
-  --viz-scan:#C8481A;
-  --viz-grid:#CDD4DD;
-  --viz-node:#14708E;
+  --viz-wire:#1F4FD8;
+  --viz-scan:#A87B12;
+  --viz-grid:#CFD9EE;
+  --viz-node:#1F4FD8;
 
   --wrap:1180px;
   --wrap-wide:1400px;
@@ -55,53 +56,55 @@
 
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0A0C11;
-    --bg-deep:#07090D;
-    --surface:#11151C;
-    --raised:#171D26;
-    --line:rgba(255,255,255,.11);
-    --line-soft:rgba(255,255,255,.06);
-    --text:#E9EEF6;
-    --text-2:#B6C1CF;
-    --muted:#8C99A9;
-    --accent:#FF7A45;
-    --accent-ink:#14120F;
-    --accent-wash:rgba(255,122,69,.13);
-    --cool:#58C8E8;
-    --cool-wash:rgba(88,200,232,.12);
+    --bg:#0A1226;
+    --bg-deep:#070D1C;
+    --surface:#13214A;
+    --raised:#182A5C;
+    --line:rgba(232,238,248,.12);
+    --line-soft:rgba(232,238,248,.06);
+    --text:#E8EEF8;
+    --text-2:#C3CDDC;
+    --muted:#9AA8BC;
+    --accent:#7AA2FF;
+    --accent-ink:#0A1226;
+    --accent-wash:rgba(122,162,255,.12);
+    --cool:#F2C14E;
+    --cool-wash:rgba(242,193,78,.12);
+    --gold:#F2C14E;
     --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 34px -14px rgba(0,0,0,.8);
     --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 30px 70px -24px rgba(0,0,0,.9);
-    --grid-line:rgba(255,255,255,.045);
-    --viz-solid:#3A4451;
-    --viz-wire:#58C8E8;
-    --viz-scan:#FF7A45;
-    --viz-grid:#222A35;
-    --viz-node:#58C8E8;
+    --grid-line:rgba(122,162,255,.06);
+    --viz-solid:#33416A;
+    --viz-wire:#7AA2FF;
+    --viz-scan:#F2C14E;
+    --viz-grid:#1C2A50;
+    --viz-node:#7AA2FF;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A0C11;
-  --bg-deep:#07090D;
-  --surface:#11151C;
-  --raised:#171D26;
-  --line:rgba(255,255,255,.11);
-  --line-soft:rgba(255,255,255,.06);
-  --text:#E9EEF6;
-  --text-2:#B6C1CF;
-  --muted:#8C99A9;
-  --accent:#FF7A45;
-  --accent-ink:#14120F;
-  --accent-wash:rgba(255,122,69,.13);
-  --cool:#58C8E8;
-  --cool-wash:rgba(88,200,232,.12);
+  --bg:#0A1226;
+  --bg-deep:#070D1C;
+  --surface:#13214A;
+  --raised:#182A5C;
+  --line:rgba(232,238,248,.12);
+  --line-soft:rgba(232,238,248,.06);
+  --text:#E8EEF8;
+  --text-2:#C3CDDC;
+  --muted:#9AA8BC;
+  --accent:#7AA2FF;
+  --accent-ink:#0A1226;
+  --accent-wash:rgba(122,162,255,.12);
+  --cool:#F2C14E;
+  --cool-wash:rgba(242,193,78,.12);
+  --gold:#F2C14E;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 34px -14px rgba(0,0,0,.8);
   --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 30px 70px -24px rgba(0,0,0,.9);
-  --grid-line:rgba(255,255,255,.045);
-  --viz-solid:#3A4451;
-  --viz-wire:#58C8E8;
-  --viz-scan:#FF7A45;
-  --viz-grid:#222A35;
-  --viz-node:#58C8E8;
+  --grid-line:rgba(122,162,255,.06);
+  --viz-solid:#33416A;
+  --viz-wire:#7AA2FF;
+  --viz-scan:#F2C14E;
+  --viz-grid:#1C2A50;
+  --viz-node:#7AA2FF;
 }
 
 /* --- 3. Reset ------------------------------------------------------------ */
@@ -352,19 +355,21 @@ a.inline:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;padding:12px 18px;background:var(--accent);color:var(--accent-ink);border-radius:0 0 8px 0}
 .skip:focus{left:0}
 
-/* The header is Discord purple in both themes, with a gold SS monogram. */
+/* The header is Blueprint blue in both themes, with the sahir.fyi wordmark (brand guidelines). */
 .nav{
-  --nav-bg:#5865F2;--nav-ink:#FFFFFF;--nav-ink-2:rgba(255,255,255,.84);--gold:#F2C14E;
+  --nav-bg:#1F4FD8;--nav-ink:#FFFFFF;--nav-ink-2:rgba(255,255,255,.84);--gold:#F2C14E;
   position:sticky;top:0;z-index:50;background:var(--nav-bg);color:var(--nav-ink);
   border-bottom:1px solid rgba(0,0,0,.12);
 }
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none;color:inherit}
-.brand__glyph{
-  width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
-  border:2px solid var(--gold);color:var(--gold);
-  font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:-.05em;line-height:1;
-}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;color:inherit}
+.brand__logo{height:30px;width:auto;flex:none}
+.brand__text{padding-left:12px;border-left:1px solid rgba(255,255,255,.35)}
+.footer .brand__text{border-left-color:var(--line)}
+.brand__logo--dark{display:none}
+:root[data-theme="dark"] .brand__logo--light{display:none}
+:root[data-theme="dark"] .brand__logo--dark{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand__logo--light{display:none}:root:not([data-theme="light"]) .brand__logo--dark{display:block}}
 .brand__text{display:flex;flex-direction:column;line-height:1.05}
 .brand__name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em}
 .brand__role{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
@@ -386,10 +391,6 @@ a.inline:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .icon-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
 .icon-btn:focus-visible,.nav__links a:focus-visible,.nav .brand:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .icon-btn svg{width:16px;height:16px}
-/* The footer monogram sits on the page background, so it uses a gold that reads in each theme. */
-.footer .brand__glyph{border-color:#A87B12;color:#A87B12}
-:root[data-theme="dark"] .footer .brand__glyph{border-color:#F2C14E;color:#F2C14E}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .footer .brand__glyph{border-color:#F2C14E;color:#F2C14E}}
 .nav__toggle{display:none}
 :root[data-theme="dark"] .theme-sun,:root:not([data-theme="light"]) .theme-sun{display:block}
 .theme-moon{display:none}
@@ -415,8 +416,8 @@ a.inline:hover{color:var(--accent);text-decoration-color:var(--accent)}
   padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:100px;background:var(--surface);
   font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;color:var(--text-2);
 }
-.pulse{width:7px;height:7px;border-radius:100px;background:var(--accent);flex:none;position:relative}
-.pulse::after{content:"";position:absolute;inset:-4px;border-radius:100px;border:1px solid var(--accent);opacity:.5;animation:pulse 2.4s var(--ease) infinite}
+.pulse{width:7px;height:7px;border-radius:100px;background:var(--gold);flex:none;position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:100px;border:1px solid var(--gold);opacity:.5;animation:pulse 2.4s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.7);opacity:.7}70%,100%{transform:scale(1.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
 .hero__next{
@@ -603,7 +604,7 @@ a.inline:hover{color:var(--accent);text-decoration-color:var(--accent)}
 @media print{
   :root{
     --bg:#fff;--bg-deep:#fff;--surface:#fff;--text:#111;--text-2:#2b2b2b;--muted:#5a5a5a;
-    --line:#c9cdd3;--line-soft:#e2e5e9;--accent:#B23F17;--cool:#0F6B88;
+    --line:#c9cdd3;--line-soft:#e2e5e9;--accent:#1F4FD8;--cool:#8F6400;
     --accent-wash:#fff;--cool-wash:#fff;--shadow:none;--shadow-lg:none;
   }
   .page-head__deco,.photo-frame,.lattice-wrap,.note,.orgs{display:none!important}
