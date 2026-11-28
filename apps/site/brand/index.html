@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en-IE" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brand guidelines for sahir.fyi: logo, colour, type, graphics, icons, photography, layout, voice and templates.">
+<title>sahir.fyi brand guidelines</title>
+<link rel="icon" href="/brand/assets/logo/icon/sahir-fyi-icon-light-tile.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand/assets/colour/tokens.css">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400;src:url("/brand/assets/fonts/space-grotesk-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;src:url("/brand/assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;src:url("/brand/assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url("/brand/assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url("/brand/assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--sf-bg);color:var(--sf-text);font-family:var(--sf-font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--sf-primary)}
+h1,h2,h3,h4{font-family:var(--sf-font-display);font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0 0 .45em}
+h2{font-size:clamp(30px,4.2vw,46px)}
+h3{font-size:19px;letter-spacing:-.015em}
+p{margin:0 0 .8em}
+.mono,.eyebrow,.tag{font-family:var(--sf-font-mono)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sf-primary);margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.eyebrow b{color:var(--sf-accent-text);font-weight:500}
+.lede{font-size:clamp(17px,1.8vw,20px);color:var(--sf-text-2);max-width:62ch}
+.small{font-size:13.5px;color:var(--sf-text-2)}
+.gold{color:var(--sf-accent-text)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--sf-bg);border-bottom:1px solid var(--sf-border);display:flex;align-items:center;gap:16px;padding:10px clamp(16px,3vw,32px)}
+.bar img{height:30px;width:auto}
+.bar .sp{flex:1}
+.bar .draft{font-family:var(--sf-font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-accent-text);border:1px solid currentColor;border-radius:100px;padding:3px 10px}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--sf-border);background:var(--sf-surface);color:var(--sf-text);border-radius:10px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--sf-primary)}
+.btn:focus-visible,.sw:focus-visible,a:focus-visible{outline:2px solid var(--sf-accent);outline-offset:2px}
+.logo-l{display:block}.logo-d{display:none}
+[data-theme="dark"] .logo-l{display:none}[data-theme="dark"] .logo-d{display:block}
+
+/* layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr)}
+.toc{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow:auto;padding:24px 18px;border-right:1px solid var(--sf-border)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:c}
+.toc a{display:flex;gap:10px;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--sf-text-2);font-size:14.5px}
+.toc a:hover{background:var(--sf-surface);color:var(--sf-text)}
+.toc a span{font-family:var(--sf-font-mono);font-size:12px;color:var(--sf-primary);padding-top:2px}
+main{min-width:0}
+.page{padding:clamp(40px,6vw,72px) clamp(18px,5vw,64px);border-bottom:1px solid var(--sf-border);position:relative}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.cols-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}
+.card{background:var(--sf-surface);border:1px solid var(--sf-border);border-radius:14px;padding:18px}
+.card p:last-child{margin-bottom:0}
+.tile{border-radius:12px;display:grid;place-items:center;padding:26px;min-height:140px;border:1px solid var(--sf-border)}
+.t-light{background:var(--sf-paper)}.t-white{background:#fff}.t-dark{background:var(--sf-night)}.t-blue{background:var(--sf-blueprint)}.t-grey{background:#4A5568}
+.tile img{max-height:96px;width:auto}
+.cap{font-size:12.5px;color:var(--sf-text-2);margin-top:8px}
+.cap b{color:var(--sf-text);font-weight:500}
+.rule{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.rule i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;margin-top:2px}
+.do i{background:#1F8A4C;color:#fff}.dont i{background:#C2362B;color:#fff}
+
+/* cover */
+.cover{background:var(--sf-night);color:var(--sf-mist);min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:space-between;
+  background-image:linear-gradient(rgba(122,162,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(122,162,255,.07) 1px,transparent 1px);background-size:48px 48px}
+.cover .eyebrow{color:var(--sf-blueprint-light)}
+.cover .eyebrow b{color:var(--sf-gold)}
+.btn,.bar .draft{white-space:nowrap}
+.cover h1{font-size:clamp(46px,8vw,96px);letter-spacing:-.04em;line-height:.95;margin:0 0 18px}
+.cover h1 .d{color:var(--sf-gold)}
+.cover .lede{color:var(--sf-haze)}
+.cover .meta{display:flex;flex-wrap:wrap;gap:28px;font-family:var(--sf-font-mono);font-size:12.5px;letter-spacing:.06em;color:var(--sf-haze)}
+.cover .meta b{display:block;color:var(--sf-mist);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-bottom:4px}
+
+/* anatomy */
+.anat{position:relative;max-width:760px}
+.anat .pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--sf-ink);color:#fff;font-family:var(--sf-font-mono);font-size:12px;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--sf-paper)}
+.legend{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.legend li{display:grid;grid-template-columns:26px 1fr;gap:12px}
+.legend li::before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--sf-text);color:var(--sf-bg);font-family:var(--sf-font-mono);font-size:12px;display:grid;place-items:center}
+
+/* clear space */
+.clear{position:relative;padding:44px;background:var(--sf-paper);border:1px dashed var(--sf-primary);border-radius:6px;display:inline-block}
+.clear img{height:110px;width:auto;outline:1px solid rgba(31,79,216,.35)}
+.clear .x{position:absolute;font-family:var(--sf-font-mono);font-size:12px;color:var(--sf-blueprint)}
+
+/* don'ts */
+.donts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.dt .tile{min-height:118px;position:relative;overflow:hidden;background:var(--sf-paper)}
+.dt .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#C2362B calc(50% - 1.5px),#C2362B calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85}
+.dt img{height:56px}
+
+/* colour */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.sw{all:unset;cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid var(--sf-border);background:var(--sf-surface);display:flex;flex-direction:column}
+.sw .chip{height:92px;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px}
+.sw .chip em{font-style:normal;font-family:var(--sf-font-mono);font-size:11px;padding:2px 8px;border-radius:100px;background:rgba(255,255,255,.85);color:#0D1526;opacity:0;transition:opacity .2s}
+.sw.copied .chip em{opacity:1}
+.sw .inf{padding:10px 12px 12px}
+.sw .inf b{display:block;font-family:var(--sf-font-display);font-size:15px}
+.sw .inf code{font-family:var(--sf-font-mono);font-size:12.5px;color:var(--sf-text-2);display:block;margin:2px 0 6px}
+.sw .inf span{font-size:12.5px;color:var(--sf-text-2);line-height:1.4;display:block}
+.balance{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--sf-border)}
+.balance div{display:flex;align-items:flex-end;padding:4px 7px;font-family:var(--sf-font-mono);font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--sf-border)}
+th{font-family:var(--sf-font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-text-2);font-weight:500}
+.pair{display:inline-block;padding:4px 12px;border-radius:7px;font-weight:700;font-family:var(--sf-font-display);border:1px solid var(--sf-border)}
+.pass{color:#1F8A4C;font-weight:700}.fail{color:#C2362B;font-weight:700}
+[data-theme="dark"] .pass{color:#5BD08A}[data-theme="dark"] .fail{color:#FF8A80}
+.checker{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.checker select{font:inherit;font-size:14px;padding:7px 10px;border-radius:9px;border:1px solid var(--sf-border);background:var(--sf-surface);color:var(--sf-text)}
+.checker .out{font-family:var(--sf-font-mono);font-size:14px}
+.preview{border-radius:12px;padding:20px 22px;border:1px solid var(--sf-border);margin-top:12px}
+.preview .big{font-family:var(--sf-font-display);font-weight:700;font-size:28px;letter-spacing:-.02em}
+
+/* type */
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+.giant{font-family:var(--sf-font-display);font-weight:700;font-size:clamp(80px,12vw,150px);line-height:.9;letter-spacing:-.05em}
+.giant.m{font-family:var(--sf-font-mono);font-weight:500;letter-spacing:-.04em}
+.scale{width:100%}
+.scale td{vertical-align:middle}
+.scale .s{font-family:var(--sf-font-display);font-weight:700;letter-spacing:-.025em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
+
+/* graphics */
+.g-grid{height:150px;border-radius:12px;border:1px solid var(--sf-border);background-color:var(--sf-paper);background-image:url("/brand/assets/graphics/blueprint-grid-light.svg")}
+.g-dark{background-color:var(--sf-night);background-image:url("/brand/assets/graphics/blueprint-grid-dark.svg")}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.icons figure{margin:0;border:1px solid var(--sf-border);border-radius:12px;padding:16px 6px 10px;text-align:center;background:var(--sf-surface)}
+.icons img{width:32px;height:32px;margin:0 auto 8px}
+[data-theme="dark"] .icons img{filter:invert(1) hue-rotate(180deg) brightness(1.4)}
+.icons figcaption{font-family:var(--sf-font-mono);font-size:11px;color:var(--sf-text-2)}
+
+/* photo */
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.photos figure{margin:0}
+.photos img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.overlay{position:relative;border-radius:12px;overflow:hidden}
+.overlay::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,38,.9) 0,rgba(10,18,38,.75) 45%,transparent 75%)}
+.overlay p{position:absolute;left:16px;bottom:14px;z-index:2;color:#E8EEF8;font-family:var(--sf-font-display);font-weight:700;font-size:19px;line-height:1.1;margin:0;max-width:55%}
+.overlay img{border-radius:0}
+
+/* layout */
+.frames{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.frames > div{flex:none;width:max(150px,calc(var(--h,150px) * var(--r)))}
+.frames .fr{height:var(--h,150px);width:calc(var(--h,150px) * var(--r))}
+.fr{border:1.5px solid var(--sf-primary);border-radius:6px;position:relative;background:var(--sf-surface)}
+.fr::before{content:"";position:absolute;inset:var(--m,8%);border:1px dashed var(--sf-accent)}
+.fr span{position:absolute;left:8px;top:6px;font-family:var(--sf-font-mono);font-size:10.5px;color:var(--sf-text-2)}
+
+/* voice */
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.say div{border-radius:12px;padding:14px 16px;font-size:15px}
+.say .y{background:rgba(31,138,76,.1);border-left:4px solid #1F8A4C}
+.say .n{background:rgba(194,54,43,.08);border-left:4px solid #C2362B;text-decoration:line-through;text-decoration-color:rgba(194,54,43,.5)}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.apps figure{margin:0}
+.apps img{border-radius:10px}
+.apps img.t{border:1px solid var(--sf-border)}
+.site-mock{border-radius:10px;overflow:hidden;border:1px solid var(--sf-border);background:var(--sf-paper)}
+.site-mock .hd{background:var(--sf-blueprint);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.site-mock .hd img{height:30px;width:auto}
+.site-mock .hd span{color:#fff;font-size:12px;opacity:.85;letter-spacing:.02em}
+.site-mock .bd{padding:22px 18px;color:var(--sf-ink)}
+.site-mock .bd b{font-family:var(--sf-font-display);font-size:24px;line-height:1.05;letter-spacing:-.02em;display:block;margin-bottom:12px}
+.site-mock .bd em{font-style:normal;color:var(--sf-blueprint)}
+.site-mock .cta{display:inline-block;background:var(--sf-blueprint);color:#fff;border-radius:100px;padding:7px 14px;font-size:13px;font-weight:700}
+
+/* assets */
+.files{font-family:var(--sf-font-mono);font-size:13px;line-height:1.8;background:var(--sf-surface);border:1px solid var(--sf-border);border-radius:12px;padding:16px 18px;overflow:auto;white-space:pre}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px}
+.check li::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--sf-primary);border-radius:4px;margin-top:4px}
+.dl{padding-left:20px;margin:0;display:grid;gap:8px}
+.dl a{color:var(--sf-primary);font-weight:500}
+.pn{position:absolute;right:clamp(18px,5vw,64px);top:clamp(40px,6vw,72px);font-family:var(--sf-font-mono);font-size:12px;color:var(--sf-text-2)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .spec,.say{grid-template-columns:1fr}
+  .pn{display:none}
+  .bar .mono,.bar .draft{display:none}
+}
+
+/* ---------- print: one A4 landscape page per section, always light ---------- */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html{scroll-behavior:auto}
+  body{font-size:13px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.toc,.no-print{display:none!important}
+  .layout{display:block}
+  .page{width:297mm;height:210mm;overflow:hidden;padding:13mm 15mm 12mm;border:0;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  h2{font-size:34px}
+  h3{font-size:15.5px}
+  .lede{font-size:15.5px}
+  .small,.cap{font-size:11.5px}
+  .frames{--h:120px}
+  .card{padding:12px;border-radius:10px}
+  .tile{min-height:92px;padding:14px}
+  .tile img{max-height:64px}
+  .cols,.cols-2{gap:12px}
+  .cover{min-height:0}
+  .cover h1{font-size:84px}
+  .sw .chip{height:52px}
+  .sw .inf{padding:7px 9px 8px}.sw .inf b{font-size:12.5px}.sw .inf code{font-size:10.5px;margin:0 0 3px}.sw .inf span{font-size:9.5px}
+  .swatches{grid-template-columns:repeat(6,1fr);gap:8px}
+  table{font-size:11px} th,td{padding:4px 7px}
+  .giant{font-size:96px}
+  .icons{grid-template-columns:repeat(9,1fr)}
+  .icons figure{padding:10px 4px 6px}.icons img{width:24px;height:24px;margin-bottom:5px}
+  .files{font-size:10px;line-height:1.55;padding:10px 12px}
+  .say div{font-size:11.5px;padding:8px 10px}
+  .pn{top:13mm;right:15mm}
+  .dt .tile{min-height:92px}.dt img{height:46px}.donts{gap:10px}
+  .sw .chip{height:46px}
+  .frames{--h:128px}
+  .g-grid{height:90px}
+  .clear img{height:84px}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a href="/" aria-label="sahir.fyi home" style="display:flex">
+  <img class="logo-l" src="/brand/assets/logo/inline/sahir-fyi-inline-light.svg" alt="sahir.fyi">
+  <img class="logo-d" src="/brand/assets/logo/inline/sahir-fyi-inline-dark.svg" alt="sahir.fyi">
+  </a>
+  <span class="mono small">Brand guidelines</span>
+  <span class="sp"></span>
+  <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
+  <a class="btn" href="/brand/sahir-fyi-brand-guidelines.pdf" download style="text-decoration:none">PDF</a>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+  <ol>
+    <li><a href="#intro"><span>01</span>Introduction</a></li>
+    <li><a href="#logo"><span>02</span>Logo</a></li>
+    <li><a href="#family"><span>03</span>Logo family</a></li>
+    <li><a href="#usage"><span>04</span>Logo usage</a></li>
+    <li><a href="#icon"><span>05</span>Icon</a></li>
+    <li><a href="#colour"><span>06</span>Colour</a></li>
+    <li><a href="#colour-use"><span>07</span>Using colour</a></li>
+    <li><a href="#type"><span>08</span>Typography</a></li>
+    <li><a href="#graphics"><span>09</span>Graphic elements</a></li>
+    <li><a href="#icons"><span>10</span>Iconography</a></li>
+    <li><a href="#illustration"><span>11</span>Illustration</a></li>
+    <li><a href="#photo"><span>12</span>Photography</a></li>
+    <li><a href="#layout"><span>13</span>Layout and grid</a></li>
+    <li><a href="#voice"><span>14</span>Voice and tone</a></li>
+    <li><a href="#apps"><span>15</span>Applications</a></li>
+    <li><a href="#assets"><span>16</span>Assets and checklist</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================== COVER ============================== -->
+<section class="page cover" id="top">
+  <div style="max-width:520px"><img src="/brand/assets/logo/primary/sahir-fyi-primary-dark.svg" alt="sahir.fyi logo"></div>
+  <div>
+    <p class="eyebrow">Brand guidelines <b>v1.0</b></p>
+    <h1>Built for the people who have to use it<span class="d">.</span></h1>
+    <p class="lede">How Sahir Sharma's brand looks, sounds and shows up: on the website, in slides and posters, on social media, in email and anywhere else his work appears.</p>
+  </div>
+  <div class="meta">
+    <div><b>Version</b>1.0, November 2026</div>
+    <div><b>Owner</b>Sahir Sharma</div>
+    <div><b>Status</b>Approved</div>
+    <div><b>Web</b>sahir.fyi</div>
+  </div>
+</section>
+
+<!-- ============================== 01 INTRO ============================== -->
+<section class="page" id="intro">
+  <span class="pn">01</span>
+  <p class="eyebrow">01 Introduction</p>
+  <h2>Evidence you can see, <span class="gold">in plain words</span>.</h2>
+  <div class="cols-2" style="margin-bottom:18px">
+    <div>
+      <p class="lede">Sahir Sharma is an XR researcher at TUS Midlands Midwest. For four years he was embedded with Boston Scientific in Ireland, building authoring workflows that let mechanical design engineers create their own immersive design reviews, and running the studies that test whether those workflows are learned and kept.</p>
+    </div>
+    <div>
+      <p>The brand carries that story. It looks like an engineering drawing becoming something you can stand inside: a blueprint blue grid, precise monoline letters, a wireframe turning solid, and three gold points that stand for the evidence behind every claim.</p>
+      <p class="small">sahir.fyi is the home of the brand. "For your information" is the promise: the work is published, including its limits.</p>
+    </div>
+  </div>
+  <h3>Brand personality</h3>
+  <div class="cols">
+    <div class="card"><h3>Evidence led</h3><p class="small">Every claim points to a study, a number or a source. Measure the creation, not only the experience.</p></div>
+    <div class="card"><h3>Plainspoken</h3><p class="small">Narrative prose, short sentences, no jargon left unexplained. Say what happened and what it means.</p></div>
+    <div class="card"><h3>Built for use</h3><p class="small">Made for the people who inherit the tools: engineers on the floor, not only reviewers in the room.</p></div>
+    <div class="card"><h3>Bridging</h3><p class="small">Academic and industrial, lab and plant, physical and digital. The same project, read two ways.</p></div>
+  </div>
+  <div class="cols-2" style="margin-top:18px">
+    <div class="card" style="background:var(--sf-night);color:var(--sf-mist);border-color:var(--sf-night)">
+      <p class="eyebrow" style="color:var(--sf-blueprint-light)">Brand line</p>
+      <p style="font-family:var(--sf-font-display);font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0">No-code XR, built for the people who <span style="color:var(--sf-gold)">have to use it</span>.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Who the brand speaks to</p>
+      <p class="small" style="margin:0">Research groups and hiring committees reviewing postdoctoral candidates. Industry partners in regulated manufacturing weighing XR. Engineers and students who want to build with it. Event audiences, from conference sessions to HackAthlone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 LOGO ============================== -->
+<section class="page" id="logo">
+  <span class="pn">02</span>
+  <p class="eyebrow">02 Logo</p>
+  <h2>The wordmark</h2>
+  <p class="lede">Every letter is drawn on a grid, not typed in a font. The logo is a single artwork: never retype it, redraw it or separate its parts.</p>
+  <div class="tile t-light" style="padding:40px 60px;margin:14px 0 22px">
+    <div class="anat" style="width:min(100%,720px)">
+      <img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt="sahir.fyi primary logo" style="max-height:none;width:100%">
+      <span class="pin" style="left:-3%;top:-6%">1</span>
+      <span class="pin" style="left:34%;top:88%">2</span>
+      <span class="pin" style="left:80%;top:14%">3</span>
+      <span class="pin" style="left:63%;top:88%">4</span>
+    </div>
+  </div>
+  <ol class="legend" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+    <li><div><b>Viewport frame.</b> <span class="small">Corner marks from a headset or camera view. They put the work in view. Blueprint blue.</span></div></li>
+    <li><div><b>sahir, solid.</b> <span class="small">The person and the physical world: real, present, accountable. Ink on light, Mist on dark.</span></div></li>
+    <li><div><b>fyi, wireframe.</b> <span class="small">The digital layer, drawn as an outline the way CAD shows geometry before it is built. Blueprint blue.</span></div></li>
+    <li><div><b>Three data points.</b> <span class="small">The dots of both i letters and the full stop are gold: evidence first. Always gold, unless the whole logo is one colour.</span></div></li>
+  </ol>
+</section>
+
+<!-- ============================== 03 FAMILY ============================== -->
+<section class="page" id="family">
+  <span class="pn">03</span>
+  <p class="eyebrow">03 Logo family</p>
+  <h2>One idea, five shapes</h2>
+  <div class="cols" style="margin-bottom:16px">
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt=""></div><figcaption class="cap"><b>Primary.</b> Use it wherever it fits: website, slides, posters, documents.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/stacked/sahir-fyi-stacked-light.svg" alt=""></div><figcaption class="cap"><b>Stacked.</b> Square and tall spaces: posters, merchandise, slide corners.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/inline/sahir-fyi-inline-light.svg" alt="" style="max-height:44px"></div><figcaption class="cap"><b>Inline.</b> No frame, for small heights: website header, footers, email.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/icon/sahir-fyi-icon-light.svg" alt=""></div><figcaption class="cap"><b>Icon.</b> Favicons, avatars and app icons, where the wordmark is too small.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/quiet/sahir-fyi-quiet-light.svg" alt=""></div><figcaption class="cap"><b>Quiet.</b> A grey frame and an ink wireframe for academic documents and theses.</figcaption></figure>
+  </div>
+  <h3>Colour versions</h3>
+  <div class="cols">
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt=""></div><figcaption class="cap"><b>Light.</b> On Paper, White and Blue Tint.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-dark"><img src="/brand/assets/logo/primary/sahir-fyi-primary-dark.svg" alt=""></div><figcaption class="cap"><b>Dark.</b> On Night and Panel.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-blue"><img src="/brand/assets/logo/primary/sahir-fyi-primary-blue.svg" alt=""></div><figcaption class="cap"><b>On Blueprint.</b> On the blue header and blue panels.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-white"><img src="/brand/assets/logo/primary/sahir-fyi-primary-ink.svg" alt=""></div><figcaption class="cap"><b>One colour ink.</b> Single colour print, stamps, etching.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-grey"><img src="/brand/assets/logo/primary/sahir-fyi-primary-white.svg" alt=""></div><figcaption class="cap"><b>One colour white.</b> On photos with an overlay, or dark print.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================== 04 USAGE ============================== -->
+<section class="page" id="usage">
+  <span class="pn">04</span>
+  <p class="eyebrow">04 Logo usage</p>
+  <h2>Give it room, keep it whole</h2>
+  <div class="cols-2" style="margin-bottom:16px">
+    <div>
+      <h3>Clear space</h3>
+      <div class="clear"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt="">
+        <span class="x" style="left:14px;top:50%;transform:translateY(-50%)">X</span><span class="x" style="right:14px;top:50%;transform:translateY(-50%)">X</span>
+        <span class="x" style="top:12px;left:50%">X</span><span class="x" style="bottom:12px;left:50%">X</span></div>
+      <p class="small" style="margin-top:10px">X is the height of the letter s. Keep at least 1X clear on every side, measured from the frame. On posters and slides, aim for 2X.</p>
+    </div>
+    <div>
+      <h3>Minimum size</h3>
+      <table>
+      <tbody>
+        <tr><th>Version</th><th>Digital</th><th>Print</th></tr>
+        <tr><td>Primary</td><td>120 px wide</td><td>30 mm wide</td></tr>
+        <tr><td>Stacked</td><td>72 px wide</td><td>18 mm wide</td></tr>
+        <tr><td>Inline</td><td>24 px tall</td><td>6 mm tall</td></tr>
+        <tr><td>Icon</td><td>16 px</td><td>6 mm</td></tr>
+      </tbody>
+      </table>
+      <p class="small" style="margin-top:10px">Below the primary minimum, switch to the inline wordmark or the icon. Never shrink the frame until it reads as dots.</p>
+    </div>
+  </div>
+  <h3>Common mistakes</h3>
+  <div class="donts">
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt="" style="transform:scaleX(1.45)"></div><figcaption class="cap">Don't stretch or squash.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt="" style="transform:rotate(-12deg)"></div><figcaption class="cap">Don't rotate or tilt.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/img/dont-colours.svg" alt=""></div><figcaption class="cap">Don't use colours outside the palette.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/img/dont-filled.svg" alt=""></div><figcaption class="cap">Don't fill in the fyi wireframe.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/img/dont-dots.svg" alt=""></div><figcaption class="cap">Don't lose the gold data points.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile" style="background:#E8833A"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt=""></div><figcaption class="cap">Don't place it on orange, red or mid tones.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" alt="" style="filter:drop-shadow(4px 6px 4px rgba(0,0,0,.55))"></div><figcaption class="cap">Don't add shadows, glows or effects.</figcaption></figure>
+    <figure class="dt" style="margin:0"><div class="tile"><img src="/brand/assets/logo/primary/sahir-fyi-primary-dark.svg" alt=""></div><figcaption class="cap">Don't use the dark version on light backgrounds.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================== 05 ICON ============================== -->
+<section class="page" id="icon">
+  <span class="pn">05</span>
+  <p class="eyebrow">05 Icon</p>
+  <h2>The s in view</h2>
+  <p class="lede">The first letter and its gold full stop, inside the viewport. For square and round spaces where the wordmark cannot be read. Use the wordmark wherever it fits.</p>
+  <div class="cols" style="margin:14px 0 18px">
+    <figure style="margin:0"><div class="tile t-light"><img src="/brand/assets/logo/icon/sahir-fyi-icon-light.svg" alt=""></div><figcaption class="cap"><b>Light.</b> On Paper and White.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-dark"><img src="/brand/assets/logo/icon/sahir-fyi-icon-dark.svg" alt=""></div><figcaption class="cap"><b>Dark.</b> On Night and Panel.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-blue"><img src="/brand/assets/logo/icon/sahir-fyi-icon-blue.svg" alt=""></div><figcaption class="cap"><b>On Blueprint.</b> Blue tiles and headers.</figcaption></figure>
+    <figure style="margin:0"><div class="tile t-white"><img src="/brand/assets/logo/icon/sahir-fyi-icon-ink.svg" alt=""></div><figcaption class="cap"><b>One colour.</b> Ink or white only.</figcaption></figure>
+  </div>
+  <div class="cols-2">
+    <div>
+      <h3>Formats</h3>
+      <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap">
+        <figure style="margin:0;text-align:center"><img src="/brand/assets/logo/icon/sahir-fyi-icon-dark-avatar.svg" alt="" style="width:96px"><figcaption class="cap">Avatar, 1080 px</figcaption></figure>
+        <figure style="margin:0;text-align:center"><img src="/brand/assets/logo/icon/sahir-fyi-icon-blue-tile.svg" alt="" style="width:72px"><figcaption class="cap">App tile, 1024 px</figcaption></figure>
+        <figure style="margin:0;text-align:center"><img src="/brand/assets/logo/icon/sahir-fyi-icon-light-tile.svg" alt="" style="width:32px"><figcaption class="cap">32 px</figcaption></figure>
+        <figure style="margin:0;text-align:center"><img src="/brand/assets/logo/icon/sahir-fyi-icon-dark-tile.svg" alt="" style="width:16px"><figcaption class="cap">16 px</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <h3>Rules</h3>
+      <p class="rule do"><i>✓</i><span>Use the avatar version for round crops (LinkedIn, Discord, GitHub). Its frame is smaller so the corners stay inside the circle.</span></p>
+      <p class="rule dont"><i>✕</i><span>Don't add letters, a tagline or a second dot to the icon.</span></p>
+      <p class="rule dont"><i>✕</i><span>Don't use the icon instead of the wordmark on posters, slides or the website header.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 COLOUR ============================== -->
+<section class="page" id="colour">
+  <span class="pn">06</span>
+  <p class="eyebrow">06 Colour</p>
+  <h2>Blueprint and gold</h2>
+  <p class="lede">Blueprint blue carries the brand: headers, links, buttons and the frame. Gold is reserved for the evidence: the data points and small highlights. Click any swatch to copy its code.</p>
+  <h3 style="margin-top:14px">Light mode</h3>
+  <div class="swatches" data-swatches="blueprint goldDeep goldText ink paper white slate line tint"></div>
+  <h3 style="margin-top:16px">Dark mode</h3>
+  <div class="swatches" data-swatches="blueprintLight gold night panel mist haze"></div>
+</section>
+
+<!-- ============================== 07 COLOUR USE ============================== -->
+<section class="page" id="colour-use">
+  <span class="pn">07</span>
+  <p class="eyebrow">07 Using colour</p>
+  <h2>Mostly calm, one clear action</h2>
+  <div class="cols-2">
+    <div>
+      <h3>Balance, light</h3>
+      <div class="balance">
+        <div style="flex:58;background:#F5F7FA;color:#0D1526">Paper 58%</div>
+        <div style="flex:14;background:#FFFFFF;color:#0D1526">White</div>
+        <div style="flex:12;background:#0D1526;color:#fff">Ink</div>
+        <div style="flex:12;background:#1F4FD8;color:#fff">Blue</div>
+        <div style="flex:4;background:#A87B12"></div>
+      </div>
+      <h3 style="margin-top:12px">Balance, dark</h3>
+      <div class="balance" style="margin-bottom:14px">
+        <div style="flex:60;background:#0A1226;color:#E8EEF8">Night 60%</div>
+        <div style="flex:16;background:#13214A;color:#E8EEF8">Panel</div>
+        <div style="flex:12;background:#E8EEF8;color:#0A1226">Mist</div>
+        <div style="flex:8;background:#7AA2FF;color:#0A1226">Blue</div>
+        <div style="flex:4;background:#F2C14E"></div>
+      </div>
+      <p class="rule do"><i>✓</i><span>Blue is the action colour in both modes: buttons and links. One main action per layout.</span></p>
+      <p class="rule do"><i>✓</i><span>Gold covers under 5% of any layout: the data points, a highlighted word, a thin rule.</span></p>
+      <p class="rule do"><i>✓</i><span>On light, gold text is always Gold Text (#8F6400). Bright Gold is for dark backgrounds, and on Blueprint only for large text and the data points.</span></p>
+      <p class="rule dont"><i>✕</i><span>No bright Gold on white (1.7:1), and no gold buttons on light.</span></p>
+      <p class="rule dont"><i>✕</i><span>No gradients between brand colours. No orange or red in brand layouts.</span></p>
+    </div>
+    <div>
+      <h3>Accessible pairings</h3>
+      <table id="pairs"><thead><tr><th>Sample</th><th>Ratio</th><th>Body</th><th>Large</th></tr></thead><tbody></tbody></table>
+      <p class="small" style="margin-top:8px">WCAG 2 formula. Body text needs 4.5:1, large text (24 px, or 19 px bold) needs 3:1.</p>
+      <div class="no-print">
+        <h3 style="margin-top:14px">Check a pair</h3>
+        <div class="checker"><label>Text <select id="fg"></select></label><label>Background <select id="bg"></select></label><span class="out" id="ratio"></span></div>
+        <div class="preview" id="pv"><div class="big">The same project, read two ways.</div><div>Body text at 16 px, to judge how it reads in a paragraph.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 08 TYPE ============================== -->
+<section class="page" id="type">
+  <span class="pn">08</span>
+  <p class="eyebrow">08 Typography</p>
+  <h2>Two typefaces, both free</h2>
+  <div class="cols-2" style="margin-bottom:12px">
+    <div class="spec">
+      <div class="giant">Aa</div>
+      <div><h3>Space Grotesk</h3><p class="small">Headlines and body. A geometric grotesque with engineered details that echo the wordmark. Bold 700 for headlines, Medium 500 for leads and labels, Regular 400 for text.</p><p class="small mono">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p></div>
+    </div>
+    <div class="spec">
+      <div class="giant m">Aa</div>
+      <div><h3>JetBrains Mono</h3><p class="small">Eyebrows, tags, data, dates and code. Always uppercase with wide tracking (+16%) for eyebrows; normal case for numbers and code.</p><p class="small" style="font-family:var(--sf-font-mono)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p></div>
+    </div>
+  </div>
+  <table class="scale">
+    <thead><tr><th>Style</th><th>Sample</th><th>Font and weight</th><th>Web</th><th>Print</th><th>Leading, tracking</th></tr></thead>
+    <tbody>
+      <tr><td>Display</td><td><div class="s" style="font-size:44px">Built for use<span class="gold">.</span></div></td><td>Space Grotesk 700</td><td>56 to 96 px</td><td>40 to 72 pt</td><td>0.95, &minus;4%</td></tr>
+      <tr><td>H2</td><td><div class="s" style="font-size:30px">Case studies</div></td><td>Space Grotesk 700</td><td>32 to 46 px</td><td>24 to 32 pt</td><td>1.05, &minus;2.5%</td></tr>
+      <tr><td>H3</td><td><div class="s" style="font-size:20px">Supervised to unsupervised</div></td><td>Space Grotesk 700</td><td>19 to 24 px</td><td>13 to 16 pt</td><td>1.1, &minus;1.5%</td></tr>
+      <tr><td>Eyebrow</td><td><span class="mono" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sf-primary)">XR research</span></td><td>JetBrains Mono 500</td><td>11 to 14 px</td><td>7 to 9 pt</td><td>1.2, +16%</td></tr>
+      <tr><td>Lead</td><td style="font-size:18px;font-weight:500">Four years inside a medical device plant.</td><td>Space Grotesk 500</td><td>18 to 22 px</td><td>12 to 14 pt</td><td>1.5, 0</td></tr>
+      <tr><td>Body</td><td>Instruction sets were revised from observed breakdowns.</td><td>Space Grotesk 400</td><td>16 to 18 px</td><td>9.5 to 11 pt</td><td>1.55, 0</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:10px">Sentence case everywhere, including headlines. Lines of 45 to 80 characters. When the brand fonts are not available (Word, PowerPoint, Outlook), use Arial for both and Consolas for mono. Fonts: fonts.google.com/specimen/Space+Grotesk and jetbrains.com/lp/mono, both under the SIL Open Font License.</p>
+</section>
+
+<!-- ============================== 09 GRAPHICS ============================== -->
+<section class="page" id="graphics">
+  <span class="pn">09</span>
+  <p class="eyebrow">09 Graphic elements</p>
+  <h2>Drawn from the logo</h2>
+  <p class="lede">Four elements, all taken from the wordmark. Use one or two per layout, keep them behind or beside content, and never run them through text.</p>
+  <div class="cols" style="margin-top:12px">
+    <div class="card"><div class="g-grid"></div><h3 style="margin-top:12px">Blueprint grid</h3><p class="small">A 24 px grid with a stronger line every 96 px, at 6 to 8% blue. A drafting sheet behind heroes, covers and slides.</p></div>
+    <div class="card"><div class="g-grid g-dark"></div><h3 style="margin-top:12px">Grid on dark</h3><p class="small">The same grid in Blueprint Light at 7%, on Night. Never on photos.</p></div>
+    <div class="card"><div class="tile t-light" style="min-height:150px"><img src="/brand/assets/graphics/viewport-corners.svg" alt="" style="max-height:110px"></div><h3 style="margin-top:12px">Viewport corners</h3><p class="small">Frame one thing that matters: a photo, a figure, a key number. One frame per layout.</p></div>
+    <div class="card"><div class="tile t-light" style="min-height:150px;gap:18px"><img src="/brand/assets/graphics/dimension-line.svg" alt="" style="width:85%"><img src="/brand/assets/graphics/data-points.svg" alt="" style="width:40%"></div><h3 style="margin-top:12px">Dimension line and data points</h3><p class="small">The dimension line measures a span or a timeline. Three gold points mark results, steps or a list of three.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 10 ICONS ============================== -->
+<section class="page" id="icons">
+  <span class="pn">10</span>
+  <p class="eyebrow">10 Iconography</p>
+  <h2>Line icons, one weight</h2>
+  <p class="lede">2 px strokes on a 24 px grid with round ends, matching the monoline wordmark. Blueprint blue or Ink on light; Blueprint Light or Mist on dark. Lucide (free, open source) matches this style for icons not in the set.</p>
+  <div class="icons" id="iconset" style="margin:14px 0"></div>
+  <p class="rule do"><i>✓</i><span>Pair every icon with a text label. One colour per set.</span></p>
+  <p class="rule dont"><i>✕</i><span>No filled, 3D or emoji style icons, and no gold icons: gold belongs to the data points.</span></p>
+</section>
+
+<!-- ============================== 11 ILLUSTRATION ============================== -->
+<section class="page" id="illustration">
+  <span class="pn">11</span>
+  <p class="eyebrow">11 Illustration</p>
+  <h2>Wireframe becoming solid</h2>
+  <div class="cols-2" style="align-items:center">
+    <div class="cols" style="grid-template-columns:1fr 1fr">
+      <div class="tile t-light" style="min-height:200px"><img src="/brand/assets/graphics/illustration-cad-to-xr-light.svg" alt="Isometric cube, mostly wireframe, with one face solid" style="max-height:170px"></div>
+      <div class="tile t-dark" style="min-height:200px"><img src="/brand/assets/graphics/illustration-cad-to-xr-dark.svg" alt="" style="max-height:170px"></div>
+    </div>
+    <div>
+      <p class="lede">Illustrations are isometric line drawings, like a CAD view. Most of the object stays as a wireframe; the one part the story is about turns solid gold.</p>
+      <p class="rule do"><i>✓</i><span>Blue lines at 2 to 3 px, dashed lines for hidden edges, a faint dashed ground line.</span></p>
+      <p class="rule do"><i>✓</i><span>One solid gold part per illustration: the thing that changed, was built or was measured.</span></p>
+      <p class="rule do"><i>✓</i><span>Machines, rooms, headsets and workflows, drawn simply. The 3D scenes on sahir.fyi follow the same idea.</span></p>
+      <p class="rule dont"><i>✕</i><span>No stock 3D renders, cartoon people or generic metaverse imagery.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 12 PHOTO ============================== -->
+<section class="page" id="photo">
+  <span class="pn">12</span>
+  <p class="eyebrow">12 Photography</p>
+  <h2>Real people, real work</h2>
+  <div class="photos" style="margin-bottom:14px">
+    <figure><img src="/assets/img/sahir-xr-session.png" alt="Sahir guiding a participant through a mixed reality design review"><figcaption class="cap"><b>Sessions.</b> People using the work, in natural light.</figcaption></figure>
+    <figure><img src="/assets/img/study-room-setup.jpg" alt="Study room set up for a research session"><figcaption class="cap"><b>Method.</b> The setup behind a result.</figcaption></figure>
+    <figure><img src="/assets/img/talk-tus-symposium.jpg" alt="Sahir presenting at a TUS symposium"><figcaption class="cap"><b>Sharing.</b> Talks, demos and events.</figcaption></figure>
+    <figure><div class="overlay"><img src="/assets/img/hackathon-hall.jpg" alt="Audience at HackAthlone"><p>Text sits on a Night overlay.</p></div><figcaption class="cap"><b>Overlay.</b> 60 to 90% Night on the text side.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <p class="rule do"><i>✓</i><span>Candid, close and well lit. Show the headset, the screen and the person together.</span></p>
+    <p class="rule do"><i>✓</i><span>For text on photos, use a Night overlay of 60 to 90% on the text side.</span></p>
+    <p class="rule dont"><i>✕</i><span>Don't publish people without their agreement, or plant interiors and equipment without clearance from the site.</span></p>
+    <p class="rule dont"><i>✕</i><span>No heavy filters, duotones in off brand colours, or stock photos of headsets.</span></p>
+  </div>
+</section>
+
+<!-- ============================== 13 LAYOUT ============================== -->
+<section class="page" id="layout">
+  <span class="pn">13</span>
+  <p class="eyebrow">13 Layout and grid</p>
+  <h2>Left aligned, one focal point</h2>
+  <p class="lede">An 8 px base unit. Strong left alignment. Eyebrow, headline, one supporting line, one action, in that order. Dashed lines below show the safe zones.</p>
+  <div class="frames" style="margin:14px 0">
+    <div style="--r:1.778"><div class="fr" style="--m:8%"><span>Slide 1920 × 1080</span></div><p class="cap">150 px side margins. Logo bottom left, a blue edge on title slides only.</p></div>
+    <div style="--r:1"><div class="fr" style="--m:7.4%"><span>Post 1080</span></div><p class="cap">80 px margins. Tag top left, icon top right, headline in the lower half.</p></div>
+    <div style="--r:.5625"><div class="fr" style="--m:13% 8% 18%"><span>Story</span></div><p class="cap">Keep text out of the top 250 px and bottom 340 px.</p></div>
+    <div style="--r:1.8"><div class="fr" style="--m:14% 5% 14% 30%;height:calc(var(--h,150px) * .45)"><span>LinkedIn</span></div><p class="cap">The profile photo covers the bottom left, so text sits right.</p></div>
+    <div style="--r:1.414"><div class="fr" style="--m:8%"><span>A4 / A3</span></div><p class="cap">8% margins, a 6 column grid, logo top left.</p></div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Website</h3><p class="small">12 columns, 1400 px max width, 20 to 56 px side gutters. Blueprint blue header with the inline logo.</p></div>
+    <div class="card"><h3>Spacing</h3><p class="small">Steps of 8: 8, 16, 24, 32, 48, 64, 96. Group related details; keep the action alone.</p></div>
+    <div class="card"><h3>Corners</h3><p class="small">10 to 16 px radius on cards and images, full pills for buttons and tags.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 14 VOICE ============================== -->
+<section class="page" id="voice">
+  <span class="pn">14</span>
+  <p class="eyebrow">14 Voice and tone</p>
+  <h2>Plain, precise, first person</h2>
+  <div class="cols" style="margin-bottom:14px">
+    <div class="card"><h3>Narrative</h3><p class="small">Write in full sentences that tell what happened and why it matters, not lists of buzzwords.</p></div>
+    <div class="card"><h3>Specific</h3><p class="small">Numbers, sites, methods and dates. "14 supervised and 13 unsupervised sessions", not "many sessions".</p></div>
+    <div class="card"><h3>Honest</h3><p class="small">Say where the work falls short. Publishing the limits is what makes the rest credible.</p></div>
+    <div class="card"><h3>Human</h3><p class="small">First person on Sahir's own channels. Credit the engineers, supervisors and teams by name.</p></div>
+  </div>
+  <div class="say" style="margin-bottom:14px">
+    <div class="y">Supervision can hide the flaws it is compensating for, so the capstone study compared supervised and unsupervised sessions.</div>
+    <div class="n">Leveraging cutting edge immersive synergies to revolutionise Industry 5.0!!!</div>
+    <div class="y">I am looking for postdoctoral research positions and industry partnerships in XR for regulated manufacturing.</div>
+    <div class="n">Open to exciting new opportunities in the XR/AI/metaverse space, let's connect!!</div>
+  </div>
+  <h3>Style essentials</h3>
+  <div class="cols">
+    <p class="small"><b>Punctuation.</b> No em dashes or en dashes. Use commas, full stops or "to". Keep hyphens to a minimum.</p>
+    <p class="small"><b>Ranges and dates.</b> "pages 4 to 9", "13 to 15 November 2026". No ordinals. Times in 24 hour format.</p>
+    <p class="small"><b>Spelling.</b> Irish and UK English: colour, organise, programme.</p>
+    <p class="small"><b>Names.</b> Write sahir.fyi in lower case. TUS Midlands Midwest, Boston Scientific and partner names as they write them.</p>
+  </div>
+</section>
+
+<!-- ============================== 15 APPLICATIONS ============================== -->
+<section class="page" id="apps">
+  <span class="pn">15</span>
+  <p class="eyebrow">15 Applications</p>
+  <h2>The system in use</h2>
+  <div class="apps">
+    <figure><div class="site-mock"><div class="hd"><img src="/brand/assets/logo/inline/sahir-fyi-inline-blue.svg" alt=""><span>About · Portfolio · News · CV</span></div><div class="bd"><span class="mono" style="font-size:11px;letter-spacing:.16em;color:#1F4FD8">XR RESEARCH</span><b>No-code XR, built for the people who <em>have to use it</em><span style="color:#A87B12">.</span></b><span class="cta">View research portfolio</span></div></div><figcaption class="cap"><b>Website.</b> Blue header, inline logo, light page.</figcaption></figure>
+    <figure><img src="/brand/assets/templates/slide-title-light-1920x1080.png" alt="Slide title template" class="t"><figcaption class="cap"><b>Slides.</b> Title slide, light and dark versions.</figcaption></figure>
+    <figure><img src="/brand/assets/templates/og-image-1200x630.png" alt="Link preview image" class="t"><figcaption class="cap"><b>Link preview.</b> 1200 × 630 for shared links.</figcaption></figure>
+    <figure><img src="/brand/assets/templates/linkedin-banner-1584x396.png" alt="LinkedIn banner" class="t"><figcaption class="cap"><b>LinkedIn banner.</b> Text on the right, clear of the photo.</figcaption></figure>
+    <figure style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start"><img src="/brand/assets/templates/social-post-1080.png" alt="Social post template" class="t"><img src="/brand/assets/templates/social-story-1080x1920.png" alt="Story template" style="max-height:200px;width:auto;justify-self:center"><figcaption class="cap" style="grid-column:1/-1"><b>Social.</b> Square post and story.</figcaption></figure>
+    <figure><img src="/brand/assets/templates/email-signature.png" alt="Email signature" class="t" style="background:#fff"><img src="/brand/assets/logo/icon/sahir-fyi-icon-dark-avatar.svg" alt="" style="width:64px;margin-top:12px"><figcaption class="cap"><b>Email signature and avatar.</b> Plain HTML signature; round avatar for profiles.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================== 16 ASSETS ============================== -->
+<section class="page" id="assets">
+  <span class="pn">16</span>
+  <p class="eyebrow">16 Assets and checklist</p>
+  <h2>Everything in one folder</h2>
+  <div class="cols-2">
+    <div>
+    <div class="files">sahir-fyi-brand-assets.zip
+  logo/      primary, stacked, inline, icon, quiet
+             each in light, dark, blue, ink, white
+             SVG (any size) and PNG (transparent)
+  icons/     18 line icons, SVG, 24 px grid
+  colour/    tokens.css and tokens.json
+  fonts/     Space Grotesk, JetBrains Mono + licences
+  graphics/  grid, corners, dimension line,
+             data points, illustration
+  templates/ link preview, LinkedIn banner, avatar,
+             slides, post, story, email signature
+             (PNG, plus editable HTML signature)</div>
+      <h3 style="margin-top:18px">Downloads</h3>
+      <ul class="dl">
+        <li><a href="/brand/sahir-fyi-brand-assets.zip" download>All brand files</a> as one zip</li>
+        <li><a href="/brand/sahir-fyi-brand-guidelines.pdf" download>These guidelines as a PDF</a></li>
+        <li><a href="/brand/assets/logo/primary/sahir-fyi-primary-light.svg" download>Primary logo</a>, <a href="/brand/assets/logo/icon/sahir-fyi-icon-light-tile.svg" download>icon</a> and <a href="/brand/assets/colour/tokens.css" download>colour tokens</a></li>
+        <li><a href="/brand/assets/templates/email-signature.html">Email signature</a> to copy into your mail settings</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Before you publish</h3>
+      <ul class="check">
+        <li>Is it an official logo file, unchanged, with 1X clear space?</li>
+        <li>Is the right version used: light on light, dark on dark, blue on Blueprint?</li>
+        <li>Are the three data points gold (or the whole logo one colour)?</li>
+        <li>Does text meet 4.5:1 contrast, and large text 3:1?</li>
+        <li>Is there one main action, in blue?</li>
+        <li>Is gold under 5% of the layout, and Gold Text used for text on light?</li>
+        <li>Are headlines in Space Grotesk and labels in JetBrains Mono, nothing else?</li>
+        <li>Are facts, dates and names correct, with "to" for ranges and no dashes?</li>
+        <li>Does everyone in the photos agree to it being published?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function () {
+  // Brand colours, kept in step with brand/assets/colour/tokens.json by build.mjs.
+  var C = {
+    blueprint: ['#1F4FD8', 'Blueprint', 'Primary. Headers, links, buttons, the frame and wireframe on light.'],
+    blueprintLight: ['#7AA2FF', 'Blueprint Light', 'Primary on dark. Links, frame and wireframe on Night.'],
+    gold: ['#F2C14E', 'Gold', 'Accent on dark and on Blueprint. The three data points.'],
+    goldDeep: ['#A87B12', 'Deep Gold', 'Accent on light: data points, rules, small shapes.'],
+    goldText: ['#8F6400', 'Gold Text', 'The only gold for text on light backgrounds.'],
+    ink: ['#0D1526', 'Ink', 'Text and solid letters on light.'],
+    paper: ['#F5F7FA', 'Paper', 'Main light background.'],
+    white: ['#FFFFFF', 'White', 'Cards and panels on Paper.'],
+    night: ['#0A1226', 'Night', 'Main dark background.'],
+    panel: ['#13214A', 'Panel', 'Cards, headers and panels on Night.'],
+    mist: ['#E8EEF8', 'Mist', 'Text and solid letters on dark.'],
+    slate: ['#5E6B7A', 'Slate', 'Secondary text on light.'],
+    haze: ['#9AA8BC', 'Haze', 'Secondary text on dark.'],
+    line: ['#DDE3EC', 'Line', 'Borders and dividers on light.'],
+    tint: ['#EAF0FD', 'Blue Tint', 'Soft panels and highlights on light.']
+  };
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); }
+  function lum(h) { var c = rgb(h).map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function rgbText(h) { return rgb(h).map(function (v) { return Math.round(v * 255); }).join(' '); }
+
+  // Swatches
+  document.querySelectorAll('[data-swatches]').forEach(function (box) {
+    box.getAttribute('data-swatches').split(' ').forEach(function (k) {
+      var c = C[k], b = document.createElement('button');
+      b.className = 'sw'; b.type = 'button'; b.title = 'Copy ' + c[0];
+      b.innerHTML = '<div class="chip" style="background:' + c[0] + '"><em>Copied</em></div><div class="inf"><b>' + c[1] + '</b><code>' + c[0] + ' · RGB ' + rgbText(c[0]) + '</code><span>' + c[2] + '</span></div>';
+      b.addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(c[0]);
+        b.classList.add('copied'); setTimeout(function () { b.classList.remove('copied'); }, 1200);
+      });
+      box.appendChild(b);
+    });
+  });
+
+  // Pairings table
+  var pairs = [['ink', 'paper'], ['slate', 'paper'], ['blueprint', 'paper'], ['white', 'blueprint'], ['goldText', 'paper'], ['gold', 'blueprint'], ['mist', 'night'], ['haze', 'night'], ['blueprintLight', 'night'], ['gold', 'night'], ['night', 'blueprintLight'], ['goldDeep', 'white']];
+  var tb = document.querySelector('#pairs tbody');
+  pairs.forEach(function (p) {
+    var r = ratio(C[p[0]][0], C[p[1]][0]);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><span class="pair" style="color:' + C[p[0]][0] + ';background:' + C[p[1]][0] + '">Aa</span> <span class="small">' + C[p[0]][1] + ' on ' + C[p[1]][1] + '</span></td>' +
+      '<td class="mono">' + r.toFixed(2) + ':1</td>' +
+      '<td class="' + (r >= 4.5 ? 'pass">Pass' : 'fail">Fail') + '</td><td class="' + (r >= 3 ? 'pass">Pass' : 'fail">Fail') + '</td>';
+    tb.appendChild(tr);
+  });
+
+  // Pair checker
+  var fg = document.getElementById('fg'), bg = document.getElementById('bg');
+  Object.keys(C).forEach(function (k) {
+    fg.add(new Option(C[k][1] + ' ' + C[k][0], k)); bg.add(new Option(C[k][1] + ' ' + C[k][0], k));
+  });
+  fg.value = 'ink'; bg.value = 'paper';
+  function check() {
+    var a = C[fg.value][0], b = C[bg.value][0], r = ratio(a, b), pv = document.getElementById('pv');
+    pv.style.color = a; pv.style.background = b;
+    document.getElementById('ratio').innerHTML = r.toFixed(2) + ':1 · body <span class="' + (r >= 4.5 ? 'pass">pass' : 'fail">fail') + '</span> · large <span class="' + (r >= 3 ? 'pass">pass' : 'fail">fail') + '</span>';
+  }
+  fg.addEventListener('change', check); bg.addEventListener('change', check); check();
+
+  // Icon set
+  var names = ['headset', 'cube', 'measure', 'factory', 'lab', 'paper', 'chart', 'people', 'talk', 'award', 'calendar', 'location', 'mail', 'link', 'download', 'viewport', 'review', 'code'];
+  var set = document.getElementById('iconset');
+  names.forEach(function (n) {
+    var f = document.createElement('figure');
+    f.innerHTML = '<img src="/brand/assets/icons/' + n + '.svg" alt=""><figcaption>' + n + '</figcaption>';
+    set.appendChild(f);
+  });
+
+  // Theme toggle (the PDF is always printed in light mode)
+  var btn = document.getElementById('theme'), root = document.documentElement;
+  function setTheme(t) { root.setAttribute('data-theme', t); btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-pressed', t === 'dark'); }
+  var print = /[?&]print=1/.test(location.search);
+  var saved = null; try { saved = localStorage.getItem('sf-brand-theme'); } catch (e) {}
+  if (!print && (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches))) setTheme('dark');
+  btn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(t); try { localStorage.setItem('sf-brand-theme', t); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
