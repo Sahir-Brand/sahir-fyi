@@ -901,3 +901,37 @@ a.card:hover h3{color:var(--accent)}
   .pop__card--wide{width:100%;max-width:100%}
 }
 .hero__stage .viz__legend{max-width:56%}
+
+/* --- Partner logo marquee (home) ------------------------------------------
+   Every logo is drawn as a mask filled with one colour, so all marks share the
+   same colour and transparency whatever their source file. The track is
+   duplicated so the loop is seamless; it pauses on hover and stands still for
+   reduced motion. */
+.partners{border-block:1px solid var(--line-soft);background:var(--surface)}
+.partners__in{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding-block:14px}
+.partners__k{flex:none;margin:0;max-width:13ch;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.marquee{flex:1;min-width:0;display:flex;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee__track{flex:none;display:flex;align-items:center;gap:clamp(36px,5vw,64px);margin:0;padding:0 clamp(18px,2.5vw,32px);list-style:none;
+  animation:marquee 32s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-100%)}}
+.logo{flex:none;height:30px;display:flex;align-items:center}
+.logo span{display:block;height:100%;width:calc(30px * var(--ratio,2.5));background:var(--text-2);opacity:.8;
+  -webkit-mask:var(--logo) no-repeat center/contain;mask:var(--logo) no-repeat center/contain;transition:opacity .2s}
+.logo--word span{width:auto;background:none;-webkit-mask:none;mask:none;color:var(--text-2);
+  font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:.06em;line-height:30px}
+.marquee:hover .logo span{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask:none;mask:none;flex-wrap:wrap}
+  .marquee__track{animation:none;flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:14px;justify-content:center}
+  .marquee__track[aria-hidden]{display:none}
+}
+@media (max-width:620px){
+  .partners__in{flex-direction:column;align-items:stretch;gap:10px}
+  .partners__k{max-width:none}
+  .logo{height:24px}
+  .logo span{width:calc(24px * var(--ratio,2.5))}
+  .logo--word span{font-size:17px;line-height:24px}
+}
