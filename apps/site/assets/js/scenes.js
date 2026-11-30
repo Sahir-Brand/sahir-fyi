@@ -590,10 +590,12 @@
     Cg.add(pC.root);
     panel(Cg, -2.2, 1.7, 0.9, 0.6);
 
+    // Keep the action left of centre: the portrait covers the lower right.
+    A.position.x = -0.5; B.position.x = -1.0; Cg.position.x = -0.6;
     var groups = [A, B, Cg];
     var views = [
       { pos: [5.6, 3.3, 7.4], look: [0, 0.9, 0] },
-      { pos: [4.6, 3.6, 7.6], look: [0, 0.6, -0.6] },
+      { pos: [5.0, 4.6, 9.4], look: [-0.6, 0.5, -0.8] },
       { pos: [-5.2, 3.4, 6.8], look: [0, 1.0, 0] }
     ];
 
