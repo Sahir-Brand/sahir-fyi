@@ -158,4 +158,124 @@
     }, { threshold: 0.2 });
     clips.forEach(function (v) { vio.observe(v); });
   }
+
+  /* ---- Latest news on the home page ----------------------------------------
+     The list in index.html is a fallback. When the page loads, the newest
+     posts are read from news.html, so a new post only needs adding there.
+  ------------------------------------------------------------------------- */
+  var latest = document.querySelector("[data-latest-news]");
+  if (latest && window.fetch && window.DOMParser) {
+    fetch("news.html", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var items = doc.querySelectorAll(".news-list .news-item");
+        var n = parseInt(latest.getAttribute("data-latest-news"), 10) || 3;
+        var skip = latest.getAttribute("data-skip-cat");
+        var picked = Array.prototype.filter.call(items, function (it) {
+          var cat = it.querySelector(".news-item__cat");
+          return !skip || !cat || cat.textContent.trim() !== skip;
+        }).slice(0, n);
+        if (!picked.length) return;
+        latest.innerHTML = "";
+        picked.forEach(function (it) { latest.appendChild(document.importNode(it, true)); });
+      })
+      .catch(function () { /* keep the fallback list */ });
+  }
+
+  /* ---- Case cards and overlay (portfolio) ---------------------------------
+     Each case shows as a card. Opening one moves its body into an overlay with
+     previous, next and close; closing moves it back. Arrow keys and a sideways
+     swipe also move between cases, and #case-NN in the address opens that case.
+  ------------------------------------------------------------------------- */
+  var caseGrid = document.querySelector(".case-grid");
+  var caseEls = caseGrid ? Array.prototype.slice.call(caseGrid.querySelectorAll("details.case")) : [];
+  if (caseEls.length && typeof HTMLDialogElement === "function") {
+    caseGrid.classList.add("is-cards");
+    var icon = function (d) {
+      return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' + d + '"/></svg>';
+    };
+    var modal = document.createElement("dialog");
+    modal.className = "case-modal";
+    modal.setAttribute("aria-label", "Case study");
+    modal.innerHTML =
+      '<div class="case-modal__bar"><span class="case-modal__count" aria-live="polite"></span>' +
+      '<div class="case-modal__nav">' +
+      '<button class="case-modal__btn" type="button" data-case-prev aria-label="Previous case">' + icon("M10 3L5 8l5 5") + "</button>" +
+      '<button class="case-modal__btn" type="button" data-case-next aria-label="Next case">' + icon("M6 3l5 5-5 5") + "</button>" +
+      '<button class="case-modal__btn" type="button" data-case-close aria-label="Close and go back to the cards">' + icon("M4 4l8 8M12 4l-8 8") + "</button>" +
+      '</div></div><div class="case-modal__scroll"></div>';
+    document.body.appendChild(modal);
+    var scroller = modal.querySelector(".case-modal__scroll");
+    var count = modal.querySelector(".case-modal__count");
+    var current = -1;
+
+    var putBack = function () {
+      if (current < 0) return;
+      var body = scroller.querySelector(".case__body");
+      if (body) caseEls[current].appendChild(body);
+      scroller.innerHTML = "";
+    };
+    var show = function (i) {
+      putBack();
+      current = (i + caseEls.length) % caseEls.length;
+      var el = caseEls[current];
+      var head = document.createElement("div");
+      head.className = "case-modal__head";
+      Array.prototype.forEach.call(el.querySelector("summary").children, function (child) {
+        if (!child.classList.contains("case__chev")) head.appendChild(child.cloneNode(true));
+      });
+      scroller.appendChild(head);
+      var body = el.querySelector(".case__body");
+      if (body) scroller.appendChild(body);
+      scroller.scrollTop = 0;
+      count.textContent = "Case " + (current + 1) + " of " + caseEls.length;
+      if (history.replaceState) history.replaceState(null, "", "#" + el.id);
+      if (!modal.open) {
+        modal.showModal();
+        root.style.overflow = "hidden";
+      }
+    };
+    var hide = function () { if (modal.open) modal.close(); };
+
+    modal.addEventListener("close", function () {
+      var last = caseEls[current];
+      putBack();
+      current = -1;
+      root.style.overflow = "";
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      if (last) last.querySelector("summary").focus();
+    });
+    caseEls.forEach(function (el, i) {
+      el.removeAttribute("open");
+      el.querySelector("summary").addEventListener("click", function (e) {
+        if (e.target.closest(".pop")) return; // let the award explainer work
+        e.preventDefault();
+        show(i);
+      });
+    });
+    modal.querySelector("[data-case-prev]").addEventListener("click", function () { show(current - 1); });
+    modal.querySelector("[data-case-next]").addEventListener("click", function () { show(current + 1); });
+    modal.querySelector("[data-case-close]").addEventListener("click", hide);
+    modal.addEventListener("click", function (e) { if (e.target === modal) hide(); });
+    modal.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+    });
+    var touchX = 0, touchY = 0;
+    modal.addEventListener("touchstart", function (e) {
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    }, { passive: true });
+    modal.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    var fromHash = function () {
+      var id = location.hash.slice(1);
+      for (var k = 0; k < caseEls.length; k++) if (caseEls[k].id === id) { show(k); return; }
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
 })();
