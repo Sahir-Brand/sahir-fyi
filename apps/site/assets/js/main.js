@@ -159,6 +159,25 @@
     clips.forEach(function (v) { vio.observe(v); });
   }
 
+  /* ---- Latest news on the home page ----------------------------------------
+     The list in index.html is a fallback. When the page loads, the newest
+     posts are read from news.html, so a new post only needs adding there.
+  ------------------------------------------------------------------------- */
+  var latest = document.querySelector("[data-latest-news]");
+  if (latest && window.fetch && window.DOMParser) {
+    fetch("news.html", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var items = doc.querySelectorAll(".news-list .news-item");
+        var n = parseInt(latest.getAttribute("data-latest-news"), 10) || 3;
+        if (!items.length) return;
+        latest.innerHTML = "";
+        for (var i = 0; i < Math.min(n, items.length); i++) latest.appendChild(document.importNode(items[i], true));
+      })
+      .catch(function () { /* keep the fallback list */ });
+  }
+
   /* ---- Case cards and overlay (portfolio) ---------------------------------
      Each case shows as a card. Opening one moves its body into an overlay with
      previous, next and close; closing moves it back. Arrow keys and a sideways

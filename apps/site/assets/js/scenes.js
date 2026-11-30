@@ -403,9 +403,296 @@
   }
 
   /* ======================================================================
+     Scene 3 - three XR use cases in turn, each with a person in a headset
+       A  VR design review of a CAD machine (virtual world, scan sweep)
+       B  MR layout planning of an assembly line on a real factory floor
+       C  XR maintenance training inside tight automated equipment
+     Every slot lasts exactly SLOT seconds of visible time, round robin.
+     All geometry is generic and built from primitives.
+     ====================================================================== */
+  var TRIO = [
+    { title: "VR design review of CAD",
+      legend: [["--viz-wire", "CAD source"], ["--viz-solid", "XR mesh"], ["--viz-scan", "Part under review"]] },
+    { title: "MR layout planning on the real floor",
+      legend: [["--viz-solid", "Real floor"], ["--viz-wire", "Virtual line CAD"], ["--viz-scan", "New footprint"]] },
+    { title: "XR maintenance training in tight spaces",
+      legend: [["--viz-solid", "Automated equipment"], ["--viz-scan", "Training cue"], ["--viz-wire", "Safe reach zone"]] }
+  ];
+
+  function makePerson(THREE, mats, pose) {
+    // A simple figure: legs, torso, head, headset, two arms with controllers.
+    var root = new THREE.Group();
+    var box = function (w, h, d, mat, x, y, z, parent) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); (parent || root).add(m); return m;
+    };
+    box(0.17, 0.86, 0.19, mats.body, -0.11, 0.43, 0);
+    box(0.17, 0.86, 0.19, mats.body, 0.11, 0.43, 0);
+    var upper = new THREE.Group();
+    upper.position.y = 0.86; root.add(upper);
+    box(0.46, 0.6, 0.25, mats.body, 0, 0.3, 0, upper);
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 14), mats.body);
+    head.position.set(0, 0.76, 0); upper.add(head);
+    box(0.29, 0.13, 0.17, mats.hmd, 0, 0.77, 0.09, upper);
+    box(0.25, 0.05, 0.02, mats.visor, 0, 0.775, 0.18, upper);
+    box(0.3, 0.035, 0.28, mats.hmd, 0, 0.83, -0.01, upper);
+    var arms = [];
+    [-1, 1].forEach(function (side) {
+      var shoulder = new THREE.Group();
+      shoulder.position.set(side * 0.29, 0.55, 0); upper.add(shoulder);
+      box(0.1, 0.62, 0.1, mats.body, 0, -0.31, 0, shoulder);
+      box(0.07, 0.16, 0.1, mats.hmd, 0, -0.66, 0.03, shoulder);
+      arms.push(shoulder);
+    });
+    upper.rotation.x = pose.lean || 0;
+    arms[0].rotation.set(pose.left[0], 0, pose.left[1]);
+    arms[1].rotation.set(pose.right[0], 0, pose.right[1]);
+    return { root: root, upper: upper, arms: arms };
+  }
+
+  function mountTrio(THREE, ctx) {
+    var el = ctx.el, colors = ctx.colors;
+    var SLOT = 9, FADE = 0.55;
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x202833, 1.1));
+    var key = new THREE.DirectionalLight(0xffffff, 1.3);
+    key.position.set(5, 9, 6); scene.add(key);
+    var rim = new THREE.DirectionalLight(new THREE.Color(colors.wire), 0.5);
+    rim.position.set(-6, 3, -5); scene.add(rim);
+
+    var C = function (c) { return new THREE.Color(c); };
+    var mats = {
+      body:  new THREE.MeshStandardMaterial({ color: C(colors.solid), roughness: 0.7, metalness: 0.05 }),
+      hmd:   new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.4, metalness: 0.3 }),
+      visor: new THREE.MeshBasicMaterial({ color: C(colors.scan) }),
+      solid: new THREE.MeshStandardMaterial({ color: C(colors.solid), roughness: 0.62, metalness: 0.22 }),
+      edge:  new THREE.LineBasicMaterial({ color: C(colors.wire), transparent: true, opacity: 0.7 }),
+      ghost: new THREE.MeshStandardMaterial({ color: C(colors.wire), transparent: true, opacity: 0.22,
+               roughness: 0.4, depthWrite: false }),
+      cue:   new THREE.MeshBasicMaterial({ color: C(colors.scan), transparent: true, opacity: 0.9 }),
+      cueSoft: new THREE.MeshBasicMaterial({ color: C(colors.scan), transparent: true, opacity: 0.16,
+               side: THREE.DoubleSide, depthWrite: false }),
+      ray:   new THREE.LineBasicMaterial({ color: C(colors.scan), transparent: true, opacity: 0.9 }),
+      // "Real world" surfaces in the mixed reality scene: neutral, not themed.
+      floor: new THREE.MeshStandardMaterial({ color: 0x9a9890, roughness: 0.95 }),
+      wall:  new THREE.MeshStandardMaterial({ color: 0xd9d6cf, roughness: 0.9 }),
+      tape:  new THREE.MeshBasicMaterial({ color: 0xe0b331 }),
+      crate: new THREE.MeshStandardMaterial({ color: 0x8a6a45, roughness: 0.85 }),
+      glass: new THREE.MeshStandardMaterial({ color: 0x9fc3e0, roughness: 0.2, metalness: 0.1 })
+    };
+    var geos = [];
+    var add = function (parent, geo, mat, x, y, z, edges) {
+      geos.push(geo);
+      var m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z); parent.add(m);
+      if (edges) {
+        var e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), mats.edge);
+        geos.push(e.geometry); m.add(e);
+      }
+      return m;
+    };
+    var rayLine = function (parent) {
+      var g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, 1)]);
+      geos.push(g);
+      var l = new THREE.Line(g, mats.ray); parent.add(l); return l;
+    };
+    var aimRay = function (line, from, to) {
+      var p = line.geometry.attributes.position;
+      p.setXYZ(0, from.x, from.y, from.z); p.setXYZ(1, to.x, to.y, to.z); p.needsUpdate = true;
+    };
+    var handOf = function (person, side) {
+      var v = new THREE.Vector3(0, -0.7, 0.05);
+      person.arms[side].localToWorld(v); return v;
+    };
+    var panel = function (parent, x, y, z, ry) {
+      // A floating instruction card: a tinted plane with a few text bars.
+      var g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; parent.add(g);
+      add(g, new THREE.PlaneGeometry(0.9, 0.56), mats.ghost, 0, 0, 0, true);
+      [0.15, 0.04, -0.07, -0.18].forEach(function (yy, i) {
+        add(g, new THREE.PlaneGeometry(i ? 0.66 - i * 0.08 : 0.5, 0.035), i ? mats.edge.clone() : mats.cue, -0.06, yy, 0.005);
+      });
+      return g;
+    };
+
+    /* ---- A: VR design review ------------------------------------------- */
+    var A = new THREE.Group(); scene.add(A);
+    var gridA = new THREE.GridHelper(12, 24, C(colors.grid), C(colors.grid));
+    gridA.material.transparent = true; gridA.material.opacity = 0.55; A.add(gridA);
+    var machine = new THREE.Group(); machine.position.set(0.9, 0, 0); machine.scale.setScalar(0.62); A.add(machine);
+    var eq = buildEquipment(THREE, machine, colors);
+    eq.grid.visible = false;
+    var below = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+    var above = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    eq.solidMat.clippingPlanes = [below]; eq.wireMat.clippingPlanes = [above];
+    var focus = eq.solids[3]; // the drum
+    var focusMat = mats.cue.clone(); focusMat.transparent = true;
+    var focusShell = new THREE.Mesh(focus.geometry, focusMat);
+    focusShell.scale.setScalar(1.06); focus.add(focusShell);
+    var pA = makePerson(THREE, mats, { lean: 0.04, left: [-0.15, -0.08], right: [-1.25, 0.2] });
+    pA.root.position.set(-1.75, 0, 1.2); pA.root.rotation.y = 2.0; A.add(pA.root);
+    var rayA = rayLine(A);
+    panel(A, -1.55, 1.95, -0.3, 0.75);
+
+    /* ---- B: MR layout planning on a real floor -------------------------- */
+    var B = new THREE.Group(); scene.add(B);
+    add(B, new THREE.BoxGeometry(9, 0.04, 6.4), mats.floor, 0, -0.02, 0);
+    add(B, new THREE.BoxGeometry(9, 3.2, 0.12), mats.wall, 0, 1.6, -3.2);
+    add(B, new THREE.BoxGeometry(0.12, 3.2, 6.4), mats.wall, -4.5, 1.6, 0);
+    for (var w = 0; w < 4; w++) add(B, new THREE.BoxGeometry(1.2, 0.8, 0.02), mats.glass, -3 + w * 2, 2.2, -3.13);
+    add(B, new THREE.BoxGeometry(0.35, 3.2, 0.35), mats.wall, 2.6, 1.6, -1.2);
+    // Yellow floor tape marks the walkway, as on a real shop floor.
+    add(B, new THREE.BoxGeometry(8.6, 0.006, 0.07), mats.tape, 0, 0.004, 1.55);
+    add(B, new THREE.BoxGeometry(8.6, 0.006, 0.07), mats.tape, 0, 0.004, 2.45);
+    add(B, new THREE.BoxGeometry(0.9, 0.55, 0.8), mats.crate, -3.6, 0.28, 2.6);
+    add(B, new THREE.BoxGeometry(0.7, 0.45, 0.7), mats.crate, -3.55, 0.78, 2.6);
+    // Virtual assembly line: translucent CAD over the real floor.
+    add(B, new THREE.BoxGeometry(6.2, 0.12, 0.6), mats.ghost, 0.2, 0.75, -1.6, true);
+    var stations = [];
+    [-2.4, -0.9, 0.6].forEach(function (x, i) {
+      stations.push(add(B, new THREE.BoxGeometry(1.0, 1.3 - i * 0.15, 1.0), mats.ghost, x, 0.65 - i * 0.075, -1.6, true));
+    });
+    var moving = add(B, new THREE.BoxGeometry(1.0, 1.15, 1.0), mats.ghost, 2.1, 0.58, -0.2, true);
+    var footprint = add(B, new THREE.PlaneGeometry(1.3, 1.3), mats.cueSoft, 2.1, 0.012, -1.6);
+    footprint.rotation.x = -Math.PI / 2;
+    var fpEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.3, 1.3)), mats.ray);
+    geos.push(fpEdge.geometry); footprint.add(fpEdge);
+    var pB = makePerson(THREE, mats, { lean: 0.05, left: [-0.1, -0.1], right: [-1.0, 0.15] });
+    pB.root.position.set(0.6, 0, 1.9); pB.root.rotation.y = 2.6; B.add(pB.root);
+    var rayB = rayLine(B);
+
+    /* ---- C: maintenance training in tight equipment --------------------- */
+    var Cg = new THREE.Group(); scene.add(Cg);
+    var gridC = new THREE.GridHelper(12, 24, C(colors.grid), C(colors.grid));
+    gridC.material.transparent = true; gridC.material.opacity = 0.45; Cg.add(gridC);
+    var cell = new THREE.Group(); cell.position.set(0.5, 0, -0.4); Cg.add(cell);
+    [[-1.5, -1], [1.5, -1], [-1.5, 1], [1.5, 1]].forEach(function (p) {
+      add(cell, new THREE.BoxGeometry(0.12, 2.5, 0.12), mats.solid, p[0], 1.25, p[1], true);
+    });
+    add(cell, new THREE.BoxGeometry(3.12, 0.12, 2.12), mats.solid, 0, 2.5, 0, true);
+    add(cell, new THREE.BoxGeometry(3.0, 2.3, 0.05), mats.solid, 0, 1.2, -1.0);
+    add(cell, new THREE.BoxGeometry(0.05, 2.3, 2.0), mats.solid, 1.5, 1.2, 0);
+    add(cell, new THREE.BoxGeometry(3.0, 0.5, 2.0), mats.solid, 0, 0.25, 0, true);
+    add(cell, new THREE.BoxGeometry(2.6, 0.08, 0.5), mats.solid, 0.1, 0.9, -0.45, true);
+    // A small robot arm inside the cell.
+    add(cell, new THREE.CylinderGeometry(0.22, 0.26, 0.3, 18), mats.solid, 0.7, 0.65, 0.25, true);
+    var arm1 = add(cell, new THREE.BoxGeometry(0.14, 0.8, 0.14), mats.solid, 0.7, 1.15, 0.25, true);
+    arm1.rotation.z = 0.35;
+    var arm2 = add(cell, new THREE.BoxGeometry(0.6, 0.12, 0.12), mats.solid, 0.35, 1.55, 0.25, true);
+    arm2.rotation.z = -0.25;
+    // The part to service, a cue arrow above it, and the safe reach zone.
+    var target = add(cell, new THREE.BoxGeometry(0.34, 0.24, 0.3), mats.cue, -0.55, 0.66, 0.1);
+    var arrow = add(cell, new THREE.ConeGeometry(0.1, 0.24, 14), mats.cue, -0.55, 1.15, 0.1);
+    arrow.rotation.x = Math.PI;
+    var zone = add(cell, new THREE.BoxGeometry(1.1, 0.9, 1.3), mats.ghost, -0.55, 0.95, 0.35, true);
+    var pC = makePerson(THREE, mats, { lean: 0.62, left: [-1.0, -0.12], right: [-1.35, 0.05] });
+    pC.root.position.set(0.05, 0, 1.15); pC.root.rotation.y = Math.PI - 0.25; // faces into the cell
+    Cg.add(pC.root);
+    panel(Cg, -2.2, 1.7, 0.9, 0.6);
+
+    // Keep the action left of centre: the portrait covers the lower right.
+    A.position.x = -0.5; B.position.x = -1.0; Cg.position.x = -0.6;
+    var groups = [A, B, Cg];
+    var views = [
+      { pos: [5.6, 3.3, 7.4], look: [0, 0.9, 0] },
+      { pos: [5.0, 4.6, 9.4], look: [-0.6, 0.5, -0.8] },
+      { pos: [-5.2, 3.4, 6.8], look: [0, 1.0, 0] }
+    ];
+
+    var titleEl = el.querySelector("[data-scene-title]");
+    var stepEl = el.querySelector("[data-scene-step]");
+    var legendEl = el.querySelector("[data-scene-legend]");
+    var dots = el.querySelectorAll(".viz__steps i");
+    var wipe = el.querySelector(".viz__wipe");
+    var shown = -1;
+    function label(i) {
+      if (titleEl) titleEl.textContent = TRIO[i].title;
+      if (stepEl) stepEl.textContent = (i + 1) + " of 3";
+      if (legendEl) legendEl.innerHTML = TRIO[i].legend.map(function (l) {
+        return '<span><i style="background:var(' + l[0] + ')"></i>' + l[1] + "</span>";
+      }).join("");
+      for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("is-on", d === i);
+    }
+
+    var t = 0, target2 = { x: 0, y: 0 }, pointer = { x: 0, y: 0 };
+    function onPointer(e) {
+      var r = el.getBoundingClientRect();
+      target2.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      target2.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    }
+    el.addEventListener("pointermove", onPointer);
+    el.addEventListener("pointerleave", function () { target2.x = 0; target2.y = 0; });
+
+    var tmp = new THREE.Vector3();
+    function update(dt) {
+      t += dt;
+      var i = Math.floor(t / SLOT) % 3, local = t % SLOT, s = local / SLOT;
+      if (i !== shown) {
+        shown = i; label(i);
+        groups.forEach(function (g, k) { g.visible = k === i; });
+      }
+      if (wipe) wipe.style.opacity = String(Math.max(0, 1 - local / FADE, 1 - (SLOT - local) / FADE));
+
+      pointer.x += (target2.x - pointer.x) * Math.min(1, dt * 3.2);
+      pointer.y += (target2.y - pointer.y) * Math.min(1, dt * 3.2);
+      var v = views[i], orbit = (s - 0.5) * 0.35 + pointer.x * 0.25;
+      var cx = v.pos[0] * Math.cos(orbit) - v.pos[2] * Math.sin(orbit);
+      var cz = v.pos[0] * Math.sin(orbit) + v.pos[2] * Math.cos(orbit);
+      camera.position.set(cx, v.pos[1] + pointer.y * 0.4, cz);
+      camera.lookAt(v.look[0], v.look[1], v.look[2]);
+      var pulse = 0.55 + 0.45 * Math.sin(t * 4);
+
+      if (i === 0) {
+        // CAD to XR scan sweep through the machine, then point at the drum.
+        var sweep = Math.min(1, s / 0.6), y = -0.05 + sweep * 4.3;
+        var worldY = y * machine.scale.y + machine.position.y;
+        below.constant = worldY; above.constant = -worldY;
+        eq.scan.position.y = y; eq.scanEdge.position.y = y;
+        eq.scanMat.opacity = sweep < 1 ? 0.11 : 0; eq.scanEdge.material.opacity = sweep < 1 ? 0.85 : 0;
+        focusMat.opacity = s > 0.55 ? 0.35 * pulse : 0;
+        rayA.visible = s > 0.5;
+        focus.getWorldPosition(tmp); A.worldToLocal(tmp);
+        A.updateMatrixWorld(true);
+        aimRay(rayA, A.worldToLocal(handOf(pA, 1)), tmp);
+      } else if (i === 1) {
+        // Drag a virtual station onto its new footprint on the real floor.
+        var k = Math.min(1, Math.max(0, (s - 0.15) / 0.55)), e = k * k * (3 - 2 * k);
+        moving.position.set(2.1, 0.58 + Math.sin(e * Math.PI) * 0.25, -0.2 - e * 1.4);
+        mats.cueSoft.opacity = 0.1 + 0.14 * pulse;
+        B.updateMatrixWorld(true);
+        aimRay(rayB, B.worldToLocal(handOf(pB, 1)), moving.position.clone().add(tmp.set(0, 0.2, 0.3)));
+      } else {
+        // Guide the trainee's reach to the part inside the cell.
+        arrow.position.y = 1.15 + Math.sin(t * 3) * 0.08;
+        target.material.opacity = 0.5 + 0.5 * pulse;
+        zone.material.opacity = 0.22;
+        pC.upper.rotation.x = 0.55 + Math.sin(s * Math.PI) * 0.12;
+      }
+    }
+
+    function dispose() {
+      el.removeEventListener("pointermove", onPointer);
+      geos.forEach(function (g) { g.dispose(); });
+      Object.keys(mats).forEach(function (k) { mats[k].dispose(); });
+    }
+    function recolor(next) {
+      mats.body.color.set(next.solid); mats.solid.color.set(next.solid);
+      mats.edge.color.set(next.wire); mats.ghost.color.set(next.wire);
+      mats.visor.color.set(next.scan); mats.cue.color.set(next.scan);
+      mats.cueSoft.color.set(next.scan); mats.ray.color.set(next.scan); focusMat.color.set(next.scan);
+      eq.solidMat.color.set(next.solid); eq.wireMat.color.set(next.wire);
+      eq.scanMat.color.set(next.scan); eq.scanEdge.material.color.set(next.scan);
+      gridA.material.color.set(next.grid); gridC.material.color.set(next.grid);
+      rim.color.set(next.wire);
+    }
+    return { scene: scene, camera: camera, update: update, dispose: dispose,
+             recolor: recolor, clipping: true, staticFrameAt: 6.5 };
+  }
+
+  /* ======================================================================
      Mounting, lifecycle and the render loop
      ====================================================================== */
-  var BUILDERS = { equipment: mountEquipment, lattice: mountLattice };
+  var BUILDERS = { equipment: mountEquipment, lattice: mountLattice, trio: mountTrio };
 
   function mount(el) {
     var kind = el.getAttribute("data-scene");

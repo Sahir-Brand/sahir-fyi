@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261130c">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -56,46 +56,47 @@
       <!-- Edit this status line as your dates firm up. -->
       <p class="hero__status"><span class="pulse" aria-hidden="true"></span>PhD thesis submitted 2026 &middot; open to postdoctoral and industry roles</p>
 
-      <h1>No-code XR, built for the people who <em>have to use it</em>.</h1>
+      <h1>I build XR that people <em>actually use</em>, and communities that keep building.</h1>
 
       <p class="hero__lede">
-        I am an XR researcher at <a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>TUS Midlands Midwest</a>.
-        For four years I was embedded with <a class="inline" href="https://www.bostonscientific.com/en-EU/careers/global-locations/ireland.html" target="_blank" rel="noopener" data-ext>Boston Scientific</a>
-        in Ireland, building the authoring workflows that let mechanical design engineers create their own
-        immersive equipment design reviews, and running the studies that test whether those workflows are
-        actually learned and kept.
+        I am Sahir Sharma, an XR researcher and engineer in Athlone, Ireland. I build no-code XR for
+        regulated manufacturing with <a class="inline" href="https://www.bostonscientific.com/en-EU/careers/global-locations/ireland.html" target="_blank" rel="noopener" data-ext>Boston Scientific</a>,
+        lead <a class="inline" href="https://hackathlone.com/" target="_blank" rel="noopener" data-ext>HackAthlone</a>, the NASA Space Apps
+        Challenge in Athlone, and mentor at hackathons such as CASSINI in Dublin.
       </p>
 
-      <p class="hero__next">
-        <strong>Now:</strong> finishing the doctorate and looking for postdoctoral research positions and
-        industry partnerships in XR for regulated manufacturing.
-        <a class="link link--accent" href="contact.html">Get in touch
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-      </p>
+      <ul class="hero__facts">
+        <li><b>4</b> XR templates handed over to industry</li>
+        <li><b>75</b> experts in three studies</li>
+        <li><b>4</b> HackAthlone editions, 2023 to 2026</li>
+        <li><b>3</b> ACM papers</li>
+      </ul>
 
       <div class="btn-row">
-        <a class="btn btn--primary" href="portfolio.html">
-          View research portfolio
+        <a class="btn btn--primary" href="#work">
+          See the work
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
-        <a class="btn" href="assets/docs/Sahir-Sharma-CV.pdf" download>
-          Download full CV
+        <a class="btn" href="contact.html">Get in touch</a>
+        <a class="btn btn--ghost" href="assets/docs/Sahir-Sharma-CV.pdf" download>
+          Download CV
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v9M4.5 7.5L8 11l3.5-3.5M3 13.5h10"/></svg>
         </a>
       </div>
     </div>
 
     <div class="hero__stage">
-      <div class="viz" data-scene="equipment" role="img"
-           aria-label="Animation of an industrial machine assembly being translated from CAD wireframe into a shaded three-dimensional mesh.">
-        <div class="viz__fallback"><p>CAD geometry translated into a walkable XR scene</p></div>
-        <div class="viz__readout"><b data-readout>0%</b>CAD to XR</div>
-        <div class="viz__legend">
+      <div class="viz" data-scene="trio" role="img"
+           aria-label="Three animated scenes shown in turn, each with a person wearing an XR headset: a virtual reality design review of a CAD machine, mixed reality layout planning of an assembly line on a real factory floor, and XR maintenance training inside tight automated equipment.">
+        <div class="viz__fallback"><p>XR for design review, layout planning and maintenance training</p></div>
+        <div class="viz__readout"><b data-scene-title>VR design review of CAD</b><span data-scene-step>1 of 3</span></div>
+        <div class="viz__legend" data-scene-legend>
           <span><i style="background:var(--viz-wire)"></i>CAD source</span>
           <span><i style="background:var(--viz-solid)"></i>XR mesh</span>
-          <span><i style="background:var(--viz-scan)"></i>Translation</span>
+          <span><i style="background:var(--viz-scan)"></i>Part under review</span>
         </div>
+        <div class="viz__steps" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+        <div class="viz__wipe" aria-hidden="true"></div>
       </div>
       <img class="hero__portrait" src="assets/img/sahir-xr-session.png" width="614" height="409" loading="eager"
            alt="Sahir Sharma guiding a participant wearing a mixed reality headset through a stylus based design review.">
@@ -132,42 +133,47 @@
   <div class="wrap-wide">
     <div class="sec-head reveal">
       <div class="sec-head__top"><p class="eyebrow">01 &mdash; The Record</p></div>
-      <h2>Research carried out on a working site, with practising engineers</h2>
+      <h2>Research carried out on working sites, with experts</h2>
       <p>
-        Every study ran inside a live medical device plant, under research ethics approval, with
-        engineers who had a day job. None of it used student participants.
+        Every study ran inside a live medical device plant, under research ethics approval, with the
+        people who design, build, check and lead the work.
       </p>
     </div>
+
+    <ul class="tag-row experts reveal">
+      <li class="tag tag--cool">CAD design engineers</li>
+      <li class="tag tag--cool">Manufacturing engineers</li>
+      <li class="tag tag--cool">Electrical engineers</li>
+      <li class="tag tag--cool">Quality engineers</li>
+      <li class="tag tag--cool">Supporting engineers without CAD</li>
+      <li class="tag tag--cool">Senior leaders</li>
+    </ul>
 
     <div class="stat-strip reveal">
       <div class="metric pop">
         <button class="pop__trigger" type="button">
           <span class="metric__value">4</span>
-          <span class="metric__label">XR authoring templates delivered to the industry partner</span>
+          <span class="metric__label">XR authoring templates delivered to industry</span>
           <span class="metric__note">SUVR &middot; SUMR &middot; Stylus XR &middot; MUVR</span>
-          <span class="metric__more">What this counts</span>
+          <span class="metric__more">Four handed over</span>
         </button>
-        <span class="pop__card" role="tooltip">
+        <span class="pop__card pop__card--story" role="tooltip">
+          <img src="assets/img/kit-quest3.jpg" alt="Diagram of the XR kit used in each session: headset, controllers, link cable, XR laptop and large screen duplication." loading="lazy">
           <b class="pop__k">Four handed over, twelve built</b>
-          <p>More than twelve template versions were produced across four years. Every Unity, XRI,
-            Meta SDK or Link update broke something, so each release was rebuilt rather than patched.
-            The four listed are the versions that reached the partner as supported offerings.</p>
+          <ul><li>12+ template builds in four years</li><li>Rebuilt with each Unity, XRI, Meta SDK and Link update</li><li>SUMR became the most used</li></ul>
         </span>
       </div>
       <div class="metric pop">
         <button class="pop__trigger" type="button">
           <span class="metric__value">75</span>
-          <span class="metric__label">Industry practitioners recruited across three studies</span>
+          <span class="metric__label">Experts recruited across three studies</span>
           <span class="metric__note">design, manufacturing, electrical, quality, leadership</span>
-          <span class="metric__more">Split by study</span>
+          <span class="metric__more">Who took part</span>
         </button>
-        <span class="pop__card" role="tooltip">
-          <b class="pop__k">Recruitment</b>
-          <ul>
-            <li>Study 1, Galway: 31 recruited, 28 completed all phases</li>
-            <li>Study 2, Galway: 29 in the opening focus groups</li>
-            <li>Study 3, Cork: 15 recruited, 9 completed</li>
-          </ul>
+        <span class="pop__card pop__card--story" role="tooltip">
+          <img src="assets/img/study-room-setup.jpg" alt="Composite of the instrumented review room showing two camera angles, the headset wearer and the duplicated screen view." loading="lazy">
+          <b class="pop__k">Three studies, two sites</b>
+          <ul><li>Galway, study 1: 31 recruited, 28 completed every phase</li><li>Galway, study 2: 29 in role based focus groups</li><li>Cork, study 3: 15 recruited, 9 completed</li></ul>
         </span>
       </div>
       <div class="metric pop">
@@ -175,13 +181,15 @@
           <span class="metric__value">2</span>
           <span class="metric__label">Manufacturing sites running the workflow</span>
           <span class="metric__note">Galway and Cork</span>
-          <span class="metric__more">How the second site started</span>
+          <span class="metric__more">The two sites</span>
         </button>
-        <span class="pop__card" role="tooltip">
-          <b class="pop__k">Horizontal transfer</b>
-          <p>Cork acquired the same XR laptop, Unity Industry licences and templates on its own budget,
-            then a different use case emerged there: line and footprint layout planning rather than
-            equipment design review.</p>
+        <span class="pop__card pop__card--story pop__card--wide" role="tooltip">
+          <span class="pop__pair">
+            <img src="assets/img/site-galway.jpg" alt="Boston Scientific's Galway site, a red brick building with flags out front." loading="lazy" width="1198" height="790">
+            <img src="assets/img/site-cork.jpg" alt="Boston Scientific's Cork site, with the company name on a white building." loading="lazy" width="768" height="432">
+          </span>
+          <b class="pop__k">Galway first, then Cork</b>
+          <ul><li>Galway: equipment design review</li><li>Cork: line and footprint layout planning</li><li>Cork bought its own XR laptop, Unity Industry licences and templates</li></ul>
         </span>
       </div>
       <div class="metric pop">
@@ -191,13 +199,10 @@
           <span class="metric__note">IMX and MMSys</span>
           <span class="metric__more">Which ones</span>
         </button>
-        <span class="pop__card" role="tooltip">
+        <span class="pop__card pop__card--story" role="tooltip">
+          <img src="assets/img/talk-tus-symposium.jpg" alt="Sahir Sharma presenting research at a TUS symposium." loading="lazy">
           <b class="pop__k">Publications</b>
-          <ul>
-            <li>IMX 2025, full paper, first author</li>
-            <li>MMSys 2025, industry demo, first author</li>
-            <li>IMX 2026, co-authored, XR broadcasting</li>
-          </ul>
+          <ul><li>IMX 2025: full paper, first author</li><li>MMSys 2025: industry demo, first author</li><li>IMX 2026: co-author, XR broadcasting</li></ul>
         </span>
       </div>
     </div>
@@ -205,7 +210,7 @@
 </section>
 
 <!-- ===================== WHAT I DO ===================== -->
-<section class="section section--alt">
+<section class="section section--alt" id="work">
   <div class="wrap-wide">
     <div class="sec-head reveal">
       <div class="sec-head__top"><p class="eyebrow">02 &mdash; The Work</p></div>
@@ -213,90 +218,95 @@
     </div>
 
     <div class="grid g-3">
-      <article class="card reveal">
+      <a class="card card--link work-card reveal" href="portfolio.html#templates">
         <p class="tag tag--cool" style="margin-bottom:14px">Build</p>
         <h3>Authoring tools for non-programmers</h3>
-        <p class="small" style="color:var(--text-2);margin-bottom:0">
-          Containerised <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>
-          templates and versioned instruction sets that take a mechanical engineer from a SolidWorks
-          assembly to a walkable design review without code. The instructions carry as much of the
-          capability as the software does.
-        </p>
-      </article>
-      <article class="card reveal">
+        <p class="small" style="color:var(--text-2)">Containerised Unity templates and versioned instruction sets that take a mechanical engineer from a SolidWorks assembly to a walkable design review without code.</p>
+        <span class="readmore">See the templates
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link work-card reveal" href="portfolio.html#case-02">
         <p class="tag tag--cool" style="margin-bottom:14px">Evidence</p>
         <h3>Studies with the people who use it</h3>
-        <p class="small" style="color:var(--text-2);margin-bottom:0">
-          Mixed method designs built around practising engineers: focus groups, instrumented in situ
-          sessions, step-wise task load and usability measures, critical incident analysis, and a
-          Delphi round to agree what the results mean.
-        </p>
-      </article>
-      <article class="card reveal">
+        <p class="small" style="color:var(--text-2)">Focus groups, instrumented sessions, task load and usability measures, critical incident analysis and a Delphi round, all with working engineers.</p>
+        <span class="readmore">See the studies
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link work-card reveal" href="portfolio.html#case-04">
         <p class="tag tag--cool" style="margin-bottom:14px">Transfer</p>
         <h3>Capability that outlives the project</h3>
-        <p class="small" style="color:var(--text-2);margin-bottom:0">
-          Training sessions, power user pathways, site to site replication and adoption guidance, so
-          the capability keeps working after the research project closes.
-        </p>
-      </article>
+        <p class="small" style="color:var(--text-2)">Training, power user pathways and a replication at a second site, so the capability keeps working after the research closes.</p>
+        <span class="readmore">See the second site
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ===================== CASE TEASERS ===================== -->
+<!-- ===================== PROJECTS AND INITIATIVES ===================== -->
 <section class="section">
   <div class="wrap-wide">
     <div class="sec-head reveal">
-      <div class="sec-head__top"><p class="eyebrow">03 &mdash; Selected Work</p></div>
-      <h2>Six case studies, written as situation, task, action, result</h2>
-      <p>
-        From the first proof of concept to a replication at a second plant. Equipment designs,
-        internal project names and commercial terms are withheld throughout.
-      </p>
+      <div class="sec-head__top"><p class="eyebrow">03 &mdash; Projects and Initiatives</p></div>
+      <h2>The doctorate, and everything around it</h2>
     </div>
 
-    <div class="rows reveal">
-      <div class="row">
-        <p class="row__k">Case 01</p>
-        <p class="row__v"><strong>A no-code CAD to VR design review workflow:</strong> a full facility
-          assembly imported and walkable in under eight minutes, and an
-          <a class="inline" href="portfolio.html#case-01">ITAG Excellence Award</a> for the partner
-          that nominated the project.</p>
-      </div>
-      <div class="row">
-        <p class="row__k">Case 02</p>
-        <p class="row__v"><strong>A three-phase study of VR process transformation:</strong> 31
-          stakeholders recruited, 28 completing every phase, published as a full paper at
-          <a class="inline" href="https://doi.org/10.1145/3706370.3727860" target="_blank" rel="noopener" data-ext>ACM IMX 2025</a>.</p>
-      </div>
-      <div class="row">
-        <p class="row__k">Case 03</p>
-        <p class="row__v"><strong>Supervised to unsupervised co-creation:</strong> the capstone study,
-          which made the authoring workflow itself the thing being measured.</p>
-      </div>
-      <div class="row">
-        <p class="row__k">Case 04</p>
-        <p class="row__v"><strong>Replication at a second site:</strong> the same protocol run in Cork
-          with the use case left unnamed, so the site's own demand could surface.</p>
-      </div>
-      <div class="row">
-        <p class="row__k">Case 05</p>
-        <p class="row__v"><strong>Mixed reality at full scale:</strong> co-created templates that put a
-          160 million triangle layout into the cleanroom it was being planned for.</p>
-      </div>
-      <div class="row">
-        <p class="row__k">Case 06</p>
-        <p class="row__v"><strong>Build versus buy:</strong> a structured comparison of commercial XR
-          design review platforms against the in-house route, written for a procurement decision.</p>
-      </div>
+    <div class="grid g-3 tiles">
+      <a class="card card--link tile reveal" href="portfolio.html">
+        <img class="tile__img" src="assets/img/expo-demo-1.jpg" alt="Sahir Sharma handing a mixed reality headset to a visitor at an engineering expo." loading="lazy">
+        <p class="tag tag--cool" style="margin-bottom:12px">Industrial PhD</p>
+        <h3>No-code XR for regulated manufacturing</h3>
+        <p class="small" style="color:var(--text-2)">Six case studies with Boston Scientific in Galway and Cork, 2022 to 2026: templates, three studies, an ITAG Excellence Award for the partner and three ACM papers.</p>
+        <span class="readmore">Open the PhD portfolio
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link tile reveal" href="news-hackathlone-2026.html">
+        <img class="tile__img" src="assets/img/hackathon-hall.jpg" alt="Teams working during HackAthlone in the main hall." loading="lazy">
+        <p class="tag tag--accent" style="margin-bottom:12px">NASA Space Apps</p>
+        <h3>HackAthlone, Lead</h3>
+        <p class="small" style="color:var(--text-2)">Ireland&rsquo;s biggest space hackathon, four editions at TUS Athlone. 2026: 242 registrations, 67 teams and 42 projects sent to NASA.</p>
+        <span class="readmore">Read about 2026
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link tile reveal" href="news-cassini-dublin-2026.html">
+        
+        <p class="tag tag--accent" style="margin-bottom:12px">Mentoring</p>
+        <h3>CASSINI Hackathon, Dublin</h3>
+        <p class="small" style="color:var(--text-2)">XR expert at the 12th CASSINI Hackathon, 27 to 29 November 2026, on EU space data for peace and resilience.</p>
+        <span class="readmore">Read the post
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link tile reveal" href="news-spaceapps-limerick-2021.html">
+        
+        <p class="tag tag--accent" style="margin-bottom:12px">NASA Space Apps</p>
+        <h3>Space Apps Limerick 2021</h3>
+        <p class="small" style="color:var(--text-2)">The first Space Apps event in Ireland, run online from the University of Limerick: 74 people, 13 teams.</p>
+        <span class="readmore">Read the post
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link tile reveal" href="projects.html#broadcast-studio">
+        
+        <p class="tag tag--cool" style="margin-bottom:12px">TRANSMIXR &middot; Horizon Europe</p>
+        <h3>Multi-user XR broadcast studio</h3>
+        <p class="small" style="color:var(--text-2)">A shared XR space where a director, producer and journalist make the news together, with virtual cameras, lighting and live video.</p>
+        <span class="readmore">Read more
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="card card--link tile reveal" href="cv.html">
+        
+        <p class="tag " style="margin-bottom:12px">Teaching</p>
+        <h3>University of Limerick, 2019 to 2022</h3>
+        <p class="small" style="color:var(--text-2)">Module leader in big data and security, operating systems, computer graphics and games design, plus an exchange lectureship in China.</p>
+        <span class="readmore">See the CV
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
     </div>
 
     <div class="btn-row reveal" style="margin-top:34px">
-      <a class="btn btn--primary" href="portfolio.html">Open the full portfolio
+      <a class="btn btn--primary" href="portfolio.html">Open the PhD portfolio
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
-      <a class="btn btn--ghost" href="about.html">How the industry PhD shaped this</a>
+      <a class="btn btn--ghost" href="projects.html">All projects</a>
     </div>
   </div>
 </section>
@@ -307,7 +317,7 @@
     <div class="sec-head reveal">
       <div class="sec-head__top"><p class="eyebrow">04 &mdash; Latest News</p></div>
     </div>
-    <ul class="news-list reveal">
+    <ul class="news-list reveal" data-latest-news="3">
       <li class="news-item"><a href="news-cassini-dublin-2026.html">
         <span class="news-item__title">Mentoring at the CASSINI Hackathon in Dublin</span>
         <span class="news-item__cat">Outreach</span>
@@ -407,7 +417,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261130b" defer></script>
-<script src="assets/js/scenes.js?v=20261130b" data-three="assets/vendor/three.min.js" defer></script>
+<script src="assets/js/main.js?v=20261130c" defer></script>
+<script src="assets/js/scenes.js?v=20261130c" data-three="assets/vendor/three.min.js" defer></script>
 </body>
 </html>

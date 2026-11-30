@@ -867,3 +867,37 @@ html{scroll-padding-top:96px}
 @media (max-width:620px){
   .case-modal{width:100vw;height:100dvh;border:0;border-radius:0}
 }
+
+/* --- Home, November 2026 rework ------------------------------------------ */
+/* Hero: four quick facts under the intro. */
+.hero__facts{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;max-width:54ch}
+.hero__facts li{font-size:14.2px;color:var(--text-2);line-height:1.35;padding-left:12px;border-left:2px solid var(--cool)}
+.hero__facts b{display:block;font-family:var(--font-display);font-size:22px;color:var(--text);letter-spacing:-.02em}
+/* Three XR scenes in turn: step dots and the fade between scenes. */
+.viz__readout span{display:block;margin-top:3px}
+.viz__readout b{font-size:13px;max-width:22ch;margin-left:auto}
+.viz__steps{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:3;pointer-events:none}
+.viz__steps i{width:22px;height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.viz__steps i.is-on{background:var(--gold)}
+.viz__wipe{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(160deg,var(--surface),var(--bg-deep))}
+/* 01: kinds of experts, and explainer cards that tell a short story. */
+.experts{margin:-6px 0 30px}
+.pop__card--story ul{padding-left:0;list-style:none}
+.pop__card--story li{position:relative;padding-left:14px}
+.pop__card--story li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:100px;background:var(--gold)}
+.pop__card--story img{aspect-ratio:16/9;object-fit:cover}
+.pop__card--wide{max-width:400px;width:max(320px,100%)}
+.pop__pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.pop__pair img{margin:0}
+/* 02 and 03: whole cards are links. */
+a.card{color:inherit;text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card:hover h3{color:var(--accent)}
+.tile__img{width:calc(100% + 2px);aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-sm);margin:0 0 16px}
+@media (max-width:620px){
+  .hero__facts{gap:8px 16px}
+  .hero__facts b{font-size:19px}
+  .pop__card--wide{width:100%;max-width:100%}
+}
+.hero__stage .viz__legend{max-width:56%}
