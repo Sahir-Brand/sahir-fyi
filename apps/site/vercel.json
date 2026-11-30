@@ -8,6 +8,11 @@
       "source": "/postdoc.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/news-hackathlone.html",
+      "destination": "/news-hackathlone-2025.html",
+      "permanent": true
     }
   ],
   "headers": [
