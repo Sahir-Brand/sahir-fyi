@@ -935,3 +935,9 @@ a.card:hover h3{color:var(--accent)}
   .logo span{width:calc(24px * var(--ratio,2.5))}
   .logo--word span{font-size:17px;line-height:24px}
 }
+
+/* Logos are sized by how readable they are, not by one shared height. */
+.marquee{--s:1}
+.logo{height:46px}
+.logo span{height:calc(var(--h,30px) * var(--s));width:calc(var(--h,30px) * var(--s) * var(--ratio,2.5))}
+@media (max-width:620px){.marquee{--s:.78}.logo{height:36px}.logo span{height:calc(var(--h,30px) * var(--s));width:calc(var(--h,30px) * var(--s) * var(--ratio,2.5))}}
