@@ -171,9 +171,14 @@
         var doc = new DOMParser().parseFromString(html, "text/html");
         var items = doc.querySelectorAll(".news-list .news-item");
         var n = parseInt(latest.getAttribute("data-latest-news"), 10) || 3;
-        if (!items.length) return;
+        var skip = latest.getAttribute("data-skip-cat");
+        var picked = Array.prototype.filter.call(items, function (it) {
+          var cat = it.querySelector(".news-item__cat");
+          return !skip || !cat || cat.textContent.trim() !== skip;
+        }).slice(0, n);
+        if (!picked.length) return;
         latest.innerHTML = "";
-        for (var i = 0; i < Math.min(n, items.length); i++) latest.appendChild(document.importNode(items[i], true));
+        picked.forEach(function (it) { latest.appendChild(document.importNode(it, true)); });
       })
       .catch(function () { /* keep the fallback list */ });
   }
