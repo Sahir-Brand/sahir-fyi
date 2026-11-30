@@ -829,3 +829,41 @@ html{scroll-padding-top:96px}
 
 /* Tags set white-space:nowrap for their own pill, so the card resets it. */
 .pop__card{white-space:normal}
+
+/* --- Case cards and case overlay (portfolio) -----------------------------
+   With script on, the cases become a grid of cards. Opening one shows the
+   full case in an overlay with previous, next and close. Without script the
+   cases stay as expandable panels. */
+.case-grid.is-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.case-grid.is-cards .case{display:flex;flex-direction:column}
+.case-grid.is-cards .case > summary{flex:1;align-content:start}
+.case-grid.is-cards .case:hover{border-color:var(--accent)}
+.case-grid.is-cards .case__sub{padding-right:0}
+.case-modal{
+  width:min(1100px,calc(100vw - 32px));max-width:none;height:calc(100dvh - 32px);max-height:none;
+  padding:0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.case-modal[open]{display:flex;flex-direction:column}
+.case-modal::backdrop{background:rgba(7,13,28,.64);backdrop-filter:blur(3px)}
+.case-modal__bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
+  padding:10px clamp(14px,2.6vw,28px);border-bottom:1px solid var(--line);background:var(--bg-deep);
+}
+.case-modal__count{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.case-modal__nav{display:flex;gap:8px}
+.case-modal__btn{
+  width:42px;height:42px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid var(--line);border-radius:100px;background:var(--surface);color:var(--text);
+  transition:border-color .18s,color .18s;
+}
+.case-modal__btn:hover{border-color:var(--accent);color:var(--accent)}
+.case-modal__btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.case-modal__btn svg{width:16px;height:16px}
+.case-modal__scroll{flex:1;overflow:auto;overscroll-behavior:contain}
+.case-modal__head{display:grid;gap:12px;padding:clamp(20px,2.6vw,28px) clamp(20px,2.6vw,28px) 8px}
+.case-modal__head .case__title{padding-right:0}
+.case-modal .case__body{display:block}
+@media (max-width:620px){
+  .case-modal{width:100vw;height:100dvh;border:0;border-radius:0}
+}
