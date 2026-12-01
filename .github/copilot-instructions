@@ -1,0 +1,11 @@
+# Instructions for Copilot on sahir.fyi
+
+This repo is the research portfolio of Sahir Sharma, a PhD researcher in XR at TUS Midlands Midwest.
+
+- Only edit files inside apps/site. Never change apps/site/vercel.json, .github/, apps/bot, apps/agent, CLAUDE.md or anything outside apps/site.
+- Read docs/SITE-README.md first. Keep the existing design, components and CSS. Prefer editing existing markup over adding new CSS.
+- Visible text: narrative prose, no em dashes or en dashes, minimal hyphens, and "to" for ranges.
+- Never invent facts, dates, numbers, titles, people or links. If something essential is missing, leave a visible TODO and say so in the pull request.
+- When adding a page, link it from the relevant page and add it to apps/site/sitemap.xml.
+- Before finishing, run: npm ci && npm run check
+- Keep pull requests small: one topic each, with a short plain summary of what changed.
