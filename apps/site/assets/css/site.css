@@ -864,6 +864,14 @@ html{scroll-padding-top:96px}
 .case-modal__head{display:grid;gap:12px;padding:clamp(20px,2.6vw,28px) clamp(20px,2.6vw,28px) 8px}
 .case-modal__head .case__title{padding-right:0}
 .case-modal .case__body{display:block}
+
+/* Photos lead each case: the media sits above the situation, task, action and
+   result text, with a single image capped so tall drawings do not fill the screen. */
+.case__body{display:flex;flex-direction:column}
+.case-modal .case__body{display:flex}
+.case__body>.case__media{order:-1;margin:6px 0 22px;padding-top:0;border-top:0}
+.case__media>.fig>img,.case__media>.fig>video{max-height:min(460px,60vh);width:100%;object-fit:contain}
+.case__media>.fig+.media-grid{margin-top:14px}
 @media (max-width:620px){
   .case-modal{width:100vw;height:100dvh;border:0;border-radius:0}
 }
@@ -941,3 +949,15 @@ a.card:hover h3{color:var(--accent)}
 .logo{height:46px}
 .logo span{height:calc(var(--h,30px) * var(--s));width:calc(var(--h,30px) * var(--s) * var(--ratio,2.5))}
 @media (max-width:620px){.marquee{--s:.78}.logo{height:36px}.logo span{height:calc(var(--h,30px) * var(--s));width:calc(var(--h,30px) * var(--s) * var(--ratio,2.5))}}
+
+/* Case photos: a drawing next to its photos on wide screens, and a swipeable
+   row on phones so the text is not pushed far down. */
+@media (min-width:860px){
+  .case__media:has(>.fig+.media-grid){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+  .case__media:has(>.fig+.media-grid)>.fig{margin-bottom:0!important}
+  .case__media:has(>.fig+.media-grid)>.media-grid{margin-top:0;grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .case__media .media-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;overscroll-behavior-x:contain}
+  .case__media .media-grid>.fig{flex:0 0 86%;scroll-snap-align:start}
+}
