@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Months in a Virtual Newsroom | Sahir Sharma</title>
+<meta name="description" content="What I learned taking over the TUS Control Room, a shared XR broadcast studio built under the Horizon Europe TRANSMIXR project.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="Four Months in a Virtual Newsroom | Sahir Sharma">
+<meta property="og:description" content="What I learned taking over the TUS Control Room, a shared XR broadcast studio built under the Horizon Europe TRANSMIXR project.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261130f">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <img class="brand__logo" src="assets/img/brand/sahir-fyi-inline-blue.svg" alt="sahir.fyi" width="94" height="30">
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <div class="post-meta">
+      <a class="link" href="news.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        All news</a>
+      <span class="news-item__cat">Research</span>
+      <span class="news-item__date">1st December, 2026</span>
+    </div>
+    <h1>Four Months in a Virtual Newsroom</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide post">
+    <p>
+      In the spring of 2025, with my transfer thesis nearly done, I took on a short research
+      assistant role on
+      <a class="inline" href="https://transmixr.eu/" target="_blank" rel="noopener" data-ext>TRANSMIXR</a>,
+      a Horizon Europe project on immersive media creation. It began with a handover on 29 April and
+      finished on 3 July. My job was to take over the TUS Control Room and bring it closer to
+      something we could demonstrate.
+    </p>
+    <p>
+      The Control Room is a multi-user XR authoring tool for news broadcasting. A director,
+      producer, journalist and presenter stand in the same virtual studio and make the programme
+      together, pulling in video, audio and volumetric streams as they go. It is the same problem as
+      my doctoral work, seen from a different industry: several professionals who do not write code,
+      one shared 3D environment, and a deadline.
+    </p>
+
+    <h2>Murphy&rsquo;s law, day one</h2>
+    <p>
+      The first day went on setup. I spent four hours trying to run the Control Room on my partner
+      issued laptop before realising its firewall was blocking the networking the tool depends on.
+      The replacement lab laptop had a graphics card that would not hold the headset over Link. My
+      journal entry that week quotes Murphy&rsquo;s law, if anything can go wrong it will, and
+      admits I expected two weeks of learning curve before the project was properly in my hands.
+    </p>
+    <p>
+      It was a useful lesson for the PhD too. The same firewall would have stopped my own
+      multi-user design review templates on the same machines, so I flagged it with the partner
+      before it could cost anyone a demo.
+    </p>
+
+    <h2>Learning someone else&rsquo;s system</h2>
+    <p>
+      Most of May went on understanding the project rather than changing it. I sat with the
+      developers who knew it, drew the architecture out on paper until it made sense, and kept a
+      running list of what was undocumented. That list was long. Network configuration before a demo
+      lived in people&rsquo;s heads. Every demo or debug session meant pushing changes, compiling new
+      builds and copying them to every client. The director&rsquo;s build steps differed from
+      everyone else&rsquo;s, and the roles and their privileges had never been written down.
+    </p>
+    <p>
+      Testing it myself in the headset gave a user&rsquo;s view as well as a developer&rsquo;s.
+      The ray for pointing at controls was too short to see where you were about to click, and the
+      screens would benefit from proper rounds of usability testing. Small things, and exactly the
+      kind of friction that decides whether a non technical director keeps using a tool.
+    </p>
+
+    <h2>What I delivered</h2>
+    <ul>
+      <li>Control of the virtual studio lighting from inside the experience.</li>
+      <li>Virtual camera output routed into <a class="inline" href="https://obsproject.com/" target="_blank" rel="noopener" data-ext>OBS</a> for live production.</li>
+      <li>Live video and audio synchronisation over <a class="inline" href="https://ndi.video/" target="_blank" rel="noopener" data-ext>NDI</a>, which had been an open defect.</li>
+      <li>A built virtual studio environment, ready to be optimised and baked.</li>
+      <li>WebSocket control of audio, scene transitions and on screen graphics.</li>
+      <li>Default virtual camera positions, as groundwork for controlling where presenters stand.</li>
+    </ul>
+
+    <h2>Two people in one volumetric scene</h2>
+    <p>
+      In my last week I worked with an engineer from
+      <a class="inline" href="https://www.certh.gr/root.en.aspx" target="_blank" rel="noopener" data-ext>CERTH</a>,
+      the Centre for Research and Technology Hellas, to set up their system for two simultaneous
+      volumetric captures with audio, streamed into Unity. Volumetric capture puts a real person into
+      the scene as live geometry rather than a flat video. One person is fairly routine now. Two at
+      once, in sync, is where the practical problems are. We brought up a three plus four camera
+      arrangement and learned the configuration steps it needs. I unit tested the plugin, leaving
+      the integration test with two presenters in the Control Room as the next step for the team.
+    </p>
+
+    <h2>The part I did not expect</h2>
+    <p>
+      The project also took me into test preparation with the national broadcaster
+      <a class="inline" href="https://www.tg4.ie/en/" target="_blank" rel="noopener" data-ext>TG4</a>,
+      and into evaluation sessions run with Trinity College Dublin and
+      <a class="inline" href="https://satorestudio.com/" target="_blank" rel="noopener" data-ext>Satore Studio</a>.
+      I wrote in my journal that I learned more there than I anticipated. Watching other teams run
+      immersive evaluations, with real broadcast professionals, was some of the most useful training
+      in research method I had during the PhD.
+    </p>
+    <p>
+      I went back to my doctoral work in July with a clearer sense of what multi-user XR needs
+      before anyone can use it well: documented setup, defined roles, and builds that do not need a
+      developer in the room. The lab&rsquo;s audience study from the project was later published at
+      ACM IMX as
+      <a class="inline" href="https://doi.org/10.1145/3788851.3805027" target="_blank" rel="noopener" data-ext>From Parallel Screens to Shared Experiences: Evaluating Audience Engagement in XR Broadcasting</a>,
+      which I co-authored.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="post-nav">
+      <a class="btn btn--ghost" href="news.html">All news</a>
+      <a class="btn" href="projects.html#broadcast-studio">Read the project page</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <img class="brand__logo brand__logo--light" src="assets/img/brand/sahir-fyi-inline-light.svg" alt="sahir.fyi" width="94" height="30"><img class="brand__logo brand__logo--dark" src="assets/img/brand/sahir-fyi-inline-dark.svg" alt="" width="94" height="30">
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand/index.html">Brand guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no trackers &middot; no cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261130f" defer></script>
+
+</body>
+</html>
