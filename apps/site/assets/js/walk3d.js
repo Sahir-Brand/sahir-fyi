@@ -1,16 +1,22 @@
 /* Walkable 3D rooms for news posts (no build step, ES module).
 
    Markup:
-   <figure class="walk3d" data-model="assets/models/x.glb" data-start="x,y,z" data-look="yaw">
+   <figure class="walk3d" data-model="assets/models/x.glb" data-start="x,y,z" data-look="yaw,pitch">
      <div class="walk3d__stage"><img …poster…><button class="btn walk3d__go">Walk through in 3D</button></div>
      <div class="walk3d__lights" hidden>…sliders with data-ctl="intensity|hue|r|g|b" …</div>
      <figcaption>…</figcaption>
    </figure>
 
    Optional on the figure:
-     data-avatar="assets/models/a.glb" data-avatar-at="x,z,yawDegrees"   an animated figure on the floor
-     data-screens='[{"img":"…","r":2.77,"y":1.02,"h":0.58,"a":0.29,"at":180}]'   images on curved screens
-     data-cams='[[x,y,z, lookX,lookY,lookZ, fov]]'   small live "virtual camera" monitors
+     data-avatar="a.glb" data-avatar-at="x,z,yawDegrees" data-avatar-scale="0.42"   an animated figure on the floor
+     data-screens='[{"img":"…","r":2.77,"y":1.02,"h":0.58,"a":0.29,"at":180}]'     images on curved screens
+     data-cams="[[x,y,z, lookX,lookY,lookZ, fov]]"                                 virtual cameras in this room
+     data-desk-lit            this room's lights follow the lighting desk
+     data-feed="#figureId" data-monitor="x,y,z,radius,halfAngle,height,yawDeg"
+                              show that room's virtual cameras live on a curved monitor in this room
+
+   The lighting desk can sit under any figure; it drives every room marked data-desk-lit,
+   both in its own view and in any monitor feed, the way the director's desk did in Unity.
 
    Nothing heavy loads until the button is pressed. Laptop: click the view, then
    WASD or arrow keys to walk, mouse to look, Esc to let go. Phone: joystick at
@@ -22,7 +28,17 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 const EYE = 1.6, SPEED = 2.2, RUN = 2;
 
 function num(list, d) {
-  return (list || "").split(",").map((v, i) => (v.trim() === "" ? d[i] : Number(v)));
+  return (list || "").split(",").map((v, i) => (v.trim() === "" || v === undefined ? d[i] : Number(v)));
+}
+function json(el, k) {
+  try { return JSON.parse(el.getAttribute(k) || "[]"); } catch (_) { return []; }
+}
+
+/* The lighting desk state, shared by every lit room on the page. */
+const desk = { i: 1, rgb: [1, 1, 1], subs: new Set() };
+function setDesk(i, rgb) {
+  desk.i = i; desk.rgb = rgb;
+  desk.subs.forEach((f) => f());
 }
 
 function buildLights(scene, box) {
@@ -38,6 +54,14 @@ function buildLights(scene, box) {
   });
   return { lights };
 }
+function followDesk(rig) {
+  const apply = () => rig.lights.forEach((l) => {
+    l.intensity = desk.i;
+    l.color.setRGB(desk.rgb[0], desk.rgb[1], desk.rgb[2], THREE.SRGBColorSpace);
+  });
+  desk.subs.add(apply);
+  apply();
+}
 
 // Unity's Color.RGBToHSV and Color.HSVToRGB, on 0..1 values.
 function toHSV(r, g, b) {
@@ -51,26 +75,24 @@ function toRGB(h, s, v) {
   return [f(5), f(3), f(1)];
 }
 
-// The director's desk: one intensity, a hue slider and R, G, B sliders for all four lights.
-function wireDesk(panel, rig) {
-  if (!panel) return;
+// The director's desk: one intensity, a hue slider and R, G, B sliders for all four studio lights.
+function wireDesk(panel) {
+  if (!panel || panel.dataset.wired) return;
+  panel.dataset.wired = "1";
   panel.hidden = false;
   const ctl = (k) => panel.querySelector('[data-ctl="' + k + '"]');
   const rgb = () => ["r", "g", "b"].map((k) => Number(ctl(k).value));
   const setRGB = (v) => ["r", "g", "b"].forEach((k, i) => { ctl(k).value = v[i].toFixed(2); });
   const syncHue = () => { const [h, s] = toHSV(...rgb()); if (s > 0.01) ctl("hue").value = h.toFixed(3); };
   const apply = () => {
-    const [r, g, b] = rgb();
-    rig.lights.forEach((l) => {
-      l.intensity = Number(ctl("intensity").value);
-      l.color.setRGB(r, g, b, THREE.SRGBColorSpace);
-    });
+    const c = rgb();
+    setDesk(Number(ctl("intensity").value), c);
     panel.querySelectorAll("input[type=range]").forEach((el) => {
       const o = el.parentElement.querySelector("output");
       if (o) o.textContent = Number(el.value).toFixed(2);
     });
     const sw = panel.querySelector(".walk3d__swatch");
-    if (sw) sw.style.background = "rgb(" + [r, g, b].map((v) => Math.round(v * 255)).join(",") + ")";
+    if (sw) sw.style.background = "rgb(" + c.map((v) => Math.round(v * 255)).join(",") + ")";
   };
   panel.addEventListener("input", (e) => {
     const k = e.target.getAttribute("data-ctl");
@@ -96,20 +118,81 @@ function wireDesk(panel, rig) {
   apply();
 }
 
-function addScreens(scene, list) {
-  const tl = new THREE.TextureLoader();
-  list.forEach((sc) => {
-    const at = THREE.MathUtils.degToRad(sc.at || 0);
-    const geo = new THREE.CylinderGeometry(sc.r, sc.r, sc.h, 32, 1, true, at - sc.a, sc.a * 2);
-    const tex = tl.load(sc.img);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    // Seen from inside the ring, so flip it to read the right way round.
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.repeat.x = -1;
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, toneMapped: false }));
-    mesh.position.y = sc.y;
-    scene.add(mesh);
+function curvedScreen(r, a, h, at, map) {
+  const geo = new THREE.CylinderGeometry(r, r, h, 32, 1, true, THREE.MathUtils.degToRad(at || 0) - a, a * 2);
+  // Seen from inside the curve, so flip the picture to read the right way round.
+  map.wrapS = THREE.RepeatWrapping;
+  map.repeat.x = -1;
+  return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map, side: THREE.BackSide, toneMapped: false }));
+}
+
+/* Load a room with its lights, screens and avatar into a scene. */
+function loadRoom(loader, src, scene, done, fail) {
+  loader.load(src.getAttribute("data-model"), (gltf) => {
+    const room = gltf.scene;
+    // Walls modelled as single faces still show from inside the room.
+    room.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { m.side = THREE.DoubleSide; }); });
+    scene.add(room);
+    const box = new THREE.Box3().setFromObject(room);
+    const c = box.getCenter(new THREE.Vector3());
+    const rig = buildLights(scene, box);
+    if (src.hasAttribute("data-desk-lit")) followDesk(rig);
+
+    const tl = new THREE.TextureLoader();
+    json(src, "data-screens").forEach((sc) => {
+      const tex = tl.load(sc.img);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const m = curvedScreen(sc.r, sc.a, sc.h, sc.at, tex);
+      m.position.y = sc.y;
+      scene.add(m);
+    });
+
+    const out = { room, box, c, mixer: null };
+    const av = src.getAttribute("data-avatar");
+    if (av) loader.load(av, (g) => {
+      const [ax, az, ay] = num(src.getAttribute("data-avatar-at"), [c.x, c.z, 0]);
+      const k = Number(src.getAttribute("data-avatar-scale") || 1);
+      const down = new THREE.Raycaster(new THREE.Vector3(ax, box.min.y + 1.2, az), new THREE.Vector3(0, -1, 0));
+      const floor = down.intersectObject(room, true)[0];
+      g.scene.scale.setScalar(k);
+      g.scene.position.set(ax, floor ? floor.point.y : box.min.y, az);
+      g.scene.rotation.y = THREE.MathUtils.degToRad(ay);
+      g.scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
+      scene.add(g.scene);
+      if (g.animations.length) { out.mixer = new THREE.AnimationMixer(g.scene); out.mixer.clipAction(g.animations[0]).play(); }
+      src.dispatchEvent(new CustomEvent("walk3d:avatar"));
+    });
+    done(out);
+  }, undefined, fail);
+}
+
+function makeCams(src, aspect) {
+  return json(src, "data-cams").map((v) => {
+    const k = new THREE.PerspectiveCamera(v[6] || 50, aspect, 0.02, 200);
+    k.position.set(v[0], v[1], v[2]);
+    k.lookAt(v[3], v[4], v[5]);
+    return k;
   });
+}
+
+/* A live feed of another room's virtual cameras, shown on a curved monitor in this room. */
+function addFeed(fig, loader, scene) {
+  const sel = fig.getAttribute("data-feed");
+  const src = sel && document.querySelector(sel);
+  if (!src) return null;
+  const [mx, my, mz, r, a, h, yaw] = num(fig.getAttribute("data-monitor"), [0, 1, 0, 1, 0.5, 0.3, 180]);
+  const W = 1024, H = Math.round(W * h / (2 * a * r) / 2) * 2 || 256;
+  const rt = new THREE.WebGLRenderTarget(W, H);
+  const screen = curvedScreen(r, a, h, yaw, rt.texture);
+  // The curve's centre sits on the viewer's side of the monitor.
+  const yr = THREE.MathUtils.degToRad(yaw);
+  screen.position.set(mx - Math.sin(yr) * r, my, mz - Math.cos(yr) * r);
+  scene.add(screen);
+  const feed = { scene: new THREE.Scene(), rt, W, H, cams: [], room: null };
+  feed.scene.background = new THREE.Color(0x0b1020);
+  feed.cams = makeCams(src, W / Math.max(1, json(src, "data-cams").length) / H);
+  loadRoom(loader, src, feed.scene, (room) => { feed.room = room; });
+  return feed;
 }
 
 function start(fig) {
@@ -129,49 +212,22 @@ function start(fig) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b1020);
-  const cam = new THREE.PerspectiveCamera(70, 16 / 10, 0.05, 500);
+  const cam = new THREE.PerspectiveCamera(70, 16 / 10, 0.02, 500);
   cam.rotation.order = "YXZ";
-  const json = (k) => { try { return JSON.parse(fig.getAttribute(k) || "[]"); } catch (_) { return []; } };
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.load(fig.getAttribute("data-model"), (gltf) => {
-    const room = gltf.scene;
-    // Walls modelled as single faces still show from inside the room.
-    room.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { m.side = THREE.DoubleSide; }); });
-    scene.add(room);
-    const box = new THREE.Box3().setFromObject(room);
-    const rig = buildLights(scene, box);
-    wireDesk(fig.querySelector(".walk3d__lights"), rig);
-    addScreens(scene, json("data-screens"));
-    const c = box.getCenter(new THREE.Vector3());
-
-    // An animated figure standing on the floor.
-    let mixer = null;
-    const av = fig.getAttribute("data-avatar");
-    if (av) loader.load(av, (g) => {
-      const [ax, az, ay] = num(fig.getAttribute("data-avatar-at"), [c.x, c.z, 0]);
-      const down = new THREE.Raycaster(new THREE.Vector3(ax, box.min.y + 1.2, az), new THREE.Vector3(0, -1, 0));
-      const floor = down.intersectObject(room, true)[0];
-      g.scene.position.set(ax, floor ? floor.point.y : box.min.y, az);
-      g.scene.rotation.y = THREE.MathUtils.degToRad(ay);
-      g.scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
-      scene.add(g.scene);
-      if (g.animations.length) { mixer = new THREE.AnimationMixer(g.scene); mixer.clipAction(g.animations[0]).play(); }
-      fig.dispatchEvent(new CustomEvent("walk3d:avatar"));
-    });
-
-    // Virtual cameras, shown as small live monitors.
-    const cams = json("data-cams").map((v) => {
-      const k = new THREE.PerspectiveCamera(v[6] || 50, 16 / 9, 0.05, 200);
-      k.position.set(v[0], v[1], v[2]);
-      k.lookAt(v[3], v[4], v[5]);
-      return k;
-    });
+  loadRoom(loader, fig, scene, (main) => {
+    const { box, c } = main;
+    wireDesk(fig.querySelector(".walk3d__lights"));
+    const feed = addFeed(fig, loader, scene);
 
     const [sx, sy, sz] = num(fig.getAttribute("data-start"), [c.x, box.min.y + EYE, c.z]);
+    const [yaw, pitch] = num(fig.getAttribute("data-look"), [0, 0]);
     cam.position.set(sx, sy, sz);
-    cam.rotation.y = Number(fig.getAttribute("data-look") || 0);
+    cam.rotation.set(pitch, yaw, 0);
+    // Walk at a pace that suits the room's scale.
+    const speed = SPEED * Math.max(0.35, Math.min(1, (sy - box.min.y) / EYE));
     const pad = 0.3;
     const lim = { x0: box.min.x + pad, x1: box.max.x - pad, z0: box.min.z + pad, z1: box.max.z - pad };
 
@@ -183,15 +239,6 @@ function start(fig) {
       '<div class="walk3d__stick" aria-hidden="true"><span></span></div>' +
       '<button class="walk3d__full" type="button" aria-label="Full screen">' +
       '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>');
-    const monitors = cams.map((_, i) => {
-      const m = document.createElement("div");
-      m.className = "walk3d__mon";
-      m.setAttribute("aria-hidden", "true");
-      m.innerHTML = "<span>CAM " + (i + 1) + "</span>";
-      stage.appendChild(m);
-      return m;
-    });
-    const pip = [];
     fig.classList.add("is-live");
     const hint = stage.querySelector(".walk3d__hint");
     const hideHint = () => hint && hint.classList.add("is-gone");
@@ -256,18 +303,9 @@ function start(fig) {
       else if (stage.requestFullscreen) stage.requestFullscreen();
     });
 
-    let W = 1, H = 1;
     const size = () => {
-      W = stage.clientWidth; H = stage.clientHeight;
-      renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-      // Camera monitors down the right edge, under the full screen button.
-      const mw = Math.round(Math.max(104, Math.min(220, W * 0.22))), mh = Math.round(mw * 9 / 16);
-      pip.length = 0;
-      monitors.forEach((m, i) => {
-        const top = 58 + i * (mh + 10), left = W - mw - 10;
-        Object.assign(m.style, { width: mw + "px", height: mh + "px", top: top + "px", left: left + "px" });
-        pip.push([left, H - top - mh, mw, mh]);
-      });
+      const w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
     };
     new ResizeObserver(size).observe(stage);
     size();
@@ -279,35 +317,37 @@ function start(fig) {
     renderer.setAnimationLoop(() => {
       const dt = Math.min(clock.getDelta(), 0.05);
       if (!visible) return;
-      if (mixer) mixer.update(dt);
+      if (main.mixer) main.mixer.update(dt);
       let f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) - stick.y;
       let s = (keys.d ? 1 : 0) - (keys.a ? 1 : 0) + stick.x;
       if (keys.arrowleft) cam.rotation.y += 1.8 * dt;
       if (keys.arrowright) cam.rotation.y -= 1.8 * dt;
       if (f || s) {
-        const v = SPEED * (keys.shift ? RUN : 1) * dt;
+        const v = speed * (keys.shift ? RUN : 1) * dt;
         cam.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
         side.crossVectors(fwd, cam.up).normalize();
         cam.position.addScaledVector(fwd, f * v).addScaledVector(side, s * v);
         cam.position.x = Math.max(lim.x0, Math.min(lim.x1, cam.position.x));
         cam.position.z = Math.max(lim.z0, Math.min(lim.z1, cam.position.z));
       }
-      renderer.setViewport(0, 0, W, H);
-      renderer.render(scene, cam);
-      if (pip.length) {
-        renderer.setScissorTest(true);
-        cams.forEach((k, i) => {
-          const [x, y, pw, ph] = pip[i];
-          renderer.setViewport(x, y, pw, ph);
-          renderer.setScissor(x, y, pw, ph);
-          renderer.render(scene, k);
+      // The monitor feed: each virtual camera takes its share of the screen.
+      if (feed && feed.room) {
+        if (feed.room.mixer) feed.room.mixer.update(dt);
+        const n = feed.cams.length || 1, pw = feed.W / n;
+        feed.rt.scissorTest = true;
+        feed.cams.forEach((k, i) => {
+          feed.rt.viewport.set(i * pw, 0, pw, feed.H);
+          feed.rt.scissor.set(i * pw, 0, pw, feed.H);
+          renderer.setRenderTarget(feed.rt);
+          renderer.render(feed.scene, k);
         });
-        renderer.setScissorTest(false);
+        renderer.setRenderTarget(null);
       }
+      renderer.render(scene, cam);
     });
-    fig.walk3d = { cam, scene, renderer, cams };
+    fig.walk3d = { cam, scene, renderer, feed };
     fig.dispatchEvent(new CustomEvent("walk3d:ready"));
-  }, undefined, () => {
+  }, () => {
     go.disabled = false;
     go.textContent = "Could not load the room, tap to retry";
   });

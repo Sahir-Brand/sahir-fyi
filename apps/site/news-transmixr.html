@@ -188,20 +188,32 @@
     </p>
     <p>
       You can walk through both rooms below. On a laptop, click the view, then use WASD to walk and
-      the mouse to look around. On a phone, use the joystick in the corner and drag to look. The desk
-      under the studio works the way mine did: one intensity, a hue, and red, green and blue for all
-      four lights at once. The two monitors in the corner are virtual cameras, so you see the change
-      the way the director did. That is me on the stage, and on the screens.
+      the mouse to look around. On a phone, use the joystick in the corner and drag to look. The
+      lighting desk sits with the control room, where it belonged: one intensity, a hue, and red,
+      green and blue for all four studio lights at once. The monitor on the director&rsquo;s desk
+      shows the studio live through two virtual cameras, so you see each change the way the
+      director did, and the studio itself follows the desk if you walk through it afterwards. That
+      is me on the stage, and on the screens.
     </p>
 
-    <figure class="fig walk3d" data-model="assets/models/transmixr-virtual-studio.glb"
-      data-avatar="assets/models/sahir-avatar.glb" data-avatar-at="0.5,-0.4,-12"
+    <figure class="fig walk3d" id="studio-3d" data-model="assets/models/transmixr-virtual-studio.glb" data-desk-lit
+      data-avatar="assets/models/sahir-avatar.glb" data-avatar-at="0.32,-0.22,-15" data-avatar-scale="0.42"
       data-screens='[{"img":"assets/img/studio-screen-sahir.jpg","r":2.76,"y":1.02,"h":0.58,"a":0.29,"at":180},{"img":"assets/img/studio-screen-sahir.jpg","r":2.76,"y":1.02,"h":0.58,"a":0.29,"at":0}]'
-      data-cams="[[2.1,1.9,1.4,0,1.1,-0.6,55],[0.2,1.55,0.95,0.5,1.45,-0.4,32]]"
-      data-start="0,1.6,2.2" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR virtual news studio.">
+      data-cams="[[1.5,1.05,1.3,0,0.45,-0.5,55],[0.12,0.72,0.75,0.3,0.62,-0.22,34]]"
+      data-start="0,0.75,2.2" data-look="0,-0.12" data-alt="Walkable 3D model of the TRANSMIXR virtual news studio.">
       <div class="walk3d__stage">
         <img src="assets/img/transmixr-studio-render.jpg" alt="Render of the virtual news studio built for the TRANSMIXR Control Room." loading="lazy" width="1600" height="1000">
         <button class="btn btn--primary walk3d__go" type="button">Walk through the studio in 3D</button>
+      </div>
+      <figcaption>The virtual studio, lit from the control room below</figcaption>
+    </figure>
+
+    <figure class="fig walk3d" data-model="assets/models/transmixr-control-room.glb"
+      data-feed="#studio-3d" data-monitor="-7.912,0.555,-0.128,0.56,0.515,0.14,0"
+      data-start="-7.92,0.85,-1.3" data-look="3.1416,-0.2" data-alt="Walkable 3D model of the TRANSMIXR director's control room, with the studio cameras live on the monitor." style="margin-top:20px">
+      <div class="walk3d__stage">
+        <img src="assets/img/transmixr-control-room-render.jpg" alt="Render of the director's control room built for the TRANSMIXR Control Room." loading="lazy" width="1600" height="1000">
+        <button class="btn btn--primary walk3d__go" type="button">Walk through the control room in 3D</button>
       </div>
       <div class="walk3d__lights" hidden>
         <p class="walk3d__desk"><span class="walk3d__swatch" aria-hidden="true"></span>Director&rsquo;s lighting desk</p>
@@ -217,15 +229,7 @@
         <div class="walk3d__row"><label for="ws-g">Green</label><input id="ws-g" type="range" data-ctl="g" min="0" max="1" step="0.01" value="1"><output>1.00</output></div>
         <div class="walk3d__row"><label for="ws-b">Blue</label><input id="ws-b" type="range" data-ctl="b" min="0" max="1" step="0.01" value="1"><output>1.00</output></div>
       </div>
-      <figcaption>The virtual studio, lit from a web version of the director&rsquo;s desk, with two virtual cameras</figcaption>
-    </figure>
-
-    <figure class="fig walk3d" data-model="assets/models/transmixr-control-room.glb" data-start="-7.65,1.6,1.0" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR director's control room." style="margin-top:20px">
-      <div class="walk3d__stage">
-        <img src="assets/img/transmixr-control-room-render.jpg" alt="Render of the director's control room built for the TRANSMIXR Control Room." loading="lazy" width="1600" height="1000">
-        <button class="btn btn--primary walk3d__go" type="button">Walk through the control room in 3D</button>
-      </div>
-      <figcaption>The director&rsquo;s control room</figcaption>
+      <figcaption>The director&rsquo;s control room: the lighting desk changes the studio, and the monitor shows it through CAM 1 and CAM 2</figcaption>
     </figure>
 
     <div class="media-grid media-grid--3" style="margin:20px 0 28px">
@@ -325,7 +329,7 @@
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
 <script type="importmap">{"imports":{"three":"/assets/vendor/three-r183/three.module.min.js","three/addons/":"/assets/vendor/three-r183/addons/"}}</script>
-<script type="module" src="assets/js/walk3d.js?v=20261201b"></script>
+<script type="module" src="assets/js/walk3d.js?v=20261201c"></script>
 
 </body>
 </html>
