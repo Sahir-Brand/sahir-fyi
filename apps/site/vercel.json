@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/assets/(fonts|vendor|img|media|docs)/(.*)",
+      "source": "/assets/(fonts|vendor|img|media|docs|models)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

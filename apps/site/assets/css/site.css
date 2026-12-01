@@ -971,3 +971,10 @@ a.card:hover h3{color:var(--accent)}
   .media-grid--3>.fig{flex:0 0 78%;scroll-snap-align:start}
   .media-grid--3>.fig>img{max-height:56vh;object-fit:contain}
 }
+
+/* Tap to load 3D viewer (news posts). The still render shows first. */
+.model3d .model3d__stage{position:relative;aspect-ratio:16/10;background:var(--bg-deep)}
+.model3d .model3d__stage>img,.model3d model-viewer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.model3d model-viewer{--poster-color:transparent;background:var(--bg-deep)}
+.model3d__load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;box-shadow:var(--shadow-lg)}
+@media (max-width:620px){.model3d .model3d__stage{aspect-ratio:4/3}}
