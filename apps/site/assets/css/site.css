@@ -666,6 +666,9 @@ a.inline:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .fig--contain img{border-radius:6px}
 .media-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:0}
 .media-grid--2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.media-grid--3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.case__media>.media-grid+.media-grid{margin-top:14px}
+@media (min-width:860px){.case__media>.media-grid--3{grid-column:1/-1}}
 .case__media{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
 
 /* --- Hover / focus explainer cards --------------------------------------- */
@@ -955,9 +958,16 @@ a.card:hover h3{color:var(--accent)}
 @media (min-width:860px){
   .case__media:has(>.fig+.media-grid){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
   .case__media:has(>.fig+.media-grid)>.fig{margin-bottom:0!important}
-  .case__media:has(>.fig+.media-grid)>.media-grid{margin-top:0;grid-template-columns:1fr}
+  .case__media:has(>.fig+.media-grid)>.media-grid--2{margin-top:0;grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .case__media .media-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;overscroll-behavior-x:contain}
   .case__media .media-grid>.fig{flex:0 0 86%;scroll-snap-align:start}
+}
+
+/* Three photo rows swipe on phones, wherever they appear. */
+@media (max-width:620px){
+  .media-grid--3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;overscroll-behavior-x:contain}
+  .media-grid--3>.fig{flex:0 0 78%;scroll-snap-align:start}
+  .media-grid--3>.fig>img{max-height:56vh;object-fit:contain}
 }
