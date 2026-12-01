@@ -279,3 +279,14 @@
     fromHash();
   }
 })();
+
+/* ---- Review mode (test site only) ------------------------------------------
+   On test.sahir.fyi, Vercel previews and a local server, load the review tool so
+   Sahir can mark text changes on his phone. The live site never loads it. */
+(function () {
+  if (!/^test\.sahir\.fyi$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+  var s = document.createElement("script");
+  s.src = "/assets/js/review.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a No-Code Tool With the Engineers Who Use It | Sahir Sharma</title>
+<meta name="description" content="Four years of hands-on workshops with Boston Scientific mechanical engineers, and how their reactions reshaped the templates and the instructions.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="Building a No-Code Tool With the Engineers Who Use It | Sahir Sharma">
+<meta property="og:description" content="Four years of hands-on workshops with Boston Scientific mechanical engineers, and how their reactions reshaped the templates and the instructions.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <img class="brand__logo" src="assets/img/brand/sahir-fyi-inline-blue.svg" alt="sahir.fyi" width="94" height="30">
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <div class="post-meta">
+      <a class="link" href="news.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        All news</a>
+      <span class="news-item__cat">Research</span>
+      <span class="news-item__date">1st December, 2026</span>
+    </div>
+    <h1>Building a No-Code Tool With the Engineers Who Use It</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide post">
+    <p>
+      The no-code templates at the centre of my PhD were not designed for Boston Scientific&rsquo;s
+      mechanical engineers so much as with them. These are people who know CAD inside out and have
+      no reason to learn programming. Over four years I kept doing the same thing with them: put the
+      tool in their hands, watch the first reaction, notice where the frustration starts and what
+      delights them, and then change the instructions or the interface. This post is the story of
+      those sessions, taken from my weekly journals.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/workshop-cadxr101.jpg" alt="Five photos from a CAD XR workshop: Sahir presenting at a screen to small groups of two or three engineers seated around a meeting room table." loading="lazy" width="1400" height="1189">
+      <figcaption>CAD XR 101, the first hands-on workshop for the engineering team</figcaption>
+    </figure>
+
+    <h2>A sandbox that felt safe</h2>
+    <p>
+      The first version of the VR template opened into a plain default room with the Boston
+      Scientific logo on it. That was deliberate. Engineers are careful with their designs, and a
+      room that clearly belonged to the company told them this was a sandbox where their
+      intellectual property was safe. You import your CAD, you look at it, and nothing leaves the
+      room.
+    </p>
+    <figure class="fig" style="max-width:640px">
+      <img src="assets/img/cadvr-test-room.jpg" alt="The first VR template: a simple room with a Boston Scientific sign on the roof, a door, plants and floor arrows, seen in the Unity editor." loading="lazy" width="749" height="555">
+      <figcaption>The first iteration of the template, a default room to start from</figcaption>
+    </figure>
+    <p>
+      My first real test was in Galway on 2 May 2023, with Shane Gilligan, the engineer who became
+      my main collaborator on the project. I had planned usability, experience and performance tests.
+      I skipped all of them. Once I gave him the demo and started answering his questions, it turned
+      out they had a CAD model of their whole facility, roughly 200 MB with every machine,
+      switchboard and wash basin in it. I set my list aside and stress tested the system with that
+      model instead. The first sessions taught me to listen before measuring.
+    </p>
+
+    <h2>Instructions an engineer will follow</h2>
+    <p>
+      A no-code tool still needs instructions, and the instructions turned out to be half the
+      product. In August 2023 I tested the workflow with Shane again, and he was comfortable with
+      Unity level steps such as adding a rigidbody, a box collider and a script to an imported CAD
+      model. That set the level for the document. The README grew into a proper guide, the CAD VR
+      design review experience building instructions, covering everything from hardware and
+      software requirements to importing, repositioning and optimising CAD models, adding
+      interactions, and building a standalone app for the headset.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/cadvr-readme.jpg" alt="Three pages of the CAD VR design review experience building instructions: the cover page, the table of contents, and a page titled No Code workflow for creating CAD VR Design Review Experiences." loading="lazy" width="1600" height="744">
+      <figcaption>The first README, written so mechanical engineers could use the template without code</figcaption>
+    </figure>
+    <p>
+      The point of the document was to bring a planned idea to life before anything was built. An
+      assembly, a new workstation or a whole cell could go from CAD to a self contained headset app,
+      so the design review could happen in VR while the design was still cheap to change. In early
+      2024 the README split into two documents, one for building the template and one for building
+      experiences with it, because those turned out to be different jobs.
+    </p>
+
+    <h2>Demos first, at the Digital Factory</h2>
+    <p>
+      In September 2023 we took the work to Boston Scientific&rsquo;s Digital Factory event in
+      Galway. I had planned five demos and condensed them into three: a collaborative AR experience
+      with two HoloLens headsets grabbing and moving the same model, seated VR on a Meta Quest Pro
+      for exploring CAD environments, and mixed reality on the Quest Pro with passthrough
+      interaction on CAD models. Demos are not workshops, but they are where people first decide
+      whether a tool is worth an afternoon of their time.
+    </p>
+    <div class="media-grid media-grid--2" style="margin:28px 0">
+      <figure class="fig">
+        <img src="assets/img/digital-factory-niall.webp" alt="Dr Niall Murray speaking in front of a Digital Factory banner." loading="lazy" width="440" height="471">
+        <figcaption>Dr Niall Murray at the Digital Factory event</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/digital-factory-vr.webp" alt="An engineer in a headset holding controllers in front of a large screen showing his VR view, with colleagues watching." loading="lazy" width="440" height="471">
+        <figcaption>Trying a VR design review in front of the big screen</figcaption>
+      </figure>
+    </div>
+
+    <h2>The day the dependency showed</h2>
+    <p>
+      In November 2023 I spent five to six hours with Shane in Galway, building three apps he wanted
+      for meetings the following week: a long assembly of workstations in standalone VR, the same
+      assembly in mixed reality with hand interaction, and an Agent Coater model of about seven
+      million triangles, the most complex we had tried. It was a good day, and it made something
+      obvious to both of us. Every one of those apps depended on me. We agreed that day was the
+      beginning of the transition: once his own laptop arrived, he would be the one building them.
+    </p>
+    <p>
+      By June 2024 that had happened in the way that mattered. In one of the recorded design
+      reviews, Shane ran the session himself. He gathered the CAD files and requirements, explained
+      the controls, played the project, and handed the headset to the engineer who had designed one
+      of the parts under review.
+    </p>
+
+    <h2>CAD XR 101</h2>
+    <p>
+      In October 2024 I ran an in-person workshop for more than ten mechanical engineers on
+      creating XR experiences with both the VR and the MR templates. I split it into six sessions of
+      two or three people, so everyone had their hands on the tool rather than watching someone else
+      use it. Small groups also made it easier to see the moments that matter: the step where people
+      hesitate, the control that confuses everyone, and the first reaction when an engineer sees
+      their own design at full scale. The next round was planned around interactions, and in
+      2025 around building mixed reality experiences inside a clean room.
+    </p>
+
+    <h2>What changed because of them</h2>
+    <p>
+      The templates changed because of those sessions more than because of anything I read. Hand
+      tracking and teleport controls came from user feedback. Movement and usability were tuned by
+      going back and forth with the people using them, which is why the in-house template ended up
+      fitted to their context in a way an off the shelf product is not. When an older template broke
+      on Shane&rsquo;s machine in October 2025, the rebuild added hands and smooth rotation while I
+      was at it. By the end of 2025 my journal noted that the README updates were nonstop, because
+      every session discovered a new capability or a new issue. That is what a living instruction
+      set looks like.
+    </p>
+    <p>
+      Over the same period the single template became a family: single user VR and MR, stylus
+      variants of both, and multi-user VR and MR for design reviews where people are not in the same
+      room.
+    </p>
+
+    <h2>Where it is now</h2>
+    <p>
+      In December 2025 Boston Scientific in Cork set up the same XR laptop, Unity industry licences
+      and the VR template, and I started preparing workshop content for the team there. It is the
+      outcome I wanted from the start: the tool is beginning to travel without me, and the
+      instructions do more of the teaching.
+      The lesson I keep coming back to is simple: with expert users, the workshop is not where you
+      present the tool. It is where you find out what the tool should have been.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="post-nav">
+      <a class="btn btn--ghost" href="news.html">All news</a>
+      <a class="btn" href="portfolio.html#case-01">Read the case study</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <img class="brand__logo brand__logo--light" src="assets/img/brand/sahir-fyi-inline-light.svg" alt="sahir.fyi" width="94" height="30"><img class="brand__logo brand__logo--dark" src="assets/img/brand/sahir-fyi-inline-dark.svg" alt="" width="94" height="30">
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand/index.html">Brand guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no trackers &middot; no cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261130f" defer></script>
+
+</body>
+</html>
