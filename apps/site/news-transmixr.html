@@ -80,6 +80,10 @@
       my doctoral work, seen from a different industry: several professionals who do not write code,
       one shared 3D environment, and a deadline.
     </p>
+    <p>
+      Credit where it is due. The Control Room was started by Deniz. Olviia and I then developed it
+      together, and after my part she took it over and saw the project through to completion.
+    </p>
 
     <h2>Murphy&rsquo;s law, day one</h2>
     <p>
@@ -148,13 +152,72 @@
       the integration test with two presenters in the Control Room as the next step for the team.
     </p>
 
+    <h2>Two rooms I built by hand</h2>
+    <p>
+      The environments are mine. I modelled the virtual studio and the director&rsquo;s control room
+      myself in Blender and 3ds Max, and both were navigable by several people at once in Meta Quest
+      3 headsets. The studio is where presenters and guests stand; the control room is where the
+      director watches the feeds and runs the show. I also built the lighting system the director
+      uses to light the studio from inside the experience.
+    </p>
+    <p>
+      You can walk through both rooms below. On a laptop, click the view, then use WASD to walk and
+      the mouse to look around. On a phone, use the joystick in the corner and drag to look. The
+      lighting panel under the studio is a web version of that idea: presets for common looks, and
+      a level and colour for each group of lights.
+    </p>
+
+    <figure class="fig walk3d" data-model="assets/models/transmixr-virtual-studio.glb" data-start="0,1.6,2.2" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR virtual news studio.">
+      <div class="walk3d__stage">
+        <img src="assets/img/transmixr-studio-render.jpg" alt="Render of the virtual news studio built for the TRANSMIXR Control Room." loading="lazy" width="1600" height="1000">
+        <button class="btn btn--primary walk3d__go" type="button">Walk through the studio in 3D</button>
+      </div>
+      <div class="walk3d__lights" hidden>
+        <div class="walk3d__presets" role="group" aria-label="Lighting presets">
+          <button type="button" data-preset='{"key":[100,"#fff1dc"],"fill":[100,"#dce8ff"],"back":[100,"#ffffff"],"cyc":[100,"#6b7cff"]}'>News bright</button>
+          <button type="button" data-preset='{"key":[70,"#ffd7a8"],"fill":[35,"#ffe2c4"],"back":[90,"#ffb36b"],"cyc":[60,"#ff8a3d"]}'>Evening</button>
+          <button type="button" data-preset='{"key":[90,"#ffffff"],"fill":[20,"#c9d6ff"],"back":[120,"#7aa2ff"],"cyc":[140,"#1f4fd8"]}'>Interview</button>
+          <button type="button" data-preset='{"key":[0],"fill":[0],"back":[0],"cyc":[30,"#3a3f66"]}'>Lights down</button>
+        </div>
+        <div class="walk3d__row" data-light="key"><label><input type="checkbox" checked> Key light</label><input type="range" min="0" max="150" value="100" aria-label="Key light level"><input type="color" value="#fff1dc" aria-label="Key light colour"></div>
+        <div class="walk3d__row" data-light="fill"><label><input type="checkbox" checked> Fill light</label><input type="range" min="0" max="150" value="100" aria-label="Fill light level"><input type="color" value="#dce8ff" aria-label="Fill light colour"></div>
+        <div class="walk3d__row" data-light="back"><label><input type="checkbox" checked> Back light</label><input type="range" min="0" max="150" value="100" aria-label="Back light level"><input type="color" value="#ffffff" aria-label="Back light colour"></div>
+        <div class="walk3d__row" data-light="cyc"><label><input type="checkbox" checked> Set wash</label><input type="range" min="0" max="200" value="100" aria-label="Set wash level"><input type="color" value="#6b7cff" aria-label="Set wash colour"></div>
+      </div>
+      <figcaption>The virtual studio, with a lighting panel for the web</figcaption>
+    </figure>
+
+    <figure class="fig walk3d" data-model="assets/models/transmixr-control-room.glb" data-start="-7.65,1.6,1.0" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR director's control room." style="margin-top:20px">
+      <div class="walk3d__stage">
+        <img src="assets/img/transmixr-control-room-render.jpg" alt="Render of the director's control room built for the TRANSMIXR Control Room." loading="lazy" width="1600" height="1000">
+        <button class="btn btn--primary walk3d__go" type="button">Walk through the control room in 3D</button>
+      </div>
+      <figcaption>The director&rsquo;s control room</figcaption>
+    </figure>
+
+    <div class="media-grid media-grid--3" style="margin:20px 0 28px">
+      <figure class="fig">
+        <img src="assets/img/transmixr-studio-render-2.jpg" alt="Render of the virtual studio at eye level, looking across the tiered audience seating towards the screens." loading="lazy" width="1600" height="1000">
+        <figcaption>Studio, from the floor</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/transmixr-studio-render-3.jpg" alt="Render of the virtual studio from the stage, with the seating curving around the presenter positions." loading="lazy" width="1600" height="1000">
+        <figcaption>Studio, from the stage</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/transmixr-control-room-render-2.jpg" alt="Render of the director's control room from above, with the desk, monitors and chair." loading="lazy" width="1600" height="1000">
+        <figcaption>Control room, the director&rsquo;s desk</figcaption>
+      </figure>
+    </div>
+
     <h2>The part I did not expect</h2>
     <p>
       The project also took me into test preparation with the national broadcaster
       <a class="inline" href="https://www.tg4.ie/en/" target="_blank" rel="noopener" data-ext>TG4</a>,
       and into evaluation sessions run with Trinity College Dublin and
       <a class="inline" href="https://satorestudio.com/" target="_blank" rel="noopener" data-ext>Satore Studio</a>.
-      I wrote in my journal that I learned more there than I anticipated. Watching other teams run
+      That TG4 test, run at TUS, was the first attempt at broadcasting an XR news programme in
+      Ireland. I wrote in my journal that I learned more there than I anticipated. Watching other teams run
       immersive evaluations, with real broadcast professionals, was some of the most useful training
       in research method I had during the PhD.
     </p>
@@ -166,6 +229,11 @@
       <a class="inline" href="https://doi.org/10.1145/3788851.3805027" target="_blank" rel="noopener" data-ext>From Parallel Screens to Shared Experiences: Evaluating Audience Engagement in XR Broadcasting</a>,
       which I co-authored.
     </p>
+
+    <figure class="fig">
+      <img src="assets/img/expo-2025-transmixr-team.jpg" alt="The TUS XR research team at the Engineering Expo 2025, with the virtual news studio on the screen behind them." loading="lazy" width="1600" height="1067">
+      <figcaption>TUS Engineering Expo 2025, the TG4 studio on the screen behind us</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -223,6 +291,8 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three-r183/three.module.min.js","three/addons/":"/assets/vendor/three-r183/addons/"}}</script>
+<script type="module" src="assets/js/walk3d.js?v=20261201a"></script>
 
 </body>
 </html>
