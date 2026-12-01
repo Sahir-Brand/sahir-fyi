@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261201b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -140,6 +140,18 @@
       <li>Default virtual camera positions, as groundwork for controlling where presenters stand.</li>
     </ul>
 
+    <div class="media-grid media-grid--2" style="margin:28px 0">
+      <figure class="fig">
+        <video src="assets/media/control-room-xr-test.mp4" poster="assets/media/control-room-xr-test.jpg"
+               muted loop playsinline preload="none" data-play-in-view width="432" height="768"></video>
+        <figcaption>Testing the Control Room at TUS, the studio running in Unity</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/control-room-network.jpg" alt="A network switch full of cables, with one port circled in green on the photo." loading="lazy" width="1200" height="675">
+        <figcaption>The network a multi-user test depends on</figcaption>
+      </figure>
+    </div>
+
     <h2>Two people in one volumetric scene</h2>
     <p>
       In my last week I worked with an engineer from
@@ -152,39 +164,60 @@
       the integration test with two presenters in the Control Room as the next step for the team.
     </p>
 
+    <div class="media-grid media-grid--2" style="margin:28px 0">
+      <figure class="fig">
+        <img src="assets/img/certh-capture-space.jpg" alt="The volumetric capture space being set up, with cameras on tripods around the floor and a stack of calibration boxes in the middle." loading="lazy" width="1600" height="900">
+        <figcaption>Setting up the CERTH capture space</figcaption>
+      </figure>
+      <figure class="fig">
+        <video src="assets/media/certh-capture-space.mp4" poster="assets/media/certh-capture-space.jpg"
+               muted loop playsinline preload="none" data-play-in-view width="432" height="774"></video>
+        <figcaption>Following the cables for the capture setup</figcaption>
+      </figure>
+    </div>
+
     <h2>Two rooms I built by hand</h2>
     <p>
       The environments are mine. I modelled the virtual studio and the director&rsquo;s control room
       myself in Blender and 3ds Max, and both were navigable by several people at once in Meta Quest
       3 headsets. The studio is where presenters and guests stand; the control room is where the
-      director watches the feeds and runs the show. I also built the lighting system the director
-      uses to light the studio from inside the experience.
+      director watches the feeds and runs the show. I also built the lighting system. Two small
+      Unity scripts, a light manager and an RGB colour picker, drove the four studio lights from a
+      simple interface inside the control room, so the director could change the studio lighting
+      live and watch the result on screens fed by virtual cameras.
     </p>
     <p>
       You can walk through both rooms below. On a laptop, click the view, then use WASD to walk and
-      the mouse to look around. On a phone, use the joystick in the corner and drag to look. The
-      lighting panel under the studio is a web version of that idea: presets for common looks, and
-      a level and colour for each group of lights.
+      the mouse to look around. On a phone, use the joystick in the corner and drag to look. The desk
+      under the studio works the way mine did: one intensity, a hue, and red, green and blue for all
+      four lights at once. The two monitors in the corner are virtual cameras, so you see the change
+      the way the director did. That is me on the stage, and on the screens.
     </p>
 
-    <figure class="fig walk3d" data-model="assets/models/transmixr-virtual-studio.glb" data-start="0,1.6,2.2" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR virtual news studio.">
+    <figure class="fig walk3d" data-model="assets/models/transmixr-virtual-studio.glb"
+      data-avatar="assets/models/sahir-avatar.glb" data-avatar-at="0.5,-0.4,-12"
+      data-screens='[{"img":"assets/img/studio-screen-sahir.jpg","r":2.76,"y":1.02,"h":0.58,"a":0.29,"at":180},{"img":"assets/img/studio-screen-sahir.jpg","r":2.76,"y":1.02,"h":0.58,"a":0.29,"at":0}]'
+      data-cams="[[2.1,1.9,1.4,0,1.1,-0.6,55],[0.2,1.55,0.95,0.5,1.45,-0.4,32]]"
+      data-start="0,1.6,2.2" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR virtual news studio.">
       <div class="walk3d__stage">
         <img src="assets/img/transmixr-studio-render.jpg" alt="Render of the virtual news studio built for the TRANSMIXR Control Room." loading="lazy" width="1600" height="1000">
         <button class="btn btn--primary walk3d__go" type="button">Walk through the studio in 3D</button>
       </div>
       <div class="walk3d__lights" hidden>
+        <p class="walk3d__desk"><span class="walk3d__swatch" aria-hidden="true"></span>Director&rsquo;s lighting desk</p>
         <div class="walk3d__presets" role="group" aria-label="Lighting presets">
-          <button type="button" data-preset='{"key":[100,"#fff1dc"],"fill":[100,"#dce8ff"],"back":[100,"#ffffff"],"cyc":[100,"#6b7cff"]}'>News bright</button>
-          <button type="button" data-preset='{"key":[70,"#ffd7a8"],"fill":[35,"#ffe2c4"],"back":[90,"#ffb36b"],"cyc":[60,"#ff8a3d"]}'>Evening</button>
-          <button type="button" data-preset='{"key":[90,"#ffffff"],"fill":[20,"#c9d6ff"],"back":[120,"#7aa2ff"],"cyc":[140,"#1f4fd8"]}'>Interview</button>
-          <button type="button" data-preset='{"key":[0],"fill":[0],"back":[0],"cyc":[30,"#3a3f66"]}'>Lights down</button>
+          <button type="button" data-preset='{"i":1,"rgb":[1,1,1]}'>Studio white</button>
+          <button type="button" data-preset='{"i":1.1,"rgb":[1,0.78,0.52]}'>Warm</button>
+          <button type="button" data-preset='{"i":1.2,"rgb":[0.45,0.6,1]}'>News blue</button>
+          <button type="button" data-preset='{"i":0.15,"rgb":[0.6,0.6,0.8]}'>Lights down</button>
         </div>
-        <div class="walk3d__row" data-light="key"><label><input type="checkbox" checked> Key light</label><input type="range" min="0" max="150" value="100" aria-label="Key light level"><input type="color" value="#fff1dc" aria-label="Key light colour"></div>
-        <div class="walk3d__row" data-light="fill"><label><input type="checkbox" checked> Fill light</label><input type="range" min="0" max="150" value="100" aria-label="Fill light level"><input type="color" value="#dce8ff" aria-label="Fill light colour"></div>
-        <div class="walk3d__row" data-light="back"><label><input type="checkbox" checked> Back light</label><input type="range" min="0" max="150" value="100" aria-label="Back light level"><input type="color" value="#ffffff" aria-label="Back light colour"></div>
-        <div class="walk3d__row" data-light="cyc"><label><input type="checkbox" checked> Set wash</label><input type="range" min="0" max="200" value="100" aria-label="Set wash level"><input type="color" value="#6b7cff" aria-label="Set wash colour"></div>
+        <div class="walk3d__row"><label for="ws-int">Intensity</label><input id="ws-int" type="range" data-ctl="intensity" min="0" max="2" step="0.01" value="1"><output>1.00</output></div>
+        <div class="walk3d__row"><label for="ws-hue">Hue</label><input id="ws-hue" class="walk3d__hue" type="range" data-ctl="hue" min="0" max="1" step="0.005" value="0"><output>0.00</output></div>
+        <div class="walk3d__row"><label for="ws-r">Red</label><input id="ws-r" type="range" data-ctl="r" min="0" max="1" step="0.01" value="1"><output>1.00</output></div>
+        <div class="walk3d__row"><label for="ws-g">Green</label><input id="ws-g" type="range" data-ctl="g" min="0" max="1" step="0.01" value="1"><output>1.00</output></div>
+        <div class="walk3d__row"><label for="ws-b">Blue</label><input id="ws-b" type="range" data-ctl="b" min="0" max="1" step="0.01" value="1"><output>1.00</output></div>
       </div>
-      <figcaption>The virtual studio, with a lighting panel for the web</figcaption>
+      <figcaption>The virtual studio, lit from a web version of the director&rsquo;s desk, with two virtual cameras</figcaption>
     </figure>
 
     <figure class="fig walk3d" data-model="assets/models/transmixr-control-room.glb" data-start="-7.65,1.6,1.0" data-look="0" data-alt="Walkable 3D model of the TRANSMIXR director's control room." style="margin-top:20px">
@@ -292,7 +325,7 @@
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
 <script type="importmap">{"imports":{"three":"/assets/vendor/three-r183/three.module.min.js","three/addons/":"/assets/vendor/three-r183/addons/"}}</script>
-<script type="module" src="assets/js/walk3d.js?v=20261201a"></script>
+<script type="module" src="assets/js/walk3d.js?v=20261201b"></script>
 
 </body>
 </html>

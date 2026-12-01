@@ -3,9 +3,14 @@
    Markup:
    <figure class="walk3d" data-model="assets/models/x.glb" data-start="x,y,z" data-look="yaw">
      <div class="walk3d__stage"><img …poster…><button class="btn walk3d__go">Walk through in 3D</button></div>
-     <div class="walk3d__lights" hidden>…sliders with data-light="key|fill|back|cyc" …</div>
+     <div class="walk3d__lights" hidden>…sliders with data-ctl="intensity|hue|r|g|b" …</div>
      <figcaption>…</figcaption>
    </figure>
+
+   Optional on the figure:
+     data-avatar="assets/models/a.glb" data-avatar-at="x,z,yawDegrees"   an animated figure on the floor
+     data-screens='[{"img":"…","r":2.77,"y":1.02,"h":0.58,"a":0.29,"at":180}]'   images on curved screens
+     data-cams='[[x,y,z, lookX,lookY,lookZ, fov]]'   small live "virtual camera" monitors
 
    Nothing heavy loads until the button is pressed. Laptop: click the view, then
    WASD or arrow keys to walk, mouse to look, Esc to let go. Phone: joystick at
@@ -21,63 +26,90 @@ function num(list, d) {
 }
 
 function buildLights(scene, box) {
-  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
-  const top = box.max.y - 0.2;
-  const hemi = new THREE.HemisphereLight(0xdfe8ff, 0x2a2f3a, 0.55);
-  scene.add(hemi);
-  const mk = (color, x, z, intensity) => {
-    const l = new THREE.SpotLight(color, intensity, 0, Math.PI / 3.2, 0.5, 1.2);
-    l.position.set(x, top, z);
-    l.target.position.set(c.x, box.min.y, c.z);
+  const c = box.getCenter(new THREE.Vector3());
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2f3a, 0.6));
+  // Four directional lights, the same rig the Unity LightManager drove.
+  const lights = [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([x, z]) => {
+    const l = new THREE.DirectionalLight(0xffffff, 1);
+    l.position.set(c.x + x * 4, box.max.y + 3, c.z + z * 4);
+    l.target.position.copy(c);
     scene.add(l, l.target);
     return l;
-  };
-  const r = Math.max(s.x, s.z) * 0.35;
-  const groups = {
-    key: [mk(0xfff1dc, c.x - r, c.z + r, 40)],
-    fill: [mk(0xdce8ff, c.x + r, c.z + r, 18)],
-    back: [mk(0xffffff, c.x, c.z - r, 24)],
-    cyc: [new THREE.AmbientLight(0x6b7cff, 0.25)],
-  };
-  scene.add(groups.cyc[0]);
-  return { hemi, groups, base: { key: 40, fill: 18, back: 24, cyc: 0.25 } };
+  });
+  return { lights };
 }
 
-function wirePanel(panel, rig) {
+// Unity's Color.RGBToHSV and Color.HSVToRGB, on 0..1 values.
+function toHSV(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, mx ? d / mx : 0, mx];
+}
+function toRGB(h, s, v) {
+  const f = (n) => { const k = (n + h * 6) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+  return [f(5), f(3), f(1)];
+}
+
+// The director's desk: one intensity, a hue slider and R, G, B sliders for all four lights.
+function wireDesk(panel, rig) {
   if (!panel) return;
   panel.hidden = false;
+  const ctl = (k) => panel.querySelector('[data-ctl="' + k + '"]');
+  const rgb = () => ["r", "g", "b"].map((k) => Number(ctl(k).value));
+  const setRGB = (v) => ["r", "g", "b"].forEach((k, i) => { ctl(k).value = v[i].toFixed(2); });
+  const syncHue = () => { const [h, s] = toHSV(...rgb()); if (s > 0.01) ctl("hue").value = h.toFixed(3); };
   const apply = () => {
-    panel.querySelectorAll("[data-light]").forEach((row) => {
-      const g = row.getAttribute("data-light");
-      const on = row.querySelector("input[type=checkbox]");
-      const dim = row.querySelector("input[type=range]");
-      const col = row.querySelector("input[type=color]");
-      rig.groups[g].forEach((l) => {
-        l.visible = !on || on.checked;
-        if (dim) l.intensity = rig.base[g] * Number(dim.value) / 100;
-        if (col) l.color.set(col.value);
-      });
+    const [r, g, b] = rgb();
+    rig.lights.forEach((l) => {
+      l.intensity = Number(ctl("intensity").value);
+      l.color.setRGB(r, g, b, THREE.SRGBColorSpace);
     });
+    panel.querySelectorAll("input[type=range]").forEach((el) => {
+      const o = el.parentElement.querySelector("output");
+      if (o) o.textContent = Number(el.value).toFixed(2);
+    });
+    const sw = panel.querySelector(".walk3d__swatch");
+    if (sw) sw.style.background = "rgb(" + [r, g, b].map((v) => Math.round(v * 255)).join(",") + ")";
   };
-  panel.addEventListener("input", apply);
-  panel.querySelectorAll("[data-preset]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const p = JSON.parse(b.getAttribute("data-preset"));
-      Object.keys(p).forEach((g) => {
-        const row = panel.querySelector('[data-light="' + g + '"]');
-        if (!row) return;
-        const [level, color] = p[g];
-        const on = row.querySelector("input[type=checkbox]");
-        const dim = row.querySelector("input[type=range]");
-        const col = row.querySelector("input[type=color]");
-        if (on) on.checked = level > 0;
-        if (dim) dim.value = level;
-        if (col && color) col.value = color;
-      });
+  panel.addEventListener("input", (e) => {
+    const k = e.target.getAttribute("data-ctl");
+    if (k === "hue") {
+      // SetLightHue: keep saturation and value, change only the hue.
+      let [, s, v] = toHSV(...rgb());
+      if (s < 0.05) s = 0.6; // pure white has no hue to turn, so give it some colour
+      setRGB(toRGB(Number(e.target.value), s, v || 1));
+    } else if (k === "r" || k === "g" || k === "b") {
+      syncHue();
+    }
+    apply();
+  });
+  panel.querySelectorAll("[data-preset]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const p = JSON.parse(btn.getAttribute("data-preset"));
+      ctl("intensity").value = p.i;
+      setRGB(p.rgb);
+      syncHue();
       apply();
     })
   );
   apply();
+}
+
+function addScreens(scene, list) {
+  const tl = new THREE.TextureLoader();
+  list.forEach((sc) => {
+    const at = THREE.MathUtils.degToRad(sc.at || 0);
+    const geo = new THREE.CylinderGeometry(sc.r, sc.r, sc.h, 32, 1, true, at - sc.a, sc.a * 2);
+    const tex = tl.load(sc.img);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    // Seen from inside the ring, so flip it to read the right way round.
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.repeat.x = -1;
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, toneMapped: false }));
+    mesh.position.y = sc.y;
+    scene.add(mesh);
+  });
 }
 
 function start(fig) {
@@ -99,6 +131,7 @@ function start(fig) {
   scene.background = new THREE.Color(0x0b1020);
   const cam = new THREE.PerspectiveCamera(70, 16 / 10, 0.05, 500);
   cam.rotation.order = "YXZ";
+  const json = (k) => { try { return JSON.parse(fig.getAttribute(k) || "[]"); } catch (_) { return []; } };
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
@@ -109,8 +142,33 @@ function start(fig) {
     scene.add(room);
     const box = new THREE.Box3().setFromObject(room);
     const rig = buildLights(scene, box);
-    wirePanel(fig.querySelector(".walk3d__lights"), rig);
+    wireDesk(fig.querySelector(".walk3d__lights"), rig);
+    addScreens(scene, json("data-screens"));
     const c = box.getCenter(new THREE.Vector3());
+
+    // An animated figure standing on the floor.
+    let mixer = null;
+    const av = fig.getAttribute("data-avatar");
+    if (av) loader.load(av, (g) => {
+      const [ax, az, ay] = num(fig.getAttribute("data-avatar-at"), [c.x, c.z, 0]);
+      const down = new THREE.Raycaster(new THREE.Vector3(ax, box.min.y + 1.2, az), new THREE.Vector3(0, -1, 0));
+      const floor = down.intersectObject(room, true)[0];
+      g.scene.position.set(ax, floor ? floor.point.y : box.min.y, az);
+      g.scene.rotation.y = THREE.MathUtils.degToRad(ay);
+      g.scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
+      scene.add(g.scene);
+      if (g.animations.length) { mixer = new THREE.AnimationMixer(g.scene); mixer.clipAction(g.animations[0]).play(); }
+      fig.dispatchEvent(new CustomEvent("walk3d:avatar"));
+    });
+
+    // Virtual cameras, shown as small live monitors.
+    const cams = json("data-cams").map((v) => {
+      const k = new THREE.PerspectiveCamera(v[6] || 50, 16 / 9, 0.05, 200);
+      k.position.set(v[0], v[1], v[2]);
+      k.lookAt(v[3], v[4], v[5]);
+      return k;
+    });
+
     const [sx, sy, sz] = num(fig.getAttribute("data-start"), [c.x, box.min.y + EYE, c.z]);
     cam.position.set(sx, sy, sz);
     cam.rotation.y = Number(fig.getAttribute("data-look") || 0);
@@ -125,6 +183,15 @@ function start(fig) {
       '<div class="walk3d__stick" aria-hidden="true"><span></span></div>' +
       '<button class="walk3d__full" type="button" aria-label="Full screen">' +
       '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>');
+    const monitors = cams.map((_, i) => {
+      const m = document.createElement("div");
+      m.className = "walk3d__mon";
+      m.setAttribute("aria-hidden", "true");
+      m.innerHTML = "<span>CAM " + (i + 1) + "</span>";
+      stage.appendChild(m);
+      return m;
+    });
+    const pip = [];
     fig.classList.add("is-live");
     const hint = stage.querySelector(".walk3d__hint");
     const hideHint = () => hint && hint.classList.add("is-gone");
@@ -189,9 +256,18 @@ function start(fig) {
       else if (stage.requestFullscreen) stage.requestFullscreen();
     });
 
+    let W = 1, H = 1;
     const size = () => {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      W = stage.clientWidth; H = stage.clientHeight;
+      renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+      // Camera monitors down the right edge, under the full screen button.
+      const mw = Math.round(Math.max(104, Math.min(220, W * 0.22))), mh = Math.round(mw * 9 / 16);
+      pip.length = 0;
+      monitors.forEach((m, i) => {
+        const top = 58 + i * (mh + 10), left = W - mw - 10;
+        Object.assign(m.style, { width: mw + "px", height: mh + "px", top: top + "px", left: left + "px" });
+        pip.push([left, H - top - mh, mw, mh]);
+      });
     };
     new ResizeObserver(size).observe(stage);
     size();
@@ -203,6 +279,7 @@ function start(fig) {
     renderer.setAnimationLoop(() => {
       const dt = Math.min(clock.getDelta(), 0.05);
       if (!visible) return;
+      if (mixer) mixer.update(dt);
       let f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) - stick.y;
       let s = (keys.d ? 1 : 0) - (keys.a ? 1 : 0) + stick.x;
       if (keys.arrowleft) cam.rotation.y += 1.8 * dt;
@@ -215,9 +292,20 @@ function start(fig) {
         cam.position.x = Math.max(lim.x0, Math.min(lim.x1, cam.position.x));
         cam.position.z = Math.max(lim.z0, Math.min(lim.z1, cam.position.z));
       }
+      renderer.setViewport(0, 0, W, H);
       renderer.render(scene, cam);
+      if (pip.length) {
+        renderer.setScissorTest(true);
+        cams.forEach((k, i) => {
+          const [x, y, pw, ph] = pip[i];
+          renderer.setViewport(x, y, pw, ph);
+          renderer.setScissor(x, y, pw, ph);
+          renderer.render(scene, k);
+        });
+        renderer.setScissorTest(false);
+      }
     });
-    fig.walk3d = { cam, scene, renderer };
+    fig.walk3d = { cam, scene, renderer, cams };
     fig.dispatchEvent(new CustomEvent("walk3d:ready"));
   }, undefined, () => {
     go.disabled = false;
