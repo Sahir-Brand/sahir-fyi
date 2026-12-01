@@ -66,75 +66,88 @@
 <section class="section">
   <div class="wrap-wide post">
     <p>
-      From April to July 2025, alongside the doctorate, I worked as a research assistant on
+      In the spring of 2025, with my transfer thesis nearly done, I took on a short research
+      assistant role on
       <a class="inline" href="https://transmixr.eu/" target="_blank" rel="noopener" data-ext>TRANSMIXR</a>,
-      a Horizon Europe project on immersive media creation. My job was to take over the TUS Control
-      Room and bring it to the point where it could be demonstrated.
+      a Horizon Europe project on immersive media creation. It began with a handover on 29 April and
+      finished on 3 July. My job was to take over the TUS Control Room and bring it closer to
+      something we could demonstrate.
     </p>
     <p>
-      The Control Room is an authoring tool for news broadcasting. A director, producer, journalist
-      and presenter stand in the same virtual studio and build the output together. It turned out to
-      be the same problem as my doctoral work, seen from a different industry: several professionals
-      who do not write code, one shared 3D environment, and a deadline.
+      The Control Room is a multi-user XR authoring tool for news broadcasting. A director,
+      producer, journalist and presenter stand in the same virtual studio and make the programme
+      together, pulling in video, audio and volumetric streams as they go. It is the same problem as
+      my doctoral work, seen from a different industry: several professionals who do not write code,
+      one shared 3D environment, and a deadline.
     </p>
 
-    <h2>The first week is infrastructure</h2>
+    <h2>Murphy&rsquo;s law, day one</h2>
     <p>
-      The handover from the previous researcher ran over a fortnight and went less smoothly than
-      planned. My partner issued laptop had a firewall that blocked the networking the project depends
-      on, and the replacement lab machine had a graphics card that would not hold a headset link.
-      Before I could change a single feature, I had to get the thing to run. In shared XR, that is
-      most of the first week.
+      The first day went on setup. I spent four hours trying to run the Control Room on my partner
+      issued laptop before realising its firewall was blocking the networking the tool depends on.
+      The replacement lab laptop had a graphics card that would not hold the headset over Link. My
+      journal entry that week quotes Murphy&rsquo;s law, if anything can go wrong it will, and
+      admits I expected two weeks of learning curve before the project was properly in my hands.
+    </p>
+    <p>
+      It was a useful lesson for the PhD too. The same firewall would have stopped my own
+      multi-user design review templates on the same machines, so I flagged it with the partner
+      before it could cost anyone a demo.
     </p>
 
-    <h2>What I built</h2>
+    <h2>Learning someone else&rsquo;s system</h2>
+    <p>
+      Most of May went on understanding the project rather than changing it. I sat with the
+      developers who knew it, drew the architecture out on paper until it made sense, and kept a
+      running list of what was undocumented. That list was long. Network configuration before a demo
+      lived in people&rsquo;s heads. Every demo or debug session meant pushing changes, compiling new
+      builds and copying them to every client. The director&rsquo;s build steps differed from
+      everyone else&rsquo;s, and the roles and their privileges had never been written down.
+    </p>
+    <p>
+      Testing it myself in the headset gave a user&rsquo;s view as well as a developer&rsquo;s.
+      The ray for pointing at controls was too short to see where you were about to click, and the
+      screens would benefit from proper rounds of usability testing. Small things, and exactly the
+      kind of friction that decides whether a non technical director keeps using a tool.
+    </p>
+
+    <h2>What I delivered</h2>
     <ul>
-      <li>Virtual studio lighting control, operable live from inside the experience.</li>
+      <li>Control of the virtual studio lighting from inside the experience.</li>
       <li>Virtual camera output routed into <a class="inline" href="https://obsproject.com/" target="_blank" rel="noopener" data-ext>OBS</a> for live production.</li>
       <li>Live video and audio synchronisation over <a class="inline" href="https://ndi.video/" target="_blank" rel="noopener" data-ext>NDI</a>, which had been an open defect.</li>
-      <li>A built virtual studio environment, later optimised and baked.</li>
+      <li>A built virtual studio environment, ready to be optimised and baked.</li>
       <li>WebSocket control of audio, scene transitions and on screen graphics.</li>
-      <li>Default virtual camera positions, and groundwork for controlling where the presenter stands.</li>
+      <li>Default virtual camera positions, as groundwork for controlling where presenters stand.</li>
     </ul>
-    <p>
-      The stack was Unity with Netcode for GameObjects, NDI, OBS, WebSockets and Vivox for voice.
-    </p>
-
-    <h2>Writing it down</h2>
-    <p>
-      The project had grown faster than its documentation. Setting up the network before a demo was
-      tribal knowledge, the build steps differed by role, and nobody had written down which role was
-      allowed to do what. So alongside the build I documented what I found. It was not glamorous, and
-      it is the part the next person will actually use.
-    </p>
 
     <h2>Two people in one volumetric scene</h2>
     <p>
-      Volumetric capture puts a real person into a virtual scene as live geometry rather than a flat
-      video. Doing it for one person is fairly routine now. Doing it for two at once, with
-      synchronised audio, streamed into a running Unity production, is where the practical problems
-      are.
-    </p>
-    <p>
-      Working directly with an engineer from
+      In my last week I worked with an engineer from
       <a class="inline" href="https://www.certh.gr/root.en.aspx" target="_blank" rel="noopener" data-ext>CERTH</a>,
-      the Centre for Research and Technology Hellas, we brought up a combined seven camera rig and
-      worked through the configuration needed to keep both captures in sync. I then tested the
-      capture plugin against our own broadcast studio project, so that a full test with two
-      presenters in the Control Room could follow.
+      the Centre for Research and Technology Hellas, to set up their system for two simultaneous
+      volumetric captures with audio, streamed into Unity. Volumetric capture puts a real person into
+      the scene as live geometry rather than a flat video. One person is fairly routine now. Two at
+      once, in sync, is where the practical problems are. We brought up a three plus four camera
+      arrangement and learned the configuration steps it needs. I unit tested the plugin, leaving
+      the integration test with two presenters in the Control Room as the next step for the team.
     </p>
 
-    <h2>Watching other teams evaluate</h2>
+    <h2>The part I did not expect</h2>
     <p>
-      The wider project also took me into test preparation with the national broadcaster
+      The project also took me into test preparation with the national broadcaster
       <a class="inline" href="https://www.tg4.ie/en/" target="_blank" rel="noopener" data-ext>TG4</a>,
       and into evaluation sessions run with Trinity College Dublin and
       <a class="inline" href="https://satorestudio.com/" target="_blank" rel="noopener" data-ext>Satore Studio</a>.
-      Four months of watching other teams run immersive evaluations was, looking back, some of the
-      most useful training in method I got during the PhD.
+      I wrote in my journal that I learned more there than I anticipated. Watching other teams run
+      immersive evaluations, with real broadcast professionals, was some of the most useful training
+      in research method I had during the PhD.
     </p>
     <p>
-      The lab's audience study from the project was later published at ACM IMX as
+      I went back to my doctoral work in July with a clearer sense of what multi-user XR needs
+      before anyone can use it well: documented setup, defined roles, and builds that do not need a
+      developer in the room. The lab&rsquo;s audience study from the project was later published at
+      ACM IMX as
       <a class="inline" href="https://doi.org/10.1145/3788851.3805027" target="_blank" rel="noopener" data-ext>From Parallel Screens to Shared Experiences: Evaluating Audience Engagement in XR Broadcasting</a>,
       which I co-authored.
     </p>
