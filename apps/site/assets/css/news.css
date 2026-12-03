@@ -1,0 +1,78 @@
+/* News page: timeline and card views, built by news.js from the plain list in news.html.
+   Without JavaScript the plain list from site.css shows instead. */
+.newsx{display:grid;grid-template-columns:132px minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.newsx__main{min-width:0}
+
+/* Year legend */
+.newsx__legend{position:sticky;top:96px}
+.newsx__legend-title{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.newsx__legend ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);display:grid;gap:2px}
+.newsx__legend li{margin:0}
+.newsx__legend a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 10px 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--text-2);text-decoration:none;font-family:var(--font-mono);font-size:13.5px;transition:color .18s,border-color .18s}
+.newsx__legend a:hover{color:var(--accent)}
+.newsx__legend a .newsx__n{font-size:11px;color:var(--muted)}
+.newsx__legend a.is-active{border-left-color:var(--accent);color:var(--accent);font-weight:600}
+
+/* View switch */
+.newsx__bar{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:100px;padding:3px;margin:0 0 22px;background:var(--surface)}
+.newsx__bar button{appearance:none;border:0;background:none;color:var(--text-2);font:inherit;font-size:13px;font-weight:600;padding:7px 16px;border-radius:100px;cursor:pointer}
+.newsx__bar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.newsx__bar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Shared */
+.newsx .news-list{border-top:0;position:relative}
+.news-year{list-style:none;scroll-margin-top:104px}
+.news-year__label{position:relative;display:inline-block;font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.news-item__thumb{display:block;border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-deep);border:1px solid var(--line-soft)}
+.news-item__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.news-item__thumb--blank{background:var(--cool-wash) repeating-linear-gradient(135deg,transparent 0 9px,rgba(127,127,127,.09) 9px 10px)}
+
+/* Timeline view */
+.newsx[data-view="timeline"] .news-list{padding-left:30px}
+.newsx[data-view="timeline"] .news-list::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.newsx[data-view="timeline"] .news-year{padding:30px 0 6px}
+.newsx[data-view="timeline"] .news-year:first-child{padding-top:2px}
+.newsx[data-view="timeline"] .news-year__label::before{content:"";position:absolute;left:-30px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.newsx[data-view="timeline"] .news-item{position:relative;border-bottom:1px solid var(--line-soft)}
+.newsx[data-view="timeline"] .news-item::before{content:"";position:absolute;left:-26px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .18s,background .18s}
+.newsx[data-view="timeline"] .news-item:hover::before{border-color:var(--accent);background:var(--accent)}
+.newsx[data-view="timeline"] .news-item a{grid-template-columns:72px minmax(0,1fr) auto auto;align-items:center;padding:14px 0}
+.newsx[data-view="timeline"] .news-item__thumb{width:72px;height:54px}
+
+/* Card view */
+.newsx[data-view="cards"] .news-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.newsx[data-view="cards"] .news-year{grid-column:1/-1;padding:18px 0 0}
+.newsx[data-view="cards"] .news-year:first-child{padding-top:0}
+.newsx[data-view="cards"] .news-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.newsx[data-view="cards"] .news-item:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,21,38,.08)}
+.newsx[data-view="cards"] .news-item a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 0 14px;height:100%}
+.newsx[data-view="cards"] .news-item a:hover{padding-left:0}
+.newsx[data-view="cards"] .news-item__thumb{width:100%;aspect-ratio:16/10;border:0;border-radius:0;border-bottom:1px solid var(--line-soft);margin-bottom:4px}
+.newsx[data-view="cards"] .news-item__title{font-size:16px;padding:0 14px}
+.newsx[data-view="cards"] .news-item__cat{margin:0 14px}
+.newsx[data-view="cards"] .news-item__date{margin:auto 14px 0}
+
+/* Phone: the legend becomes a row of year chips above the list */
+@media (max-width:760px){
+  .newsx{grid-template-columns:minmax(0,1fr);gap:0}
+  .newsx__legend{top:64px;z-index:5;background:var(--bg);margin:0 calc(var(--gutter) * -1) 14px;padding:10px var(--gutter);border-bottom:1px solid var(--line-soft)}
+  .newsx__legend-title{display:none}
+  .newsx__legend ol{display:flex;gap:6px;border-left:0;overflow-x:auto;scrollbar-width:none}
+  .newsx__legend ol::-webkit-scrollbar{display:none}
+  .newsx__legend a{margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:100px;white-space:nowrap;gap:6px}
+  .newsx__legend a.is-active{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+  .newsx__legend a.is-active .newsx__n{color:inherit;opacity:.8}
+  .news-year{scroll-margin-top:130px}
+  .newsx[data-view="timeline"] .news-list{padding-left:24px}
+  .newsx[data-view="timeline"] .news-list::before{left:5px}
+  .newsx[data-view="timeline"] .news-year__label::before{left:-25px;width:14px;height:14px;margin-top:-7px}
+  .newsx[data-view="timeline"] .news-item::before{left:-22px}
+  .newsx[data-view="timeline"] .news-item a{grid-template-columns:60px minmax(0,1fr);gap:4px 12px}
+  .newsx[data-view="timeline"] .news-item__thumb{width:60px;height:60px;grid-row:1/4}
+  .newsx[data-view="timeline"] .news-item__cat,.newsx[data-view="timeline"] .news-item__date{grid-column:2}
+  .newsx[data-view="cards"] .news-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .newsx[data-view="cards"] .news-item__title{font-size:14.5px;padding:0 10px}
+  .newsx[data-view="cards"] .news-item__cat{margin:0 10px}
+  .newsx[data-view="cards"] .news-item__date{margin:auto 10px 0}
+}
+@media (prefers-reduced-motion:reduce){.newsx[data-view="cards"] .news-item{transition:none}.newsx[data-view="cards"] .news-item:hover{transform:none}}
