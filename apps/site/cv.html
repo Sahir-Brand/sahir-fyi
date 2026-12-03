@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261201c">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/cv.css?v=20261203a">
 </head>
 <body class="cv-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -85,41 +86,7 @@
         <div class="row"><p class="row__k">Scholar</p><p class="row__v"><a class="inline" href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar profile</a></p></div>
         <div class="row"><p class="row__k">Academia</p><p class="row__v"><a class="inline" href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>athlone.academia.edu</a></p></div>
       </div>
-
-      <p class="eyebrow" style="margin-bottom:16px">Technical</p>
-      <h4 style="margin-bottom:10px">XR development</h4>
-      <ul class="tag-row" style="margin-bottom:22px">
-        <li class="tag">Unity</li><li class="tag">C#</li><li class="tag">OpenXR</li>
-        <li class="tag">XR Interaction Toolkit</li><li class="tag">Meta XR SDK</li>
-        <li class="tag">Netcode for GameObjects</li><li class="tag">Unity Gaming Services</li>
-        <li class="tag">MRTK</li><li class="tag">URP</li>
-      </ul>
-      <h4 style="margin-bottom:10px">CAD and 3D pipeline</h4>
-      <ul class="tag-row" style="margin-bottom:22px">
-        <li class="tag">CAD to mesh translation</li><li class="tag">SolidWorks interop</li>
-        <li class="tag">Decimation and optimisation</li><li class="tag">BIM exploration</li>
-        <li class="tag">3DS Max</li><li class="tag">Blender</li><li class="tag">Point clouds</li>
-      </ul>
-      <h4 style="margin-bottom:10px">Research methods</h4>
-      <ul class="tag-row" style="margin-bottom:22px">
-        <li class="tag">Reflexive thematic analysis</li><li class="tag">Critical incident technique</li>
-        <li class="tag">Delphi</li><li class="tag">Focus groups</li><li class="tag">Diary study</li>
-        <li class="tag">SIM-TLX</li><li class="tag">SUS</li><li class="tag">BFI-2-S</li>
-        <li class="tag">Research ethics and GDPR</li>
-      </ul>
-      <h4 style="margin-bottom:10px">Hardware</h4>
-      <ul class="tag-row" style="margin-bottom:22px">
-        <li class="tag">Meta Quest Pro, 3 and 3S</li><li class="tag">HoloLens 2</li>
-        <li class="tag">XR stylus</li><li class="tag">360 capture</li><li class="tag">Wireless casting</li>
-      </ul>
-      <h4 style="margin-bottom:10px">Other</h4>
-      <ul class="tag-row">
-        <li class="tag">Python</li><li class="tag">R</li><li class="tag">JS, HTML, CSS</li>
-        <li class="tag">SQL</li><li class="tag">Qualitative coding tools</li>
-      </ul>
-
-      <p class="eyebrow" style="margin:34px 0 16px">Languages</p>
-      <p class="small muted" style="margin:0">English (IELTS 7.0) and Hindi (native)</p>
+      <div class="cv-frame" data-cv-frame hidden></div>
     </aside>
 
     <!-- ---------- MAIN COLUMN ---------- -->
@@ -127,7 +94,7 @@
 
       <h2 class="reveal">Research Experience</h2>
       <div class="timeline reveal" style="margin-bottom:clamp(36px,5vw,56px)">
-        <div class="tl">
+        <div class="tl" data-frame="assets/img/logos/amplify.svg" data-frame-alt="AMPLIFY project logo" data-frame-cap="The AMPLIFY project, my current research contract with TUS." data-frame-logo>
           <span class="tl__when">Oct 2026 to Feb 2027</span>
           <h3 class="tl__what">Researcher, AMPLIFY</h3>
           <p class="tl__where">TUS Midlands Midwest, <a class="inline" href="https://amplifyproject.eu/" target="_blank" rel="noopener" data-ext>AMPLIFY</a></p>
@@ -140,7 +107,7 @@
           </div>
         </div>
 
-        <div class="tl">
+        <div class="tl" data-frame="assets/img/mr-stylus-review.jpg" data-frame-alt="Passthrough view through the headset: a stylus drawing numbered circles and the word final in the air around a CAD model of a microscope station on a real lab bench." data-frame-cap="Marking up a CAD model in mixed reality with an XR stylus.">
           <span class="tl__when">Oct 2022 to present</span>
           <h3 class="tl__what">Doctoral Researcher, Extended Reality for Smart Manufacturing</h3>
           <p class="tl__where"><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>TUS Midlands Midwest</a>, Athlone</p>
@@ -162,7 +129,7 @@
           </div>
         </div>
 
-        <div class="tl">
+        <div class="tl" data-frame="assets/img/transmixr-studio-render.jpg" data-frame-alt="Render of the virtual news studio Sahir modelled for the TRANSMIXR Control Room." data-frame-cap="The virtual news studio I modelled for the TRANSMIXR Control Room.">
           <span class="tl__when">Apr to Jul 2025</span>
           <h3 class="tl__what">Research Assistant, TRANSMIXR</h3>
           <p class="tl__where">TUS Midlands Midwest, <a class="inline" href="https://transmixr.eu/" target="_blank" rel="noopener" data-ext>TRANSMIXR</a>, Horizon Europe</p>
@@ -180,7 +147,7 @@
 
       <h2 class="reveal">Teaching Experience</h2>
       <div class="timeline reveal" style="margin-bottom:clamp(36px,5vw,56px)">
-        <div class="tl">
+        <div class="tl" data-frame-tile="University of Limerick">
           <span class="tl__when">Jan 2021 to Jan 2022</span>
           <h3 class="tl__what">University Teacher, Computer Science and Programming</h3>
           <p class="tl__where"><a class="inline" href="https://www.ul.ie/" target="_blank" rel="noopener" data-ext>University of Limerick</a></p>
@@ -193,7 +160,7 @@
             </ul>
           </div>
         </div>
-        <div class="tl">
+        <div class="tl" data-frame-tile="University of Limerick">
           <span class="tl__when">Nov 2019 to Jan 2021</span>
           <h3 class="tl__what">Teaching Assistant, full time</h3>
           <p class="tl__where">University of Limerick, Computer Science and Information Systems</p>
@@ -209,19 +176,19 @@
 
       <h2 class="reveal">Education</h2>
       <div class="timeline reveal" style="margin-bottom:clamp(36px,5vw,56px)">
-        <div class="tl">
+        <div class="tl" data-frame="assets/img/talk-tus-symposium.jpg" data-frame-alt="Sahir Sharma presenting research at a TUS symposium." data-frame-cap="Presenting my research at a TUS symposium.">
           <span class="tl__when">2022 to 2026</span>
           <h3 class="tl__what">PhD, Extended Reality for Regulated Manufacturing</h3>
           <p class="tl__where"><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>TUS Midlands Midwest</a>, Athlone</p>
           <p class="tl__body">Transferred to the doctoral register following transfer viva. Thesis submitted 2026.</p>
         </div>
-        <div class="tl">
+        <div class="tl" data-frame-tile="Trinity College Dublin">
           <span class="tl__when">2018 to 2019</span>
           <h3 class="tl__what">MSc Computer Science, specialising in Data Science</h3>
           <p class="tl__where"><a class="inline" href="https://www.tcd.ie/scss/" target="_blank" rel="noopener" data-ext>Trinity College Dublin</a>, University of Dublin</p>
           <p class="tl__body">Dissertation: a Unity tool giving game designers live resource telemetry for balancing in-game economies during prototyping.</p>
         </div>
-        <div class="tl">
+        <div class="tl" data-frame-tile="Vellore Institute of Technology">
           <span class="tl__when">2014 to 2018</span>
           <h3 class="tl__what">BTech Information Technology</h3>
           <p class="tl__where"><a class="inline" href="https://vit.ac.in/" target="_blank" rel="noopener" data-ext>Vellore Institute of Technology</a>, India</p>
@@ -229,7 +196,7 @@
         </div>
       </div>
 
-      <h2 class="reveal">Publications</h2>
+      <h2 class="reveal" data-frame="assets/img/poster-eduxr-2025.jpg" data-frame-alt="Research poster titled Transforming Design Reviews with XR, covering the background, research questions, three phase methodology, no-code experience creation steps and results." data-frame-cap="My EduXR 2025 poster, Transforming Design Reviews with XR." data-frame-logo>Publications</h2>
       <div class="reveal" style="margin-bottom:clamp(36px,5vw,56px)">
         <article class="pub">
           <div>
@@ -274,7 +241,7 @@
 
       <h2 class="reveal">Earlier Professional Experience</h2>
       <div class="timeline reveal" style="margin-bottom:clamp(36px,5vw,56px)">
-        <div class="tl">
+        <div class="tl" data-frame-tile="Lattice Innovations">
           <span class="tl__when">Dec 2015 to Jan 2018</span>
           <h3 class="tl__what">Product Designer and Freelance Developer</h3>
           <p class="tl__where"><a class="inline" href="https://www.thelattice.in/" target="_blank" rel="noopener" data-ext>Lattice Innovations</a>, India</p>
@@ -286,13 +253,13 @@
             </ul>
           </div>
         </div>
-        <div class="tl">
+        <div class="tl" data-frame-tile="Creation Labs, VIT">
           <span class="tl__when">Jan 2015 to Apr 2017</span>
           <h3 class="tl__what">Undergraduate Researcher and Public Relations Officer</h3>
           <p class="tl__where"><a class="inline" href="https://in.linkedin.com/company/creationlabs" target="_blank" rel="noopener" data-ext>Creation Labs</a>, Vellore Institute of Technology</p>
           <p class="tl__body">Rapid prototyping across web, mobile, games, wearables and electronics. Led teams covering recruitment, logistics, inventory, marketing and finance, and organised two university hackathons.</p>
         </div>
-        <div class="tl">
+        <div class="tl" data-frame-tile="IGP.com">
           <span class="tl__when">May to Jun 2016</span>
           <h3 class="tl__what">Summer Intern</h3>
           <p class="tl__where"><a class="inline" href="https://www.igp.com/" target="_blank" rel="noopener" data-ext>IGP.com</a>, Bangalore</p>
@@ -300,7 +267,7 @@
         </div>
       </div>
 
-      <h2 class="reveal">Awards and Recognition</h2>
+      <h2 class="reveal" data-frame="assets/img/award-itag-winner.jpg" data-frame-alt="The Boston Scientific Galway team on stage holding the ITAG Excellence Award." data-frame-cap="The Boston Scientific Galway team with the ITAG Excellence Award, 2023.">Awards and Recognition</h2>
       <ul class="checklist reveal" style="margin-bottom:clamp(36px,5vw,56px)">
         <li><strong>2026:</strong> invited participant, <a class="inline" href="https://imx.acm.org/2026/" target="_blank" rel="noopener" data-ext>ACM IMX 2026</a> Early Career Track, including the early career pitch, mentor lunch and fireside session.</li>
         <li><strong>2023:</strong> <a class="inline" href="https://www.itag.ie/" target="_blank" rel="noopener" data-ext>ITAG Excellence Awards</a> category win, Galway. Boston Scientific Galway nominated the doctoral XR design review project and won its category.</li>
@@ -310,7 +277,7 @@
         <li><strong>2012:</strong> runner-up, International Space Settlement Design Competition, held at NASA Johnson Space Center, Houston.</li>
       </ul>
 
-      <h2 class="reveal">Service and Outreach</h2>
+      <h2 class="reveal" data-frame="assets/img/hackathon-hall.jpg" data-frame-alt="Teams working at long tables in the main hall during HackAthlone." data-frame-cap="Teams at work in the main hall during HackAthlone.">Service and Outreach</h2>
       <ul class="checklist reveal" style="margin-bottom:clamp(36px,5vw,56px)">
         <li><strong>Location lead, <a class="inline" href="https://www.spaceappschallenge.org/" target="_blank" rel="noopener" data-ext>NASA Space Apps Challenge</a>:</strong> organised HackAthlone from 2023 to 2026, and previously Space Apps Limerick in 2021 and Space Apps Vellore in 2017. Responsible for the pitch, budget, venue, judging panel and delivery.</li>
         <li><strong>TUS Engineering Expo:</strong> exhibited and demonstrated XR research in 2024 and 2025.</li>
@@ -319,6 +286,42 @@
         <li><strong>Peer review:</strong> reviewer for a virtual reality research journal.</li>
         <li><strong>Supervision:</strong> co-op students on documentation, testing and onboarding material during the doctorate.</li>
       </ul>
+
+      <h2 class="reveal">Technical Skills</h2>
+      <div class="cv-skills reveal">
+      <h4 style="margin-bottom:10px">XR development</h4>
+      <ul class="tag-row" style="margin-bottom:22px">
+        <li class="tag">Unity</li><li class="tag">C#</li><li class="tag">OpenXR</li>
+        <li class="tag">XR Interaction Toolkit</li><li class="tag">Meta XR SDK</li>
+        <li class="tag">Netcode for GameObjects</li><li class="tag">Unity Gaming Services</li>
+        <li class="tag">MRTK</li><li class="tag">URP</li>
+      </ul>
+      <h4 style="margin-bottom:10px">CAD and 3D pipeline</h4>
+      <ul class="tag-row" style="margin-bottom:22px">
+        <li class="tag">CAD to mesh translation</li><li class="tag">SolidWorks interop</li>
+        <li class="tag">Decimation and optimisation</li><li class="tag">BIM exploration</li>
+        <li class="tag">3DS Max</li><li class="tag">Blender</li><li class="tag">Point clouds</li>
+      </ul>
+      <h4 style="margin-bottom:10px">Research methods</h4>
+      <ul class="tag-row" style="margin-bottom:22px">
+        <li class="tag">Reflexive thematic analysis</li><li class="tag">Critical incident technique</li>
+        <li class="tag">Delphi</li><li class="tag">Focus groups</li><li class="tag">Diary study</li>
+        <li class="tag">SIM-TLX</li><li class="tag">SUS</li><li class="tag">BFI-2-S</li>
+        <li class="tag">Research ethics and GDPR</li>
+      </ul>
+      <h4 style="margin-bottom:10px">Hardware</h4>
+      <ul class="tag-row" style="margin-bottom:22px">
+        <li class="tag">Meta Quest Pro, 3 and 3S</li><li class="tag">HoloLens 2</li>
+        <li class="tag">XR stylus</li><li class="tag">360 capture</li><li class="tag">Wireless casting</li>
+      </ul>
+      <h4 style="margin-bottom:10px">Other</h4>
+      <ul class="tag-row">
+        <li class="tag">Python</li><li class="tag">R</li><li class="tag">JS, HTML, CSS</li>
+        <li class="tag">SQL</li><li class="tag">Qualitative coding tools</li>
+      </ul>
+
+      </div>
+      <p class="reveal small" style="color:var(--text-2);margin-bottom:clamp(36px,5vw,56px)"><strong>Languages:</strong> English (IELTS 7.0) and Hindi (native)</p>
 
       <h2 class="reveal">Interests</h2>
       <p class="reveal small" style="color:var(--text-2)">
@@ -376,6 +379,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/cv.js?v=20261203a" defer></script>
 
 </body>
 </html>
