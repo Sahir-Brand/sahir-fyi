@@ -60,6 +60,44 @@
     });
   }
 
+  /* ---- Phone header: a contact button, with the theme switch in the menu ---- */
+  // On small screens the header spot next to the menu holds the most useful action
+  // (email, or the CV download on the CV page). The theme switch moves into the menu.
+  var navEnd = document.querySelector(".nav__end");
+  var navLinks = document.querySelector(".nav__links");
+  if (navEnd && navLinks && themeBtn) {
+    var cvPdf = document.querySelector('a[href$="Sahir-Sharma-CV.pdf"]');
+    var onCv = /(^|\/)cv(\.html)?$/.test(location.pathname) && cvPdf;
+    var cta = document.createElement("a");
+    cta.className = "nav__cta";
+    if (onCv) {
+      cta.href = cvPdf.getAttribute("href");
+      cta.setAttribute("download", "");
+      cta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="nav__cta-label">CV</span>';
+      cta.setAttribute("aria-label", "Download CV as PDF");
+    } else {
+      cta.href = "mailto:sharma.sahir@gmail.com";
+      cta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="nav__cta-label">Contact</span>';
+      cta.setAttribute("aria-label", "Email Sahir");
+    }
+    navEnd.insertBefore(cta, navEnd.firstChild);
+
+    var themeItem = document.createElement("li");
+    themeItem.className = "nav__theme";
+    var themeRow = document.createElement("button");
+    themeRow.type = "button";
+    themeItem.appendChild(themeRow);
+    navLinks.appendChild(themeItem);
+    var labelTheme = function () {
+      themeRow.textContent = currentTheme() === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    };
+    labelTheme();
+    themeRow.addEventListener("click", function () {
+      setTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+    document.addEventListener("themechange", labelTheme);
+  }
+
   /* ---- Reveal on scroll -------------------------------------------------- */
   var revealables = document.querySelectorAll(".reveal");
   if (revealables.length) {
