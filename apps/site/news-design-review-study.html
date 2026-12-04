@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment One: Twenty Eight Engineers and a Headset | Sahir Sharma</title>
+<meta name="description" content="How my first PhD experiment ran, from interviews with industry experts to design reviews recorded every 100 milliseconds, and what it found about reviewing equipment designs in VR.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="Experiment One: Twenty Eight Engineers and a Headset | Sahir Sharma">
+<meta property="og:description" content="How my first PhD experiment ran, from interviews with industry experts to design reviews recorded every 100 milliseconds, and what it found about reviewing equipment designs in VR.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <img class="brand__logo" src="assets/img/brand/sahir-fyi-inline-blue.svg" alt="sahir.fyi" width="94" height="30">
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <div class="post-meta">
+      <a class="link" href="news.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        All news</a>
+      <span class="news-item__cat">Research</span>
+      <span class="news-item__date">December 2024</span>
+    </div>
+    <h1>Experiment One: Twenty Eight Engineers and a Headset</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide post">
+    <p>
+      My first real experiment started on 21 March 2024, the day after a
+      <a class="inline" href="news-dmi-digital-twins.html">digital twin workshop in Limerick</a>.
+      It ran for most of the year. This is the story of how it worked, what went wrong along the way,
+      and what it found.
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/experiment-one-telemetry.jpg" alt="An illustration of a data file with a timestamp every 100 milliseconds and columns for head position, next to the text 100 ms, head, hands, every press, and 31 recruited, 28 completed all three phases." loading="lazy" width="1280" height="800">
+      <figcaption>What the headset logged, illustrated. The numbers in the rows are examples, not study data</figcaption>
+    </figure>
+    <figure class="fig" style="max-width:620px">
+      <img src="assets/img/study-methodology.jpg" alt="Diagram of the three phase study methodology, showing pre-exposure interviews, instrumented VR design reviews and post-exposure interviews." loading="lazy" width="1200" height="1587">
+      <figcaption>The three phase design: interviews, recorded VR design reviews, then interviews again</figcaption>
+    </figure>
+
+    <h2>The question</h2>
+    <p>
+      By then the VR template was in use at the partner and the anecdotes were good. People liked it.
+      But a manufacturer has little reason to be persuaded by student participants doing short lab
+      tasks, which is what most of the literature relied on. I wanted evidence from practising experts,
+      in their own building, reviewing their own equipment designs.
+    </p>
+    <p>
+      So the study had three phases with the same people. First, an interview about how they review
+      equipment designs today. Second, a real design review in VR, recorded from every angle I could
+      manage. Third, another interview afterwards, to see what had changed.
+    </p>
+
+    <h2>Phase one: listening</h2>
+    <p>
+      On the first day I interviewed seven people. By the end of April, 28 of the 30 planned
+      interviews were done. Each one was recorded, transcribed automatically, corrected by hand,
+      anonymised and then coded in Taguette for thematic analysis. The questions covered each
+      person&rsquo;s role, how design reviews work today, what goes wrong in them, who is in the room,
+      which tools they use, and what they expected from VR before they had tried it.
+    </p>
+    <p>
+      The group was cross functional on purpose: equipment design, manufacturing and process,
+      electrical and controls, quality, maintenance, production and engineering leadership. A design
+      review is not just a designer&rsquo;s problem, and I did not want the findings to be a
+      designer&rsquo;s view of it.
+    </p>
+
+    <h2>Phase two: recording a design review</h2>
+    <p>
+      My plan was to track where people looked using eye tracking. It did not work. Two of the
+      packages the project depended on, Unity&rsquo;s XR Interaction Toolkit and the Oculus
+      Integration SDK, conflicted with each other, and head direction alone was not accurate enough.
+      My supervisors suggested a different approach: capture as much behaviour data as possible from
+      inside the application, so it could become a dataset for later. I tried an existing logging tool,
+      which did not work either, and ended up writing my own.
+    </p>
+    <p>
+      Every 100 milliseconds it wrote down the position and rotation of the headset and both
+      controllers, the position of every finger bone on both hands, and every button press. Around
+      that, four video sources recorded the room: two cameras on tripods, a screen recording of the
+      VR view, and the meeting room feed. Every experience was stress tested beforehand at 72 frames
+      per second for thirty minutes, because a review that stutters is not a fair test of anything.
+    </p>
+    <p>
+      The six groups came from the people interviewed in phase one, and each group reviewed its own
+      live CAD. The dry run in June taught me a lot. The microphones in the webcams were not good
+      enough, so the audio was unusable, and we had not recorded the meeting room feed, which would
+      have captured it well. We fixed both for the sessions that followed, and planned to run that group again. That dry run also showed
+      something I had not planned for. Shane, who had prepared the CAD and the requirements, naturally
+      took on the role of facilitator, explaining the controls and handing the headset from person to
+      person. The facilitator turned out to be part of the method.
+    </p>
+
+    <h2>What it found</h2>
+    <p>
+      In the end 31 people were recruited and 28 completed every phase, a large sample for expert
+      evaluation in this field. The analysis gave a structured account of how equipment design
+      reviews work today, and of what changed in VR. People understood the spatial layout of
+      assemblies better. Issues that 2D review had missed were caught earlier. Different functions
+      found it easier to align on the same design. And the participants were candid about what stands
+      in the way of adoption: IT constraints, workload and data security.
+    </p>
+    <p>
+      The behaviour data is a different story. It was recorded, carefully, and it has not yet been
+      analysed statistically. I would rather say that plainly than pretend otherwise. It is a dataset
+      waiting for the right question.
+    </p>
+    <p>
+      This study became my first full paper,
+      <a class="inline" href="news-imx-rio.html">presented at ACM IMX 2025 in Brazil</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="post-nav">
+      <a class="btn btn--ghost" href="news.html">All news</a>
+      <a class="btn" href="portfolio.html#case-02">Read the case study</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <img class="brand__logo brand__logo--light" src="assets/img/brand/sahir-fyi-inline-light.svg" alt="sahir.fyi" width="94" height="30"><img class="brand__logo brand__logo--dark" src="assets/img/brand/sahir-fyi-inline-dark.svg" alt="" width="94" height="30">
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand/index.html">Brand guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no trackers &middot; no cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261130f" defer></script>
+
+</body>
+</html>
