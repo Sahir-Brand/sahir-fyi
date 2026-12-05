@@ -1016,3 +1016,7 @@ a.card:hover h3{color:var(--accent)}
   .nav__cta{width:36px;padding:0;justify-content:center}
   .nav__cta-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+
+/* Note under images redrawn to protect partner IP */
+.ip-note{display:block;margin-top:5px;text-transform:none;letter-spacing:.02em;opacity:.85}
+.ip-foot{margin-top:18px}
