@@ -54,7 +54,7 @@
 
   /* Styles live in their own file so each page only needs this one script. */
   var css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "/assets/css/sitenav.css?v=20261205c";
+  css.rel = "stylesheet"; css.href = "/assets/css/sitenav.css?v=20261205d";
   document.head.appendChild(css);
 
   function norm(p) {
