@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XR Device Explorer Gen 2: Four Years of XR Headsets | Sahir Sharma</title>
-<meta name="description" content="Generation 2 of the XR Device Explorer opens on 1 January 2027 with 94 headsets and glasses. What changed in XR hardware between 2023 and 2027, and every device it covers.">
+<meta name="description" content="Generation 2 of the XR Device Explorer opens on 1 January 2027 with 100 headsets and glasses. What changed in XR hardware between 2023 and 2027, and every device it covers.">
 <meta name="author" content="Sahir Sharma">
 <meta property="og:title" content="XR Device Explorer Gen 2: Four Years of XR Headsets | Sahir Sharma">
-<meta property="og:description" content="Generation 2 of the XR Device Explorer opens on 1 January 2027 with 94 headsets and glasses. What changed in XR hardware between 2023 and 2027, and every device it covers.">
+<meta property="og:description" content="Generation 2 of the XR Device Explorer opens on 1 January 2027 with 100 headsets and glasses. What changed in XR hardware between 2023 and 2027, and every device it covers.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
-<link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261204a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261205a">
+<link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261205b">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -63,7 +63,7 @@
     <h1>XR Device Explorer Gen 2: Four Years of XR Headsets</h1>
     <p style="max-width:66ch;color:var(--text-2);font-size:17px;line-height:1.6;margin-top:12px">
       Generation 2 of the XR Device Explorer opens on 1 January 2027, four years after the first
-      snapshot. It covers 94 headsets and glasses, against 29 in
+      snapshot. It covers 100 headsets and glasses, against 29 in
       <a class="inline" href="news-xr-device-explorer.html">Generation 1</a>. Here is what changed in
       between, and every device it will cover.
     </p>
@@ -141,9 +141,11 @@
       data, not from me.
     </p>
     <p>
-      One new class sits outside the explorer: glasses with a camera, speakers and an assistant, but
-      no display, such as Ray-Ban Meta. They sell as AI products rather than XR, and with no screen
-      there is nothing visual to score, so Generation 2 leaves them out and treats them as context.
+      One new class needs a place of its own: glasses with a camera, speakers and an assistant, but
+      no display, such as Ray-Ban Meta. They sell as AI products rather than XR, yet they sit on the
+      same faces and do some of the same jobs. Generation 2 includes them as a fourth group, at the
+      real world end of the continuum below. With no screen there is nothing visual to score, so
+      they appear in the comparisons of price, weight and time, and not in the display scores.
     </p>
 
     <h2>The hype, and what lasts</h2>
@@ -161,20 +163,79 @@
 
     <h2>What stays the same</h2>
     <p>
-      The method does not change. Every score is a percentile within the set, or the share of a list
-      of capabilities a device is confirmed to have, and raw specifications are still not published.
-      The 29 devices from Generation 1 are scored again inside the larger set, so you can see how a
-      2023 leader ranks in 2027.
+      The scoring method does not change. Every score is a percentile within the set, or the share of
+      a list of capabilities a device is confirmed to have. The 29 devices from Generation 1 are
+      scored again inside the larger set, so you can see how a 2023 leader ranks in 2027.
     </p>
+    <p>
+      What is new is a public layer of facts. Generation 1 kept its raw figures private because they
+      came from an internal report. For Generation 2 I gathered launch price, weight and pixels per
+      eye again from public sources only, the maker&rsquo;s own pages or its launch coverage, and each
+      figure below links to where it came from. Where sources disagree, or only a secondhand listing
+      gives a number, the value is left blank rather than estimated.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide">
+    <h2>Four ways to look at the field</h2>
+    <p class="xrd__intro">
+      Spec tables compare devices one figure at a time. These views place every device on the
+      <a class="inline" href="https://doi.org/10.1117/12.197321" target="_blank" rel="noopener" data-ext>reality to virtuality continuum</a>
+      of Milgram and colleagues, from the real world through augmented reality to a fully virtual
+      one, and set it against price, weight or display detail. A device&rsquo;s place on the continuum
+      comes from how its display works, not from a measurement, so each group is a band and the
+      spread inside a band only keeps the dots apart. The last view sets launch price against the
+      year each device was released, or announced if it has not shipped.
+    </p>
+    <div class="xrv" id="xrv" data-src="assets/data/xr-explorer-gen2-specs.json?v=20261205a">
+      <div class="xrv__bar" role="group" aria-label="Choose a view">
+        <button type="button" data-view="price" aria-pressed="true">Continuum and price</button>
+        <button type="button" data-view="weight" aria-pressed="false">Continuum and weight</button>
+        <button type="button" data-view="pixels" aria-pressed="false">Continuum and pixels</button>
+        <button type="button" data-view="year" aria-pressed="false">Year and price</button>
+      </div>
+      <ul class="xrv__legend">
+        <li><span class="xrx__key xrx__key--none"></span>AI glasses, no display</li>
+        <li><span class="xrx__key xrx__key--optical"></span>Optical see through</li>
+        <li><span class="xrx__key xrx__key--video"></span>Video passthrough</li>
+        <li><span class="xrx__key xrx__key--vr"></span>Virtual reality</li>
+      </ul>
+      <p class="xrv__ylab"></p>
+      <div class="xrv__plot"></div>
+      <p class="xrv__xlab"></p>
+      <div class="xrv__tip" role="status" hidden></div>
+      <p class="xrv__foot"></p>
+    </div>
+    <p class="xrd__intro" style="margin-top:18px;font-size:14.5px">
+      How to read the numbers. Price is the launch list price in US dollars, from the maker or its
+      launch coverage. Where a device launched in another currency, that price is shown in the table
+      and it stays off the price charts, because converting it would add a number nobody published.
+      Weight is the maker&rsquo;s own figure, and its basis differs between makers, with or without a
+      strap, battery or cable, so the table says which. A short bar marks a range the maker gives.
+      Pixels per eye is the panel resolution, which is one measure of fidelity and not the whole of
+      it. Every figure was checked on 5 December 2026, and you can
+      <a class="inline" href="assets/data/xr-explorer-gen2-specs.json" download>download the data</a>.
+    </p>
+    <div class="xrv-t">
+      <table>
+        <caption class="xrc__sr">Launch facts for all 100 devices, with sources</caption>
+        <thead><tr><th scope="col">Device</th><th scope="col">Maker</th><th scope="col">Group</th><th scope="col">Year</th><th scope="col">Launch price</th><th scope="col">Weight, g</th><th scope="col">Pixels per eye</th><th scope="col">Sources</th></tr></thead>
+        <tbody id="xrv-rows"><tr><td colspan="8">The table needs JavaScript. You can <a class="inline" href="assets/data/xr-explorer-gen2-specs.json">download the data</a> instead.</td></tr></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
 <section class="section section--alt">
   <div class="wrap-wide">
-    <h2>The 94 devices in Generation 2</h2>
+    <h2>The 100 devices in Generation 2</h2>
     <p class="xrd__intro">
       Every head worn device with a display that I could confirm from its maker or its launch
-      coverage, from 2023 to the end of 2026, plus all 29 from Generation 1, marked Gen 1. Some are
+      coverage, from 2023 to the end of 2026, plus all 29 from Generation 1, marked Gen 1, and the
+      main AI glasses without a display. Glasses sold as AI glasses that do have a display are
+      marked AI. Some are
       announced and not yet shipping. Whether each one is on sale is part of the data.
     </p>
     <div class="xrd">
@@ -232,23 +293,23 @@
       <ul class="xrd__list">
         <li><span class="xrd__name">Acer AR Vision GR0</span><span class="xrd__maker">Acer</span></li>
         <li><span class="xrd__name">ASUS ROG XREAL R1</span><span class="xrd__maker">ASUS and XREAL</span></li>
-        <li><span class="xrd__name">Brilliant Labs Frame</span><span class="xrd__maker">Brilliant Labs</span></li>
-        <li><span class="xrd__name">Brilliant Labs Halo</span><span class="xrd__maker">Brilliant Labs</span></li>
+        <li><span class="xrd__name">Brilliant Labs Frame</span><span class="xrd__maker">Brilliant Labs</span><span class="xrd__ai">AI</span></li>
+        <li><span class="xrd__name">Brilliant Labs Halo</span><span class="xrd__maker">Brilliant Labs</span><span class="xrd__ai">AI</span></li>
         <li><span class="xrd__name">DigiLens ARGO</span><span class="xrd__maker">DigiLens</span></li>
         <li><span class="xrd__name">Epson Moverio BT-35E</span><span class="xrd__maker">Epson</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Epson Moverio BT-40S</span><span class="xrd__maker">Epson</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Epson Moverio BT-45CS</span><span class="xrd__maker">Epson</span><span class="xrd__g1">Gen 1</span></li>
-        <li><span class="xrd__name">Even Realities G1</span><span class="xrd__maker">Even Realities</span></li>
-        <li><span class="xrd__name">Even Realities G2</span><span class="xrd__maker">Even Realities</span></li>
+        <li><span class="xrd__name">Even Realities G1</span><span class="xrd__maker">Even Realities</span><span class="xrd__ai">AI</span></li>
+        <li><span class="xrd__name">Even Realities G2</span><span class="xrd__maker">Even Realities</span><span class="xrd__ai">AI</span></li>
         <li><span class="xrd__name">Google Glass Enterprise Edition 2</span><span class="xrd__maker">Google</span><span class="xrd__g1">Gen 1</span></li>
-        <li><span class="xrd__name">Halliday Glasses</span><span class="xrd__maker">Halliday</span></li>
-        <li><span class="xrd__name">INMO Air 3</span><span class="xrd__maker">INMO</span></li>
+        <li><span class="xrd__name">Halliday Glasses</span><span class="xrd__maker">Halliday</span><span class="xrd__ai">AI</span></li>
+        <li><span class="xrd__name">INMO Air 3</span><span class="xrd__maker">INMO</span><span class="xrd__ai">AI</span></li>
         <li><span class="xrd__name">Lenovo Legion Glasses</span><span class="xrd__maker">Lenovo</span></li>
         <li><span class="xrd__name">Lenovo Legion Glasses Gen 2</span><span class="xrd__maker">Lenovo</span></li>
         <li><span class="xrd__name">Lenovo ThinkReality A3</span><span class="xrd__maker">Lenovo</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Lenovo ThinkReality A6</span><span class="xrd__maker">Lenovo</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Magic Leap 2</span><span class="xrd__maker">Magic Leap</span><span class="xrd__g1">Gen 1</span></li>
-        <li><span class="xrd__name">Meta Ray-Ban Display</span><span class="xrd__maker">Meta</span></li>
+        <li><span class="xrd__name">Meta Ray-Ban Display</span><span class="xrd__maker">Meta</span><span class="xrd__ai">AI</span></li>
         <li><span class="xrd__name">Microsoft HoloLens 2</span><span class="xrd__maker">Microsoft</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Nreal Air</span><span class="xrd__maker">XREAL (then Nreal)</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Nreal Light</span><span class="xrd__maker">XREAL (then Nreal)</span><span class="xrd__g1">Gen 1</span></li>
@@ -256,12 +317,12 @@
         <li><span class="xrd__name">RayNeo Air 3s Pro</span><span class="xrd__maker">RayNeo</span></li>
         <li><span class="xrd__name">RayNeo X2</span><span class="xrd__maker">RayNeo (TCL)</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">RayNeo X2 Lite</span><span class="xrd__maker">RayNeo</span></li>
-        <li><span class="xrd__name">RayNeo X3 Pro</span><span class="xrd__maker">RayNeo</span></li>
+        <li><span class="xrd__name">RayNeo X3 Pro</span><span class="xrd__maker">RayNeo</span><span class="xrd__ai">AI</span></li>
         <li><span class="xrd__name">RealWear Navigator 520</span><span class="xrd__maker">RealWear</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">RealWear Navigator Z1</span><span class="xrd__maker">RealWear</span></li>
         <li><span class="xrd__name">Rokid Air Pro</span><span class="xrd__maker">Rokid</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Rokid AR Lite</span><span class="xrd__maker">Rokid</span></li>
-        <li><span class="xrd__name">Rokid Glasses</span><span class="xrd__maker">Rokid</span></li>
+        <li><span class="xrd__name">Rokid Glasses</span><span class="xrd__maker">Rokid</span><span class="xrd__ai">AI</span></li>
         <li><span class="xrd__name">Rokid Max</span><span class="xrd__maker">Rokid</span></li>
         <li><span class="xrd__name">Rokid x-Craft</span><span class="xrd__maker">Rokid</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Snap Spectacles (fifth generation)</span><span class="xrd__maker">Snap</span></li>
@@ -288,6 +349,18 @@
         <li><span class="xrd__name">XREAL Aura</span><span class="xrd__maker">XREAL</span></li>
         <li><span class="xrd__name">XREAL One</span><span class="xrd__maker">XREAL</span></li>
         <li><span class="xrd__name">XREAL One Pro</span><span class="xrd__maker">XREAL</span></li>
+      </ul>
+    </div>
+    <div class="xrd__group">
+      <h3><span class="xrx__key xrx__key--none"></span>AI glasses, no display <span class="xrd__n">6</span></h3>
+      <p class="xrd__blurb">A camera, speakers and an assistant, but no screen.</p>
+      <ul class="xrd__list">
+        <li><span class="xrd__name">Oakley Meta HSTN</span><span class="xrd__maker">Meta and Oakley</span></li>
+        <li><span class="xrd__name">Oakley Meta Vanguard</span><span class="xrd__maker">Meta and Oakley</span></li>
+        <li><span class="xrd__name">Ray-Ban Meta</span><span class="xrd__maker">Meta and Ray-Ban</span></li>
+        <li><span class="xrd__name">Ray-Ban Meta (Gen 2)</span><span class="xrd__maker">Meta and Ray-Ban</span></li>
+        <li><span class="xrd__name">Rokid AI Glasses Style</span><span class="xrd__maker">Rokid</span></li>
+        <li><span class="xrd__name">Xiaomi AI Glasses</span><span class="xrd__maker">Xiaomi</span></li>
       </ul>
     </div>
     </div>
@@ -352,6 +425,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/xr-gen2.js?v=20261205a" defer></script>
 <script>
 /* Countdown to Generation 2. After the date it says the explorer is open. */
 (function () {

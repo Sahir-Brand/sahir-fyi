@@ -1,0 +1,1542 @@
+{
+ "checked": "2026-12-05",
+ "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source.",
+ "devices": [
+  {
+   "n": "Bigscreen Beyond",
+   "m": "Bigscreen",
+   "g": "vr",
+   "y": 2023,
+   "p": 999,
+   "w": 127,
+   "wb": "visor without straps",
+   "px": [
+    2560,
+    2560
+   ],
+   "s": [
+    "https://www.roadtovr.com/bigscreen-beyond-pc-vr-steam-release-price-specs/",
+    "https://www.uploadvr.com/bigscreen-beyond-weight-specs/"
+   ],
+   "pn": "headset only"
+  },
+  {
+   "n": "Bigscreen Beyond 2",
+   "m": "Bigscreen",
+   "g": "vr",
+   "y": 2025,
+   "p": 1019,
+   "w": 107,
+   "wb": "without straps and face pad",
+   "px": [
+    2560,
+    2560
+   ],
+   "s": [
+    "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
+   ]
+  },
+  {
+   "n": "Bigscreen Beyond 2e",
+   "m": "Bigscreen",
+   "g": "vr",
+   "y": 2025,
+   "p": 1219,
+   "w": null,
+   "wb": "",
+   "px": [
+    2560,
+    2560
+   ],
+   "s": [
+    "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
+   ]
+  },
+  {
+   "n": "DPVR E4",
+   "m": "DPVR",
+   "g": "vr",
+   "y": 2023,
+   "p": 549,
+   "w": 280,
+   "wb": "without cable",
+   "px": null,
+   "s": [
+    "https://www.uploadvr.com/dpvr-e4-steamvr-headset"
+   ]
+  },
+  {
+   "n": "Meta Quest 2",
+   "m": "Meta",
+   "g": "vr",
+   "y": 2020,
+   "p": 299,
+   "w": null,
+   "wb": "",
+   "px": [
+    1832,
+    1920
+   ],
+   "s": [
+    "https://developers.meta.com/horizon/blog/introducing-oculus-quest-2-the-next-generation-of-all-in-one-vr/"
+   ],
+   "g1": 1,
+   "pn": "64 GB"
+  },
+  {
+   "n": "Meta VR Glasses",
+   "m": "Meta",
+   "g": "vr",
+   "y": 2026,
+   "p": 1299.99,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+   ],
+   "st": "announced, ships 2027"
+  },
+  {
+   "n": "Pimax Crystal",
+   "m": "Pimax",
+   "g": "vr",
+   "y": 2023,
+   "p": 1599,
+   "w": 960,
+   "wb": "with battery",
+   "px": [
+    2880,
+    2880
+   ],
+   "s": [
+    "https://pimax.com/pages/the-evolution-of-pimax-crystal-series"
+   ]
+  },
+  {
+   "n": "Pimax Crystal Light",
+   "m": "Pimax",
+   "g": "vr",
+   "y": 2024,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    2880,
+    2880
+   ],
+   "s": [
+    "https://pimax.com/pages/crystal-light"
+   ]
+  },
+  {
+   "n": "Pimax Crystal Super",
+   "m": "Pimax",
+   "g": "vr",
+   "y": 2024,
+   "p": 1799,
+   "w": null,
+   "wb": "",
+   "px": [
+    3840,
+    3840
+   ],
+   "s": [
+    "https://pimax.com/blogs/blogs/pimax-launches-the-worlds-first-retina-level-vr-headset-with-the-crystal-super-reaching-57-ppd",
+    "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/"
+   ]
+  },
+  {
+   "n": "Pimax Dream Air",
+   "m": "Pimax",
+   "g": "vr",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    3840,
+    3552
+   ],
+   "s": [
+    "https://pimax.com/product/dream-air"
+   ],
+   "wn": "under 170, headset only"
+  },
+  {
+   "n": "Pimax Dream Air SE",
+   "m": "Pimax",
+   "g": "vr",
+   "y": 2025,
+   "p": 899,
+   "w": null,
+   "wb": "",
+   "px": [
+    2560,
+    2560
+   ],
+   "s": [
+    "https://pimax.com/products/pimax-dream-air-se"
+   ]
+  },
+  {
+   "n": "Shiftall MeganeX Business Edition",
+   "m": "Shiftall",
+   "g": "vr",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Shiftall MeganeX superlight 8K",
+   "m": "Shiftall",
+   "g": "vr",
+   "y": 2024,
+   "p": 1899,
+   "w": null,
+   "wb": "",
+   "px": [
+    3552,
+    3840
+   ],
+   "s": [
+    "https://en.shiftall.net/products/meganex8k"
+   ],
+   "wn": "under 185"
+  },
+  {
+   "n": "Somnium VR1",
+   "m": "Somnium Space",
+   "g": "vr",
+   "y": 2024,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    2880,
+    2880
+   ],
+   "s": [
+    "https://mixed-news.com/en/somnium-vr1-launch-date-price-specifications/"
+   ],
+   "pn": "EUR 1,900"
+  },
+  {
+   "n": "Sony PlayStation VR2",
+   "m": "Sony",
+   "g": "vr",
+   "y": 2023,
+   "p": 549.99,
+   "w": null,
+   "wb": "",
+   "px": [
+    2000,
+    2040
+   ],
+   "s": [
+    "https://www.playstation.com/en-gb/ps-vr2/ps-vr2-tech-specs/"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Valve Steam Frame",
+   "m": "Valve",
+   "g": "vr",
+   "y": 2026,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    2160,
+    2160
+   ],
+   "s": [
+    "https://www.pcgamer.com/hardware/vr-hardware/steam-frame-specs-availability/"
+   ]
+  },
+  {
+   "n": "AjnaXR Enterprise Edition",
+   "m": "AjnaLens",
+   "g": "video",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Apple Vision Pro",
+   "m": "Apple",
+   "g": "video",
+   "y": 2024,
+   "p": 3499,
+   "w": [
+    600,
+    650
+   ],
+   "wb": "by configuration",
+   "px": null,
+   "s": [
+    "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/"
+   ],
+   "pxn": "23 million pixels across two displays"
+  },
+  {
+   "n": "Apple Vision Pro (M5)",
+   "m": "Apple",
+   "g": "video",
+   "y": 2025,
+   "p": 3499,
+   "w": [
+    750,
+    800
+   ],
+   "wb": "with Light Seal and Dual Knit Band",
+   "px": null,
+   "s": [
+    "https://www.apple.com/apple-vision-pro/specs/"
+   ],
+   "pxn": "23 million pixels across two displays"
+  },
+  {
+   "n": "HTC Vive Focus Vision",
+   "m": "HTC",
+   "g": "video",
+   "y": 2024,
+   "p": 999,
+   "w": null,
+   "wb": "",
+   "px": [
+    2448,
+    2448
+   ],
+   "s": [
+    "https://www.vive.com/us/product/vive-focus-vision/specs/"
+   ]
+  },
+  {
+   "n": "HTC Vive XR Elite",
+   "m": "HTC",
+   "g": "video",
+   "y": 2023,
+   "p": 1099,
+   "w": 625,
+   "wb": "with battery cradle",
+   "px": [
+    1920,
+    1920
+   ],
+   "s": [
+    "https://www.techspot.com/news/97186-htc-unveils-1100-lightweight-vive-xr-elite-vrar.html"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Lenovo ThinkReality VRX",
+   "m": "Lenovo",
+   "g": "video",
+   "y": 2023,
+   "p": 1299,
+   "w": null,
+   "wb": "",
+   "px": [
+    2280,
+    2280
+   ],
+   "s": [
+    "https://www.businesswire.com/news/home/20230530005121/en/5461811/Lenovo-ThinkReality-VRX-is-Now-Available-in-Select-Markets-Worldwide"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Lynx R1 Enterprise Edition",
+   "m": "Lynx",
+   "g": "video",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    1600,
+    1600
+   ],
+   "s": [
+    "https://www.uploadvr.com/lynx-r1-standalone-passthrough/"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Lynx R2",
+   "m": "Lynx",
+   "g": "video",
+   "y": 2026,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
+   ],
+   "st": "revealed, will not launch"
+  },
+  {
+   "n": "Meta Quest 3",
+   "m": "Meta",
+   "g": "video",
+   "y": 2023,
+   "p": 499.99,
+   "w": 515,
+   "wb": "without facial interface",
+   "px": [
+    2064,
+    2208
+   ],
+   "s": [
+    "https://about.fb.com/news/2023/09/meet-meta-quest-3/",
+    "https://www.meta.com/quest/quest-3/"
+   ],
+   "pn": "128 GB"
+  },
+  {
+   "n": "Meta Quest 3S",
+   "m": "Meta",
+   "g": "video",
+   "y": 2024,
+   "p": 299,
+   "w": 514,
+   "wb": "",
+   "px": [
+    1832,
+    1920
+   ],
+   "s": [
+    "https://www.uploadvr.com/quest-3s-specs/"
+   ],
+   "pn": "128 GB"
+  },
+  {
+   "n": "Meta Quest Pro",
+   "m": "Meta",
+   "g": "video",
+   "y": 2022,
+   "p": 1499.99,
+   "w": 722,
+   "wb": "",
+   "px": [
+    1800,
+    1920
+   ],
+   "s": [
+    "https://www.roadtovr.com/meta-quest-pro-release-date-specs-price/"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Pico 4 Ultra",
+   "m": "Pico",
+   "g": "video",
+   "y": 2024,
+   "p": null,
+   "w": 580,
+   "wb": "front and rear together",
+   "px": [
+    2160,
+    2160
+   ],
+   "s": [
+    "https://www.picoxr.com/global/about/newsroom/pico-4-ultra-mixed-reality-headset"
+   ],
+   "pn": "EUR 599"
+  },
+  {
+   "n": "Pico 4 Ultra Enterprise",
+   "m": "Pico",
+   "g": "video",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": []
+  },
+  {
+   "n": "Pico Space Pro",
+   "m": "Pico",
+   "g": "video",
+   "y": 2026,
+   "p": null,
+   "w": 264,
+   "wb": "head unit without cable",
+   "px": [
+    3840,
+    3552
+   ],
+   "s": [
+    "https://skarredghost.com/2026/12/02/pico-space-pro-launch-price/"
+   ],
+   "pn": "CNY 15,999"
+  },
+  {
+   "n": "Play For Dream MR",
+   "m": "Play For Dream",
+   "g": "video",
+   "y": null,
+   "p": 1999,
+   "w": null,
+   "wb": "",
+   "px": [
+    3840,
+    3552
+   ],
+   "s": [
+    "https://www.uploadvr.com/play-for-dream-mr-xr2-plus-gen-2-headset/"
+   ]
+  },
+  {
+   "n": "Samsung Galaxy XR",
+   "m": "Samsung",
+   "g": "video",
+   "y": 2025,
+   "p": 1799.99,
+   "w": 545,
+   "wb": "without battery",
+   "px": [
+    3552,
+    3840
+   ],
+   "s": [
+    "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds"
+   ]
+  },
+  {
+   "n": "Sony XYN Headset",
+   "m": "Sony",
+   "g": "video",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    3552,
+    3840
+   ],
+   "s": [
+    "https://www.roadtovr.com/sony-xyn-mr-headset-price-release/"
+   ],
+   "st": "price not announced"
+  },
+  {
+   "n": "Varjo XR-3",
+   "m": "Varjo",
+   "g": "video",
+   "y": 2020,
+   "p": 5495,
+   "w": 594,
+   "wb": "without headband",
+   "px": null,
+   "s": [
+    "https://varjo.com/products/varjo-xr-3",
+    "https://www.tweaktown.com/news/76528/varjos-new-vr-3-xr-professional-headsets-have-extreme-resolution/index.html"
+   ],
+   "g1": 1,
+   "pxn": "1920 x 1920 focus area inside 2880 x 2720"
+  },
+  {
+   "n": "Varjo XR-4",
+   "m": "Varjo",
+   "g": "video",
+   "y": 2023,
+   "p": 3990,
+   "w": null,
+   "wb": "",
+   "px": [
+    3840,
+    3744
+   ],
+   "s": [
+    "https://www.uploadvr.com/varjo-xr-4/"
+   ]
+  },
+  {
+   "n": "Varjo XR-4 Focal Edition",
+   "m": "Varjo",
+   "g": "video",
+   "y": 2023,
+   "p": 9990,
+   "w": null,
+   "wb": "",
+   "px": [
+    3840,
+    3744
+   ],
+   "s": [
+    "https://www.uploadvr.com/varjo-xr-4/"
+   ]
+  },
+  {
+   "n": "Acer AR Vision GR0",
+   "m": "Acer",
+   "g": "optical",
+   "y": 2026,
+   "p": 499.99,
+   "w": 69,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.fonearena.com/blog/483955/acer-ar-vision-gr0-gi0-ai-smart-glasses-price-features.html"
+   ]
+  },
+  {
+   "n": "ASUS ROG XREAL R1",
+   "m": "ASUS and XREAL",
+   "g": "optical",
+   "y": 2026,
+   "p": 849.99,
+   "w": 91,
+   "wb": "glasses only",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://press.asus.com/news/press-releases/rog-xreal-r1-ar-gaming-glasses/",
+    "https://tutorials.xreal.com/docs/glasses/r1/spec/"
+   ]
+  },
+  {
+   "n": "Brilliant Labs Frame",
+   "m": "Brilliant Labs",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "ai": 1
+  },
+  {
+   "n": "Brilliant Labs Halo",
+   "m": "Brilliant Labs",
+   "g": "optical",
+   "y": 2025,
+   "p": 299,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.roadtovr.com/brilliant-labs-halo-smart-glasses-price-release-date/"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "DigiLens ARGO",
+   "m": "DigiLens",
+   "g": "optical",
+   "y": 2023,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.businesswire.com/news/home/20230103005022/en/DigiLens-Inc.-Introduces-ARGO%E2%84%A2"
+   ]
+  },
+  {
+   "n": "Epson Moverio BT-35E",
+   "m": "Epson",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": 119,
+   "wb": "",
+   "px": [
+    1280,
+    720
+   ],
+   "s": [
+    "https://www.epson.com.au/products/ProjectorAccessories/Moverio_BT-35E_specs.asp"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Epson Moverio BT-40S",
+   "m": "Epson",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Epson Moverio BT-45CS",
+   "m": "Epson",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www2.epson.jp/catalogue/moverio/240419_moverio.pdf"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Even Realities G1",
+   "m": "Even Realities",
+   "g": "optical",
+   "y": 2024,
+   "p": 599,
+   "w": null,
+   "wb": "",
+   "px": [
+    640,
+    200
+   ],
+   "s": [
+    "https://www.tomsguide.com/computing/smart-glasses/even-realities-g1-smart-glasses-review"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "Even Realities G2",
+   "m": "Even Realities",
+   "g": "optical",
+   "y": 2025,
+   "p": 599,
+   "w": 36,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.bgr.com/2024472/even-g2-display-smart-glasses-r1-ring/"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "Google Glass Enterprise Edition 2",
+   "m": "Google",
+   "g": "optical",
+   "y": 2019,
+   "p": 999,
+   "w": null,
+   "wb": "",
+   "px": [
+    640,
+    360
+   ],
+   "s": [
+    "https://www.techtarget.com/enterprise-software/news/252463749/Google-Glass-Enterprise-Edition-2-resurrects-AR-for-Google"
+   ],
+   "g1": 1,
+   "mono": 1,
+   "st": "sales ended 2023"
+  },
+  {
+   "n": "Halliday Glasses",
+   "m": "Halliday",
+   "g": "optical",
+   "y": 2025,
+   "p": 489,
+   "w": 35,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://techcrunch.com/2025/01/08/hallidays-489-smart-glasses-beam-a-tiny-screen-to-your-eye/"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "INMO Air 3",
+   "m": "INMO",
+   "g": "optical",
+   "y": 2025,
+   "p": 1099,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.inmoxr.com/pages/inmo-air3-specs"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "Lenovo Legion Glasses",
+   "m": "Lenovo",
+   "g": "optical",
+   "y": 2023,
+   "p": 329.99,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.windowscentral.com/gaming/virtual-reality/lenovos-latest-answer-to-xreal-ar-glasses-arrives-sooner-than-you-think"
+   ]
+  },
+  {
+   "n": "Lenovo Legion Glasses Gen 2",
+   "m": "Lenovo",
+   "g": "optical",
+   "y": 2025,
+   "p": 399.99,
+   "w": 65,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.windowscentral.com/gaming/virtual-reality/lenovos-latest-answer-to-xreal-ar-glasses-arrives-sooner-than-you-think",
+    "https://www.notebookcheck.net/Lenovo-s-Legion-Glasses-2-are-stylish-lighter-and-better-all-round.943293.0.html"
+   ]
+  },
+  {
+   "n": "Lenovo ThinkReality A3",
+   "m": "Lenovo",
+   "g": "optical",
+   "y": 2021,
+   "p": null,
+   "w": 130,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://support.lenovo.com/qa/sk/solutions/a3"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Lenovo ThinkReality A6",
+   "m": "Lenovo",
+   "g": "optical",
+   "y": 2019,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.tomshardware.com/news/lenovo-thinkreality-a6-ar-headset-specs,39329.html"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Magic Leap 2",
+   "m": "Magic Leap",
+   "g": "optical",
+   "y": 2022,
+   "p": 3299,
+   "w": 260,
+   "wb": "headset without compute pack",
+   "px": [
+    1440,
+    1760
+   ],
+   "s": [
+    "https://www.roadtovr.com/magic-leap-2-release-date-price-specs/"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Meta Ray-Ban Display",
+   "m": "Meta",
+   "g": "optical",
+   "y": 2025,
+   "p": 799,
+   "w": 69,
+   "wb": "standard size, without Neural Band",
+   "px": [
+    600,
+    600
+   ],
+   "s": [
+    "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+    "https://www.uploadvr.com/meta-ray-ban-display-review/"
+   ],
+   "ai": 1,
+   "mono": 1,
+   "pn": "with Neural Band"
+  },
+  {
+   "n": "Microsoft HoloLens 2",
+   "m": "Microsoft",
+   "g": "optical",
+   "y": 2019,
+   "p": 3500,
+   "w": 566,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://learn.microsoft.com/en-us/hololens/hololens2-hardware",
+    "https://www.roadtovr.com/magic-leap-2-release-date-price-specs/"
+   ],
+   "g1": 1,
+   "st": "production ended 2024"
+  },
+  {
+   "n": "Nreal Air",
+   "m": "XREAL (then Nreal)",
+   "g": "optical",
+   "y": 2021,
+   "p": null,
+   "w": 77,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://xreal.gitbook.io/nrsdk/nrsdk-fundamentals/xreal-devices/readme"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Nreal Light",
+   "m": "XREAL (then Nreal)",
+   "g": "optical",
+   "y": 2020,
+   "p": null,
+   "w": 106,
+   "wb": "without cable",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://xreal.gitbook.io/nrsdk/nrsdk-fundamentals/xreal-devices/readme"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "RayNeo Air 3s",
+   "m": "RayNeo",
+   "g": "optical",
+   "y": 2025,
+   "p": null,
+   "w": 76,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.rayneo.com/blogs/news/rayneo-air-series-spec-table-compared"
+   ]
+  },
+  {
+   "n": "RayNeo Air 3s Pro",
+   "m": "RayNeo",
+   "g": "optical",
+   "y": 2025,
+   "p": 299,
+   "w": 76,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.tomshardware.com/peripherals/wearable-tech/rayneo-air-3s-pro-ar-glasses-review"
+   ]
+  },
+  {
+   "n": "RayNeo X2",
+   "m": "RayNeo (TCL)",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "RayNeo X2 Lite",
+   "m": "RayNeo",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": []
+  },
+  {
+   "n": "RayNeo X3 Pro",
+   "m": "RayNeo",
+   "g": "optical",
+   "y": 2025,
+   "p": 1299,
+   "w": 76,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.rayneo.com/pages/x3-pro-launch"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "RealWear Navigator 520",
+   "m": "RealWear",
+   "g": "optical",
+   "y": 2023,
+   "p": 2700,
+   "w": 270,
+   "wb": "",
+   "px": [
+    1280,
+    720
+   ],
+   "s": [
+    "https://shop.realwear.com/pages/realwear-navigator-520-specifications",
+    "https://www.businesswire.com/news/home/20230103005033/en"
+   ],
+   "g1": 1,
+   "mono": 1
+  },
+  {
+   "n": "RealWear Navigator Z1",
+   "m": "RealWear",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": 383,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://shop.realwear.com/pages/realwear-navigator-z1-specifications"
+   ],
+   "mono": 1
+  },
+  {
+   "n": "Rokid Air Pro",
+   "m": "Rokid",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Rokid AR Lite",
+   "m": "Rokid",
+   "g": "optical",
+   "y": 2024,
+   "p": null,
+   "w": 75,
+   "wb": "glasses only",
+   "px": [
+    1920,
+    1200
+   ],
+   "s": [
+    "https://www.tomsguide.com/computing/smart-glasses/rokid-ar-lite-ar-glasses-review"
+   ]
+  },
+  {
+   "n": "Rokid Glasses",
+   "m": "Rokid",
+   "g": "optical",
+   "y": 2025,
+   "p": null,
+   "w": 49,
+   "wb": "",
+   "px": [
+    480,
+    398
+   ],
+   "s": [
+    "https://www.tomsguide.com/computing/smart-glasses/rokid-glasses-review"
+   ],
+   "ai": 1
+  },
+  {
+   "n": "Rokid Max",
+   "m": "Rokid",
+   "g": "optical",
+   "y": 2023,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://www.phonearena.com/reviews/rokid-max-review_id5780"
+   ]
+  },
+  {
+   "n": "Rokid x-Craft",
+   "m": "Rokid",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Snap Spectacles (fifth generation)",
+   "m": "Snap",
+   "g": "optical",
+   "y": 2024,
+   "p": null,
+   "w": 226,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.uploadvr.com/snap-specs-consumer-ar-glasses-coming-2026/"
+   ],
+   "st": "developer rental only"
+  },
+  {
+   "n": "Snap Specs",
+   "m": "Specs Inc. (Snap)",
+   "g": "optical",
+   "y": 2026,
+   "p": 2195,
+   "w": [
+    132,
+    136
+   ],
+   "wb": "by frame size",
+   "px": null,
+   "s": [
+    "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/"
+   ]
+  },
+  {
+   "n": "ThirdEye Razor MR",
+   "m": "ThirdEye",
+   "g": "optical",
+   "y": 2022,
+   "p": null,
+   "w": 85,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.globenewswire.com/news-release/2022/01/03/2360093/0/en/ThirdEye-Announces-Razor-MR-Glasses-Expands-into-Consumer-Metaverse-with-New-Lightweight-Solution.html"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "VITURE Beast",
+   "m": "VITURE",
+   "g": "optical",
+   "y": 2025,
+   "p": 549,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+   ]
+  },
+  {
+   "n": "VITURE Luma",
+   "m": "VITURE",
+   "g": "optical",
+   "y": 2025,
+   "p": 399,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1200
+   ],
+   "s": [
+    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+   ]
+  },
+  {
+   "n": "VITURE Luma Pro",
+   "m": "VITURE",
+   "g": "optical",
+   "y": 2025,
+   "p": 499,
+   "w": [
+    79,
+    81
+   ],
+   "wb": "by size",
+   "px": [
+    1920,
+    1200
+   ],
+   "s": [
+    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+   ]
+  },
+  {
+   "n": "VITURE Luma Ultra",
+   "m": "VITURE",
+   "g": "optical",
+   "y": 2025,
+   "p": 599,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1200
+   ],
+   "s": [
+    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+   ]
+  },
+  {
+   "n": "VITURE One",
+   "m": "VITURE",
+   "g": "optical",
+   "y": 2023,
+   "p": null,
+   "w": 78,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://academy.viture.com/xr_glasses/introduction"
+   ]
+  },
+  {
+   "n": "VITURE Pro",
+   "m": "VITURE",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": []
+  },
+  {
+   "n": "Vuzix Blade 2",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Vuzix LX1",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": []
+  },
+  {
+   "n": "Vuzix M400",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Vuzix M4000",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Vuzix Shield",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": 140,
+   "wb": "viewer",
+   "px": [
+    640,
+    480
+   ],
+   "s": [
+    "https://www.vuzix.com/pages/compare-smart-glasses"
+   ],
+   "g1": 1
+  },
+  {
+   "n": "Vuzix Ultralite",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [],
+   "g1": 1
+  },
+  {
+   "n": "Vuzix Ultralite Pro",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": null,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": []
+  },
+  {
+   "n": "Vuzix Z100",
+   "m": "Vuzix",
+   "g": "optical",
+   "y": 2023,
+   "p": null,
+   "w": 35,
+   "wb": "",
+   "px": [
+    640,
+    480
+   ],
+   "s": [
+    "https://ir.vuzix.com/news-events/press-releases/detail/2060/vuzix-introduces-z100-smart-glasses-to-seamlessly-connect"
+   ]
+  },
+  {
+   "n": "XREAL 1S",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2026,
+   "p": 449,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1200
+   ],
+   "s": [
+    "https://9to5google.com/2026/01/04/xreal-1s-delivers-big-display-upgrades-for-450-ahead-of-aura-android-xr/"
+   ]
+  },
+  {
+   "n": "XREAL Air 2",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2023,
+   "p": null,
+   "w": 72,
+   "wb": "without cable",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://docs.xreal.com/XREALDevices/XREAL%20Glasses"
+   ]
+  },
+  {
+   "n": "XREAL Air 2 Pro",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2023,
+   "p": null,
+   "w": 75,
+   "wb": "without cable",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://docs.xreal.com/XREALDevices/XREAL%20Glasses"
+   ]
+  },
+  {
+   "n": "XREAL Air 2 Ultra",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2024,
+   "p": 699,
+   "w": 80,
+   "wb": "without cable",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://docs.xreal.com/XREALDevices/XREAL%20Glasses"
+   ]
+  },
+  {
+   "n": "XREAL Aura",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2026,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": [
+    1920,
+    1200
+   ],
+   "s": [
+    "https://mixed-news.com/en/xreal-aura-spec-sheet-1920x1200-1050-nits-95g-48-tops-puck/"
+   ],
+   "wn": "under 95, puck separate",
+   "st": "price not final"
+  },
+  {
+   "n": "XREAL One",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2024,
+   "p": 499,
+   "w": 84,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://tutorials.xreal.com/docs/glasses/one-series/spec/"
+   ]
+  },
+  {
+   "n": "XREAL One Pro",
+   "m": "XREAL",
+   "g": "optical",
+   "y": 2024,
+   "p": 649,
+   "w": 87,
+   "wb": "",
+   "px": [
+    1920,
+    1080
+   ],
+   "s": [
+    "https://tutorials.xreal.com/docs/glasses/one-series/spec/"
+   ]
+  },
+  {
+   "n": "Oakley Meta HSTN",
+   "m": "Meta and Oakley",
+   "g": "none",
+   "y": 2025,
+   "p": 399,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.meta.com/blog/oakley-meta-ai-glasses-sports-wearables-hstn/"
+   ]
+  },
+  {
+   "n": "Oakley Meta Vanguard",
+   "m": "Meta and Oakley",
+   "g": "none",
+   "y": 2025,
+   "p": 499,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://techcrunch.com/2025/09/17/meta-unveils-its-new-oakley-meta-vanguard-smart-glasses-for-athletes/"
+   ]
+  },
+  {
+   "n": "Ray-Ban Meta",
+   "m": "Meta and Ray-Ban",
+   "g": "none",
+   "y": 2023,
+   "p": 299,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.tomsguide.com/computing/smart-glasses/ray-ban-meta-ai-glasses-gen-1-vs-gen-2"
+   ]
+  },
+  {
+   "n": "Ray-Ban Meta (Gen 2)",
+   "m": "Meta and Ray-Ban",
+   "g": "none",
+   "y": 2025,
+   "p": 379,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.tomsguide.com/computing/smart-glasses/ray-ban-meta-gen-2-review"
+   ]
+  },
+  {
+   "n": "Rokid AI Glasses Style",
+   "m": "Rokid",
+   "g": "none",
+   "y": 2026,
+   "p": 299,
+   "w": 38.5,
+   "wb": "frame only",
+   "px": null,
+   "s": [
+    "https://www.engadget.com/wearables/rokid-introduces-display-free-ai-smartglasses-at-ces-2026-010017906.html"
+   ]
+  },
+  {
+   "n": "Xiaomi AI Glasses",
+   "m": "Xiaomi",
+   "g": "none",
+   "y": 2025,
+   "p": null,
+   "w": 40,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.gizmochina.com/2025/06/26/xiaomi-launches-its-first-ai-glasses-with-2k-video-recording-voice-assistant-and-a-1999-yuan-price-tag/"
+   ],
+   "pn": "CNY 1,999"
+  }
+ ]
+}
