@@ -31,7 +31,6 @@
 
   var data = [], view = "price";
   var plot = root.querySelector(".xrv__plot");
-  var tip = root.querySelector(".xrv__tip");
   var foot = root.querySelector(".xrv__foot");
   var ylab = root.querySelector(".xrv__ylab"), xlab = root.querySelector(".xrv__xlab");
   var svgNS = "http://www.w3.org/2000/svg";
@@ -108,31 +107,116 @@
         el("circle", { cx: x, cy: cy, r: 5, class: "xrv__dot" }, g);
         el("circle", { cx: x, cy: cy, r: 11, class: "xrv__hit" }, g);
       }
-      var text = Array.isArray(val) ? ya.fmt(val[0]) + " to " + ya.fmt(val[1]) : ya.fmt(val);
-      g.addEventListener("pointerenter", function (e) { show(e, d, text); });
-      g.addEventListener("pointermove", function (e) { place(e); });
-      g.addEventListener("pointerleave", hide);
-      g.addEventListener("click", function (e) { show(e, d, text); });
+      bind(g, d);
     });
     foot.textContent = shown + " of " + total + " devices have a confirmed value for this view. The rest are left out rather than estimated.";
   }
 
-  function show(e, d, text) {
-    var g = GROUPS[GI[d.g]].label;
-    tip.innerHTML = "";
-    var b = document.createElement("b"); b.textContent = d.n; tip.appendChild(b);
-    var s = document.createElement("span"); s.textContent = text + (d.y ? ", " + d.y : ""); tip.appendChild(s);
-    var s2 = document.createElement("span"); s2.className = "xrv__tipg"; s2.textContent = g + (d.ai ? ", AI glasses" : ""); tip.appendChild(s2);
-    tip.hidden = false; place(e);
+  /* ---- Device card: shown on hover, pinned on tap or click ---- */
+  var NOUN = { none: "AI glasses without a display", optical: "see through devices", video: "video passthrough headsets", vr: "VR headsets" };
+  var card = document.createElement("div");
+  card.className = "xrv-card"; card.hidden = true; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Device details");
+  document.body.appendChild(card);
+  var pinned = false;
+
+  function art(d) {
+    var A = '<svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
+    if (d.g === "vr" || d.g === "video") {
+      A += '<path class="o" d="M10 30c0-10 6-16 16-16h68c10 0 16 6 16 16v6c0 9-6 14-14 14H82c-5 0-8-6-12-10-3-2-7-2-10 0-4 4-7 10-12 10H24c-8 0-14-5-14-14z"/>' +
+        '<path class="o" d="M10 28H4M110 28h6"/>';
+      if (d.g === "video") A += '<circle class="a" cx="34" cy="31" r="5"/><circle class="a" cx="86" cy="31" r="5"/><circle class="f" cx="60" cy="22" r="2.5"/>';
+      else A += '<path class="a" d="M30 28h60"/>';
+    } else {
+      A += '<path class="o" d="M8 22h104M16 22c0 18 4 26 18 26s18-8 20-18h12c2 10 6 18 20 18s18-8 18-26"/><path class="o" d="M8 22l-4-6M112 22l4-6"/>';
+      if (d.g === "none") A += '<circle class="f" cx="12" cy="27" r="2.5"/>';
+      else if (d.mono) A += '<path class="a" d="M78 30h18"/>';
+      else A += '<path class="a" d="M24 30h18M78 30h18"/>';
+    }
+    return A + "</svg>";
+  }
+
+  function rank(d, key, get, lowerIsBetter) {
+    var v = get(d); if (v == null || Array.isArray(v)) return "";
+    var peers = data.filter(function (o) { var w = get(o); return o.g === d.g && o !== d && w != null && !Array.isArray(w); });
+    if (peers.length < 3) return "";
+    var beat = peers.filter(function (o) { return lowerIsBetter ? get(o) > v : get(o) < v; }).length;
+    var words = { weight: ["Lighter", "lightest", "heaviest"], price: ["Cheaper", "cheapest", "most expensive"], pixels: ["More pixels per eye", "highest resolution", "lowest resolution"] }[key];
+    var n = NOUN[d.g], m = peers.length + 1;
+    if (beat === peers.length) return "The " + words[1] + " of the " + m + " " + n + " with a confirmed " + (key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight") + ".";
+    if (beat === 0 && !peers.some(function (o) { return get(o) === v; })) return "The " + words[2] + " of the " + m + " " + n + " with a confirmed " + (key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight") + ".";
+    return words[0] + " than " + beat + " of the " + peers.length + " other " + n + " with a confirmed " + (key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight") + ".";
+  }
+  function insights(d) {
+    var order = view === "weight" ? ["weight", "price", "pixels"] : view === "pixels" ? ["pixels", "price", "weight"] : ["price", "weight", "pixels"];
+    var out = [];
+    order.forEach(function (k) {
+      if (out.length >= 2) return;
+      var t = k === "price" ? rank(d, k, function (o) { return o.p; }, true)
+        : k === "weight" ? rank(d, k, function (o) { return o.w; }, true)
+        : rank(d, k, function (o) { return o.px && !o.mono ? o.px[0] * o.px[1] : null; }, false);
+      if (t) out.push(t);
+    });
+    return out;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function fill(d) {
+    var tags = [];
+    if (d.g1) tags.push("In Gen 1");
+    if (d.ai) tags.push("AI glasses");
+    if (d.st) tags.push(d.st);
+    var active = { price: "p", year: "p", weight: "w", pixels: "x" }[view];
+    var rows = [
+      ["y", "Year", d.y ? String(d.y) : ""],
+      ["p", "Launch price", money(d)],
+      ["w", "Weight", weight(d) ? weight(d).replace(/^([\d.]+( to [\d.]+)?)/, "$1 g") : ""],
+      ["x", "Pixels per eye", pixels(d)]
+    ];
+    var h = '<div class="xrv-card__top"><div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + '</div><div>' +
+      '<b class="xrv-card__name">' + esc(d.n) + '</b><span class="xrv-card__sub"><span class="xrx__key xrx__key--' + d.g + '"></span>' +
+      esc(d.m) + ", " + esc(GROUPS[GI[d.g]].label.toLowerCase()) + "</span>" +
+      (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
+      '</div><button type="button" class="xrv-card__x" aria-label="Close">&times;</button></div><dl class="xrv-card__stats">';
+    rows.forEach(function (r) {
+      h += '<div' + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (r[2] ? "" : ' class="xrv__nc"') + ">" + esc(r[2]) + "</dd></div>";
+    });
+    h += "</dl>";
+    var ins = insights(d);
+    if (ins.length) h += '<ul class="xrv-card__ins">' + ins.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    if (d.s.length) h += '<p class="xrv-card__src">Source: ' + d.s.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(new URL(u).hostname.replace(/^www\d?\./, "")) + "</a>"; }).join(", ") + "</p>";
+    else h += '<p class="xrv-card__src">No maker or launch source confirmed yet.</p>';
+    card.innerHTML = h;
+    card.querySelector(".xrv-card__x").addEventListener("click", function () { pinned = false; hide(); });
+  }
+  function show(e, d, pin) {
+    if (pinned && !pin) return;
+    fill(d); card.hidden = false;
+    pinned = !!pin; card.classList.toggle("is-pinned", pinned);
+    place(e);
   }
   function place(e) {
-    var r = root.getBoundingClientRect();
-    var x = e.clientX - r.left, y = e.clientY - r.top;
-    var tw = tip.offsetWidth;
-    tip.style.left = Math.max(6, Math.min(r.width - tw - 6, x - tw / 2)) + "px";
-    tip.style.top = Math.max(6, y - tip.offsetHeight - 14) + "px";
+    if (window.innerWidth < 600) { card.classList.add("is-sheet"); card.style.left = card.style.top = ""; return; }
+    card.classList.remove("is-sheet");
+    var cw = card.offsetWidth, ch = card.offsetHeight, x = e.clientX, y = e.clientY;
+    var left = x + 16 + cw > window.innerWidth - 8 ? x - cw - 16 : x + 16;
+    var top = Math.max(8, Math.min(window.innerHeight - ch - 8, y - ch / 2));
+    card.style.left = Math.max(8, left) + "px"; card.style.top = top + "px";
   }
-  function hide() { tip.hidden = true; }
+  function hide() { if (!pinned) card.hidden = true; }
+  function bind(node, d) {
+    node.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(e, d, false); });
+    node.addEventListener("pointermove", function (e) { if (!pinned && e.pointerType === "mouse") place(e); });
+    node.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
+    node.addEventListener("click", function (e) { e.stopPropagation(); show(e, d, true); });
+  }
+  function bindList() {
+    var byName = {}; data.forEach(function (d) { byName[d.n] = d; });
+    document.querySelectorAll(".xrd__list li").forEach(function (li) {
+      var nm = li.querySelector(".xrd__name"); var d = nm && byName[nm.textContent];
+      if (!d) return;
+      li.classList.add("has-card"); bind(li, d);
+    });
+  }
 
   function table() {
     var body = document.getElementById("xrv-rows"); if (!body) return;
@@ -166,15 +250,16 @@
     b.addEventListener("click", function () {
       view = b.getAttribute("data-view");
       root.querySelectorAll("[data-view]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      hide(); draw();
+      pinned = false; hide(); draw();
     });
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
-  root.addEventListener("pointerdown", function (e) { if (!e.target.closest(".xrv__pt")) hide(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { pinned = false; hide(); } });
+  document.addEventListener("click", function (e) { if (pinned && !card.contains(e.target)) { pinned = false; hide(); } });
+  window.addEventListener("scroll", function () { if (!pinned) hide(); }, { passive: true });
 
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
 
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) {
-    data = j.devices; draw(); table();
+    data = j.devices; draw(); table(); bindList();
   }).catch(function () { foot.textContent = "The chart data could not be loaded."; });
 })();
