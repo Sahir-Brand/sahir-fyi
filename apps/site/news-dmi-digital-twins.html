@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Kinds of Digital Twin, and Where XR Fits | Sahir Sharma</title>
+<meta name="description" content="Notes from a day long digital twin workshop at Digital Manufacturing Ireland in Limerick, with demonstrations from NVIDIA, Dassault Systemes, NavVis and TheoremXR, and what it changed about how I see my own work.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="Three Kinds of Digital Twin, and Where XR Fits | Sahir Sharma">
+<meta property="og:description" content="Notes from a day long digital twin workshop at Digital Manufacturing Ireland in Limerick, with demonstrations from NVIDIA, Dassault Systemes, NavVis and TheoremXR, and what it changed about how I see my own work.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261205a">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <img class="brand__logo" src="assets/img/brand/sahir-fyi-inline-blue.svg" alt="sahir.fyi" width="94" height="30">
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <div class="post-meta">
+      <a class="link" href="news.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        All news</a>
+      <span class="news-item__cat">Industry</span>
+      <span class="news-item__date">22nd March, 2024</span>
+    </div>
+    <h1>Three Kinds of Digital Twin, and Where XR Fits</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide post">
+    <p>
+      This was one of the most useful weeks of my research so far. On Wednesday I spent the day at
+      Digital Manufacturing Ireland in Limerick, at a workshop on digital twins for manufacturing. On
+      Thursday I started the first experiment of my PhD. This post is about the Wednesday.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/dmi-building.jpg" alt="The Digital Manufacturing Ireland sign in orange letters on a dark stand, in front of a modern glass building with birch trees." loading="lazy" width="1080" height="675">
+      <figcaption>Digital Manufacturing Ireland, Limerick. Photo: <a class="inline" href="https://dmi.ie/" target="_blank" rel="noopener" data-ext>Digital Manufacturing Ireland</a></figcaption>
+    </figure>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/dmi-digital-twins.jpg" alt="An illustration of three linked panels labelled product, production and performance, each with a simple icon: a part, a factory line and a chart." loading="lazy" width="1280" height="800">
+      <figcaption>Product, production and performance: the three twins the day was organised around</figcaption>
+    </figure>
+
+    <h2>The setup</h2>
+    <p>
+      Digital Manufacturing Ireland works as a kind of trusted guide for manufacturers. It validates
+      vendors and helps companies choose and buy the right tools. For this workshop it invited people
+      from Boston Scientific&rsquo;s Galway, Cork and Clonmel sites, mostly senior, to a full day,
+      half past nine to half past four, where technology companies presented their digital twin work
+      and took questions.
+    </p>
+    <p>
+      The framing was helpful in itself. Three kinds of digital twin came up again and again. A
+      product twin is the CAD and the simulations around a single product. A production twin covers
+      the plant layout and the line, with the aim of reducing production time. A performance twin
+      supports decisions about the supply chain. My own work sits mostly in the first two, and I had
+      never had them laid out that cleanly.
+    </p>
+
+    <h2>What stood out</h2>
+    <div class="media-grid media-grid--2" style="margin:28px 0">
+      <figure class="fig">
+        <img src="assets/img/dmi-lobby.jpg" alt="A bright lobby with glass walls looking into a factory floor with automated equipment and a server room." loading="lazy" width="900" height="650">
+        <figcaption>The lobby looks straight onto the factory floor. Photo: <a class="inline" href="https://dmi.ie/" target="_blank" rel="noopener" data-ext>DMI</a></figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/dmi-demo-line.jpg" alt="Two automated manufacturing cells with robot arms, conveyors and control screens on a white and orange factory floor." loading="lazy" width="1200" height="742">
+        <figcaption>Demonstration equipment on the DMI floor. Photo: <a class="inline" href="https://dmi.ie/" target="_blank" rel="noopener" data-ext>DMI</a></figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li>
+        <strong>A data driven line simulation</strong> for managing work in progress, with control
+        over the clock speed so you could run different scenarios and see which decision held up. It
+        could simulate fully automated and manual assembly, and export everything as data for later
+        analysis.
+      </li>
+      <li>
+        <strong><a class="inline" href="https://www.navvis.com/" target="_blank" rel="noopener" data-ext>NavVis</a> scanning</strong>, which turns a walk through the factory floor into a point
+        cloud. You can then drop CAD models of equipment into the scan to give them real context. For
+        an XR design review, that is exactly the missing piece: the room around the machine.
+      </li>
+      <li>
+        <strong><a class="inline" href="https://www.techsoft3d.com/enterprise/spinfire-xr/" target="_blank" rel="noopener" data-ext>TheoremXR</a> on HoloLens</strong>, placing a large CAD model onto a factory floor
+        through cloud rendering. The interface was well thought out, with a bounding box that kept
+        attention on the model and clear handles for moving, rotating and scaling it. The latency was
+        noticeable, though.
+      </li>
+      <li>
+        <strong><a class="inline" href="https://www.nvidia.com/en-us/omniverse/" target="_blank" rel="noopener" data-ext>NVIDIA Omniverse</a></strong>, presented around three pillars of a digital twin: real
+        time, photorealistic, and behaving according to the laws of physics. The idea of
+        connectors, bridges between Omniverse and the tools each company already uses, was the
+        part I found most relevant.
+      </li>
+      <li>
+        <strong><a class="inline" href="https://www.3ds.com/" target="_blank" rel="noopener" data-ext>Dassault Syst&egrave;mes</a> 3DEXPERIENCE</strong>, importing a point cloud scan of a
+        plant and simulating the layout in the CAD tool directly, without post processing. They were
+        cautious about XR, while still acknowledging what it does well: understanding complex CAD,
+        judging ergonomics, operator training and remote assistance.
+      </li>
+    </ul>
+
+    <h2>What it changed for me</h2>
+    <p>
+      Until this week I thought of my templates as a way to look at CAD in a headset. Sitting through
+      a day of digital twin roadmaps, I started to see them as one step in a longer path. The first
+      stage, collaborative design reviews in VR, is working. Manual ergonomic testing, operator
+      training and bespoke digital twins could follow the same pattern: a template, written
+      instructions, and the engineer in charge. A recurring theme from every presenter was that real
+      scale perception matters. That is the one thing XR does that a screen cannot.
+    </p>
+    <p>
+      Digital Manufacturing Ireland has another workshop planned for April, this time focused on XR,
+      and I will be there.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="post-nav">
+      <a class="btn btn--ghost" href="news.html">All news</a>
+      <a class="btn" href="news-design-review-study.html">Next: the study that started the day after</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <img class="brand__logo brand__logo--light" src="assets/img/brand/sahir-fyi-inline-light.svg" alt="sahir.fyi" width="94" height="30"><img class="brand__logo brand__logo--dark" src="assets/img/brand/sahir-fyi-inline-dark.svg" alt="" width="94" height="30">
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand/index.html">Brand guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no trackers &middot; no cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="/assets/js/sitenav.js?v=20261205a" defer></script>
+
+</body>
+</html>

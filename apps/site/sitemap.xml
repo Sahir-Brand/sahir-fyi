@@ -8,6 +8,8 @@
   <url><loc>https://sahir.fyi/cv.html</loc><priority>0.8</priority></url>
   <url><loc>https://sahir.fyi/contact.html</loc><priority>0.7</priority></url>
   <url><loc>https://sahir.fyi/brand/index.html</loc><priority>0.5</priority></url>
+  <url><loc>https://sahir.fyi/news-xr-device-explorer-gen2.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-xr-device-explorer.html</loc><priority>0.6</priority></url>
   <url><loc>https://sahir.fyi/news-transmixr.html</loc><priority>0.6</priority></url>
   <url><loc>https://sahir.fyi/news-transfer-viva.html</loc><priority>0.6</priority></url>
   <url><loc>https://sahir.fyi/news-cassini-dublin-2026.html</loc><priority>0.6</priority></url>
@@ -21,4 +23,13 @@
   <url><loc>https://sahir.fyi/news-tus-engineering-expo.html</loc><priority>0.6</priority></url>
   <url><loc>https://sahir.fyi/news-mmsys-stellenbosch.html</loc><priority>0.6</priority></url>
   <url><loc>https://sahir.fyi/news-itag-award.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-starting-the-phd.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-confirm-2022.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-thirty-minute-rule.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-factory-in-vr.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-dmi-digital-twins.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-cleanroom-mr.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-design-review-study.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-see-through-vs-passthrough.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sahir.fyi/news-graphic-medicine-2024.html</loc><priority>0.6</priority></url>
 </urlset>
