@@ -66,14 +66,15 @@
 <section class="section">
   <div class="wrap-wide post">
     <p>
-      SUVR, single user virtual reality, is the first template from my PhD and the one that has been
-      rebuilt the most. It puts one engineer inside a full scale CAD model while the rest of the room
+      SUVR, single user virtual reality, is the first template from my PhD and the foundation the
+      others grew from. It puts one engineer inside a full scale CAD model while the rest of the room
       watches on a large screen, and it is now in its fourth generation.
     </p>
     <ul>
       <li>Mode: Virtual reality</li>
       <li>Users: One in the headset, the room on a shared screen</li>
-      <li>Hardware: Meta Quest 3</li>
+      <li>Hardware: Meta Quest 3, tethered to a PC over Link. Experiment One used Meta Quest Pro</li>
+      <li>Built on: Unity with the XR Interaction Toolkit</li>
       <li>Generation: Fourth</li>
       <li>Status: Delivered to the partner</li>
     </ul>
@@ -82,8 +83,14 @@
     <p>
       SUVR is for quick peer design reviews of CAD as soon as an equipment concept exists, especially
       when the concept is a larger assembly that is hard to judge on a monitor. It is also useful when
-      a team needs to compare an in house design with CAD sent by a vendor, side by side and at the
-      same scale.
+      a team needs to compare an in house design with CAD sent by a vendor. It suits reviews where the
+      geometry matters more than the room around it: how an assembly fits together, the clearance
+      between parts, and what is inside an enclosure.
+    </p>
+    <p>
+      Only one person wears the headset at a time, so group reviews happen by casting the view to a
+      screen and passing the headset round. That covers peer reviews, walkthroughs led by a supervisor,
+      onboarding and iterative design discussions, all without networking.
     </p>
     <figure class="fig">
       <img src="assets/img/drawn-vr-review.jpg" alt="Drawing: a live VR design review seen from above, one engineer in a headset at the screen while colleagues around the table point and discuss." loading="lazy" width="1254" height="552">
@@ -92,53 +99,61 @@
 
     <h2>What it can do with a CAD model</h2>
     <ul>
-      <li>Bring a full equipment assembly into VR at real scale, without code. A roughly 200 MB facility assembly went in within seven and a half minutes.</li>
-      <li>Keep large models smooth: a 50 million triangle model was reduced to about 500 thousand, a hundredth of the original, and engineers accepted it as visually equivalent.</li>
-      <li>Walk around and through the design, with locomotion revised after watching how engineers moved.</li>
-      <li>Use hands or controllers, with hand tracking added after observing how controllers were handled.</li>
-      <li>Duplicate the headset view to a large screen, so the whole review group can see what the wearer sees.</li>
-      <li>Hold steady at 72 frames per second over 30 minute sessions in stress tests.</li>
+      <li>Bring a SolidWorks part or assembly into VR at real scale. In early demos a single model imported in about two and a half minutes, and a facility model of about 200 MB in seven and a half.</li>
+      <li>Keep large models smooth. That facility model ran at 72 frames per second with more than ten million polygons after decimation, and a separate 50 million triangle model was reduced to about 500 thousand, a hundredth of the original, which engineers accepted as visually equivalent.</li>
+      <li>Move and rotate parts, with ready made no-code steps for parts that slide or turn along one, two or three axes, and for doors that swing open.</li>
+      <li>Use hands or controllers, switching between them easily.</li>
+      <li>Make parts see through with a ready made transparent material, and stand on a virtual floor.</li>
+      <li>Cast the headset view to a large screen, so the whole group can see what the wearer sees.</li>
     </ul>
+
+    <h2>How an engineer builds with it</h2>
+    <p>
+      Every template starts the same way. The engineer copies a ready made project, opens it in
+      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
+      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
+      controller mappings are already set up and sealed, so no code is written at any point. A new
+      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
+      something in the chain.
+    </p>
+    <p>For SUVR, the instructions come down to four steps:</p>
+    <ol>
+      <li>Copy the template, extract it, rename it for the project and open it in Unity Hub.</li>
+      <li>Connect the headset over Link, press Play, and check that hands or controllers appear and the frame rate stays at 70 or above. This play, test and stop cycle repeats after every change.</li>
+      <li>Import the CAD in two stages, first as an asset and then as a prefab, and drag it into the scene.</li>
+      <li>Position it with the transform tools, never changing the scale. If the frame rate drops, decimate the model with a quality preset or a target triangle count.</li>
+    </ol>
+    <figure class="fig">
+      <img src="assets/img/kit-quest3.jpg" alt="Diagram of the XR kit used in each session: headset, controllers, link cable, XR laptop and large screen duplication." loading="lazy" width="1200" height="798">
+      <figcaption>The kit for a session: headset, controllers, a 5 m Link cable, an XR laptop and a large screen.</figcaption>
+    </figure>
 
     <h2>Where it has been used</h2>
     <p>
-      SUVR carried Experiment One, the three phase study in which six design groups ran real reviews
-      on it. That study became my first full paper,
-      <a class="inline" href="https://doi.org/10.1145/3706370.3727860" target="_blank" rel="noopener" data-ext>Transforming Design Reviews with XR</a>, at ACM IMX 2025.
-      The project behind it won the Technology Innovation Award at the ITAG Excellence Awards 2023.
+      SUVR carried Experiment One at the partner&rsquo;s first site. Thirty one people were interviewed
+      about design reviews as they were, then six design groups ran real reviews on SUVR between 26 June
+      and 16 August 2024, and 28 people reflected on it afterwards. In that study I built each
+      group&rsquo;s experience with the template on their behalf. It became my first full paper,
+      <a class="inline" href="https://doi.org/10.1145/3706370.3727860" target="_blank" rel="noopener" data-ext>Transforming Design Reviews with XR</a>, at ACM IMX 2025,
+      and the project behind it won the Technology Innovation Award at the ITAG Excellence Awards 2023.
     </p>
     <ul>
       <li><a class="inline" href="portfolio.html#case-01">Case 01: a no-code CAD to VR workflow</a></li>
       <li><a class="inline" href="portfolio.html#case-02">Case 02: a three phase study of VR process transformation</a></li>
       <li><a class="inline" href="news-design-review-study.html">Experiment One</a> and <a class="inline" href="news-imx-rio.html">the IMX paper in Rio</a></li>
     </ul>
-    <figure class="fig">
-      <img src="assets/img/kit-quest3.jpg" alt="Diagram of the XR kit used in each session: headset, controllers, link cable, XR laptop and large screen duplication." loading="lazy" width="1200" height="798">
-      <figcaption>The kit for each SUVR session: headset, controllers, link cable, XR laptop and a large screen.</figcaption>
-    </figure>
 
-    <h2>How an engineer builds with it</h2>
+    <h2>What it taught us, and what comes next</h2>
+    <ul>
+      <li>The people watching the screen lose depth, and colleagues joining remotely over Teams get only a limited view of what the wearer sees.</li>
+      <li>Teleporting confused people, so it was switched off.</li>
+      <li>Only one reviewer can be in the model at a time.</li>
+    </ul>
     <p>
-      All four templates share one route in. A mechanical engineer exports the CAD assembly, an
-      enterprise CAD to mesh translation stage turns it into something a headset can render, and the
-      engineer drops it into a ready made template. A two part instruction set covers the rest: a
-      template builder guide for setting the template up, and an experience builder guide for turning a
-      model into a review. No code is written at any point.
-    </p>
-    <p>
-      The templates are built on <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a> with the
-      <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@latest" target="_blank" rel="noopener" data-ext>XR Interaction Toolkit</a>
-      and the <a class="inline" href="https://developers.meta.com/horizon/develop/unity" target="_blank" rel="noopener" data-ext>Meta XR SDK</a>, and they run on
-      Meta Quest 3 headsets, tethered to a PC or standalone. Quest 3S has been explored as a cheaper
-      option. A new generation has come out roughly once a year, usually because a Unity, toolkit or
-      Meta update broke something in the chain.
-    </p>
-
-    <h2>What comes next</h2>
-    <p>
-      SUVR is the most mature of the four, and it is the base the others grew from. The open question is
-      no longer whether engineers can review in VR, but how quickly they can build a review themselves,
-      which is what the later experiments set out to measure.
+      The requests that came out of Experiment One drew the map for everything after it: a mixed reality
+      version, rearranging line options live, several headsets in one model, and a stylus. Those became
+      <a class="inline" href="template-sumr.html">SUMR</a>, <a class="inline" href="template-muvr.html">MUVR</a> and
+      <a class="inline" href="template-stylus-xr.html">Stylus XR</a>.
     </p>
   </div>
 </section>

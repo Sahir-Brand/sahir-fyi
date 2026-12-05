@@ -67,14 +67,16 @@
   <div class="wrap-wide post">
     <p>
       MUVR, multi user virtual reality, lets at least two people stand inside the same CAD model at
-      once, each with their own view. It is experimental and in its first generation.
+      once, each with their own view. It grew out of SUVR, it is experimental, and it is in its first
+      generation.
     </p>
     <ul>
       <li>Mode: Virtual reality</li>
       <li>Users: Two or more, each in a headset</li>
-      <li>Hardware: Meta Quest 3</li>
+      <li>Hardware: Meta Quest 3 class headsets on a dedicated wireless network</li>
+      <li>Built on: Unity with the XR Interaction Toolkit, like SUVR</li>
       <li>Generation: First</li>
-      <li>Status: Experimental</li>
+      <li>Status: Experimental, not yet released to the partner</li>
     </ul>
 
     <h2>What it is for</h2>
@@ -92,40 +94,43 @@
 
     <h2>What it can do with a CAD model</h2>
     <ul>
-      <li>Load one CAD assembly that two or more headsets share.</li>
+      <li>Share one CAD assembly between several headsets over a local network.</li>
       <li>Give each person their own position and view inside the model, at real scale.</li>
+      <li>Prepare the CAD the same way as the other templates, with the networking added to the imported model.</li>
     </ul>
+
+    <h2>How it is set up</h2>
+    <p>
+      Every template starts the same way. The engineer copies a ready made project, opens it in
+      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
+      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
+      controller mappings are already set up and sealed, so no code is written at any point. A new
+      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
+      something in the chain.
+    </p>
+    <p>
+      MUVR needs more around it than the others. A review kit for one site is four headsets, a Link cable,
+      and a dedicated wireless network from a portable router with its own SIM, because company networks
+      often treat XR traffic as gaming and block it. Its build instructions are not published yet, because
+      the template is still experimental.
+    </p>
 
     <h2>Where it stands</h2>
     <p>
-      MUVR has been drafted once. Co-creation with the engineers who would use it has not started yet,
-      and that is the step that shaped every other template: requirements from the people using it,
-      features added after watching real sessions.
-    </p>
-
-    <h2>How an engineer builds with it</h2>
-    <p>
-      All four templates share one route in. A mechanical engineer exports the CAD assembly, an
-      enterprise CAD to mesh translation stage turns it into something a headset can render, and the
-      engineer drops it into a ready made template. A two part instruction set covers the rest: a
-      template builder guide for setting the template up, and an experience builder guide for turning a
-      model into a review. No code is written at any point.
-    </p>
-    <p>
-      The templates are built on <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a> with the
-      <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@latest" target="_blank" rel="noopener" data-ext>XR Interaction Toolkit</a>
-      and the <a class="inline" href="https://developers.meta.com/horizon/develop/unity" target="_blank" rel="noopener" data-ext>Meta XR SDK</a>, and they run on
-      Meta Quest 3 headsets, tethered to a PC or standalone. Quest 3S has been explored as a cheaper
-      option. A new generation has come out roughly once a year, usually because a Unity, toolkit or
-      Meta update broke something in the chain.
+      MUVR has been drafted once. During Experiments Two and Three the network was not stable enough to
+      produce data worth analysing, so it was left out of the studies and has not been released to the
+      partner. Co-creation with the engineers who would use it has not started yet, and that is the step
+      that shaped every other template: requirements from the people using it, and features added after
+      watching real sessions.
     </p>
 
     <h2>What comes next</h2>
     <p>
-      The next question is distance. If two engineers can share a model in one room, can they share it
-      across sites thousands of kilometres apart, so that cross site CAD reviews happen without anyone
-      travelling? There is a lot of interest in that from industry. It is exploratory, and it needs a
-      development cycle co-created with the stakeholders who would use it.
+      The next question is distance. Today MUVR works only on a local network. If two engineers can share
+      a model in one room, can they share it across sites thousands of kilometres apart, so that cross site
+      CAD reviews happen without anyone travelling? There is a lot of interest in that from industry. It is
+      exploratory, and it needs a development cycle co-created with the stakeholders who would use it,
+      followed by a formal evaluation in the same room and across sites.
     </p>
   </div>
 </section>

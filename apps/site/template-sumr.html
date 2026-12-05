@@ -66,14 +66,15 @@
 <section class="section">
   <div class="wrap-wide post">
     <p>
-      SUMR, single user mixed reality, puts CAD into the real room through colour passthrough. It took
-      over from SUVR as the main template after about two years, became the most used of the four, and
-      is now in its third generation.
+      SUMR, single user mixed reality, puts CAD into the real room at full scale through colour
+      passthrough. It took over from SUVR as the main template after about two years, became the most
+      used of the four, and is now in its third generation.
     </p>
     <ul>
       <li>Mode: Mixed reality, colour passthrough</li>
       <li>Users: One in the headset, the room on a shared screen</li>
-      <li>Hardware: Meta Quest 3</li>
+      <li>Hardware: Meta Quest 3, over Link or as a standalone app</li>
+      <li>Built on: Unity with the Meta XR SDK</li>
       <li>Generation: Third</li>
       <li>Status: Delivered to the partner</li>
     </ul>
@@ -83,6 +84,9 @@
       SUMR is for quick line layout reviews, and for checking a part upgrade in its real world context
       before anything is ordered. It also works for a footprint review in an empty warehouse or room
       where machines are due to go in: you can walk the space with the equipment already standing in it.
+      More broadly, it is the template to choose whenever the room is part of the question: installation
+      planning, access for maintenance, how far an operator has to reach, and whether anything clashes
+      with what is already there.
     </p>
     <figure class="fig">
       <img src="assets/img/drawn-mr-anchor.jpg" alt="Drawing: a generic robot arm anchored to a marked spot in a room, seen in passthrough mixed reality by a person in a headset." loading="lazy" width="1180" height="656">
@@ -91,24 +95,48 @@
 
     <h2>What it can do with a CAD model</h2>
     <ul>
-      <li>Anchor a CAD assembly in the physical room at full scale.</li>
-      <li>Grab and move it by hand, and rotate it with two hands.</li>
-      <li>Move individual parts along set axes, one, two or three degrees of freedom, to check how a mechanism clears its surroundings.</li>
+      <li>Anchor a CAD assembly in the physical room, always at true one to one scale.</li>
+      <li>Grab it, slide it across the floor, and rotate it with two hands.</li>
+      <li>Open doors and pull out drawers, with parts constrained to turn or slide along a single axis.</li>
       <li>Carry very large layouts: more than 160 million source triangles went into mixed reality for a cleanroom layout.</li>
-      <li>Duplicate the headset view to a large screen, so people without a headset can join the review.</li>
+      <li>Run from the PC over Link, or as a standalone app on the headset, cast to a screen so people without a headset can follow.</li>
     </ul>
+    <p>
+      The interactions come from ready made building blocks in the Meta XR SDK. The engineer picks them
+      while setting up the scene rather than programming them.
+    </p>
     <figure class="fig">
       <img src="assets/img/drawn-dof-passthrough.jpg" alt="Drawing: labels explaining which parts move and along how many axes, shown as outline boxes with arrows and rotation rings." loading="lazy" width="1495" height="960">
       <figcaption>Constrained part motion, as taught in the instruction set. <span class="ip-note">Illustration: the original showed confidential partner equipment designs.</span></figcaption>
     </figure>
 
+    <h2>How an engineer builds with it</h2>
+    <p>
+      Every template starts the same way. The engineer copies a ready made project, opens it in
+      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
+      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
+      controller mappings are already set up and sealed, so no code is written at any point. A new
+      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
+      something in the chain.
+    </p>
+    <p>For SUMR, the essential steps are these, with branding, extra interactions and a PC build as options:</p>
+    <ol>
+      <li>Copy the template, extract it, rename it for the project and add it in Unity Hub.</li>
+      <li>Run the Meta project setup tool, connect the headset over Link, press Play, and check hands, controllers and a frame rate of 70 or above.</li>
+      <li>Import the CAD in two stages, as an asset and then as a prefab.</li>
+      <li>Position it, keep the changes made while playing, and decimate if the frame rate drops.</li>
+      <li>Build the standalone app, then cast it and walk through the review.</li>
+    </ol>
+
     <h2>Where it has been used</h2>
     <p>
-      SUMR was used to check whether two large equipment assemblies would fit a planned cleanroom, in
-      the cleanroom itself, before anything was committed. It is also the template behind Experiments
-      Two and Three: the authoring study, where engineers built experiences with and without
-      supervision, and the replication at a second plant, where line layout planning became the main use.
+      SUMR was used to check whether two large equipment assemblies would fit a planned cleanroom, in the
+      cleanroom itself, before anything was committed. It then carried Experiments Two and Three.
     </p>
+    <ul>
+      <li>Experiment Two, at the partner&rsquo;s first site: fourteen mechanical design engineers built their own mixed reality reviews, first with me in the room and then on their own, and thirteen completed both.</li>
+      <li>Experiment Three, at a second site: the same template, unchanged, with three core mechanical engineers, where line layout planning became the main use.</li>
+    </ul>
     <ul>
       <li><a class="inline" href="portfolio.html#case-05">Case 05: mixed reality at full scale</a></li>
       <li><a class="inline" href="portfolio.html#case-03">Case 03: can engineers learn to author XR?</a></li>
@@ -120,29 +148,20 @@
       <figcaption>Virtual equipment at one to one scale in a real room. <span class="ip-note">Illustration: the original showed confidential partner equipment designs.</span></figcaption>
     </figure>
 
-    <h2>How an engineer builds with it</h2>
+    <h2>What it taught us, and what comes next</h2>
     <p>
-      All four templates share one route in. A mechanical engineer exports the CAD assembly, an
-      enterprise CAD to mesh translation stage turns it into something a headset can render, and the
-      engineer drops it into a ready made template. A two part instruction set covers the rest: a
-      template builder guide for setting the template up, and an experience builder guide for turning a
-      model into a review. No code is written at any point.
+      Watching engineers build on their own showed exactly where the friction is. The usual trip ups
+      were losing a position set during play mode, confusion about scale and models appearing at the
+      origin, crashes in Unity or Link, forced updates, headset fit for people with glasses, long file
+      paths when unzipping, and licence or SDK failures. Mates and constraints authored in SolidWorks do
+      not carry into Unity, so mechanisms have to be set up again, and the XR editor is a very different
+      world from CAD.
     </p>
-    <p>
-      The templates are built on <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a> with the
-      <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@latest" target="_blank" rel="noopener" data-ext>XR Interaction Toolkit</a>
-      and the <a class="inline" href="https://developers.meta.com/horizon/develop/unity" target="_blank" rel="noopener" data-ext>Meta XR SDK</a>, and they run on
-      Meta Quest 3 headsets, tethered to a PC or standalone. Quest 3S has been explored as a cheaper
-      option. A new generation has come out roughly once a year, usually because a Unity, toolkit or
-      Meta update broke something in the chain.
-    </p>
-
-    <h2>What comes next</h2>
-    <p>
-      SUMR is where the measuring happened: the authoring study recorded how hard it is for an engineer
-      to build a review on their own, with and without help. Those findings shape what the next
-      generation needs to make easier.
-    </p>
+    <ul>
+      <li>Engineers asked for fewer wires and lighter hardware, animations without manual rework, and video instructions instead of dense documents.</li>
+      <li>Fixed one to one scale is right for a room, but it cannot give a shrunken overview of a whole line.</li>
+      <li>There is no precise measuring tool yet, and cybersickness has not been formally measured.</li>
+    </ul>
   </div>
 </section>
 
