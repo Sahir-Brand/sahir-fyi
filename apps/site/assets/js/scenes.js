@@ -255,7 +255,7 @@
       can: "Switch between VR and MR, draw on the CAD in 3D in five colours, then save and reload the drawings.",
       use: "Marking up a design where the problem is, and finding new kinds of review." },
     { id: "muvr",   label: "MU \u00b7 VR",      x:  2.55, y: -0.15, z: -0.50,
-      name: "MUVR", kind: "Multi user VR", tag: "Experimental", href: "template-muvr.html",
+      name: "MUVR", kind: "Multi user VR", tag: "Prototype", href: "template-muvr.html",
       can: "Two or more headsets on a local network, each with its own view of the same CAD model.",
       use: "Group reviews, including with senior management. Next: reviews across sites far apart." },
     { id: "mumr",   label: "MU \u00b7 MR (explored)", x: 0, y: -2.10, z: -0.30, faint: true,
