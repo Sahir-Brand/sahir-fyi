@@ -21,6 +21,10 @@
       ["Mixed reality at full scale", "portfolio.html#case-05"],
       ["Build versus buy", "portfolio.html#case-06"]
     ] },
+    { group: "Templates", items: [
+      ["SUVR, single user VR", "template-suvr.html"], ["SUMR, single user MR", "template-sumr.html"],
+      ["Stylus XR, VR and MR with a stylus", "template-stylus-xr.html"], ["MUVR, multi user VR", "template-muvr.html"]
+    ] },
     { group: "Projects", items: [
       ["A multi-user XR broadcast studio", "projects.html#broadcast-studio"],
       ["Two people in one volumetric scene", "projects.html#volumetric"],
