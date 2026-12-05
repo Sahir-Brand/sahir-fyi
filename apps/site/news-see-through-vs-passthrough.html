@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See Through or Passthrough: Two Ways to Put CAD in a Room | Sahir Sharma</title>
+<meta name="description" content="A summer and autumn of getting CAD models into mixed reality two different ways, on a see through HoloLens 2 and a passthrough Meta Quest Pro, plus a remote rendering test that never quite rendered.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="See Through or Passthrough: Two Ways to Put CAD in a Room | Sahir Sharma">
+<meta property="og:description" content="A summer and autumn of getting CAD models into mixed reality two different ways, on a see through HoloLens 2 and a passthrough Meta Quest Pro, plus a remote rendering test that never quite rendered.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <img class="brand__logo" src="assets/img/brand/sahir-fyi-inline-blue.svg" alt="sahir.fyi" width="94" height="30">
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <div class="post-meta">
+      <a class="link" href="news.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        All news</a>
+      <span class="news-item__cat">Research</span>
+      <span class="news-item__date">3rd November, 2023</span>
+    </div>
+    <h1>See Through or Passthrough: Two Ways to Put CAD in a Room</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide post">
+    <p>
+      By July the VR side of the project was working: engineers could bring CAD into a headset and
+      walk around it. The next question from the partner was the obvious one. What about putting the
+      CAD into the real room instead? This post covers the months I spent answering that, two
+      different ways.
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/see-through-vs-passthrough.jpg" alt="An illustration comparing two mixed reality approaches. On the left, see through: a translucent CAD cube seen through a clear lens over the real room. On the right, passthrough: the same cube shown on a screen with cameras capturing the room." loading="lazy" width="1280" height="800">
+      <figcaption>The same CAD model, two ways into the room</figcaption>
+    </figure>
+
+    <h2>Two kinds of mixed reality</h2>
+    <p>
+      A see through headset, like the <a class="inline" href="https://learn.microsoft.com/en-us/hololens/" target="_blank" rel="noopener" data-ext>HoloLens 2</a>, has clear lenses. You see the real room with your
+      own eyes, and the headset adds the virtual model on top using a waveguide display. A
+      passthrough headset, like the <a class="inline" href="https://www.meta.com/quest/quest-pro/" target="_blank" rel="noopener" data-ext>Meta Quest Pro</a>, is closed. Cameras on the front film the room and
+      show it to you on screens, with the model mixed in. Both end up with CAD standing in a real
+      space, but they get there in completely different ways, and they fail in different ways too.
+    </p>
+    <p>
+      I wanted both working with the same CAD and the same import route, through the <a class="inline" href="https://www.pixyz-software.com/" target="_blank" rel="noopener" data-ext>Pixyz</a> plugin,
+      so they could be compared fairly. That opens up a whole set of research questions: quality of
+      experience, usefulness for a real task, how immersive each one feels, and what a commercial tool
+      would add on top.
+    </p>
+
+    <h2>See through, on HoloLens 2</h2>
+    <p>
+      The last week of July went on trying different ways to launch a custom app on the HoloLens 2.
+      By the end of it I had Pixyz working with Microsoft&rsquo;s <a class="inline" href="https://learn.microsoft.com/en-us/windows/mixed-reality/mrtk-unity/" target="_blank" rel="noopener" data-ext>Mixed Reality Toolkit</a> and a custom
+      experience running on the device, showing one of the partner&rsquo;s CAD models. The next week
+      I added grab interaction.
+    </p>
+    <p>
+      The problems showed up quickly. Large models took far too long to deploy to the headset, and
+      even a medium sized one pushed it. The model also appeared wherever its coordinates said,
+      floating at some arbitrary point, when it should sit naturally in the room. That gave me a list
+      of things a usable template needs: snapping to the ground, perhaps reacting to gravity, a
+      bounding box, and simple controls for adjusting how the model looks.
+    </p>
+
+    <h2>Passthrough, on Meta Quest Pro</h2>
+    <p>
+      In August, after many failed attempts, I got a partner CAD model showing in the Quest
+      Pro&rsquo;s colour passthrough. Along the way I found a strange bug: the Pixyz plugin had to be
+      removed from the project before building the app, just as in the VR workflow, or the model would
+      not display properly. Once that was sorted, I could grab the model and place it next to a
+      workstation model for reference.
+    </p>
+    <p>
+      The bigger lesson was about detail. I had been relying on Pixyz to decimate models on import,
+      and one model went from 50 million triangles to about 500 thousand, a hundredth of the
+      original. When I showed the result to the engineer, there was barely any visible loss of
+      information. That made me curious enough to want to test it properly: import the same model at
+      each quality level, and find out where engineers stop trusting what they see.
+    </p>
+
+    <h2>The remote rendering test</h2>
+    <p>
+      There was a third route worth trying. Instead of making the model small enough for the headset,
+      render it on a powerful machine and stream the result to the headset. <a class="inline" href="https://hololight.com/" target="_blank" rel="noopener" data-ext>Holo-Light</a> offers this for
+      the HoloLens 2, and from August I tried to set up their on premises version to compare it with
+      my own builds.
+    </p>
+    <p>
+      It never quite worked. The server application had problems on our setup, I went back and forth
+      with their support team, and by November we were still debugging, with a firewall or a driver as
+      the most likely culprits. I sent logs from my machine so their team could dig further. A failed
+      setup is still a result. In an enterprise, a tool that cannot get past the network is a tool
+      that does not exist, however good the demo looks.
+    </p>
+
+    <h2>Where it led</h2>
+    <p>
+      Both routes worked well enough to show that CAD in the real room was possible with the same
+      no code import process. The passthrough route went on to become the basis of the mixed reality
+      template, and a year later it carried
+      <a class="inline" href="news-cleanroom-mr.html">two full size equipment assemblies into a real
+      cleanroom</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="post-nav">
+      <a class="btn btn--ghost" href="news.html">All news</a>
+      <a class="btn" href="portfolio.html#case-05">Read the case study</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <img class="brand__logo brand__logo--light" src="assets/img/brand/sahir-fyi-inline-light.svg" alt="sahir.fyi" width="94" height="30"><img class="brand__logo brand__logo--dark" src="assets/img/brand/sahir-fyi-inline-dark.svg" alt="" width="94" height="30">
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand/index.html">Brand guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no trackers &middot; no cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261130f" defer></script>
+
+</body>
+</html>
