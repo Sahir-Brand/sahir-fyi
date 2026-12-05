@@ -5,6 +5,16 @@
 .sn-title{margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
 .sn-close,.sn-min{display:none;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
 .sn-body{overflow-y:auto;overscroll-behavior:contain;padding:6px 8px 12px;flex:1}
+/* A slim scrollbar in the theme colours: quiet at rest, accent blue while the panel is in use. */
+.sn-body{scrollbar-gutter:stable}
+@supports (-moz-appearance:none){.sn-body{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sn-rail:hover .sn-body,.sn-body:focus-within{scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparent}}
+.sn-body::-webkit-scrollbar{width:10px}
+.sn-body::-webkit-scrollbar-track,.sn-body::-webkit-scrollbar-corner{background:transparent}
+.sn-body::-webkit-scrollbar-button{display:none;height:0}
+.sn-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:3px solid var(--surface)}
+.sn-rail:hover .sn-body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 55%,transparent)}
+.sn-body::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 .sn-group{margin:12px 6px 4px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sn-list{list-style:none;margin:0;padding:0}
 .sn-link{display:block;padding:5px 8px;border-radius:6px;color:var(--text-2);text-decoration:none;border-left:2px solid transparent}
