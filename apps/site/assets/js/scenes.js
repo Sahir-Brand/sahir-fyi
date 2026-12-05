@@ -10,10 +10,11 @@
                              CAD geometry translated into something you can walk
                              around. ~18 meshes, no textures, no post-processing.
 
-     data-scene="lattice"    One CAD source resolving into the four delivered XR
-                             capabilities plus one exploratory node, with real
-                             HTML labels projected onto the 3D node positions so
-                             the type stays crisp.
+     data-scene="lattice"    One generic CAD assembly line resolving into the four
+                             delivered XR templates plus one exploratory node, with
+                             real HTML labels projected onto the 3D node positions.
+                             Each template label opens a small card with its
+                             capabilities, use cases and a link to its own page.
 
    Rendering budget rules applied throughout:
      · three.js is fetched only when a scene is about to enter the viewport
@@ -241,12 +242,112 @@
   /* Four capabilities were delivered to the partner. Multi-user mixed reality
      was explored but never packaged, so it renders as an exploratory node. */
   var LATTICE_NODES = [
-    { id: "suvr",   label: "SU \u00b7 VR",      x: -2.15, y:  1.30, z:  0.10 },
-    { id: "sumr",   label: "SU \u00b7 MR",      x:  2.15, y:  1.30, z:  0.10 },
-    { id: "stylus", label: "Stylus XR",          x: -2.55, y: -0.15, z: -0.50 },
-    { id: "muvr",   label: "MU \u00b7 VR",      x:  2.55, y: -0.15, z: -0.50 },
-    { id: "mumr",   label: "MU \u00b7 MR (explored)", x: 0, y: -2.10, z: -0.30, faint: true }
+    { id: "suvr",   label: "SU \u00b7 VR",      x: -2.15, y:  1.30, z:  0.10,
+      name: "SUVR", kind: "Single user VR", href: "template-suvr.html",
+      can: "Full scale CAD in VR. Walk through it with hands or controllers, with the view shared to a big screen.",
+      use: "Peer reviews of new equipment concepts, and in house designs against vendor CAD." },
+    { id: "sumr",   label: "SU \u00b7 MR",      x:  2.15, y:  1.30, z:  0.10,
+      name: "SUMR", kind: "Single user MR", href: "template-sumr.html",
+      can: "CAD anchored in the real room. Grab, rotate with two hands, and move parts along set axes.",
+      use: "Line layout reviews, part upgrades in context, and footprint checks in an empty space." },
+    { id: "stylus", label: "Stylus XR",          x: -2.55, y: -0.15, z: -0.50,
+      name: "Stylus XR", kind: "VR and MR with a stylus", tag: "Experimental", href: "template-stylus-xr.html",
+      can: "Switch between VR and MR, draw on the CAD in 3D in five colours, then save and reload the drawings.",
+      use: "Marking up a design where the problem is, and finding new kinds of review." },
+    { id: "muvr",   label: "MU \u00b7 VR",      x:  2.55, y: -0.15, z: -0.50,
+      name: "MUVR", kind: "Multi user VR", tag: "Prototype", href: "template-muvr.html",
+      can: "Two or more headsets on a local network, each with its own view of the same CAD model.",
+      use: "Group reviews, including with senior management. Next: reviews across sites far apart." },
+    { id: "mumr",   label: "MU \u00b7 MR (explored)", x: 0, y: -2.10, z: -0.30, faint: true,
+      name: "MUMR", kind: "Multi user MR", tag: "Explored",
+      can: "Explored during the PhD, but never packaged as a template." }
   ];
+
+  /* A generic assembly line, the CAD every template starts from: a conveyor
+     with parts riding along it, a press, a robot arm, an inspection gate and
+     a control cabinet. Primitives only, nothing from a real plant. */
+  function buildLine(THREE, colors) {
+    var line = new THREE.Group();
+    var bodyMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(colors.solid), roughness: 0.6, metalness: 0.2 });
+    var edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(colors.scan), transparent: true, opacity: 0.75 });
+    var partMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(colors.scan), roughness: 0.45, metalness: 0,
+      emissive: new THREE.Color(colors.scan), emissiveIntensity: 0.35
+    });
+    var geos = [];
+    function box(w, h, d, x, y, z, parent) {
+      var g = new THREE.BoxGeometry(w, h, d); geos.push(g);
+      var m = new THREE.Mesh(g, bodyMat); m.position.set(x, y, z);
+      var eg = new THREE.EdgesGeometry(g); geos.push(eg);
+      m.add(new THREE.LineSegments(eg, edgeMat));
+      (parent || line).add(m);
+      return m;
+    }
+    // Conveyor: a long bed on four legs.
+    box(2.1, 0.06, 0.34, 0, 0, 0);
+    [-0.95, 0.95].forEach(function (x) { [-0.13, 0.13].forEach(function (z) { box(0.05, 0.3, 0.05, x, -0.18, z); }); });
+    // Press: two posts, a crown, and a ram that strokes up and down.
+    box(0.06, 0.62, 0.06, -0.72, 0.31, -0.2); box(0.06, 0.62, 0.06, -0.72, 0.31, 0.2);
+    box(0.12, 0.1, 0.5, -0.72, 0.64, 0);
+    var ram = box(0.16, 0.12, 0.26, -0.72, 0.44, 0);
+    // Robot arm: base, shoulder and forearm.
+    box(0.2, 0.08, 0.2, -0.12, 0.07, -0.36);
+    var shoulder = new THREE.Group(); shoulder.position.set(-0.12, 0.11, -0.36); line.add(shoulder);
+    box(0.07, 0.42, 0.07, 0, 0.21, 0, shoulder);
+    var elbow = new THREE.Group(); elbow.position.set(0, 0.42, 0); shoulder.add(elbow);
+    box(0.36, 0.06, 0.06, 0.18, 0, 0, elbow);
+    // Inspection gate: an arch over the belt.
+    box(0.05, 0.42, 0.05, 0.42, 0.21, -0.2); box(0.05, 0.42, 0.05, 0.42, 0.21, 0.2);
+    box(0.08, 0.06, 0.46, 0.42, 0.44, 0);
+    // Control cabinet at the end of the line.
+    box(0.26, 0.56, 0.22, 0.88, 0.28, -0.36);
+    // Parts riding the belt.
+    var pg = new THREE.BoxGeometry(0.12, 0.08, 0.12); geos.push(pg);
+    var parts = [0, 1, 2, 3].map(function () { var m = new THREE.Mesh(pg, partMat); m.position.y = 0.07; line.add(m); return m; });
+    function animate(t) {
+      parts.forEach(function (m, i) { var u = ((t * 0.18 + i / 4) % 1); m.position.x = -1.0 + u * 2.0; });
+      ram.position.y = 0.44 - Math.max(0, Math.sin(t * 2.2)) * 0.22;
+      shoulder.rotation.y = Math.sin(t * 0.8) * 0.9;
+      elbow.rotation.z = -0.35 + Math.sin(t * 1.3) * 0.25;
+    }
+    function recolor(next) {
+      bodyMat.color.set(next.solid); edgeMat.color.set(next.scan);
+      partMat.color.set(next.scan); partMat.emissive.set(next.scan);
+    }
+    function dispose() { geos.forEach(function (g) { g.dispose(); }); bodyMat.dispose(); edgeMat.dispose(); partMat.dispose(); }
+    return { group: line, animate: animate, recolor: recolor, dispose: dispose };
+  }
+
+  /* The card that opens from a template label. One per page, placed by the label. */
+  var card = null, cardFor = null, cardHide = null;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function showCard(def, anchor) {
+    if (!card) {
+      card = document.createElement("div"); card.className = "tpl-card"; card.setAttribute("role", "dialog"); card.hidden = true;
+      card.addEventListener("pointerenter", function () { clearTimeout(cardHide); });
+      card.addEventListener("pointerleave", function () { hideCardSoon(); });
+      document.body.appendChild(card);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideCard(); });
+      document.addEventListener("pointerdown", function (e) { if (card && !card.hidden && !card.contains(e.target) && !e.target.closest(".lattice-label")) hideCard(); });
+      window.addEventListener("scroll", function () { hideCard(); }, { passive: true });
+    }
+    clearTimeout(cardHide);
+    cardFor = def.id;
+    card.setAttribute("aria-label", def.name + " template");
+    card.innerHTML =
+      '<p class="tpl-card__kicker">' + esc(def.kind) + (def.tag ? ' <span class="tpl-card__tag">' + esc(def.tag) + "</span>" : "") + "</p>" +
+      '<p class="tpl-card__name">' + esc(def.name) + "</p>" +
+      '<p class="tpl-card__row"><b>In the CAD</b>' + esc(def.can) + "</p>" +
+      (def.use ? '<p class="tpl-card__row"><b>Use it for</b>' + esc(def.use) + "</p>" : "") +
+      (def.href ? '<a class="tpl-card__link" href="' + def.href + '">Open the ' + esc(def.name) + " page</a>" : "");
+    card.hidden = false;
+    var r = anchor.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - cw / 2), innerWidth - cw - 8);
+    var y = r.bottom + 10; if (y + ch > innerHeight - 8) y = Math.max(8, r.top - ch - 10);
+    card.style.left = x + "px"; card.style.top = y + "px";
+  }
+  function hideCard() { clearTimeout(cardHide); if (card) card.hidden = true; cardFor = null; }
+  function hideCardSoon() { clearTimeout(cardHide); cardHide = setTimeout(hideCard, 220); }
 
   function mountLattice(THREE, ctx) {
     var el = ctx.el, colors = ctx.colors;
@@ -263,20 +364,13 @@
     var group = new THREE.Group();
     scene.add(group);
 
-    // Source node: the CAD assembly everything is authored from.
-    var srcMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(colors.scan), roughness: 0.45, metalness: 0,
-      emissive: new THREE.Color(colors.scan), emissiveIntensity: 0.35
-    });
-    var source = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), srcMat);
-    source.position.set(0, 0, 2.3);
+    // Source: a generic CAD assembly line that every template starts from.
+    var line = buildLine(THREE, colors);
+    var source = line.group;
+    source.position.set(0, -0.15, 1.6);
+    source.rotation.x = 0.42;
+    source.scale.setScalar(0.9);
     group.add(source);
-    var srcWire = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(0.86, 0.86, 0.86)),
-      new THREE.LineBasicMaterial({ color: new THREE.Color(colors.scan), transparent: true, opacity: 0.55 })
-    );
-    srcWire.position.copy(source.position);
-    group.add(srcWire);
 
     // Capability nodes.
     var nodeMat = new THREE.MeshStandardMaterial({
@@ -316,18 +410,31 @@
     // HTML labels projected onto the node positions.
     var layer = document.createElement("div");
     layer.className = "lattice-labels";
-    layer.setAttribute("aria-hidden", "true");
     el.appendChild(layer);
+    var lastPointer = "mouse", downAt = 0;
     var labels = nodes.map(function (n) {
-      var d = document.createElement("span");
-      d.className = n.def.faint ? "lattice-label lattice-label--faint" : "lattice-label";
+      var d = document.createElement(n.def.href ? "a" : "button");
+      d.className = (n.def.faint ? "lattice-label lattice-label--faint" : "lattice-label") + " lattice-label--live";
       d.textContent = n.def.label;
+      if (n.def.href) d.href = n.def.href; else d.type = "button";
+      d.setAttribute("aria-label", n.def.name + ", " + n.def.kind + (n.def.href ? ". Opens its page." : ""));
+      d.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; downAt = Date.now(); });
+      d.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") showCard(n.def, d); });
+      d.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideCardSoon(); });
+      d.addEventListener("focus", function () { if (Date.now() - downAt > 600) showCard(n.def, d); });
+      d.addEventListener("blur", function () { hideCardSoon(); });
+      /* Touch: the first tap opens the card, the link inside it goes to the page. */
+      d.addEventListener("click", function (e) {
+        if (lastPointer !== "mouse" && cardFor !== n.def.id) { e.preventDefault(); showCard(n.def, d); }
+        else if (!n.def.href) { e.preventDefault(); cardFor === n.def.id ? hideCard() : showCard(n.def, d); }
+      });
       layer.appendChild(d);
       return d;
     });
     var srcLabel = document.createElement("span");
     srcLabel.className = "lattice-label lattice-label--source";
-    srcLabel.textContent = "CAD assembly";
+    srcLabel.setAttribute("aria-hidden", "true");
+    srcLabel.textContent = "CAD assembly line";
     layer.appendChild(srcLabel);
 
     var t = 0;
@@ -353,15 +460,17 @@
     }
 
     function update(dt) {
+      /* Hold still while a template card is open, so the label stays under the pointer. */
+      if (cardFor) return;
       t += dt;
       pointer.x += (target.x - pointer.x) * Math.min(1, dt * 3);
       pointer.y += (target.y - pointer.y) * Math.min(1, dt * 3);
+      /* Narrow frames: step the camera back so the outer templates stay in view. */
+      camera.position.z = 7.4 * Math.max(1, 1.5 / (camera.aspect || 1.5));
       group.rotation.y = Math.sin(t * 0.22) * 0.36 + pointer.x * 0.3;
       group.rotation.x = Math.sin(t * 0.17) * 0.1 - pointer.y * 0.16;
 
-      source.rotation.y = t * 0.5;
-      source.rotation.x = t * 0.32;
-      srcWire.rotation.y = -t * 0.28;
+      line.animate(t);
 
       nodes.forEach(function (n, i) {
         var bob = Math.sin(t * 0.9 + n.phase) * 0.075;
@@ -375,7 +484,7 @@
         lab.style.opacity = p.z < 1 ? "1" : "0";
       });
       var sp = project(source);
-      srcLabel.style.transform = "translate(-50%,-50%) translate(" + sp.x.toFixed(1) + "px," + (sp.y + 88).toFixed(1) + "px)";
+      srcLabel.style.transform = "translate(-50%,-50%) translate(" + sp.x.toFixed(1) + "px," + (sp.y + 74).toFixed(1) + "px)";
     }
 
     function dispose() {
@@ -385,12 +494,11 @@
         n.core.geometry.dispose(); n.core.material.dispose();
         n.shell.geometry.dispose(); n.shell.material.dispose();
       });
-      linkGeo.dispose(); linkMat.dispose(); srcMat.dispose();
+      linkGeo.dispose(); linkMat.dispose(); line.dispose(); hideCard();
     }
 
     function recolor(next) {
-      srcMat.color.set(next.scan); srcMat.emissive.set(next.scan);
-      srcWire.material.color.set(next.scan);
+      line.recolor(next);
       linkMat.color.set(next.grid);
       nodes.forEach(function (n) {
         n.core.material.color.set(next.node);
