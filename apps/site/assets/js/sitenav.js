@@ -1,6 +1,6 @@
 /* Site directory and "On this page" side panels.
-   Wide screens: fixed in the empty margins. Laptops: slim edge tabs that slide out.
-   Phones: "Site directory" in the menu, and a small "Contents" button.
+   Wide screens: fixed in the empty margins, each with a Hide button that folds it to an edge tab.
+   Laptops: slim edge tabs that slide out. Phones: "Site directory" in the menu only.
    To add a page or post, add one line to DIRECTORY below. */
 (function () {
   "use strict";
@@ -49,7 +49,7 @@
 
   /* Styles live in their own file so each page only needs this one script. */
   var css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "/assets/css/sitenav.css?v=20261205a";
+  css.rel = "stylesheet"; css.href = "/assets/css/sitenav.css?v=20261205b";
   document.head.appendChild(css);
 
   function norm(p) {
@@ -127,13 +127,27 @@
     var head = mk("div", "sn-head"); head.appendChild(mk("p", "sn-title", title));
     var x = mk("button", "sn-close"); x.type = "button"; x.setAttribute("aria-label", "Close " + title); x.innerHTML = "&times;";
     x.addEventListener("click", closeDrawers); head.appendChild(x);
+    var h = mk("button", "sn-min", "Hide"); h.type = "button"; h.setAttribute("aria-label", "Hide " + title);
+    h.addEventListener("click", function () { setMin(side, true); tab.focus(); }); head.appendChild(h);
     p.appendChild(head); p.appendChild(body);
     var tab = mk("button", "sn-tab sn-tab--" + side, side === "left" ? "Directory" : "Contents");
     tab.type = "button"; tab.setAttribute("aria-controls", p.id); tab.setAttribute("aria-expanded", "false");
-    tab.addEventListener("click", function () { toggle(side); });
+    tab.addEventListener("click", function () { if (wide.matches) setMin(side, false); else toggle(side); });
     document.body.appendChild(p); document.body.appendChild(tab);
     return { panel: p, tab: tab };
   }
+  /* Wide screens: a panel can be folded away, and the choice is remembered. */
+  var wide = window.matchMedia("(min-width: 1700px)");
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } }
+  function setMin(side, on) {
+    document.documentElement.classList.toggle("sn-min-" + side, on);
+    store("sn-min-" + side, on ? "1" : null);
+    var o = side === "left" ? L : R; if (o && wide.matches) o.tab.setAttribute("aria-expanded", on ? "false" : "true");
+  }
+  ["left", "right"].forEach(function (side) {
+    var v = null; try { v = localStorage.getItem("sn-min-" + side); } catch (e) {}
+    if (v === "1") document.documentElement.classList.add("sn-min-" + side);
+  });
   var L = panel("left", "Site directory", buildDirectory());
   /* Start the directory scrolled to the page you are on. */
   var cur = L.panel.querySelector(".is-here"), body = L.panel.querySelector(".sn-body");
@@ -141,10 +155,7 @@
   var R = panel("right", "On this page", buildContents());
   var scrim = mk("div", "sn-scrim"); scrim.addEventListener("click", closeDrawers); document.body.appendChild(scrim);
 
-  /* Phones: a menu item for the directory, and a floating Contents button. */
-  var fab = mk("button", "sn-fab", "Contents"); fab.type = "button";
-  fab.addEventListener("click", function () { toggle("right"); });
-  if (heads.length > 1) document.body.appendChild(fab);
+  /* Phones: a menu item for the directory. */
   var navLinks = document.querySelector(".nav__links");
   if (navLinks) {
     var li = mk("li", "sn-menu-item"); var b = mk("button", "sn-menu-btn", "Site directory"); b.type = "button";
