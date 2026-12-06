@@ -1,0 +1,39 @@
+# Campus 3D: Sahir's version tracker
+
+This is Sahir's working copy of Manav Shah's
+[tus-campus-3d](https://github.com/themanavshah/tus-campus-3d). It's hosted at sahir.fyi/campus.
+
+There is one entry per change, newest first. Each entry is marked:
+- **Upstream:** worth contributing back to Manav as a branch.
+- **Site only:** only needed for sahir.fyi.
+
+v0 is the code exactly as received, so `git diff` against the v0 commit shows everything that has changed since.
+
+## How to build
+
+From the repo root:
+
+```
+cd apps/campus && npm install    (first time only)
+cd ../.. && npm run build:campus
+```
+
+This writes the built page into `apps/site/campus/`. Commit both the source change and the built files.
+
+## Versions
+
+### v0.1.0, 6 December 2026
+- **Upstream:** the credit line on the map starts with "Map by Manav Shah." (`src/ui.js`).
+- **Site only:**
+  - `site-build.mjs` builds into `apps/site/campus` with base `/campus/`.
+  - The built page is marked `noindex`, so search engines skip it until Sahir decides to list it.
+  - The npm lock file is ignored, because upstream uses pnpm.
+
+### v0, 6 December 2026
+- Manav's `main` branch as downloaded on 6 December 2026, unchanged.
+- The raw sources in `source/` (Mappedin bundle, OSM extract, LiDAR tiles, about 20 MB) are left out of this repo. They're only needed to rerun `pnpm data`. They're in Manav's repo and in the zip Sahir downloaded.
+
+## Open questions
+
+- **Permission to republish the floor plans:** they come from Mappedin's public TUS map. Check that Mappedin and TUS agree before listing the page publicly.
+- **Licence:** there's no licence file upstream yet.

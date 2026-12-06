@@ -105,7 +105,7 @@ export function createUI(root, campus, actions) {
     el('button', { class: 'map-btn zoom-btn', type: 'button', title: 'Zoom out', 'aria-label': 'Zoom out', html: ICON.minus, onclick: () => actions.zoom(1.4) }),
   ]));
 
-  root.appendChild(el('p', { class: 'credit', html: 'Floor plans from the TUS Athlone Campus map on Mappedin. Surroundings &copy; OpenStreetMap contributors. Ground levels contain Irish Public Sector Data (Geological Survey Ireland &amp; the Office of Public Works), CC BY 4.0.' }));
+  root.appendChild(el('p', { class: 'credit', html: 'Map by Manav Shah. Floor plans from the TUS Athlone Campus map on Mappedin. Surroundings &copy; OpenStreetMap contributors. Ground levels contain Irish Public Sector Data (Geological Survey Ireland &amp; the Office of Public Works), CC BY 4.0.' }));
 
   // ---- search
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

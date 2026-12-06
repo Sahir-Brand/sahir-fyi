@@ -17,3 +17,6 @@ cv-latex/template.pdf
 sahir_fyi
 sahir_fyi.pub
 *website-guide*.pdf
+
+# Campus map: npm lock file (upstream uses pnpm-lock.yaml)
+apps/campus/package-lock.json
