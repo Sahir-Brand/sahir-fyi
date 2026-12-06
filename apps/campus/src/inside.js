@@ -1428,6 +1428,8 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
       plain.mesh(basic(), 'fittings'),
       signM.mesh(basic({ map: sheet }), 'plates'),
     );
+    // drawn after the door portals on the outside, so the inside shows through an entrance before going in
+    group.traverse((o) => { if (o.isMesh) o.renderOrder = 20; });
     const glass = glassM.mesh(basic({ transparent: true, opacity: 0.2, depthWrite: false }), 'glass');
     glass.renderOrder = 4;
     group.add(glass);
@@ -1437,7 +1439,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   }
 
   // ------------------------------------------------------------------ walking
-  const st = { active: false, x: 0, z: 0, y: 0, yaw: 0, pitch: 0, floor: 0, place: '', snap: false };
+  const st = { active: false, x: 0, z: 0, y: 0, yaw: 0, pitch: 0, floor: 0, place: '', snap: false, glide: 0 };
   const keys = new Set(), held = new Set();
   const on = (...names) => names.some((n) => keys.has(n) || held.has(n));
   const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
@@ -1550,8 +1552,27 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     if (force || floor !== st.floor || place !== st.place) { st.floor = floor; st.place = place; onChange?.(); }
   }
 
-  function enter({ floor, x, z, yaw, door = 0 } = {}) {
+  /** Draw the inside only where the outside doors (portals marked in the stencil) let it be seen, or everywhere. */
+  function throughDoors(on) {
+    group.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material;
+      m.stencilWrite = on;
+      m.stencilRef = 1;
+      m.stencilFunc = THREE.EqualStencilFunc;
+      m.stencilFail = m.stencilZFail = m.stencilZPass = THREE.KeepStencilOp;
+    });
+  }
+  /** Show the inside from the outside (through the doors) while the walker comes up to the building. */
+  function preview(on) {
+    if (on && !group) build();
+    if (!group || st.active) return;
+    throughDoors(on);
+    group.visible = on;
+  }
+  function enter({ floor, x, z, yaw, door = 0, glide = false } = {}) {
     if (!group) build();
+    throughDoors(false);
     group.visible = true;
     st.active = true;
     st.pitch = 0;
@@ -1570,7 +1591,9 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
       st.y = F[e.j].y;
       st.yaw = Math.atan2(-e.nx, -e.nz);
     }
-    st.snap = true;
+    // walking in from outside: glide through the doorway rather than cut to the inside
+    st.snap = !glide;
+    st.glide = glide ? 0.7 : 0;
     notify(true);
   }
   function exit() {
@@ -1606,8 +1629,9 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
       move((-Math.sin(st.yaw) * fwd + Math.cos(st.yaw) * strafe) * k, (-Math.cos(st.yaw) * fwd - Math.sin(st.yaw) * strafe) * k);
       if (!drag) st.pitch *= Math.exp(-dt * 0.6);
     }
-    const k = st.snap ? 1 : 1 - Math.exp(-dt * 14);
+    const k = st.snap ? 1 : 1 - Math.exp(-dt * (st.glide > 0 ? 5 : 14));
     st.snap = false;
+    st.glide -= dt;
     goal.set(st.x, st.y + EYE, st.z);
     camera.position.lerp(goal, k);
     euler.set(st.pitch, st.yaw, 0);
@@ -1744,6 +1768,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     entrances: exits.map((e, i) => ({ i, x: e.mx, z: e.mz, y: F[e.j].y, nx: e.nx, nz: e.nz, w: e.d.w })),
     enter,
     exit,
+    preview,
     update,
     goFloor,
     faceNorth() { st.yaw = 0; },
