@@ -535,6 +535,10 @@ a.inline:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .tpl-art .a-dash .a-m,.tpl-art .a-dash path,.tpl-art .a-ghost .a-w{stroke-dasharray:3 3}.tpl-art .a-ghost{opacity:.7}
 .tpl-art .a-q{fill:var(--accent-wash);stroke:var(--accent);stroke-dasharray:3 2}.tpl-art .a-qt{fill:var(--accent);font:700 13px var(--font-body);text-anchor:middle}
 .tpl-card__collab{font-weight:600;color:var(--text)}
+.tpl-card__tested{display:flex;align-items:center;gap:6px;margin:-4px 0 8px!important;font-size:12.5px;font-weight:600;color:#1E7A4F}
+.tpl-card__tested svg circle{fill:#1E7A4F}.tpl-card__tested svg path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .tpl-card__tested{color:#5FD39A} :root[data-theme="dark"] .tpl-card__tested svg circle{fill:#2FA56B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tpl-card__tested{color:#5FD39A} :root:not([data-theme="light"]) .tpl-card__tested svg circle{fill:#2FA56B}}
 .tpl-links{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 
 .lattice-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
