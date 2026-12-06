@@ -33,8 +33,7 @@
       ["Four years of the XR market", "projects.html#xr-landscape"]
     ] },
     { group: "News", years: [
-      ["2027", [["XR Device Explorer Gen 2", "news-xr-device-explorer-gen2.html"]]],
-      ["2026", [["CASSINI Hackathon in Dublin", "news-cassini-dublin-2026.html"], ["HackAthlone 2026", "news-hackathlone-2026.html"]]],
+      ["2026", [["CASSINI Hackathon in Dublin", "news-cassini-dublin-2026.html"], ["XR Device Explorer Gen 2", "news-xr-device-explorer-gen2.html"], ["HackAthlone 2026", "news-hackathlone-2026.html"]]],
       ["2025", [["Building a no-code tool with engineers", "news-bsci-workshops.html"], ["The sentence that rewrote my thesis", "news-transfer-viva.html"],
         ["HackAthlone 2025", "news-hackathlone-2025.html"], ["Four months in a virtual newsroom", "news-transmixr.html"],
         ["First full paper, and Rio", "news-imx-rio.html"], ["Stylus XR at EduXR", "news-eduxr-2025.html"],
