@@ -11,7 +11,7 @@
                              around. ~18 meshes, no textures, no post-processing.
 
      data-scene="lattice"    One generic CAD assembly line resolving into the four
-                             delivered XR templates plus one exploratory node, with
+                             delivered XR templates plus one node marked next, with
                              real HTML labels projected onto the 3D node positions.
                              Each template label opens a small card with its
                              capabilities, use cases and a link to its own page.
@@ -240,7 +240,7 @@
      Scene 2 - capability lattice
      ====================================================================== */
   /* Four capabilities were delivered to the partner. Multi-user mixed reality
-     was explored but never packaged, so it renders as an exploratory node. */
+     is the next to investigate, so it renders as a faint node. */
   var LATTICE_NODES = [
     { id: "suvr",   label: "SU \u00b7 VR",      x: -2.15, y:  1.30, z:  0.10,
       name: "SUVR", kind: "Single user VR", href: "template-suvr.html",
@@ -258,9 +258,11 @@
       name: "MUVR", kind: "Multi user VR", tag: "Prototype", href: "template-muvr.html",
       can: "Two or more headsets on a local network, each with its own view of the same CAD model.",
       use: "Group reviews, including with senior management. Next: reviews across sites far apart." },
-    { id: "mumr",   label: "MU \u00b7 MR (explored)", x: 0, y: -2.10, z: -0.30, faint: true,
-      name: "MUMR", kind: "Multi user MR", tag: "Explored",
-      can: "Explored during the PhD, but never packaged as a template." }
+    { id: "mumr",   label: "MU \u00b7 MR (next)", x: 0, y: -2.10, z: -0.30, faint: true,
+      name: "MUMR", kind: "Multi user MR", tag: "Next to investigate",
+      can: "Several people in headsets sharing one CAD model in the real room, each with their own view.",
+      why: "It is the next capability to investigate: how a prototype would work in the same kinds of review, and what new authoring challenges it brings.",
+      collab: "Open to new collaborations on this capability.", cta: ["contact.html", "Get in touch"] }
   ];
 
   /* A generic assembly line, the CAD every template starts from: a conveyor
@@ -318,6 +320,55 @@
     return { group: line, animate: animate, recolor: recolor, dispose: dispose };
   }
 
+  /* Card illustrations: a light line drawing of the same assembly line, showing
+     what each template does with it. Colours come from the theme, so they follow
+     light and dark mode. */
+  function artLine(x, y, s) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' +
+      '<path class="a-fill" d="M0 46h150l10-6H10z"/><path class="a-w" d="M0 46h150l10-6H10zM0 46v4h150v-4M160 40v4l-10 6"/>' +
+      '<path class="a-w" d="M8 50v10M142 50v10M20 46V12M32 46V12M69 36V16l21 6M90 22l3 5M90 22l5-2M104 46V18M116 46V18"/>' +
+      '<rect class="a-w a-fill" x="16" y="8" width="20" height="5"/><rect class="a-w a-fill" x="21" y="24" width="10" height="6"/>' +
+      '<rect class="a-w a-fill" x="62" y="36" width="14" height="4"/><rect class="a-w a-fill" x="101" y="15" width="18" height="4"/>' +
+      '<rect class="a-w a-fill" x="134" y="10" width="18" height="30"/><path class="a-w" d="M138 16h10M138 21h10"/>' +
+      '<rect class="a-p" x="44" y="38" width="8" height="6"/><rect class="a-p" x="84" y="38" width="8" height="6"/><rect class="a-p" x="124" y="38" width="8" height="6"/>' +
+      "</g>";
+  }
+  function artPerson(x, y, flip, dashed) {
+    var f = flip ? -1 : 1;
+    return '<g class="' + (dashed ? "a-dash" : "") + '" transform="translate(' + x + " " + y + ") scale(" + f + ' 1)">' +
+      '<circle class="a-m" cx="0" cy="0" r="6"/><rect class="a-h" x="-1" y="-4" width="9" height="6" rx="2"/>' +
+      '<path class="a-m" d="M0 6v22M0 12l9 9M0 12l-8 8M0 28l-6 14M0 28l6 14"/></g>';
+  }
+  function artRoom(dashed) {
+    return '<g class="a-room' + (dashed ? " a-dash" : "") + '"><path d="M52 10h164v66H52zM52 76L14 116M216 76l38 40M52 10L28 0M216 10l24-10"/>' +
+      '<rect x="176" y="20" width="26" height="20"/><path d="M189 20v20M176 30h26"/></g>';
+  }
+  var ART = {
+    suvr: '<rect class="a-vr" x="0" y="0" width="268" height="118"/>' +
+      '<path class="a-grid" d="M0 104h268M0 112h268M40 96l-30 22M100 96l-14 22M168 96l14 22M228 96l30 22M0 96h268"/>' +
+      artLine(70, 34, 1) + artPerson(42, 58) +
+      '<rect class="a-w a-scr" x="214" y="8" width="44" height="28" rx="2"/>' + artLine(219, 15, 0.21) +
+      '<path class="a-cast" d="M54 56C110 20 170 16 210 22"/><text class="a-t" x="214" y="46">cast</text>',
+    sumr: artRoom() + artLine(56, 42, 1) + '<ellipse class="a-anchor" cx="136" cy="100" rx="58" ry="6"/>' +
+      '<path class="a-pin" d="M136 100v-8"/><circle class="a-pinhead" cx="136" cy="90" r="3"/><text class="a-t" x="150" y="112">anchor</text>' + artPerson(238, 64, true),
+    stylus: '<rect class="a-vr a-half" x="0" y="0" width="134" height="118"/>' + artLine(40, 30, 1.05) +
+      '<path class="a-ink1" d="M14 30c10-20 40-26 52-4"/><path class="a-ink2" d="M146 26c14-8 22 4 12 14s-22 2-12-8"/>' +
+      '<path class="a-ink3" d="M92 92h40l-6-5m6 5l-6 5"/><text class="a-t a-tg" x="138" y="96">check clearance</text>' +
+      '<path class="a-pen" d="M258 110l-20-24"/><path class="a-w" d="M238 86l-3-4"/>' +
+      '<circle class="a-c1" cx="16" cy="108" r="3"/><circle class="a-c2" cx="26" cy="108" r="3"/><circle class="a-c3" cx="36" cy="108" r="3"/><circle class="a-c4" cx="46" cy="108" r="3"/><circle class="a-c5" cx="56" cy="108" r="3"/>' +
+      '<text class="a-t" x="12" y="12">VR</text><text class="a-t" x="242" y="12">MR</text>',
+    muvr: '<rect class="a-vr" x="0" y="0" width="268" height="118"/>' +
+      '<path class="a-grid" d="M0 104h268M0 112h268M40 96l-30 22M100 96l-14 22M168 96l14 22M228 96l30 22M0 96h268"/>' +
+      '<path class="a-cone" d="M48 58L104 34L112 74z"/><path class="a-cone" d="M220 58L170 30L160 70z"/>' +
+      artLine(62, 30, 1) + artPerson(40, 58) + artPerson(228, 58, true) +
+      '<path class="a-w" d="M124 10a14 14 0 0 1 20 0M128 14a8 8 0 0 1 12 0"/><circle class="a-pinhead" cx="134" cy="18" r="1.6"/><text class="a-t" x="150" y="16">local network</text>',
+    mumr: artRoom(true) + '<g class="a-ghost">' + artLine(58, 42, 1) + "</g>" + artPerson(30, 64, false, true) + artPerson(238, 64, true, true) +
+      '<circle class="a-q" cx="134" cy="22" r="10"/><text class="a-qt" x="134" y="26">?</text>'
+  };
+  function artSvg(id) {
+    return ART[id] ? '<svg class="tpl-art" viewBox="0 0 268 118" aria-hidden="true" focusable="false">' + ART[id] + "</svg>" : "";
+  }
+
   /* The card that opens from a template label. One per page, placed by the label. */
   var card = null, cardFor = null, cardHide = null;
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -336,9 +387,12 @@
     card.setAttribute("aria-label", def.name + " template");
     card.innerHTML =
       '<p class="tpl-card__kicker">' + esc(def.kind) + (def.tag ? ' <span class="tpl-card__tag">' + esc(def.tag) + "</span>" : "") + "</p>" +
-      '<p class="tpl-card__name">' + esc(def.name) + "</p>" +
+      '<p class="tpl-card__name">' + esc(def.name) + "</p>" + artSvg(def.id) +
       '<p class="tpl-card__row"><b>In the CAD</b>' + esc(def.can) + "</p>" +
       (def.use ? '<p class="tpl-card__row"><b>Use it for</b>' + esc(def.use) + "</p>" : "") +
+      (def.why ? '<p class="tpl-card__row"><b>Why next</b>' + esc(def.why) + "</p>" : "") +
+      (def.collab ? '<p class="tpl-card__row tpl-card__collab">' + esc(def.collab) + "</p>" : "") +
+      (def.cta ? '<a class="tpl-card__link" href="' + def.cta[0] + '">' + esc(def.cta[1]) + "</a>" : "") +
       (def.href ? '<a class="tpl-card__link" href="' + def.href + '">Open the ' + esc(def.name) + " page</a>" : "");
     card.hidden = false;
     var r = anchor.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
