@@ -259,7 +259,7 @@
       can: "Two or more headsets on a local network, each with its own view of the same CAD model.",
       use: "Group reviews, including with senior management. Next: reviews across sites far apart." },
     { id: "mumr",   label: "MU \u00b7 MR (next)", x: 0, y: -2.10, z: -0.30, faint: true,
-      name: "MUMR", kind: "Multi user MR", tag: "Next to investigate",
+      name: "MUMR", kind: "Multi user MR", tag: "Next to investigate", href: "template-mumr.html",
       can: "Several people in headsets sharing one CAD model in the real room, each with their own view.",
       why: "It is the next capability to investigate: how a prototype would work in the same kinds of review, and what new authoring challenges it brings.",
       collab: "Open to new collaborations on this capability.", cta: ["contact.html", "Get in touch"] }

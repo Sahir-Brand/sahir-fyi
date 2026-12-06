@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206c">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -78,6 +78,35 @@
       <li>Generation: Third</li>
       <li>Status: Delivered to the partner</li>
     </ul>
+
+    <section class="roadmap" aria-labelledby="roadmap">
+      <h2 id="roadmap">Roadmap</h2>
+      <p class="roadmap__note">Each generation follows feedback on the one before. Gen 2 comes after a feedback cycle on Gen 1, Gen 3 after co-creation testing with a power user, a mechanical engineer, and Gen 3 then goes through a formal experiment. Along the way, updates to Unity, the toolkit or Meta&rsquo;s SDK broke things and forced rebuilds.</p>
+      <ol class="roadmap__list">
+        <li class="roadmap__gen">
+          <p class="roadmap__when"><span class="roadmap__chip">Gen 1</span>Spring 2023</p>
+          <p><b>Added:</b> the first build, joining Unity&rsquo;s XR Interaction Toolkit example to a CAD import plugin in place of a manual FBX conversion route, with teleport areas and tutorial models showing how to hold the controllers. Delivered to the partner in May 2023.</p>
+          <p class="roadmap__why"><b>Why:</b> the partner asked for CAD in VR in under 30 minutes, with no code.</p>
+          <p class="roadmap__why"><b>What broke:</b> the CAD plugin had to be removed before every headset build.</p>
+        </li>
+        <li class="roadmap__gen">
+          <p class="roadmap__when"><span class="roadmap__chip">Gen 2</span>Spring 2024</p>
+          <p><b>Added:</b> hand tracking alongside controllers, scripts that record headset, controller and hand movement every 100 ms for Experiment One, and instructions split into two guides, one for building the template and one for building an experience. Handed over in May 2024.</p>
+          <p class="roadmap__why"><b>Why:</b> feedback on Gen 1, where people struggled with how to hold the controllers, and new design reviews asked for hands.</p>
+          <p class="roadmap__why"><b>What broke:</b> limits in the CAD plugin forced a system upgrade.</p>
+          <p class="roadmap__why"><b>Tested:</b> Experiment One, June to August 2024, which asked what kinds of review experience the template could deliver.</p>
+        </li>
+        <li class="roadmap__gen roadmap__gen--now">
+          <p class="roadmap__when"><span class="roadmap__chip">Gen 3</span>October 2025 <span class="roadmap__now">Current</span></p>
+          <p><b>Added:</b> a rebuild on Unity 6, with the guide updated to match.</p>
+          <p class="roadmap__why"><b>What broke:</b> the older builds were found corrupt on the partner&rsquo;s machine.</p>
+        </li>
+        <li class="roadmap__gen roadmap__gen--next">
+          <p class="roadmap__when"><span class="roadmap__chip">Gen 4</span>Next</p>
+          <p>A 3.1 update first, then one last generation aimed at long term support.</p>
+        </li>
+      </ol>
+    </section>
 
     <h2>What it is for</h2>
     <p>
@@ -165,6 +194,7 @@
       <a class="btn btn--ghost" href="template-sumr.html">SUMR</a>
       <a class="btn btn--ghost" href="template-stylus-xr.html">Stylus XR</a>
       <a class="btn btn--ghost" href="template-muvr.html">MUVR</a>
+      <a class="btn btn--ghost" href="template-mumr.html">MUMR</a>
     </div>
   </div>
 </section>
@@ -214,7 +244,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
-<script src="/assets/js/sitenav.js?v=20261206a" defer></script>
+<script src="/assets/js/sitenav.js?v=20261206c" defer></script>
 
 </body>
 </html>
