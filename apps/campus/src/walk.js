@@ -135,9 +135,9 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
     return routePoint;
   }
   /** Move to a place on the route: glide when the way is clear, cut when a building is in the way. */
-  function arrive() {
+  function arrive(glide = false) {
     const target = routeEye(st.s);
-    if (camera.position.distanceTo(target) > 400 || blocked(camera.position, target)) {
+    if (!glide && (camera.position.distanceTo(target) > 400 || blocked(camera.position, target))) {
       camera.position.copy(target);
       st.entering = false;
       st.snap = true;
@@ -161,19 +161,20 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
     if (force || l !== st.label) { st.label = l; onChange?.(); }
   }
 
-  function start(from) {
+  /** Start on the path, nearest the point `from`. With `glide` the camera eases there (coming out of a building). */
+  function start(from, glide = false) {
     st.active = true;
     st.free = false;
     if (from) st.s = nearest(from[0], from[1]);
     st.look = 0;
     st.pitch = 0;
     st.heading = yawOf(curve.getTangentAt(st.s / length));
-    arrive();
+    arrive(glide);
     line.visible = true;
     notify(true);
   }
   /** Start in free mode at a point, facing `yaw` (coming back out of a building). */
-  function startFree(x, y, z, yaw, stroll = false) {
+  function startFree(x, y, z, yaw, stroll = false, glide = false) {
     st.active = true;
     st.free = true;
     st.stroll = stroll;
@@ -181,7 +182,8 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
     st.pos.set(x, y, z);
     st.yaw = yaw;
     st.pitch = 0;
-    st.snap = true;
+    st.snap = !glide;
+    st.entering = glide;
     line.visible = true;
     notify(true);
   }
