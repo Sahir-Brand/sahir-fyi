@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206e">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -64,126 +64,94 @@
 </section>
 
 <section class="section">
-  <div class="wrap-wide post">
-    <p>
-      SUVR, single user virtual reality, is the first template from my PhD and the foundation the
-      others grew from. It puts one engineer inside a full scale CAD model while the rest of the room
-      watches on a large screen, and it is now in its third generation.
-    </p>
-    <ul>
-      <li>Mode: Virtual reality</li>
-      <li>Users: One in the headset, the room on a shared screen</li>
-      <li>Hardware: Meta Quest 3, tethered to a PC over Link. Experiment One used Meta Quest Pro</li>
-      <li>Built on: Unity with the XR Interaction Toolkit</li>
-      <li>Generation: Third</li>
-      <li>Status: Delivered to the partner</li>
+  <div class="wrap-wide post post--tpl">
+    <p class="tpl-lede">One engineer inside a full scale CAD model while the room watches on a big screen. The first template, and the one the others grew from.</p>
+    <ul class="tpl-specs">
+      <li><span>Mode</span>Virtual reality</li>
+      <li><span>Users</span>One in the headset, the room on a screen</li>
+      <li><span>Hardware</span>Meta Quest 3 over Link</li>
+      <li><span>Built on</span>Unity, XR Interaction Toolkit</li>
+      <li><span>Generation</span>Third</li>
+      <li><span>Status</span>Delivered to the partner</li>
     </ul>
 
     <section class="roadmap" aria-labelledby="roadmap">
       <h2 id="roadmap">Roadmap</h2>
-      <p class="roadmap__note">Each generation follows feedback on the one before. Gen 2 comes after a feedback cycle on Gen 1, Gen 3 after co-creation testing with a power user, a mechanical engineer, and Gen 3 then goes through a formal experiment. Along the way, updates to Unity, the toolkit or Meta&rsquo;s SDK broke things and forced rebuilds.</p>
+      <p class="roadmap__note">Gen 1 is always a prototype. Gen 2 follows feedback, and Gen 3 follows co-creation with a power user, a mechanical engineer. Hover or tap a tag or a demo for a photo.</p>
       <ol class="roadmap__list">
         <li class="roadmap__gen">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 1</span>Spring 2023</p>
-          <p><b>Added:</b> the first build, joining Unity&rsquo;s XR Interaction Toolkit example to a CAD import plugin in place of a manual FBX conversion route, with teleport areas and tutorial models showing how to hold the controllers. Delivered to the partner in May 2023.</p>
-          <p class="roadmap__why"><b>Why:</b> the partner asked for CAD in VR in under 30 minutes, with no code.</p>
-          <p class="roadmap__why"><b>What broke:</b> the CAD plugin had to be removed before every headset build.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/vr-test-room.jpg" data-alt="The first VR template: a simple room with a door, plants and floor arrows, seen in the Unity editor." data-kicker="Gen 1 · Spring 2023" data-text="A prototype to prove CAD could reach VR without code, before any engineer co-created it.">Gen 1</button>Spring 2023</p>
+          <ul class="roadmap__pts">
+            <li>XR Interaction Toolkit with a CAD import plugin</li>
+            <li>Teleport areas and controller tutorials</li>
+            <li>Meta Quest Pro over Link</li>
+          </ul>
+          <p class="roadmap__label">Demos</p>
+          <ul class="roadmap__demos">
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Mar 2023 · First lab demo" data-text="More than 40 school students tried the headset at the first lab demo, before the template existed."><span>Mar 2023</span>First lab demo</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Apr 2023 · TUS Engineering Expo" data-text="The first test of the controller tutorials on visitors. Feedback from lab mates changed them."><span>Apr 2023</span>TUS Engineering Expo</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/site-galway.jpg" data-alt="The partner’s Galway site, a red brick building with flags out front." data-kicker="May 2023 · Demos at the partner" data-text="Demo 1 in April shared progress. Demo 2 on 2 May included a first partial test with an engineer."><span>May 2023</span>Demos at the partner</button></li>
+          </ul>
         </li>
         <li class="roadmap__gen">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 2</span>Spring 2024</p>
-          <p><b>Added:</b> hand tracking alongside controllers, scripts that record headset, controller and hand movement every 100 ms for Experiment One, and instructions split into two guides, one for building the template and one for building an experience. Handed over in May 2024.</p>
-          <p class="roadmap__why"><b>Why:</b> feedback on Gen 1, where people struggled with how to hold the controllers, and new design reviews asked for hands.</p>
-          <p class="roadmap__why"><b>What broke:</b> limits in the CAD plugin forced a system upgrade.</p>
-          <p class="roadmap__why"><b>Tested:</b> Experiment One, June to August 2024, which asked what kinds of review experience the template could deliver.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/cadvr-readme.jpg" data-alt="Three pages of the CAD VR design review instructions: cover, contents and the no code workflow title page." data-kicker="Gen 2 · 2023 to 2024" data-text="Rebuilt after feedback on Gen 1, with the first instruction set and a telemetry suite for Experiment One.">Gen 2</button>2023 to 2024</p>
+          <ul class="roadmap__pts">
+            <li>Hand tracking alongside controllers</li>
+            <li>Instructions in two parts: template builder and experience builder</li>
+            <li>Telemetry suite: headset, controller and hand data saved as CSV each session</li>
+            <li>Tested in Experiment One, June to August 2024, on what experiences it could deliver</li>
+          </ul>
+          <p class="roadmap__label">Demos</p>
+          <ul class="roadmap__demos">
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Sep 2023 · Demo day in Galway" data-text="A day of demos at the partner’s Galway site."><span>Sep 2023</span>Demo day in Galway</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/award-itag-winner.jpg" data-alt="The partner’s Galway team on stage holding the ITAG Excellence Award." data-kicker="Nov 2023 · ITAG award" data-text="The partner nominated the project, and it won the Technology Innovation Award at the ITAG Excellence Awards 2023. The award belongs to the partner team."><span>Nov 2023</span>ITAG award</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/dmi-demo-line.jpg" data-alt="Two automated manufacturing cells with robot arms and conveyors on a white and orange factory floor." data-kicker="2024 · Digital Manufacturing Ireland" data-note="Photo: DMI" data-text="A demonstration during the Digital Manufacturing Ireland visits on digital twins."><span>2024</span>Digital Manufacturing Ireland</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/experiment-one-telemetry.jpg" data-alt="Illustration of a data file with a timestamp every 100 ms and columns for head and hands." data-kicker="Jun to Aug 2024 · Experiment One" data-text="Six design groups ran real reviews on SUVR while the telemetry suite logged every session."><span>Jun to Aug 2024</span>Experiment One</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/workshop-cadxr101.jpg" data-alt="A hands on workshop with small groups of engineers learning the XR templates." data-kicker="Oct 2024 · CAD XR 101 workshops" data-text="Hands on workshops for more than ten engineers, in six sessions, on SUVR and SUMR."><span>Oct 2024</span>CAD XR 101 workshops</button></li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--now">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 3</span>October 2025 <span class="roadmap__now">Current</span></p>
-          <p><b>Added:</b> a rebuild on Unity 6, with the guide updated to match.</p>
-          <p class="roadmap__why"><b>What broke:</b> the older builds were found corrupt on the partner&rsquo;s machine.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/kit-quest3.jpg" data-alt="Diagram of the XR kit: headset, controllers, link cable, XR laptop and large screen." data-kicker="Gen 3 · October 2025" data-text="A port after the experiment, to Unity 6 and Meta Quest 3. It works today, but needs a rebuild for quicker authoring.">Gen 3</button>October 2025 <span class="roadmap__now">Current</span></p>
+          <ul class="roadmap__pts">
+            <li>Unity 6</li>
+            <li>Meta Quest 3 in place of Quest Pro</li>
+            <li>Taken up by a sister site in December 2025</li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--next">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 4</span>Next</p>
-          <p>A 3.1 update first, then one last generation aimed at long term support.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/thirty-minute-rule.jpg" data-alt="Illustration of a CAD model, a stopwatch at thirty minutes and a VR headset, joined by an arrow." data-kicker="Gen 4 · Next" data-text="The next generation: a rebuild for quicker authoring, not just a port.">Gen 4</button>Next</p>
+          <ul class="roadmap__pts">
+            <li>Unity 7</li>
+            <li>Quicker authoring and simpler onboarding</li>
+            <li>Compared with Gen 3, and stress tested for frame rate in long sessions with casting</li>
+            <li>Investigating Claude Code, or an MCP server, for authoring</li>
+          </ul>
         </li>
       </ol>
     </section>
 
-    <h2>What it is for</h2>
-    <p>
-      SUVR is for quick peer design reviews of CAD as soon as an equipment concept exists, especially
-      when the concept is a larger assembly that is hard to judge on a monitor. It is also useful when
-      a team needs to compare an in house design with CAD sent by a vendor. It suits reviews where the
-      geometry matters more than the room around it: how an assembly fits together, the clearance
-      between parts, and what is inside an enclosure.
-    </p>
-    <p>
-      Only one person wears the headset at a time, so group reviews happen by casting the view to a
-      screen and passing the headset round. That covers peer reviews, walkthroughs led by a supervisor,
-      onboarding and iterative design discussions, all without networking.
-    </p>
-    <figure class="fig">
-      <img src="assets/img/drawn-vr-review.jpg" alt="Drawing: a live VR design review seen from above, one engineer in a headset at the screen while colleagues around the table point and discuss." loading="lazy" width="1254" height="552">
-      <figcaption>A live SUVR review: one engineer drives, the table points and talks.</figcaption>
-    </figure>
-
-    <h2>What it can do with a CAD model</h2>
-    <ul>
-      <li>Bring a SolidWorks part or assembly into VR at real scale. In early demos a single model imported in about two and a half minutes, and a facility model of about 200 MB in seven and a half.</li>
-      <li>Keep large models smooth: that facility model ran at 72 frames per second with more than ten million polygons after decimation, and a separate 50 million triangle model was reduced to about 500 thousand, a hundredth of the original, which engineers accepted as visually equivalent.</li>
-      <li>Move and rotate parts, with ready made no-code steps for parts that slide or turn along one, two or three axes, and for doors that swing open.</li>
-      <li>Use hands or controllers, switching between them easily.</li>
-      <li>Make parts see through with a ready made transparent material, and stand on a virtual floor.</li>
-      <li>Cast the headset view to a large screen, so the whole group can see what the wearer sees.</li>
+    <h2>What it can do</h2>
+    <ul class="tpl-pts">
+      <li>Bring SolidWorks parts and assemblies into VR at real scale, keeping hierarchy and part numbers.</li>
+      <li>Stay smooth on big models: 50 million triangles cut to about 500 thousand looked the same to engineers.</li>
+      <li>Move parts along one, two or three axes, and swing doors open, with no code.</li>
+      <li>Switch between hands and controllers.</li>
+      <li>Cast the headset view to a big screen for the room.</li>
     </ul>
 
-    <h2>How an engineer builds with it</h2>
-    <p>
-      Every template starts the same way. The engineer copies a ready made project, opens it in
-      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
-      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
-      controller mappings are already set up and sealed, so no code is written at any point. A new
-      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
-      something in the chain.
-    </p>
-    <p>For SUVR, the instructions come down to four steps:</p>
-    <ol>
-      <li>Copy the template, extract it, rename it for the project and open it in Unity Hub.</li>
-      <li>Connect the headset over Link, press Play, and check that hands or controllers appear and the frame rate stays at 70 or above. This play, test and stop cycle repeats after every change.</li>
-      <li>Import the CAD in two stages, first as an asset and then as a prefab, and drag it into the scene.</li>
-      <li>Position it with the transform tools, never changing the scale. If the frame rate drops, decimate the model with a quality preset or a target triangle count.</li>
-    </ol>
-    <figure class="fig">
-      <img src="assets/img/kit-quest3.jpg" alt="Diagram of the XR kit used in each session: headset, controllers, link cable, XR laptop and large screen duplication." loading="lazy" width="1200" height="798">
-      <figcaption>The kit for a session: headset, controllers, a 5 m Link cable, an XR laptop and a large screen.</figcaption>
-    </figure>
+    <h2>What it taught us</h2>
+    <ul class="tpl-pts">
+      <li>Teleporting confused people, so it was switched off.</li>
+      <li>People watching the screen lose depth, and remote colleagues see even less.</li>
+      <li>One reviewer at a time was not enough. That led to <a class="inline" href="template-sumr.html">SUMR</a>, <a class="inline" href="template-muvr.html">MUVR</a> and <a class="inline" href="template-stylus-xr.html">Stylus XR</a>.</li>
+    </ul>
 
-    <h2>Where it has been used</h2>
-    <p>
-      SUVR carried Experiment One at the partner&rsquo;s first site. Thirty one people were interviewed
-      about design reviews as they were, then six design groups ran real reviews on SUVR between 26 June
-      and 16 August 2024, and 27 of the 31 took part in every phase. In that study I built each
-      group&rsquo;s experience with the template on their behalf. It became my first full paper,
-      <a class="inline" href="https://doi.org/10.1145/3706370.3727860" target="_blank" rel="noopener" data-ext>Transforming Design Reviews with XR</a>, at ACM IMX 2025,
-      and the project behind it won the Technology Innovation Award at the ITAG Excellence Awards 2023.
-    </p>
-    <ul>
+    <h2>Read more</h2>
+    <ul class="tpl-pts">
       <li><a class="inline" href="portfolio.html#case-01">Case 01: a no-code CAD to VR workflow</a></li>
       <li><a class="inline" href="portfolio.html#case-02">Case 02: a three phase study of VR process transformation</a></li>
       <li><a class="inline" href="news-design-review-study.html">Experiment One</a> and <a class="inline" href="news-imx-rio.html">the IMX paper in Rio</a></li>
     </ul>
-
-    <h2>What it taught us, and what comes next</h2>
-    <ul>
-      <li>The people watching the screen lose depth, and colleagues joining remotely over Teams get only a limited view of what the wearer sees.</li>
-      <li>Teleporting confused people, so it was switched off.</li>
-      <li>Only one reviewer can be in the model at a time.</li>
-    </ul>
-    <p>
-      The requests that came out of Experiment One drew the map for everything after it: a mixed reality
-      version, rearranging line options live, several headsets in one model, and a stylus. Those became
-      <a class="inline" href="template-sumr.html">SUMR</a>, <a class="inline" href="template-muvr.html">MUVR</a> and
-      <a class="inline" href="template-stylus-xr.html">Stylus XR</a>.
-    </p>
   </div>
 </section>
 
@@ -244,6 +212,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/peek.js?v=20261206b" defer></script>
 <script src="/assets/js/sitenav.js?v=20261206c" defer></script>
 
 </body>

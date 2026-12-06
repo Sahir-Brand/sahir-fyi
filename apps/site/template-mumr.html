@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206e">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -64,65 +64,68 @@
 </section>
 
 <section class="section">
-  <div class="wrap-wide post">
-    <p>
-      MUMR, multi user mixed reality, would put several engineers in headsets in the same real room,
-      all looking at one full scale CAD model through passthrough, each from their own position. It is
-      the next template to investigate. A first draft was built in September 2025 and then set aside
-      until the technology matures.
-    </p>
-    <ul>
-      <li>Mode: Mixed reality, with everyone in one room</li>
-      <li>Users: Two or more, each in a headset</li>
-      <li>Built on: Unity&rsquo;s multiplayer template, like MUVR</li>
-      <li>Generation: A first draft, not tested</li>
-      <li>Status: Next to investigate, and open to collaborations</li>
+  <div class="wrap-wide post post--tpl">
+    <p class="tpl-lede">Several engineers in one real room, sharing one full scale CAD model through passthrough. The next template to investigate.</p>
+    <ul class="tpl-specs">
+      <li><span>Mode</span>Mixed reality, everyone in one room</li>
+      <li><span>Users</span>Two or more, each in a headset</li>
+      <li><span>Built on</span>Unity multiplayer template, like MUVR</li>
+      <li><span>Generation</span>A first draft, not tested</li>
+      <li><span>Status</span>Next to investigate</li>
     </ul>
 
     <section class="roadmap" aria-labelledby="roadmap">
       <h2 id="roadmap">Roadmap</h2>
-      <p class="roadmap__note">MUMR has one draft so far. It was set aside on purpose, to wait for the technology to mature.</p>
+      <p class="roadmap__note">One untested draft so far, set aside to wait for the technology to mature. Hover or tap a tag for more.</p>
       <ol class="roadmap__list">
         <li class="roadmap__gen roadmap__gen--now">
-          <p class="roadmap__when"><span class="roadmap__chip">Draft</span>September 2025</p>
-          <p><b>Added:</b> a colocation draft, with several people in one real room, avatars kept in sync and shared CAD they can move together, built on the same multiplayer template as MUVR.</p>
-          <p class="roadmap__why"><b>What happened:</b> it was never tested with the partner, and later in 2025 it was taken out of scope because it needs more investigation.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/sketch-template-matrix.jpg" data-alt="Hand drawn grid of design review modes, with one cell left as a question mark." data-kicker="Draft · Sep 2025" data-text="A colocation draft on the same multiplayer template as MUVR. It was never tested with the partner.">Draft</button>Sep 2025 <span class="roadmap__now">Current</span></p>
+          <ul class="roadmap__pts">
+            <li>Several people in one real room</li>
+            <li>Avatars kept in sync, and shared CAD moved together</li>
+            <li>Taken out of scope to wait for the technology</li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--next">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 1</span>End of 2026</p>
-          <p>A revisit, with an update due before the new year.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-cleanroom-scale.jpg" data-alt="Drawing: outline boxes of virtual equipment at full scale in a room, with a person in a headset between them." data-kicker="Gen 1 · End of 2026" data-text="A revisit, with an update due before the new year.">Gen 1</button>End of 2026</p>
+          <ul class="roadmap__pts">
+            <li>How standing together in MR supports reviews of large CAD</li>
+            <li>Running on a server instead of a local router</li>
+          </ul>
+        </li>
+        <li class="roadmap__gen roadmap__gen--next">
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/workshop-cadxr101.jpg" data-alt="A hands on workshop with small groups of engineers learning the XR templates." data-kicker="Gen 2 · Later" data-text="A second generation after feedback on the first.">Gen 2</button>Later</p>
+          <ul class="roadmap__pts">
+            <li>Feedback and co-creation with engineers</li>
+          </ul>
+        </li>
+        <li class="roadmap__gen roadmap__gen--next">
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-muvr-review.jpg" data-alt="Drawing: two engineers in headsets sharing one CAD model, with an arrow to another site far away." data-kicker="Gen 3 · Later" data-text="A generation that features, and studies, a cross site pilot.">Gen 3</button>Later</p>
+          <ul class="roadmap__pts">
+            <li>A cross site pilot, featured and studied</li>
+          </ul>
         </li>
       </ol>
     </section>
 
     <h2>What it is for</h2>
-    <p>
-      MUMR joins the two ideas the other templates explore separately: SUMR puts CAD into the real room,
-      and MUVR lets several people share one model. Together, a team could stand around a full scale
-      piece of equipment on the floor where it will go, each walking round it and pointing things out to
-      the others. It answers a need the partner raised: mechanical engineers building multi user mixed
-      reality reviews themselves, without code. The plan for it also includes the stylus, comments and
-      measurements.
-    </p>
-    <figure class="fig">
-      <svg class="tpl-art" viewBox="0 0 268 118" role="img" aria-label="Drawing: two engineers in headsets standing either side of one shared CAD model in a real room."><g class="a-room a-dash"><path d="M52 10h164v66H52zM52 76L14 116M216 76l38 40M52 10L28 0M216 10l24-10"></path><rect x="176" y="20" width="26" height="20"></rect><path d="M189 20v20M176 30h26"></path></g><g class="a-ghost"><g transform="translate(58 42) scale(1)"><path class="a-fill" d="M0 46h150l10-6H10z"></path><path class="a-w" d="M0 46h150l10-6H10zM0 46v4h150v-4M160 40v4l-10 6"></path><path class="a-w" d="M8 50v10M142 50v10M20 46V12M32 46V12M69 36V16l21 6M90 22l3 5M90 22l5-2M104 46V18M116 46V18"></path><rect class="a-w a-fill" x="16" y="8" width="20" height="5"></rect><rect class="a-w a-fill" x="21" y="24" width="10" height="6"></rect><rect class="a-w a-fill" x="62" y="36" width="14" height="4"></rect><rect class="a-w a-fill" x="101" y="15" width="18" height="4"></rect><rect class="a-w a-fill" x="134" y="10" width="18" height="30"></rect><path class="a-w" d="M138 16h10M138 21h10"></path><rect class="a-p" x="44" y="38" width="8" height="6"></rect><rect class="a-p" x="84" y="38" width="8" height="6"></rect><rect class="a-p" x="124" y="38" width="8" height="6"></rect></g></g><g class="a-dash" transform="translate(30 64) scale(1 1)"><circle class="a-m" cx="0" cy="0" r="6"></circle><rect class="a-h" x="-1" y="-4" width="9" height="6" rx="2"></rect><path class="a-m" d="M0 6v22M0 12l9 9M0 12l-8 8M0 28l-6 14M0 28l6 14"></path></g><g class="a-dash" transform="translate(238 64) scale(-1 1)"><circle class="a-m" cx="0" cy="0" r="6"></circle><rect class="a-h" x="-1" y="-4" width="9" height="6" rx="2"></rect><path class="a-m" d="M0 6v22M0 12l9 9M0 12l-8 8M0 28l-6 14M0 28l6 14"></path></g><circle class="a-q" cx="134" cy="22" r="10"></circle><text class="a-qt" x="134" y="26">?</text></svg>
-      <figcaption>Two engineers in one real room, sharing one CAD model.</figcaption>
-    </figure>
-
-    <h2>Why it was set aside</h2>
-    <p>The September 2025 draft was never tested in the partner&rsquo;s context. It came out of scope because three questions need more investigation first:</p>
-    <ul>
-      <li>How standing together in mixed reality can support reviews of large CAD models.</li>
-      <li>How to run it remotely on a server, rather than from a local router that ties the review to one place.</li>
-      <li>What new authoring challenges it brings. MUVR showed that several people in one model is tricky to operate, so building these reviews is likely to raise problems the single user templates never did.</li>
+    <ul class="tpl-pts">
+      <li>SUMR’s real room and MUVR’s shared model, together.</li>
+      <li>A team standing round full scale equipment on the floor where it will go.</li>
+      <li>A need the partner raised: engineers building multi user MR reviews without code.</li>
+      <li>Planned extras: the stylus, comments and measurements.</li>
     </ul>
 
-    <h2>What comes next</h2>
-    <p>
-      MUMR is due a revisit at the end of 2026, with an update before the new year. I am open to new
-      collaborations on this capability, whether that is colocated mixed reality, networking for XR, or
-      design reviews in manufacturing.
-    </p>
+    <h2>Open questions</h2>
+    <ul class="tpl-pts">
+      <li>How colocation can support reviews of large CAD models.</li>
+      <li>How to run it on a server, so the review is not tied to one place.</li>
+      <li>What new authoring challenges several people in one room bring.</li>
+    </ul>
+    <figure class="fig fig--art">
+      <svg class="tpl-art" viewBox="0 0 268 118" role="img" aria-label="Drawing: two engineers in headsets standing either side of one shared CAD model in a real room."><g class="a-room a-dash"><path d="M52 10h164v66H52zM52 76L14 116M216 76l38 40M52 10L28 0M216 10l24-10"></path><rect x="176" y="20" width="26" height="20"></rect><path d="M189 20v20M176 30h26"></path></g><g class="a-ghost"><g transform="translate(58 42) scale(1)"><path class="a-fill" d="M0 46h150l10-6H10z"></path><path class="a-w" d="M0 46h150l10-6H10zM0 46v4h150v-4M160 40v4l-10 6"></path><path class="a-w" d="M8 50v10M142 50v10M20 46V12M32 46V12M69 36V16l21 6M90 22l3 5M90 22l5-2M104 46V18M116 46V18"></path><rect class="a-w a-fill" x="16" y="8" width="20" height="5"></rect><rect class="a-w a-fill" x="21" y="24" width="10" height="6"></rect><rect class="a-w a-fill" x="62" y="36" width="14" height="4"></rect><rect class="a-w a-fill" x="101" y="15" width="18" height="4"></rect><rect class="a-w a-fill" x="134" y="10" width="18" height="30"></rect><path class="a-w" d="M138 16h10M138 21h10"></path><rect class="a-p" x="44" y="38" width="8" height="6"></rect><rect class="a-p" x="84" y="38" width="8" height="6"></rect><rect class="a-p" x="124" y="38" width="8" height="6"></rect></g></g><g class="a-dash" transform="translate(30 64) scale(1 1)"><circle class="a-m" cx="0" cy="0" r="6"></circle><rect class="a-h" x="-1" y="-4" width="9" height="6" rx="2"></rect><path class="a-m" d="M0 6v22M0 12l9 9M0 12l-8 8M0 28l-6 14M0 28l6 14"></path></g><g class="a-dash" transform="translate(238 64) scale(-1 1)"><circle class="a-m" cx="0" cy="0" r="6"></circle><rect class="a-h" x="-1" y="-4" width="9" height="6" rx="2"></rect><path class="a-m" d="M0 6v22M0 12l9 9M0 12l-8 8M0 28l-6 14M0 28l6 14"></path></g><circle class="a-q" cx="134" cy="22" r="10"></circle><text class="a-qt" x="134" y="26">?</text></svg>
+    </figure>
+    <p class="tpl-collab">Open to new collaborations on this capability.</p>
     <p><a class="btn" href="contact.html">Get in touch</a></p>
   </div>
 </section>
@@ -184,6 +187,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/peek.js?v=20261206b" defer></script>
 <script src="/assets/js/sitenav.js?v=20261206c" defer></script>
 
 </body>

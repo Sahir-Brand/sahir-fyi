@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206e">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -64,119 +64,79 @@
 </section>
 
 <section class="section">
-  <div class="wrap-wide post">
-    <p>
-      Stylus XR is the experimental one. It builds on SUMR, lets an engineer switch the same review
-      between virtual and mixed reality, and lets them draw on the CAD in three dimensions with a stylus.
-      It is in its second generation.
-    </p>
-    <ul>
-      <li>Mode: Switches between VR and MR</li>
-      <li>Users: One in the headset, the room on a shared screen</li>
-      <li>Hardware: Meta Quest 3, the Logitech MX Ink stylus and its dock, and a keyboard</li>
-      <li>Built on: Unity with the Meta XR SDK, like SUMR</li>
-      <li>Generation: Second</li>
-      <li>Status: Experimental</li>
+  <div class="wrap-wide post post--tpl">
+    <p class="tpl-lede">Draw on CAD in 3D with a stylus, in mixed reality or VR. Built on SUMR, and still experimental.</p>
+    <ul class="tpl-specs">
+      <li><span>Mode</span>Switches between VR and MR</li>
+      <li><span>Users</span>One in the headset, the room on a screen</li>
+      <li><span>Hardware</span>Meta Quest 3, Logitech MX Ink, a keyboard</li>
+      <li><span>Built on</span>SUMR, Meta XR SDK</li>
+      <li><span>Generation</span>Second</li>
+      <li><span>Status</span>Experimental</li>
     </ul>
 
     <section class="roadmap" aria-labelledby="roadmap">
       <h2 id="roadmap">Roadmap</h2>
-      <p class="roadmap__note">Each generation follows feedback on the one before. Gen 2 comes after a feedback cycle on Gen 1, Gen 3 after co-creation testing with a power user, a mechanical engineer, and Gen 3 then goes through a formal experiment. Along the way, updates to Unity, the toolkit or Meta&rsquo;s SDK broke things and forced rebuilds.</p>
+      <p class="roadmap__note">Gen 1 is always a prototype. Gen 2 follows feedback, and Gen 3 follows co-creation with a power user, a mechanical engineer. Hover or tap a tag or a demo for a photo.</p>
       <ol class="roadmap__list">
         <li class="roadmap__gen">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 1</span>Spring 2025</p>
-          <p><b>Added:</b> the Logitech MX Ink stylus in mixed reality, for drawing on CAD in three dimensions, shown as an industry demo at ACM MMSys 2025. Versions with and without the stylus followed for both VR and MR.</p>
-          <p class="roadmap__why"><b>Why:</b> to test whether sketching in 3D helps early stage CAD design reviews.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/eduxr-2025-stand.jpg" data-alt="Sahir Sharma holding a stylus at his stand, with the research poster beside him." data-kicker="Gen 1 · Early 2025" data-text="SUMR extended with the Logitech MX Ink stylus, forming the first drawing template.">Gen 1</button>Early 2025</p>
+          <ul class="roadmap__pts">
+            <li>SUMR plus stylus drawing</li>
+            <li>Lines drawn in 3D around the model</li>
+          </ul>
+          <p class="roadmap__label">Demos</p>
+          <ul class="roadmap__demos">
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/mmsys-demo-setup.jpg" data-alt="The demo corner: a screen showing the headset view, a laptop and the research poster." data-kicker="Apr 2025 · ACM MMSys, Stellenbosch" data-text="The industry demo at ACM MMSys 2025. Visitors asked for undo, local recording and handwriting recognition."><span>Apr 2025</span>ACM MMSys, Stellenbosch</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/media/expo/expo-08-albert-stylus.jpg" data-video="assets/media/expo/expo-08-albert-stylus.mp4" data-alt="A visitor in a mixed reality headset holding a stylus in the atrium." data-kicker="Apr 2025 · TUS Engineering Expo" data-text="The MMSys setup, reused for visitors at the TUS Engineering Expo."><span>Apr 2025</span>TUS Engineering Expo</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/eduxr-2025-demo.jpg" data-alt="A visitor in a headset points into the air while trying the demo, next to poster boards." data-kicker="May 2025 · EduXR Symposium" data-text="The demo at the EduXR Symposium 2025 at TUS."><span>May 2025</span>EduXR Symposium</button></li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--now">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 2</span>Late 2025 to 2026 <span class="roadmap__now">Current</span></p>
-          <p><b>Added:</b> the drawing template moved to Unity 6.2, with updated drawing tools and its own reference guide.</p>
-          <p class="roadmap__why"><b>Why:</b> feedback on Gen 1, and keeping it in step with the other templates on Unity 6.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-stylus-review.jpg" data-alt="Drawing: a stylus writing numbered circles in the air around an outline model on a bench." data-kicker="Gen 2 · 2025 to 2026" data-note="Illustration: the original showed confidential partner equipment designs." data-text="Updated from feedback by the power user who led Experiment One at the partner, and from the MMSys demo.">Gen 2</button>2025 to 2026 <span class="roadmap__now">Current</span></p>
+          <ul class="roadmap__pts">
+            <li>Save, load and delete drawings</li>
+            <li>Grab and move strokes</li>
+            <li>Five colours, changed with a double click</li>
+            <li>Passthrough toggle between MR and VR</li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--next">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 3</span>Next</p>
-          <p>Measuring in the real room and saving markup, both still being investigated.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-cleanroom-spacing.jpg" data-alt="Drawing from above: two equipment outlines with an arrow marking the gap between them." data-kicker="Gen 3 · Next" data-text="The next generation, followed by a study planned for the middle of 2027.">Gen 3</button>Next</p>
+          <ul class="roadmap__pts">
+            <li>Measure between two points</li>
+            <li>Align real world context with CAD in MR</li>
+            <li>Send files from the experience to Teams or a desktop folder</li>
+            <li>AI voice assisted creation and editing</li>
+            <li>Context aware CAD manipulation</li>
+            <li>Exploded and cross section views</li>
+          </ul>
         </li>
       </ol>
     </section>
 
-    <h2>What it is for</h2>
-    <p>
-      Stylus XR is for reviews where the notes are the output: marking where a problem is, redlining a
-      part, tracing a maintenance path, discussing a tolerance at the exact spot it applies, or showing a
-      proposed change to the CAD. Because the drawings are saved, the feedback outlives the session.
-      It is still experimental, and its main job is to open up new use cases inside the enterprise, ones
-      nobody had asked for because the tool did not exist yet.
-    </p>
-    <figure class="fig">
-      <img src="assets/img/drawn-stylus-review.jpg" alt="Drawing: a stylus writing numbered circles and the word final in the air around an outline model on a bench." loading="lazy" width="1400" height="788">
-      <figcaption>Notes drawn in the air, around the model, on the real bench. <span class="ip-note">Illustration: the original showed confidential partner equipment designs.</span></figcaption>
-    </figure>
-
-    <h2>What it can do with a CAD model</h2>
-    <ul>
-      <li>Draw lines in 3D around the model with the Logitech MX Ink, from the tip or the middle button.</li>
-      <li>Switch between five preset colours with a double click.</li>
-      <li>Hover to highlight a stroke, grab it to move it, or delete it.</li>
-      <li>Save the drawings, clear them, and load them again later, from the stylus or the keyboard.</li>
-      <li>Switch the whole review between mixed reality and VR, from the stylus or the keyboard.</li>
+    <h2>What it can do</h2>
+    <ul class="tpl-pts">
+      <li>Draw lines in 3D around the model, from the tip or the middle button.</li>
+      <li>Switch between five colours with a double click.</li>
+      <li>Highlight a stroke, grab it to move it, or delete it.</li>
+      <li>Save drawings, clear them and load them again later.</li>
+      <li>Switch the whole review between MR and VR.</li>
     </ul>
-    <p>
-      Pairing the stylus, reading its input, storing strokes and handling passthrough are all sealed inside
-      the template. A one page table shows which features work in the editor, in the standalone app and in
-      the PC build, because that was a real source of confusion.
-    </p>
 
-    <h2>How an engineer builds with it</h2>
-    <p>
-      Every template starts the same way. The engineer copies a ready made project, opens it in
-      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
-      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
-      controller mappings are already set up and sealed, so no code is written at any point. A new
-      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
-      something in the chain.
-    </p>
-    <p>Stylus XR adds one step at the start:</p>
-    <ol>
-      <li>Charge the MX Ink, pair it with the headset over Bluetooth and check that it is tracked.</li>
-      <li>Copy the template, extract it, rename it for the project and open it in Unity Hub.</li>
-      <li>Run the Meta project setup tool, connect over Link, press Play, check hands, controllers, stylus and a frame rate of 70 or above, and try every drawing feature.</li>
-      <li>Import the CAD in two stages, as an asset and then as a prefab.</li>
-      <li>Position it, and decimate if the frame rate drops.</li>
-    </ol>
+    <h2>What it taught us</h2>
+    <ul class="tpl-pts">
+      <li>Switching between hands, controllers and the stylus comes with a delay.</li>
+      <li>Visitors asked for undo, local recording and handwriting recognised as text.</li>
+      <li>Engineers want the stylus and multi user work to mature before they commit.</li>
+    </ul>
 
-    <h2>Where it has been used</h2>
-    <p>
-      Stylus XR became the industry demonstration at ACM MMSys 2025 in Stellenbosch, and it was the demo
-      at the EduXR Symposium 2025 at TUS. It has also carried public demonstrations at engineering expos.
-      It was delivered to the partner but has not yet been formally evaluated.
-    </p>
-    <div class="media-grid media-grid--2" style="margin:28px 0">
-      <figure class="fig">
-        <img src="assets/img/eduxr-2025-demo.jpg" alt="A visitor wearing a headset points into the air while trying the demo, next to the poster boards and the ADAPT Centre banner." loading="lazy" width="1050" height="1400" style="aspect-ratio:3/4;object-fit:cover">
-        <figcaption>A visitor trying Stylus XR at EduXR 2025</figcaption>
-      </figure>
-      <figure class="fig">
-        <img src="assets/img/mmsys-demo-setup.jpg" alt="The demo corner before the session: a screen on a stand showing the headset view, a laptop on a small table, and the research poster on the wall." loading="lazy" width="900" height="1200">
-        <figcaption>The demo corner at MMSys 2025, Stellenbosch</figcaption>
-      </figure>
-    </div>
-    <ul>
+    <h2>Read more</h2>
+    <ul class="tpl-pts">
       <li><a class="inline" href="news-mmsys-stellenbosch.html">A stylus to Stellenbosch</a></li>
       <li><a class="inline" href="news-eduxr-2025.html">Stylus XR at EduXR</a></li>
       <li><a class="inline" href="portfolio.html#case-05">Case 05: mixed reality at full scale</a></li>
     </ul>
-
-    <h2>What comes next</h2>
-    <ul>
-      <li>Switching between hands, controllers and the stylus comes with a delay.</li>
-      <li>Visitors at MMSys asked for undo, for drawings to be recorded locally, and for handwriting in the air to be recognised as text.</li>
-      <li>Engineers want the stylus and multi user work to mature before they commit to it.</li>
-    </ul>
-    <p>
-      A study with Stylus XR is planned for the middle of 2027. The aim is to find out where 3D
-      annotation earns its place in real engineering reviews, rather than assume it does.
-    </p>
   </div>
 </section>
 
@@ -237,6 +197,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/peek.js?v=20261206b" defer></script>
 <script src="/assets/js/sitenav.js?v=20261206c" defer></script>
 
 </body>

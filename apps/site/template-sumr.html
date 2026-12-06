@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206e">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -64,132 +64,96 @@
 </section>
 
 <section class="section">
-  <div class="wrap-wide post">
-    <p>
-      SUMR, single user mixed reality, puts CAD into the real room at full scale through colour
-      passthrough. It took over from SUVR as the main template after about two years, was the only
-      template evaluated at both sites, and is now in its third generation.
-    </p>
-    <ul>
-      <li>Mode: Mixed reality, colour passthrough</li>
-      <li>Users: One in the headset, the room on a shared screen</li>
-      <li>Hardware: Meta Quest 3, over Link or as a standalone app</li>
-      <li>Built on: Unity with the Meta XR SDK</li>
-      <li>Generation: Third</li>
-      <li>Status: Delivered to the partner</li>
+  <div class="wrap-wide post post--tpl">
+    <p class="tpl-lede">CAD standing in the real room at full scale, through colour passthrough. The main template after SUVR, and the only one evaluated at both sites.</p>
+    <ul class="tpl-specs">
+      <li><span>Mode</span>Mixed reality, colour passthrough</li>
+      <li><span>Users</span>One in the headset, the room on a screen</li>
+      <li><span>Hardware</span>Meta Quest 3, over Link or standalone</li>
+      <li><span>Built on</span>Unity, Meta XR SDK</li>
+      <li><span>Generation</span>Third</li>
+      <li><span>Status</span>Delivered to the partner</li>
     </ul>
 
     <section class="roadmap" aria-labelledby="roadmap">
       <h2 id="roadmap">Roadmap</h2>
-      <p class="roadmap__note">Each generation follows feedback on the one before. Gen 2 comes after a feedback cycle on Gen 1, Gen 3 after co-creation testing with a power user, a mechanical engineer, and Gen 3 then goes through a formal experiment. Along the way, updates to Unity, the toolkit or Meta&rsquo;s SDK broke things and forced rebuilds.</p>
+      <p class="roadmap__note">Gen 1 is always a prototype. Gen 2 follows feedback, and Gen 3 follows co-creation with a power user, a mechanical engineer. Hover or tap a tag or a demo for a photo.</p>
       <ol class="roadmap__list">
         <li class="roadmap__gen">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 1</span>Summer 2023</p>
-          <p><b>Added:</b> CAD on a HoloLens first, then in colour passthrough on Meta Quest Pro, with a hand grab that lets an engineer pick up a cobot and set it down anywhere on the real floor. A first draft of the template and workflow followed in August 2023.</p>
-          <p class="roadmap__why"><b>Why:</b> with VR delivered, the partner wanted to see CAD in the real room.</p>
-          <p class="roadmap__why"><b>What broke:</b> passthrough took many failed attempts, and the CAD plugin had to be removed before every headset build, as in SUVR.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/see-through-vs-passthrough.jpg" data-alt="Illustration comparing see through and passthrough mixed reality." data-kicker="Gen 1 · 2023" data-text="A prototype to see whether CAD could stand in the real room, on HoloLens and on Quest Pro passthrough.">Gen 1</button>2023</p>
+          <ul class="roadmap__pts">
+            <li>HoloLens with MRTK, then Meta Quest Pro passthrough</li>
+            <li>Hand grab to set a cobot down on the real floor</li>
+          </ul>
+          <p class="roadmap__label">Demos</p>
+          <ul class="roadmap__demos">
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Aug 2023 · First MR demo at the partner" data-text="CAD shown at the partner on Quest Pro and HoloLens."><span>Aug 2023</span>First MR demo at the partner</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Sep 2023 · Demo day in Galway" data-text="A shared AR demo on two HoloLens, and an assembly line demo for a director."><span>Sep 2023</span>Demo day in Galway</button></li>
+          </ul>
         </li>
         <li class="roadmap__gen">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 2</span>2024</p>
-          <p><b>Added:</b> a Quest Pro mixed reality template with a written guide, used for a layout of more than 160 million triangles and taught alongside SUVR in workshops for more than ten engineers in October 2024.</p>
-          <p class="roadmap__why"><b>Why:</b> feedback on Gen 1, as teams asked to see part upgrades in place and to plan floor layouts.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-mr-anchor.jpg" data-alt="Drawing: a generic robot arm anchored to a marked spot in a room, seen in passthrough." data-kicker="Gen 2 · 2024" data-note="Illustration: the original showed confidential partner equipment designs." data-text="Rebuilt after feedback on Gen 1, as a Quest Pro template with its first instruction set.">Gen 2</button>2024</p>
+          <ul class="roadmap__pts">
+            <li>Quest Pro mixed reality template</li>
+            <li>First instruction set</li>
+            <li>Part upgrades in place, and floor layouts</li>
+          </ul>
+          <p class="roadmap__label">Demos</p>
+          <ul class="roadmap__demos">
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/drawn-dof-passthrough.jpg" data-alt="Drawing: outline boxes with arrows showing which parts move and along how many axes." data-kicker="May 2024 · Part upgrade in MR" data-note="Illustration: the original showed confidential partner equipment designs." data-text="An example project showing a part upgrade in place, in mixed reality."><span>May 2024</span>Part upgrade in MR</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/cleanroom-mr.jpg" data-alt="Illustration of a room with two dashed, see through equipment assemblies." data-kicker="Jun 2024 · Cleanroom layout" data-text="More than 160 million source triangles, shown in a real cleanroom to check that two assemblies would fit."><span>Jun 2024</span>Cleanroom layout</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-img="assets/img/workshop-cadxr101.jpg" data-alt="A hands on workshop with small groups of engineers learning the XR templates." data-kicker="Oct 2024 · CAD XR 101 workshops" data-text="Taught alongside SUVR to more than ten engineers, in six sessions."><span>Oct 2024</span>CAD XR 101 workshops</button></li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--now">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 3</span>2025 to 2026 <span class="roadmap__now">Current</span></p>
-          <p><b>Added:</b> standalone builds, wireless casting, doors that swing on hinges and drawers that slide along one axis, each with its own step in the guide.</p>
-          <p class="roadmap__why"><b>Why:</b> co-creation testing with a power user, a mechanical engineer, and every session after that turned up something new for the guide.</p>
-          <p class="roadmap__why"><b>Tested:</b> Experiment Two, on how engineers learn and adopt it as an authoring tool, and Experiment Three, on whether those results reproduce at a sister site.</p>
-          <p class="roadmap__why"><b>What broke:</b> a major bug in January 2026 meant remaking the template.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-dof-instructions.jpg" data-alt="Drawing: one, two and three degree of freedom part motion, shown as outline boxes with arrows." data-kicker="Gen 3 · 2025 to 2026" data-note="Illustration: the original showed confidential partner equipment designs." data-text="Unity 6 and Meta Quest 3, after co-creation with a power user, with a formal 9 step and a lite 4 step instruction set.">Gen 3</button>2025 to 2026 <span class="roadmap__now">Current</span></p>
+          <ul class="roadmap__pts">
+            <li>Unity 6 and Meta Quest 3</li>
+            <li>Standalone builds, wireless casting, hinged doors and sliding drawers</li>
+            <li>Formal 9 step and lite 4 step instructions</li>
+            <li>Experiment Two, on learnability and adoption, refined the instructions</li>
+            <li>Experiment Three used them to test reproducibility at a sister site</li>
+          </ul>
+          <p class="roadmap__label">Demos</p>
+          <ul class="roadmap__demos">
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Jul 2025 · Demos to visitors" data-text="Projects readied so a partner engineer could demo them to visitors."><span>Jul 2025</span>Demos to visitors</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Jan 2026 · Live demo in focus groups" data-text="A live demo in the closing focus groups of the experiments."><span>Jan 2026</span>Live demo in focus groups</button></li>
+            <li><button type="button" class="roadmap__demo" data-peek data-kicker="Feb 2026 · STEM demo" data-text="A standalone mixed reality app for a STEM demo."><span>Feb 2026</span>STEM demo</button></li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--next">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 4</span>Next</p>
-          <p>A fourth generation, with measuring in the real room still to come.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-cleanroom-spacing.jpg" data-alt="Drawing from above: two equipment outlines with an arrow marking the gap between them." data-kicker="Gen 4 · Next" data-text="The next generation, moving to Unity 7 like SUVR, with measuring in the room.">Gen 4</button>Next</p>
+          <ul class="roadmap__pts">
+            <li>Unity 7, like SUVR</li>
+            <li>Measuring in the real room</li>
+          </ul>
         </li>
       </ol>
     </section>
 
-    <h2>What it is for</h2>
-    <p>
-      SUMR is for quick line layout reviews, and for checking a part upgrade in its real world context
-      before anything is ordered. It also works for a footprint review in an empty warehouse or room
-      where machines are due to go in: you can walk the space with the equipment already standing in it.
-      More broadly, it is the template to choose whenever the room is part of the question: installation
-      planning, access for maintenance, how far an operator has to reach, and whether anything clashes
-      with what is already there.
-    </p>
-    <figure class="fig">
-      <img src="assets/img/drawn-mr-anchor.jpg" alt="Drawing: a generic robot arm anchored to a marked spot in a room, seen in passthrough mixed reality by a person in a headset." loading="lazy" width="1180" height="656">
-      <figcaption>CAD anchored to a spot in the real room, seen through passthrough. <span class="ip-note">Illustration: the original showed confidential partner equipment designs.</span></figcaption>
-    </figure>
-
-    <h2>What it can do with a CAD model</h2>
-    <ul>
-      <li>Anchor a CAD assembly in the physical room, always at true one to one scale.</li>
+    <h2>What it can do</h2>
+    <ul class="tpl-pts">
+      <li>Anchor a CAD assembly in the real room, always at one to one scale.</li>
       <li>Grab it, slide it across the floor, and rotate it with two hands.</li>
-      <li>Open doors and pull out drawers, with parts constrained to turn or slide along a single axis.</li>
-      <li>Carry very large layouts: more than 160 million source triangles went into mixed reality for a cleanroom layout.</li>
-      <li>Run from the PC over Link, or as a standalone app on the headset, cast to a screen so people without a headset can follow.</li>
+      <li>Open doors and pull out drawers, each limited to one axis.</li>
+      <li>Carry very large layouts: more than 160 million source triangles for a cleanroom.</li>
+      <li>Run over Link or as a standalone app, cast to a screen.</li>
     </ul>
-    <p>
-      The interactions come from ready made building blocks in the Meta XR SDK. The engineer picks them
-      while setting up the scene rather than programming them.
-    </p>
-    <figure class="fig">
-      <img src="assets/img/drawn-dof-passthrough.jpg" alt="Drawing: labels explaining which parts move and along how many axes, shown as outline boxes with arrows and rotation rings." loading="lazy" width="1495" height="960">
-      <figcaption>Constrained part motion, as taught in the instruction set. <span class="ip-note">Illustration: the original showed confidential partner equipment designs.</span></figcaption>
-    </figure>
 
-    <h2>How an engineer builds with it</h2>
-    <p>
-      Every template starts the same way. The engineer copies a ready made project, opens it in
-      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
-      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
-      controller mappings are already set up and sealed, so no code is written at any point. A new
-      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
-      something in the chain.
-    </p>
-    <p>For SUMR, the essential steps are these, with branding, extra interactions and a PC build as options:</p>
-    <ol>
-      <li>Copy the template, extract it, rename it for the project and add it in Unity Hub.</li>
-      <li>Run the Meta project setup tool, connect the headset over Link, press Play, and check hands, controllers and a frame rate of 70 or above.</li>
-      <li>Import the CAD in two stages, as an asset and then as a prefab.</li>
-      <li>Position it, keep the changes made while playing, and decimate if the frame rate drops.</li>
-      <li>Build the standalone app, then cast it and walk through the review.</li>
-    </ol>
-
-    <h2>Where it has been used</h2>
-    <p>
-      SUMR was used to check whether two large equipment assemblies would fit a planned cleanroom, in the
-      cleanroom itself, before anything was committed. It then carried Experiments Two and Three:
-    </p>
-    <ul>
-      <li>Experiment Two, at the partner&rsquo;s first site: fourteen mechanical design engineers built their own mixed reality reviews, first with me in the room and then on their own, and thirteen completed both.</li>
-      <li>Experiment Three, at a second site: the same template, unchanged, with three core mechanical engineers, where line layout planning became the main use.</li>
+    <h2>What it taught us</h2>
+    <ul class="tpl-pts">
+      <li>Common trip ups: positions lost after play mode, scale and origin confusion, crashes and forced updates.</li>
+      <li>Mates from SolidWorks do not carry into Unity, so mechanisms are set up again.</li>
+      <li>Engineers asked for fewer wires, ready made animations and video instructions.</li>
+      <li>One to one scale suits a room, but cannot shrink a whole line into view.</li>
     </ul>
-    <ul>
+
+    <h2>Read more</h2>
+    <ul class="tpl-pts">
       <li><a class="inline" href="portfolio.html#case-05">Case 05: mixed reality at full scale</a></li>
       <li><a class="inline" href="portfolio.html#case-03">Case 03: can engineers learn to author XR?</a></li>
       <li><a class="inline" href="portfolio.html#case-04">Case 04: replication at a second plant</a></li>
-      <li><a class="inline" href="news-see-through-vs-passthrough.html">See through or passthrough</a>, the comparison that led to it</li>
-    </ul>
-    <figure class="fig">
-      <img src="assets/img/drawn-cleanroom-scale.jpg" alt="Drawing: outline boxes of virtual equipment at full scale in a room, with a person in a headset between them." loading="lazy" width="633" height="463">
-      <figcaption>Virtual equipment at one to one scale in a real room. <span class="ip-note">Illustration: the original showed confidential partner equipment designs.</span></figcaption>
-    </figure>
-
-    <h2>What it taught us, and what comes next</h2>
-    <p>
-      Watching engineers build on their own showed exactly where the friction is. The usual trip ups
-      were losing a position set during play mode, confusion about scale and models appearing at the
-      origin, crashes in Unity or Link, forced updates, headset fit for people with glasses, long file
-      paths when unzipping, and licence or SDK failures. Mates and constraints authored in SolidWorks do
-      not carry into Unity, so mechanisms have to be set up again, and the XR editor is a very different
-      world from CAD.
-    </p>
-    <ul>
-      <li>Engineers asked for fewer wires and lighter hardware, animations without manual rework, and video instructions instead of dense documents.</li>
-      <li>Fixed one to one scale is right for a room, but it cannot give a shrunken overview of a whole line.</li>
-      <li>Measuring in the room is planned for a later generation, not built yet, and cybersickness has not been formally measured.</li>
+      <li><a class="inline" href="news-see-through-vs-passthrough.html">See through or passthrough</a></li>
     </ul>
   </div>
 </section>
@@ -251,6 +215,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/peek.js?v=20261206b" defer></script>
 <script src="/assets/js/sitenav.js?v=20261206c" defer></script>
 
 </body>
