@@ -23,7 +23,8 @@
     ] },
     { group: "Templates", items: [
       ["SUVR, single user VR", "template-suvr.html"], ["SUMR, single user MR", "template-sumr.html"],
-      ["Stylus XR, VR and MR with a stylus", "template-stylus-xr.html"], ["MUVR, multi user VR", "template-muvr.html"]
+      ["Stylus XR, VR and MR with a stylus", "template-stylus-xr.html"], ["MUVR, multi user VR", "template-muvr.html"],
+      ["MUMR, multi user MR (next)", "template-mumr.html"]
     ] },
     { group: "Projects", items: [
       ["A multi-user XR broadcast studio", "projects.html#broadcast-studio"],
@@ -91,6 +92,7 @@
     { t: "Mixed methods", re: /mixed[ -]method/i, d: "A study that combines numbers, like questionnaires and logs, with words, like interviews, to answer one question.", u: W + "Multimethodology", s: WP },
     { t: "Mixed reality (MR)", re: /\bMR\b|mixed reality/i, d: "Virtual objects anchored in the real room, which you can still see around them.", u: W + "Mixed_reality", s: WP },
     { t: "MMSys", re: /MMSys/, d: "The ACM Multimedia Systems Conference.", u: "https://2025.acmmmsys.org/", s: "Conference site" },
+    { t: "MUMR", re: /MUMR/, d: "Multi user mixed reality: several people in headsets sharing one CAD model in the real room. The next template to investigate.", p: "template-mumr.html" },
     { t: "MUVR", re: /MUVR/, d: "Multi user VR: the template that puts two or more people in the same CAD model, each with their own view.", p: "template-muvr.html" },
     { t: "NDI", re: /\bNDI\b/, d: "A way to send live video and sound between computers over an ordinary network, common in TV studios.", u: W + "Network_Device_Interface", s: WP },
     { t: "No-code", re: /no[ -]code/i, d: "Building something without writing code. The engineer follows an instruction set and picks ready made building blocks instead.", u: W + "No-code_development_platform", s: WP },
@@ -140,6 +142,7 @@
     "template-suvr": [C1, "news-factory-in-vr.html", "template-sumr.html"],
     "template-sumr": [C3, "news-cleanroom-mr.html", "news-see-through-vs-passthrough.html"],
     "template-stylus-xr": ["news-mmsys-stellenbosch.html", "news-eduxr-2025.html", C5],
+    "template-mumr": ["template-muvr.html", "template-sumr.html", "contact.html"],
     "template-muvr": ["template-suvr.html", "template-sumr.html", "projects.html#broadcast-studio"],
     "news-starting-the-phd": ["news-confirm-2022.html", "news-thirty-minute-rule.html", "about.html"],
     "news-confirm-2022": ["news-starting-the-phd.html", "news-thirty-minute-rule.html", "news-xr-device-explorer.html"],
