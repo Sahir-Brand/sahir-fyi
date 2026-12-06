@@ -110,6 +110,19 @@
     document.body.removeChild(ta); done();
   }
 
+  // A text file of every change, for when the list is too long for one Discord message.
+  function download(text, name) {
+    var url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    bar.appendChild(a); a.click(); bar.removeChild(a); // inside the bar, so review mode does not cancel the click
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function stamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+
   // ---------- UI ----------
   var css = document.createElement("style");
   css.textContent =
@@ -147,7 +160,8 @@
       "<h4>Review mode</h4><p>Tap any text to change it. Your changes stay on this phone until you send them.</p>" +
       (n ? "<ol>" + state.edits.map(function (e) { return "<li><b>" + esc(e.page) + "</b>: " + esc(short(e.after)) + "</li>"; }).join("") + "</ol>" : "<p>No changes yet.</p>") +
       "<textarea placeholder='Anything else for the bot? (optional)'>" + esc(state.note || "") + "</textarea>" +
-      "<div class='rv-row'><button type='button' class='rv-send'>Send to bot</button><button type='button' class='rv-clear'>Clear all</button></div>";
+      "<div class='rv-row'><button type='button' class='rv-send'>Send to bot</button><button type='button' class='rv-file'>Download .txt</button></div>" +
+      "<div class='rv-row' style='margin-top:8px'><button type='button' class='rv-clear'>Clear all</button></div>";
     panel.querySelector("textarea").addEventListener("input", function (e) { state.note = e.target.value; save(state); });
     panel.querySelector(".rv-send").addEventListener("click", function (e) {
       var btn = e.target, text = message();
@@ -158,6 +172,11 @@
         box.className = "rv-out"; box.readOnly = true; box.value = text;
         panel.appendChild(box);
       });
+    });
+    panel.querySelector(".rv-file").addEventListener("click", function (e) {
+      if (!state.edits.length && !clean(state.note)) { e.target.textContent = "Nothing to download"; return; }
+      download(message(), "site-review-" + stamp() + ".txt");
+      e.target.textContent = "Downloaded. Attach it in Discord";
     });
     panel.querySelector(".rv-clear").addEventListener("click", function () {
       if (!confirm("Clear all review changes on this phone? The page will reload.")) return;

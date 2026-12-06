@@ -95,6 +95,19 @@
     } else fallback();
   }
 
+  // A text file of every note, for when the list is too long for one Discord message.
+  function download(text, name) {
+    var url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function stamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+
   function showDraft() {
     open = true;
     card.hidden = false;
@@ -128,7 +141,8 @@
       (n ? "<ol class='cr-list'>" + state.notes.map(function (x, i) {
         return "<li><b>" + esc(x.type) + "</b>: " + esc(x.text || "(no text)") + "<button type='button' data-i='" + i + "' aria-label='Delete note " + (i + 1) + "'>Delete</button><small>" + esc(whereText(x)) + "</small></li>";
       }).join("") + "</ol>" : "<p>No notes yet. Tap Review map, then a spot on the map.</p>") +
-      "<div class='cr-row'><button type='button' class='cr-main'>Send to bot</button><button type='button' class='cr-clear'>Clear all</button><button type='button' class='cr-cancel'>Close</button></div>";
+      "<div class='cr-row'><button type='button' class='cr-main'>Send to bot</button><button type='button' class='cr-file'>Download .txt</button></div>" +
+      "<div class='cr-row' style='margin-top:8px'><button type='button' class='cr-clear'>Clear all</button><button type='button' class='cr-cancel'>Close</button></div>";
     Array.prototype.forEach.call(card.querySelectorAll(".cr-list button"), function (b) {
       b.addEventListener("click", function () { state.notes.splice(+b.getAttribute("data-i"), 1); save(); renderBar(); showList(); });
     });
@@ -141,6 +155,11 @@
         box.className = "cr-out"; box.readOnly = true; box.value = text;
         card.appendChild(box);
       });
+    });
+    card.querySelector(".cr-file").addEventListener("click", function (e) {
+      if (!state.notes.length) { e.target.textContent = "Nothing to download"; return; }
+      download(message(), "campus-review-" + stamp() + ".txt");
+      e.target.textContent = "Downloaded. Attach it in Discord";
     });
     card.querySelector(".cr-clear").addEventListener("click", function () {
       if (!confirm("Clear all map notes on this device?")) return;
