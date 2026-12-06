@@ -22,6 +22,18 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.2.0, 6 December 2026
+Asked for by Sahir from a screenshot of the Main Building front entrance on the walk.
+- **Upstream: walking in off the path.** On the walk, turn towards a building's doors with A or D (or the arrows) and hold W. The walker steps off the path and walks to the doors at walking pace, easing onto a line straight out from the middle of the opening. Once the doors are open, it goes inside.
+  - While walking off the path, A and D turn rather than step sideways.
+  - The label reads "Walking off the path".
+  - Free mode or a stop button goes back to the path.
+  - Leaving the building puts the walker back in the same mode. (`src/walk.js`, `doorAhead` and `walkIn` in `src/main.js`)
+- **Upstream: sliding doors.** The main doors of the walkable buildings are now pairs of glass sliding doors, low poly, with frames and a push bar. Before, they were leaves folded back.
+  - The doors slide open in 0.5 seconds when a walker is within about 6 metres in front of them, and slide shut once the walker has gone.
+  - Walking in waits until they are open.
+  - The setting is `SLIDE_TIME`, and the code is `slideDoors` and `openDoors` in `src/main.js`.
+
 ### v0.1.0, 6 December 2026
 - **Upstream:** the credit line on the map starts with "Map by Manav Shah." (`src/ui.js`).
 - **Site only:**
