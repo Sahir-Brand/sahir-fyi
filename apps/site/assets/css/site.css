@@ -837,6 +837,7 @@ button.roadmap__chip:hover,button.roadmap__chip:focus-visible,button.roadmap__ch
 .info-i{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;min-width:18px;min-height:18px;margin-left:.3em;padding:0;vertical-align:.12em;border:1.5px solid var(--muted);border-radius:50%;background:transparent;color:var(--muted);font:italic 600 max(11px,.62em)/1 Georgia,"Times New Roman",serif;cursor:help;transition:color .15s,border-color .15s}
 .info-i:hover,.info-i:focus-visible,.info-i[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
 figcaption .info-i{width:17px;height:17px;font-size:11px;vertical-align:-.15em}
+.peek-card__link{margin-top:6px!important;font-size:13px}
 .post blockquote{
   margin:26px 0;padding:4px 0 4px 20px;border-left:2px solid var(--accent);
   font-size:17.5px;line-height:1.55;color:var(--text);font-family:var(--font-display);font-weight:500;
