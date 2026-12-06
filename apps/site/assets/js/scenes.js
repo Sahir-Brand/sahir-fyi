@@ -243,11 +243,11 @@
      is the next to investigate, so it renders as a faint node. */
   var LATTICE_NODES = [
     { id: "suvr",   label: "SU \u00b7 VR",      x: -2.15, y:  1.30, z:  0.10,
-      name: "SUVR", kind: "Single user VR", href: "template-suvr.html",
+      name: "SUVR", kind: "Single user VR", href: "template-suvr.html", tested: "Tested in Experiment One",
       can: "Full scale CAD in VR. Walk through it with hands or controllers, with the view shared to a big screen.",
       use: "Peer reviews of new equipment concepts, and in house designs against vendor CAD." },
     { id: "sumr",   label: "SU \u00b7 MR",      x:  2.15, y:  1.30, z:  0.10,
-      name: "SUMR", kind: "Single user MR", href: "template-sumr.html",
+      name: "SUMR", kind: "Single user MR", href: "template-sumr.html", tested: "Tested in Experiments Two and Three",
       can: "CAD anchored in the real room. Grab, rotate with two hands, and move parts along set axes.",
       use: "Line layout reviews, part upgrades in context, and footprint checks in an empty space." },
     { id: "stylus", label: "Stylus XR",          x: -2.55, y: -0.15, z: -0.50,
@@ -387,7 +387,8 @@
     card.setAttribute("aria-label", def.name + " template");
     card.innerHTML =
       '<p class="tpl-card__kicker">' + esc(def.kind) + (def.tag ? ' <span class="tpl-card__tag">' + esc(def.tag) + "</span>" : "") + "</p>" +
-      '<p class="tpl-card__name">' + esc(def.name) + "</p>" + artSvg(def.id) +
+      '<p class="tpl-card__name">' + esc(def.name) + "</p>" +
+      (def.tested ? '<p class="tpl-card__tested"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7.5"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg>' + esc(def.tested) + "</p>" : "") + artSvg(def.id) +
       '<p class="tpl-card__row"><b>In the CAD</b>' + esc(def.can) + "</p>" +
       (def.use ? '<p class="tpl-card__row"><b>Use it for</b>' + esc(def.use) + "</p>" : "") +
       (def.why ? '<p class="tpl-card__row"><b>Why next</b>' + esc(def.why) + "</p>" : "") +
