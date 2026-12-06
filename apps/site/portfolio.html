@@ -103,7 +103,7 @@
     <div class="grid g-2 reveal" style="margin-top:26px">
       <div class="note">
         <p>
-          <strong>Twelve builds, four offerings:</strong> across four years every Unity release, XR
+          <strong>Rebuilt, not patched:</strong> across four years every Unity release, XR
           Interaction Toolkit update, Meta SDK revision and Meta Link update broke interoperability
           somewhere in the chain, so templates were rebuilt rather than patched. SUVR came first and
           was iterated the most. SUMR took over as the primary offering after roughly two years and
@@ -256,14 +256,14 @@
             <div class="metric pop">
               <button class="pop__trigger" type="button">
                 <span class="metric__value">72 <span class="metric__unit">FPS</span></span>
-                <span class="metric__label">Sustained through 30 minute stress tests</span>
+                <span class="metric__label">Sustained through 45 minute stress tests</span>
                 <span class="metric__more">How it was checked</span>
               </button>
               <span class="pop__card" role="tooltip">
                 <b class="pop__k">In-headset statistics</b>
-                <p>Every experience was run for a full session length before it went in front of a
-                  design group, with frame rate, batch count and triangle load read from the running
-                  build rather than estimated.</p>
+                <p>Before each review the setup ran for 45 minutes with a large CAD model in play mode
+                  while casting to the screen, with frame rate, batch count and triangle load read from
+                  the running build rather than estimated.</p>
               </span>
             </div>
           </div>
@@ -440,14 +440,16 @@
                 <li>Opened with six role-based focus groups covering senior leaders, CAD design engineers and non-CAD supporting engineers, each preceded by an individual objective questionnaire.</li>
                 <li>Ran supervised authoring sessions one engineer at a time, with a step-wise task load instrument after every step and a usability instrument at the end.</li>
                 <li>Repeated unsupervised with the same engineers, working from instructions revised using what the supervised round exposed, and their own choice of model and interactions.</li>
-                <li>Captured every session across two fixed camera angles and a 360 camera, then extracted critical incidents with timestamps by reviewing the 360 footage frame by frame.</li>
+                <li>Captured every session across two fixed camera angles and a 360 camera, then extracted critical incidents from the supervised sessions, with timestamps, by reviewing the 360 footage frame by frame.</li>
                 <li>Closed with a Delphi-inspired consensus round, supported by a personality inventory to test whether interaction style tracks disposition rather than ability.</li>
               </ul>
             </div></div>
             <div class="star__item"><p class="star__k">Result</p><div class="star__v">
               A defensible account of learnability across the supervised to unsupervised transition,
-              including the uncomfortable finding that <b>supervision can support learning and conceal
-              systemic usability flaws at the same time</b>. Outputs include four no-code templates
+              with a finding that usability scores alone would have missed: <b>workload fell once supervision
+              was removed while usability held steady</b>, and an acceptable average usability score hid five
+              engineers scoring below 50. The early struggles were mostly first contact under observation,
+              not flaws in the workflow. Outputs include four no-code templates
               with their instructions treated as part of the tool rather than documentation about it, a
               reusable four phase evaluation protocol, a governance model separating the engineers who
               author, the colleagues who review and the seniors who authorise, and a three tier rollout
@@ -496,7 +498,7 @@
               </button>
               <span class="pop__card" role="tooltip">
                 <b class="pop__k">Roughly 3 TB</b>
-                <p>Two DSLR angles per session, with a 360 camera added for the unsupervised round, plus the Unity project as it stood at
+                <p>Two DSLR angles and a 360 camera per session, plus the Unity project as it stood at
                   the end of each one. Three further focus groups followed in phase four.</p>
               </span>
             </div>
@@ -564,14 +566,15 @@
             <div class="metric pop">
               <button class="pop__trigger" type="button">
                 <span class="metric__value">15</span>
-                <span class="metric__label">Recruited at the second site, 9 completing the protocol</span>
+                <span class="metric__label">Enrolled at the sister site, with 3 engineers authoring throughout</span>
                 <span class="metric__more">The real numbers</span>
               </button>
               <span class="pop__card" role="tooltip">
                 <b class="pop__k">Attrition is part of the finding</b>
-                <p>Fifteen were recruited and nine completed, of whom <b>only three were mechanical
-                  design engineers</b> and therefore eligible for the authoring phases. Running a study
-                  inside a working plant means reporting who did not show up as well as who did.</p>
+                <p>Fifteen enrolled. <b>Three mechanical design engineers</b> who work with CAD took part
+                  throughout and did the authoring, while attendance by senior and non CAD staff varied from
+                  phase to phase. Running a study inside a working plant means reporting who did not show up
+                  as well as who did.</p>
               </span>
             </div>
             <div class="metric pop">
@@ -737,8 +740,8 @@
         <div class="case__body">
           <div class="case__media">
             <figure class="fig">
-              <img src="assets/img/build-vs-buy.jpg" alt="Comparison graphic: the logos of Spinfire XR by Tech Soft 3D (formerly TheoremXR), Hololight, Mersus Technologies and Digital Manufacturing Ireland evaluated against the in-house no-code templates on customisation, single and multi-user, VR and mixed reality, measurement, staging control, upgrade path, IP control and total cost. The commercial platform suited polished virtual reviews with external customers; the in-house route kept mixed reality, cost control, fit and IP." loading="lazy" width="1600" height="900">
-              <figcaption>What was compared, and the split it recommended</figcaption>
+              <img src="assets/img/build-vs-buy.jpg" alt="Comparison graphic: the logos of Spinfire XR by Tech Soft 3D (formerly TheoremXR), Hololight, Mersus Technologies and Digital Manufacturing Ireland evaluated against the in-house no-code templates on customisation, single and multi-user, VR and mixed reality, measurement, staging control, upgrade path, IP control and total cost." loading="lazy" width="1600" height="740">
+              <figcaption>What was compared against the in-house templates</figcaption>
             </figure>
           </div>
           <div class="star">
@@ -760,10 +763,10 @@
               </ul>
             </div></div>
             <div class="star__item"><p class="star__k">Result</p><div class="star__v">
-              An internal decision paper rather than an advocacy piece. It recommended a split: the
-              commercial platform suited polished virtual reviews with external customers, while the
-              in-house route held mixed reality, which the platform did not then support, along with
-              cost control, fit to the site's own engineering practice and retained IP. <b>The reports
+              An internal decision paper rather than an advocacy piece. The commercial platforms were
+              rejected: a closed platform could not support mixed reality, stylus annotation or a study of
+              how engineers author their own reviews, so the in-house route went ahead, with TheoremXR kept
+              as a benchmark for usability and features. <b>The reports
               were kept internal</b> and are carried into the thesis as an alternatives analysis rather
               than published.
             </div></div>
