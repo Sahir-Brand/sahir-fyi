@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206e">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -64,93 +64,72 @@
 </section>
 
 <section class="section">
-  <div class="wrap-wide post">
-    <p>
-      MUVR, multi user virtual reality, lets at least two people stand inside the same CAD model at
-      once, each with their own view. It grew out of SUVR, it is experimental, and it is in its first
-      generation.
-    </p>
-    <ul>
-      <li>Mode: Virtual reality</li>
-      <li>Users: Two or more, each in a headset</li>
-      <li>Hardware: Meta Quest 3 class headsets on a dedicated wireless network</li>
-      <li>Built on: Unity with the XR Interaction Toolkit, like SUVR</li>
-      <li>Generation: First</li>
-      <li>Status: Delivered to the partner as a first generation prototype</li>
+  <div class="wrap-wide post post--tpl">
+    <p class="tpl-lede">Two or more engineers inside the same CAD model, each with their own view. A first generation prototype.</p>
+    <ul class="tpl-specs">
+      <li><span>Mode</span>Virtual reality</li>
+      <li><span>Users</span>Two or more, each in a headset</li>
+      <li><span>Hardware</span>Meta Quest 3 class, on a dedicated wireless network</li>
+      <li><span>Built on</span>Unity multiplayer template, XR Interaction Toolkit</li>
+      <li><span>Generation</span>First</li>
+      <li><span>Status</span>Prototype, delivered to the partner</li>
     </ul>
 
     <section class="roadmap" aria-labelledby="roadmap">
       <h2 id="roadmap">Roadmap</h2>
-      <p class="roadmap__note">Each generation follows feedback on the one before. Gen 2 comes after a feedback cycle on Gen 1, Gen 3 after co-creation testing with a power user, a mechanical engineer, and Gen 3 then goes through a formal experiment. Along the way, updates to Unity, the toolkit or Meta&rsquo;s SDK broke things and forced rebuilds.</p>
+      <p class="roadmap__note">Gen 1 is always a prototype. Gen 2 follows feedback, and Gen 3 follows co-creation with a power user, a mechanical engineer. Hover or tap a tag or a demo for a photo.</p>
       <ol class="roadmap__list">
         <li class="roadmap__gen roadmap__gen--now">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 1</span>August to September 2025 <span class="roadmap__now">Current</span></p>
-          <p><b>Added:</b> two or more headsets in one CAD model, built on Unity&rsquo;s own multiplayer template (Netcode for GameObjects and Unity Gaming Services) with the CAD plugin added, and tested on a local network from a portable router. Delivered with instructions as a prototype.</p>
-          <p class="roadmap__why"><b>Why:</b> Experiment One asked for several headsets in one model.</p>
-          <p class="roadmap__why"><b>What broke:</b> the CAD plugin and the multiplayer template threw many errors before they would work together.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/sketch-authoring-flow.jpg" data-alt="Hand drawn sketch of a no-code workflow leading to VR and MR templates, single and multiplayer." data-kicker="Gen 1 · Aug to Sep 2025" data-text="A prototype on Unity’s multiplayer template, to test several headsets in one model.">Gen 1</button>Aug to Sep 2025 <span class="roadmap__now">Current</span></p>
+          <ul class="roadmap__pts">
+            <li>Two or more headsets in one model</li>
+            <li>Netcode for GameObjects and Unity Gaming Services</li>
+            <li>A local network from a portable router with its own SIM</li>
+            <li>Left out of Experiments Two and Three: the network was not stable enough</li>
+          </ul>
         </li>
         <li class="roadmap__gen roadmap__gen--next">
-          <p class="roadmap__when"><span class="roadmap__chip">Gen 2</span>Next</p>
-          <p>A second generation after a feedback cycle on the first, then a rollout pilot and co-creation with the engineers, before the bigger question of sharing a model across sites.</p>
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/workshop-cadxr101.jpg" data-alt="A hands on workshop with small groups of engineers learning the XR templates." data-kicker="Gen 2 · Next" data-text="The next generation needs feedback and testing with engineers first.">Gen 2</button>Next</p>
+          <ul class="roadmap__pts">
+            <li>Feedback and testing with engineers, so it can be co-created</li>
+            <li>A rollout pilot first</li>
+          </ul>
+        </li>
+        <li class="roadmap__gen roadmap__gen--next">
+          <p class="roadmap__when"><button type="button" class="roadmap__chip" data-peek data-img="assets/img/drawn-muvr-review.jpg" data-alt="Drawing: two engineers in headsets sharing one CAD model, with an arrow to another site far away." data-kicker="Gen 3 · Later" data-text="A generation that features, and studies, a cross site pilot.">Gen 3</button>Later</p>
+          <ul class="roadmap__pts">
+            <li>A cross site pilot, featured and studied</li>
+            <li>One model shared between sites, without travel</li>
+          </ul>
         </li>
       </ol>
     </section>
 
-    <h2>What it is for</h2>
-    <p>
-      In a single user review, one person drives and everyone else watches a screen. MUVR gives at least
-      two people their own simultaneous view of the same model, so they can look at different parts,
-      point things out to each other and agree in the space itself. That makes for better reviews,
-      especially with senior management, who need to see a design for themselves rather than through
-      someone else&rsquo;s headset.
-    </p>
-    <figure class="fig">
-      <img src="assets/img/drawn-muvr-review.jpg" alt="Drawing: two engineers in VR headsets on either side of one shared CAD model, each looking at it from their own position, with an arrow pointing to another site far away." loading="lazy" width="1254" height="552">
-      <figcaption>Two engineers, one shared model, each from their own view.</figcaption>
-    </figure>
-
-    <h2>What it can do with a CAD model</h2>
-    <ul>
+    <h2>What it can do</h2>
+    <ul class="tpl-pts">
       <li>Share one CAD assembly between several headsets over a local network.</li>
-      <li>Give each person their own position and view inside the model, at real scale.</li>
-      <li>Prepare the CAD the same way as the other templates, with the networking added to the imported model.</li>
+      <li>Give each person their own position and view, at real scale.</li>
+      <li>Prepare the CAD the same way as the other templates.</li>
     </ul>
 
-    <h2>How it is set up</h2>
-    <p>
-      Every template starts the same way. The engineer copies a ready made project, opens it in
-      <a class="inline" href="https://unity.com/" target="_blank" rel="noopener" data-ext>Unity</a>, and brings the SolidWorks part or assembly in through Unity&rsquo;s Asset Transformer,
-      which keeps the SolidWorks hierarchy and part numbers. Rendering, optimisation, collisions and
-      controller mappings are already set up and sealed, so no code is written at any point. A new
-      generation has come out roughly once a year, usually because a Unity, toolkit or Meta update broke
-      something in the chain.
-    </p>
-    <p>
-      MUVR needs more around it than the others. A review kit for one site is four headsets, a Link cable,
-      and a dedicated wireless network from a portable router with its own SIM, because company networks
-      often treat XR traffic as gaming and block it. Its build instructions are not published yet, because
-      the template is still experimental.
-    </p>
+    <h2>What it needs</h2>
+    <ul class="tpl-pts">
+      <li>Four headsets, a Link cable and a portable router with its own SIM, per site.</li>
+      <li>Its own network, because company networks often block XR traffic as gaming.</li>
+    </ul>
 
-    <h2>Where it stands</h2>
-    <p>
-      MUVR was delivered to the partner as a first generation prototype. During Experiments Two and Three
-      the network was not stable enough to produce data worth analysing, so it was left out of the
-      studies. Co-creation with the engineers who would use it has not started yet, because a rollout pilot
-      has to come first, and that is the step that shaped every other template: requirements from the
-      people using it, and features added after watching real sessions. Several people working in one
-      model is tricky to operate, so authoring it is likely to bring new challenges that still need to
-      be discovered.
-    </p>
+    <h2>What it taught us</h2>
+    <ul class="tpl-pts">
+      <li>Several people in one model is tricky to operate.</li>
+      <li>Authoring it is likely to bring new challenges that still need to be found.</li>
+    </ul>
 
-    <h2>What comes next</h2>
-    <p>
-      The next question is distance. Today MUVR works only on a local network. If two engineers can share
-      a model in one room, can they share it across sites thousands of kilometres apart, so that cross site
-      CAD reviews happen without anyone travelling? There is a lot of interest in that from industry. It is
-      exploratory, and it needs a development cycle co-created with the stakeholders who would use it,
-      followed by a formal evaluation in the same room and across sites.
-    </p>
+    <h2>Read more</h2>
+    <ul class="tpl-pts">
+      <li><a class="inline" href="template-suvr.html">SUVR, the template it grew from</a></li>
+      <li><a class="inline" href="template-mumr.html">MUMR, its mixed reality sibling</a></li>
+      <li><a class="inline" href="projects.html#broadcast-studio">A multi-user XR broadcast studio</a></li>
+    </ul>
   </div>
 </section>
 
@@ -211,6 +190,7 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="assets/js/peek.js?v=20261206b" defer></script>
 <script src="/assets/js/sitenav.js?v=20261206c" defer></script>
 
 </body>
