@@ -115,7 +115,7 @@
     var url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     var a = document.createElement("a");
     a.href = url; a.download = name; a.style.display = "none";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    bar.appendChild(a); a.click(); bar.removeChild(a); // inside the bar, so review mode does not cancel the click
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
   function stamp() {
