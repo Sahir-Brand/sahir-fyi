@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XR Device Explorer Gen 2: Four Years of XR Headsets | Sahir Sharma</title>
-<meta name="description" content="Generation 2 of the XR Device Explorer opens on 1 January 2027 with 100 headsets and glasses. What changed in XR hardware between 2023 and 2027, and every device it covers.">
+<meta name="description" content="Generation 2 of the XR Device Explorer, out in November 2026, with 100 headsets and glasses. What changed in XR hardware between 2023 and 2026, and every device it covers.">
 <meta name="author" content="Sahir Sharma">
 <meta property="og:title" content="XR Device Explorer Gen 2: Four Years of XR Headsets | Sahir Sharma">
-<meta property="og:description" content="Generation 2 of the XR Device Explorer opens on 1 January 2027 with 100 headsets and glasses. What changed in XR hardware between 2023 and 2027, and every device it covers.">
+<meta property="og:description" content="Generation 2 of the XR Device Explorer, out in November 2026, with 100 headsets and glasses. What changed in XR hardware between 2023 and 2026, and every device it covers.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261205b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206f">
 <link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261205c">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
@@ -58,31 +58,15 @@
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
         All news</a>
       <span class="news-item__cat">Research</span>
-      <span class="news-item__date">1st January, 2027</span>
+      <span class="news-item__date">23rd November, 2026</span>
     </div>
     <h1>XR Device Explorer Gen 2: Four Years of XR Headsets</h1>
     <p style="max-width:66ch;color:var(--text-2);font-size:17px;line-height:1.6;margin-top:12px">
-      Generation 2 of the XR Device Explorer opens on 1 January 2027, four years after the first
+      Generation 2 of the XR Device Explorer is out, nearly four years after the first
       snapshot. It covers 100 headsets and glasses, against 29 in
       <a class="inline" href="news-xr-device-explorer.html">Generation 1</a>. Here is what changed in
-      between, and every device it will cover.
+      between, and every device it covers.
     </p>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="wrap-wide">
-    <div class="xrc" id="xrc" data-target="2027-01-01T00:00:00Z">
-      <p class="xrc__k">Generation 2 opens in</p>
-      <div class="xrc__units" aria-hidden="true">
-        <span><b data-u="d">&ndash;</b>days</span>
-        <span><b data-u="h">&ndash;</b>hours</span>
-        <span><b data-u="m">&ndash;</b>minutes</span>
-        <span><b data-u="s">&ndash;</b>seconds</span>
-      </div>
-      <p class="xrc__sr" aria-live="off" id="xrc-text">Generation 2 opens at midnight, Irish time, on 1 January 2027.</p>
-      <p class="xrc__note">Midnight, Irish time, on 1 January 2027.</p>
-    </div>
   </div>
 </section>
 
@@ -165,7 +149,7 @@
     <p>
       The scoring method does not change. Every score is a percentile within the set, or the share of
       a list of capabilities a device is confirmed to have. The 29 devices from Generation 1 are
-      scored again inside the larger set, so you can see how a 2023 leader ranks in 2027.
+      scored again inside the larger set, so you can see how a 2023 leader ranks in 2026.
     </p>
     <p>
       What is new is a public layer of facts. Generation 1 kept its raw figures private because they
@@ -424,34 +408,8 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
-<script src="/assets/js/sitenav.js?v=20261205e" defer></script>
+<script src="/assets/js/sitenav.js?v=20261206d" defer></script>
 <script src="assets/js/xr-gen2.js?v=20261205b" defer></script>
-<script>
-/* Countdown to Generation 2. After the date it says the explorer is open. */
-(function () {
-  var el = document.getElementById("xrc"); if (!el) return;
-  var end = Date.parse(el.getAttribute("data-target"));
-  var u = {}; el.querySelectorAll("[data-u]").forEach(function (b) { u[b.getAttribute("data-u")] = b; });
-  var pad = function (n) { return n < 10 ? "0" + n : String(n); };
-  function tick() {
-    var left = Math.max(0, end - Date.now());
-    if (!left) {
-      el.classList.add("is-open");
-      el.querySelector(".xrc__k").textContent = "Generation 2 is open";
-      el.querySelector(".xrc__units").hidden = true;
-      el.querySelector(".xrc__note").textContent = "It opened at midnight, Irish time, on 1 January 2027.";
-      return;
-    }
-    var s = Math.floor(left / 1000);
-    u.d.textContent = Math.floor(s / 86400);
-    u.h.textContent = pad(Math.floor(s % 86400 / 3600));
-    u.m.textContent = pad(Math.floor(s % 3600 / 60));
-    u.s.textContent = pad(s % 60);
-    setTimeout(tick, 1000 - Date.now() % 1000);
-  }
-  tick();
-})();
-</script>
 
 </body>
 </html>

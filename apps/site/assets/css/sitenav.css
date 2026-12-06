@@ -45,6 +45,54 @@
 .sn-menu-btn{appearance:none;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:13px 10px;font:inherit;font-size:17px;color:var(--nav-ink-2);cursor:pointer}
 .sn-menu-btn:hover{background:rgba(255,255,255,.14);color:var(--nav-ink)}
 
+/* Page tools in the right panel: tabs, one pane at a time, quick actions at the foot. */
+.sn-tophead{border-bottom:1px solid var(--line)}
+.sn-tophead .sn-progress{margin:0;border-radius:0;height:2px;background:transparent}
+.sn-tophead .sn-progress span{opacity:.45}
+.sn-tabs{display:flex;gap:2px;padding:4px 8px 0}
+.sn-tabbtn{flex:1;appearance:none;border:0;border-bottom:2px solid transparent;background:none;padding:6px 4px 7px;cursor:pointer;
+  font:500 10.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sn-tabbtn:hover{color:var(--text)}
+.sn-tabbtn[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.sn-tabbtn:focus-visible,.sn-act:focus-visible,.sn-seg-btn:focus-visible,.sn-textbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:6px}
+.sn-pane[hidden]{display:none}
+.sn-pane{padding-top:6px}
+.sn-note{margin:4px 8px 8px;font-size:12px;color:var(--muted)}
+.sn-filter{display:block;width:calc(100% - 16px);margin:0 8px 8px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:transparent;
+  color:var(--text);font:inherit;font-size:13px}
+.sn-filter:focus{outline:none;border-color:var(--accent)}
+.sn-gloss{margin:0;padding:0 8px}
+.sn-gloss dt{margin:10px 0 2px;font-weight:600;color:var(--text);font-size:13px}
+.sn-gloss dt:first-child{margin-top:2px}
+.sn-gloss dd{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+.sn-gloss [hidden]{display:none}
+.sn-more{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--accent);text-decoration:none;white-space:nowrap}
+.sn-more::after{content:" \2197"}
+.sn-more:hover{text-decoration:underline}
+.sn-related .sn-link{padding:7px 8px;margin-bottom:2px}
+.sn-kicker{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.sn-rel-title{display:block;color:var(--text);font-weight:500}
+.sn-actions{border-top:1px solid var(--line);padding:6px 8px 7px}
+.sn-act-row{display:flex;gap:2px}
+.sn-act{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;border:0;border-radius:8px;background:none;cursor:pointer;
+  color:var(--muted);text-decoration:none;font:500 10px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.sn-act:hover,.sn-act.is-on{color:var(--accent);background:var(--accent-wash)}
+.sn-status{margin:0;min-height:0;font-size:12px;color:var(--accent);text-align:center}
+.sn-status:not(:empty){padding-top:4px}
+.sn-seg{display:flex;margin:2px 8px 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sn-seg-btn{flex:1;appearance:none;border:0;background:none;padding:6px 4px;cursor:pointer;font:500 11px/1 var(--font-mono);color:var(--muted)}
+.sn-seg-btn+.sn-seg-btn{border-left:1px solid var(--line)}
+.sn-seg-btn[aria-pressed="true"]{background:var(--accent-wash);color:var(--accent)}
+.sn-cite-item{margin:0 8px 12px}
+.sn-cite-name{margin:0 0 4px;font-weight:600;color:var(--text);font-size:12.5px}
+.sn-cite-text{margin:0;max-height:120px;overflow:auto;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--accent-wash);
+  font:11px/1.45 var(--font-mono);color:var(--text-2);white-space:pre-wrap;word-break:break-word}
+.sn-cite-row{display:flex;gap:14px;margin-top:5px}
+.sn-textbtn{appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:12.5px;color:var(--accent)}
+.sn-textbtn:hover{text-decoration:underline}
+.sn-cite-all{margin:0 8px 4px}
+@media (min-width:1700px){.sn-pill .sn-tophead,.sn-pill .sn-actions{display:none}}
+
 /* Wide screens: floating widgets that dock to the four corners of the margins. */
 .sn-reset,.sn-ghost{display:none}
 @media (min-width:1700px){
@@ -76,10 +124,13 @@
   .sn-link{padding:8px 10px}
   .sn-tab{display:block}
 }
-/* Phones: the menu holds the directory, and a button opens the contents. */
+/* Phones: the menu holds the directory and the page tools. */
 @media (max-width:820px){
   .sn-tab{display:none!important}
   .sn-menu-item{display:block}
 }
 @media (prefers-reduced-motion:reduce){.sn-rail{transition:none}}
+/* The test site Review button: out of the way of the panels. */
+.sn-open-left .rv-bar,.sn-open-right .rv-bar{display:none}
+@media (min-width:1700px){.rv-bar{right:calc(min(280px,(100vw - 1400px)/2 + 24px) + 30px)!important}}
 @media print{.sn-rail,.sn-tab,.sn-scrim{display:none!important}}

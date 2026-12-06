@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261205b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206f">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -68,7 +68,7 @@
     <p>
       By July the VR side of the project was working: engineers could bring CAD into a headset and
       walk around it. The next question from the partner was the obvious one. What about putting the
-      CAD into the real room instead? This post covers the months I spent answering that, two
+      CAD into the real room instead? I&rsquo;ve spent the months since answering that, two
       different ways.
     </p>
     <figure class="fig" style="max-width:720px">
@@ -82,7 +82,7 @@
       own eyes, and the headset adds the virtual model on top using a waveguide display. A
       passthrough headset, like the <a class="inline" href="https://www.meta.com/quest/quest-pro/" target="_blank" rel="noopener" data-ext>Meta Quest Pro</a>, is closed. Cameras on the front film the room and
       show it to you on screens, with the model mixed in. Both end up with CAD standing in a real
-      space, but they get there in completely different ways, and they fail in different ways too.
+      space, but they get there in completely different ways, and they fail differently too.
     </p>
     <p>
       I wanted both working with the same CAD and the same import route, through the <a class="inline" href="https://www.pixyz-software.com/" target="_blank" rel="noopener" data-ext>Pixyz</a> plugin,
@@ -101,7 +101,7 @@
     <p>
       The problems showed up quickly. Large models took far too long to deploy to the headset, and
       even a medium sized one pushed it. The model also appeared wherever its coordinates said,
-      floating at some arbitrary point, when it should sit naturally in the room. That gave me a list
+      floating somewhere random, when it should sit naturally in the room. That gave me a list
       of things a usable template needs: snapping to the ground, perhaps reacting to gravity, a
       bounding box, and simple controls for adjusting how the model looks.
     </p>
@@ -110,12 +110,12 @@
     <p>
       In August, after many failed attempts, I got a partner CAD model showing in the Quest
       Pro&rsquo;s colour passthrough. Along the way I found a strange bug: the Pixyz plugin had to be
-      removed from the project before building the app, just as in the VR workflow, or the model would
-      not display properly. Once that was sorted, I could grab the model and place it next to a
+      removed from the project before building the app, just as in the VR workflow, or the model
+      wouldn&rsquo;t display properly. Once that was sorted, I could grab the model and place it next to a
       workstation model for reference.
     </p>
     <p>
-      The bigger lesson was about detail. I had been relying on Pixyz to decimate models on import,
+      The bigger lesson was about detail. I&rsquo;d been relying on Pixyz to decimate models on import,
       and one model went from 50 million triangles to about 500 thousand, a hundredth of the
       original. When I showed the result to the engineer, there was barely any visible loss of
       information. That made me curious enough to want to test it properly: import the same model at
@@ -130,20 +130,17 @@
       my own builds.
     </p>
     <p>
-      It never quite worked. The server application had problems on our setup, I went back and forth
-      with their support team, and by November we were still debugging, with a firewall or a driver as
-      the most likely culprits. I sent logs from my machine so their team could dig further. A failed
-      setup is still a result. In an enterprise, a tool that cannot get past the network is a tool
-      that does not exist, however good the demo looks.
+      It hasn&rsquo;t worked yet. The server application had problems on our setup, I&rsquo;ve gone back
+      and forth with their support team, and we&rsquo;re still debugging this month, with a firewall or
+      a driver as the most likely culprits. I&rsquo;ve sent logs from my machine so their team can dig
+      further. Even so, a failed setup is a result: in an enterprise, a tool that can&rsquo;t get past
+      the network might as well not exist.
     </p>
 
-    <h2>Where it led</h2>
+    <h2>So far</h2>
     <p>
-      Both routes worked well enough to show that CAD in the real room was possible with the same
-      no code import process. The passthrough route went on to become the basis of the mixed reality
-      template, and a year later it carried
-      <a class="inline" href="news-cleanroom-mr.html">two full size equipment assemblies into a real
-      cleanroom</a>.
+      Both headset routes work well enough to show that CAD in the real room is possible with the same
+      no-code import process.<button type="button" class="info-i" data-peek data-kicker="Looking back, 2026" data-text="The passthrough route became the basis of the mixed reality template, SUMR. A year later it carried two full size equipment assemblies into a real cleanroom. Holo-Light never got past installation." data-link="news-cleanroom-mr.html" data-link-text="Mixed reality in the cleanroom" aria-label="Looking back">i</button>
     </p>
   </div>
 </section>
@@ -201,8 +198,9 @@
   </div>
 </footer>
 
+<script src="assets/js/peek.js?v=20261206c" defer></script>
 <script src="assets/js/main.js?v=20261130f" defer></script>
-<script src="/assets/js/sitenav.js?v=20261205e" defer></script>
+<script src="/assets/js/sitenav.js?v=20261206d" defer></script>
 
 </body>
 </html>

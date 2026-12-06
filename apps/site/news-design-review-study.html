@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=20261205b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206f">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
@@ -68,8 +68,8 @@
     <p>
       My first real experiment started on 21 March 2024, the day after a
       <a class="inline" href="news-dmi-digital-twins.html">digital twin workshop in Limerick</a>.
-      The last phase three session finished on 19 August 2024. This is the story of how it worked, what went wrong along the way,
-      and what it found.
+      The last phase three session finished today. This is how it worked, and what went wrong along
+      the way.
     </p>
     <figure class="fig" style="max-width:720px">
       <img src="assets/img/experiment-one-telemetry.jpg" alt="An illustration of a data file with a timestamp every 100 milliseconds and columns for head position, next to the text 100 ms, head, hands, every press, and 31 recruited, 28 completed all three phases." loading="lazy" width="1280" height="800">
@@ -84,7 +84,7 @@
     <p>
       By then the VR template was in use at the partner and the anecdotes were good. People liked it.
       But a manufacturer has little reason to be persuaded by student participants doing short lab
-      tasks, which is what most of the literature relied on. I wanted evidence from practising experts,
+      tasks, which is what most of the literature relies on. I wanted evidence from practising experts,
       in their own building, reviewing their own equipment designs.
     </p>
     <p>
@@ -95,62 +95,54 @@
 
     <h2>Phase one: listening</h2>
     <p>
-      On the first day I interviewed seven people. By the end of April, 28 of the 30 planned
+      On the first day I interviewed seven people. By the end of April, 28 of the 31
       interviews were done. Each one was recorded, transcribed automatically, corrected by hand,
       anonymised and then coded in <a class="inline" href="https://www.taguette.org/" target="_blank" rel="noopener" data-ext>Taguette</a> for <a class="inline" href="https://doi.org/10.1191/1478088706qp063oa" target="_blank" rel="noopener" data-ext>thematic analysis</a>. The questions covered each
       person&rsquo;s role, how design reviews work today, what goes wrong in them, who is in the room,
-      which tools they use, and what they expected from VR before they had tried it.
+      which tools they use, and what they expected from VR before they&rsquo;d tried it.
     </p>
     <p>
       The group was cross functional on purpose: equipment design, manufacturing and process,
       electrical and controls, quality, maintenance, production and engineering leadership. A design
-      review is not just a designer&rsquo;s problem, and I did not want the findings to be a
+      review isn&rsquo;t just a designer&rsquo;s problem, and I didn&rsquo;t want the findings to be a
       designer&rsquo;s view of it.
     </p>
 
     <h2>Phase two: recording a design review</h2>
     <p>
-      My plan was to track where people looked using eye tracking. It did not work. Two of the
+      My plan was to track where people looked using eye tracking. It didn&rsquo;t work. Two of the
       packages the project depended on, Unity&rsquo;s <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@latest" target="_blank" rel="noopener" data-ext>XR Interaction Toolkit</a> and the Oculus
-      Integration SDK, conflicted with each other, and head direction alone was not accurate enough.
+      Integration SDK, conflicted with each other, and head direction alone wasn&rsquo;t accurate enough.
       My supervisors suggested a different approach: capture as much behaviour data as possible from
       inside the application, so it could become a dataset for later. I tried an existing logging tool,
-      which did not work either, and ended up writing my own.
+      which didn&rsquo;t work either, and ended up writing my own.
     </p>
     <p>
       Every 100 milliseconds it wrote down the position and rotation of the headset and both
       controllers, the position of every finger bone on both hands, and every button press. Around
       that, four video sources recorded the room: two cameras on tripods, a screen recording of the
-      VR view, and the meeting room feed. Every experience was stress tested beforehand at 72 frames
-      per second for thirty minutes, because a review that stutters is not a fair test of anything.
+      VR view, and the meeting room feed. Before each review the whole setup was stress tested
+      for 45 minutes, with a large CAD model in play mode while casting to the screen, because a review
+      that stutters isn&rsquo;t a fair test of anything.
     </p>
     <p>
       The six groups came from the people interviewed in phase one, and each group reviewed its own
-      live CAD. The dry run in June taught me a lot. The microphones in the webcams were not good
-      enough, so the audio was unusable, and we had not recorded the meeting room feed, which would
-      have captured it well. We fixed both for the sessions that followed, and planned to run that group again. That dry run also showed
-      something I had not planned for. Shane, who had prepared the CAD and the requirements, naturally
+      live CAD. The dry run in June taught me a lot. The webcam microphones weren&rsquo;t good enough, so
+      the audio was unusable, and we hadn&rsquo;t recorded the meeting room feed, which would have
+      captured it well. We fixed both for the sessions that followed, and plan to run that group again.
+      The dry run also showed something I hadn&rsquo;t planned for. Shane, who had prepared the CAD and the requirements, naturally
       took on the role of facilitator, explaining the controls and handing the headset from person to
       person. The facilitator turned out to be part of the method.
     </p>
 
-    <h2>What it found</h2>
+    <h2>Where it stands</h2>
     <p>
-      In the end 31 people were recruited and 27 completed every phase, a large sample for expert
-      evaluation in this field. The analysis gave a structured account of how equipment design
-      reviews work today, and of what changed in VR. People understood the spatial layout of
-      assemblies better. Issues that 2D review had missed were caught earlier. Different functions
-      found it easier to align on the same design. And the participants were candid about what stands
-      in the way of adoption: IT constraints, workload and data security.
+      In the end 31 people were recruited and 27 completed every phase, all of them practising
+      engineers rather than students. Now the interviews go to analysis.<button type="button" class="info-i" data-peek data-kicker="Looking back, 2026" data-text="The analysis gave a structured account of how equipment design reviews work, and what changed in VR. People understood the spatial layout of assemblies better, caught issues earlier that 2D review had missed, and found it easier to explain a design to colleagues who don&rsquo;t use CAD. They were candid about the barriers too: data protection between industry and academia, the learning curve, and needing a reason to create experiences, not just view them. It became my first full paper, at ACM IMX 2025 in Brazil." data-link="news-imx-rio.html" data-link-text="IMX 2025 in Rio" aria-label="Looking back">i</button>
     </p>
     <p>
-      The behaviour data is a different story. It was recorded, carefully, and it has not yet been
-      analysed statistically. I would rather say that plainly than pretend otherwise. It is a dataset
-      waiting for the right question.
-    </p>
-    <p>
-      This study became my first full paper,
-      <a class="inline" href="news-imx-rio.html">presented at ACM IMX 2025 in Brazil</a>.
+      The behaviour data is a different story. It&rsquo;s recorded, carefully, but analysing it
+      statistically is a separate job. For now it&rsquo;s a dataset waiting for the right question.
     </p>
   </div>
 </section>
@@ -208,8 +200,9 @@
   </div>
 </footer>
 
+<script src="assets/js/peek.js?v=20261206c" defer></script>
 <script src="assets/js/main.js?v=20261130f" defer></script>
-<script src="/assets/js/sitenav.js?v=20261205e" defer></script>
+<script src="/assets/js/sitenav.js?v=20261206d" defer></script>
 
 </body>
 </html>

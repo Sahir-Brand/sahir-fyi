@@ -5,7 +5,8 @@
   "scripts": {
     "serve": "npx --yes serve apps/site -l 3000",
     "check:html": "html-validate \"apps/site/**/*.html\"",
-    "check": "npm run check:html"
+    "check": "npm run check:html",
+    "build:campus": "node apps/campus/site-build.mjs"
   },
   "devDependencies": {
     "html-validate": "^9.0.0"

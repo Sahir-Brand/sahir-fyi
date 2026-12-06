@@ -1,0 +1,67 @@
+# Campus 3D: Sahir's version tracker
+
+This is Sahir's working copy of Manav Shah's
+[tus-campus-3d](https://github.com/themanavshah/tus-campus-3d). It's hosted at sahir.fyi/campus.
+
+There is one entry per change, newest first. Each entry is marked:
+- **Upstream:** worth contributing back to Manav as a branch.
+- **Site only:** only needed for sahir.fyi.
+
+v0 is the code exactly as received, so `git diff` against the v0 commit shows everything that has changed since.
+
+## How to build
+
+From the repo root:
+
+```
+cd apps/campus && npm install    (first time only)
+cd ../.. && npm run build:campus
+```
+
+This writes the built page into `apps/site/campus/`. Commit both the source change and the built files.
+
+## Versions
+
+### v0.3.0, 6 December 2026
+Asked for by Sahir: a way to note what is wrong on the map, a way in that can be seen before entering, and no jump on entering.
+- **Upstream: see the way in.** Each main entrance is now a portal. On the walk, within about 28 metres of a building's doors, the inside of that building is built and shown through the doorway, so the foyer is visible behind the glass before going in. Elsewhere the inside stays hidden behind the walls.
+  - This uses the stencil buffer, so the renderer is created with `stencil: true`.
+  - The code is `previewInsides` and `openDoors` in `src/main.js`, plus `preview` and `throughDoors` in `src/inside.js`.
+- **Upstream: no jump.** Walking in from the walk glides through the doorway instead of cutting to the inside. Walking out glides back outside too, on the path or off it.
+  - The sliding doors stay open while the walker is just inside them.
+  - The code is `enter({ glide })` in `src/inside.js`, plus `start(from, glide)` and `startFree(..., glide)` in `src/walk.js`.
+- **Upstream: review helpers.** `window.__campus.review` gives a page around the map three things:
+  - `probe(x, y)`: what is under a point on screen, including inside buildings.
+  - `where()`: map, walk or inside, with the building, floor, place and view.
+  - `project(x, y, z)`: where a point shows on screen.
+- **Site only: map review tool.** `apps/site/assets/js/campus-review.js` is loaded only on the test site, Vercel previews and a local server.
+  - Tap Review map, then a spot, then pick a type and write a note. Numbered pins stay on their spots.
+  - Send to bot copies every note with its building, floor, inside or outside, point and view, ready to paste in Discord.
+
+### v0.2.0, 6 December 2026
+Asked for by Sahir from a screenshot of the Main Building front entrance on the walk.
+- **Upstream: walking in off the path.** On the walk, turn towards a building's doors with A or D (or the arrows) and hold W. The walker steps off the path and walks to the doors at walking pace, easing onto a line straight out from the middle of the opening. Once the doors are open, it goes inside.
+  - While walking off the path, A and D turn rather than step sideways.
+  - The label reads "Walking off the path".
+  - Free mode or a stop button goes back to the path.
+  - Leaving the building puts the walker back in the same mode. (`src/walk.js`, `doorAhead` and `walkIn` in `src/main.js`)
+- **Upstream: sliding doors.** The main doors of the walkable buildings are now pairs of glass sliding doors, low poly, with frames and a push bar. Before, they were leaves folded back.
+  - The doors slide open in 0.5 seconds when a walker is within about 6 metres in front of them, and slide shut once the walker has gone.
+  - Walking in waits until they are open.
+  - The setting is `SLIDE_TIME`, and the code is `slideDoors` and `openDoors` in `src/main.js`.
+
+### v0.1.0, 6 December 2026
+- **Upstream:** the credit line on the map starts with "Map by Manav Shah." (`src/ui.js`).
+- **Site only:**
+  - `site-build.mjs` builds into `apps/site/campus` with base `/campus/`.
+  - The built page is marked `noindex`, so search engines skip it until Sahir decides to list it.
+  - The npm lock file is ignored, because upstream uses pnpm.
+
+### v0, 6 December 2026
+- Manav's `main` branch as downloaded on 6 December 2026, unchanged.
+- The raw sources in `source/` (Mappedin bundle, OSM extract, LiDAR tiles, about 20 MB) are left out of this repo. They're only needed to rerun `pnpm data`. They're in Manav's repo and in the zip Sahir downloaded.
+
+## Open questions
+
+- **Permission to republish the floor plans:** they come from Mappedin's public TUS map. Check that Mappedin and TUS agree before listing the page publicly.
+- **Licence:** there's no licence file upstream yet.
