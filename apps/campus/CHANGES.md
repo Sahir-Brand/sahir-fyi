@@ -22,6 +22,19 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.3.1, 7 December 2026
+Asked for by Sahir: take photos at spots round the campus, place notes from the phone's real location, and send everything as one Word report.
+- **Upstream: more review helpers** on `window.__campus.review` (`src/main.js`):
+  - `fromGps(lat, lon)`: the ground spot at a GPS fix, in map metres, using the same projection as `scripts/build-data.mjs`. Null when the fix is off the map.
+  - `show(x, y, z)`: flies the map view over a spot (from the map view only).
+  - `snapshot(maxW)`: a copy of the view as it is now, drawn straight after a render so it is not blank.
+- **Site only: map review tool** (`apps/site/assets/js/campus-review.js`):
+  - While placing a note, Use my location drops it where the phone is, with a blue circle showing how sure the phone is. Move pin puts it somewhere else by tapping. Indoors, GPS can be 20 metres or more out and does not know the floor.
+  - Add photo opens the camera or gallery. Photos are shrunk to 1280 pixels on the long side and kept on the device in IndexedDB until the note is deleted or the list is cleared.
+  - Saving a note keeps a picture of the map view with its numbered pin.
+  - Notes can be edited later, to add photos or change the text.
+  - Word report saves a .docx with every note, its details, map picture and photos. It is built in the browser with no library. Over 10 MB it says Discord may refuse it.
+
 ### v0.3.0, 6 December 2026
 Asked for by Sahir: a way to note what is wrong on the map, a way in that can be seen before entering, and no jump on entering.
 - **Upstream: see the way in.** Each main entrance is now a portal. On the walk, within about 28 metres of a building's doors, the inside of that building is built and shown through the doorway, so the foyer is visible behind the glass before going in. Elsewhere the inside stays hidden behind the walls.
