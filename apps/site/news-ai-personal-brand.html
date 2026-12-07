@@ -68,23 +68,47 @@
     <p>
       My website, sahir.fyi, is looked after by an AI assistant that I talk to on Discord. I&rsquo;m
       usually on my phone, so instead of opening a laptop to fix a typo or add a news post, I send a
-      message like &ldquo;make the heading smaller&rdquo; or &ldquo;add this photo to the news page&rdquo;.
-      The assistant is Claude Code, running on my own PC. It makes the change, checks it, and replies
-      with a screenshot and a link.
+      message like &ldquo;make the heading smaller&rdquo;. The assistant is Claude Code, running on my own
+      PC. It makes the change, checks it, and replies with a screenshot and a link.
     </p>
 
-    <h2>Three stages, and I hold the last one</h2>
+    <h2>Where the idea came from</h2>
+    <p>
+      It didn&rsquo;t start with my website. At
+      <a class="inline" href="news-hackathlone-2026.html">HackAthlone</a>, the NASA Space Apps Challenge
+      in Athlone, we tested the approach at scale on
+      <a class="inline" href="https://hackathlone.com/about" target="_blank" rel="noopener" data-ext>hackathlone.com</a>
+      and the event&rsquo;s outreach in 2026. The idea was simple: AI does the desk work, such as the
+      website, content and emails, and people stay in the loop at fixed gates, so the event needs fewer
+      people behind a desk. That experiment was the inspiration for setting up the same kind of Discord
+      based pipeline for my own personal brand. The HackAthlone team is publishing its own report on how
+      it went, and I&rsquo;ll link it here when it&rsquo;s out.
+    </p>
+
+    <h2>How a change reaches sahir.fyi</h2>
     <p>
       Every change moves through three stages. First it&rsquo;s a draft that nobody else can see. Then it
       goes to a private test copy of the site, where I can try it on my phone. Only when I write
-      &ldquo;make it live&rdquo; does it reach sahir.fyi. A small script checks that the request came from
-      me, in words, so a thumbs up or an old message never counts. If something still slips through,
-      going back to the previous version takes one click.
+      &ldquo;make it live&rdquo; does it reach sahir.fyi.
     </p>
     <figure class="fig">
       <img src="assets/img/ai-brand-flow.jpg" alt="Diagram: a message on Discord goes to Claude Code on my PC, then to a draft on GitHub with automatic checks. Vercel builds it, it goes to test.sahir.fyi, a private copy I try on my phone, and reaches sahir.fyi only after I say make it live. One click in Vercel brings back the previous live version." loading="lazy" width="1600" height="813">
       <figcaption>How a change gets from a message on my phone to sahir.fyi</figcaption>
     </figure>
+
+    <h2>What the bot does alone, and what needs me</h2>
+    <p>
+      The rule I took from HackAthlone is that anything public passes a gate, and the gate is checked in
+      code rather than left to memory:
+    </p>
+    <ul>
+      <li><b>Draft a change:</b> the bot alone. It edits the page, runs the checks and sends me a screenshot.</li>
+      <li><b>Put it on test:</b> when I ask. The test copy sits behind my login.</li>
+      <li><b>Make it live:</b> only from me, in words. A script checks the message really came from me before it goes ahead, so a thumbs up, an old message or the bot itself never counts.</li>
+      <li><b>Undo:</b> me, with one click in Vercel that brings back the previous version.</li>
+      <li><b>Who can use the bot, and its own rules:</b> only me, at the PC.</li>
+      <li><b>Keys and passwords:</b> I set them up myself, and the bot isn&rsquo;t allowed to read them.</li>
+    </ul>
 
     <h2>Checks that run by themselves</h2>
     <p>
@@ -94,11 +118,11 @@
       release, a final check confirms the main pages load.
     </p>
 
-    <h2>Why it runs on my own PC</h2>
+    <h2>Two ways in</h2>
     <p>
       Running the assistant on my own computer means it uses my existing Claude plan, so there&rsquo;s no
-      bill per edit, and it works with my own logins. The trade off is that it only works while my PC is
-      on. A simpler copy runs in the cloud as a backup, and it can only edit the website&rsquo;s own folder.
+      bill per edit, and it works with my own logins. A simpler copy runs in the cloud as a backup for when
+      my PC is off, and it can only edit the website&rsquo;s own folder.
     </p>
     <figure class="fig">
       <img src="assets/img/ai-brand-two-ways.jpg" alt="Diagram of two routes. Main: I tag the bot in Discord, Claude Code on my PC makes the change, and it becomes a draft on GitHub. Backup: the /site edit command works when my PC is off; a bot on Vercel checks the message is really from me, then GitHub Actions runs Claude on the website folder only and opens a draft. Either way the change waits as a draft until I say test, then live." loading="lazy" width="1600" height="827">
@@ -116,14 +140,11 @@
       <figcaption>Review notes go into one file, and the bot works through the whole list at once</figcaption>
     </figure>
 
-    <h2>Where it came from</h2>
-    <p>
-      None of this started with my website. The approach was first tested at scale for
-      <a class="inline" href="https://hackathlone.com/about" target="_blank" rel="noopener" data-ext>hackathlone.com</a>,
-      the site for <a class="inline" href="news-hackathlone-2026.html">HackAthlone</a>, the NASA Space Apps
-      Challenge in Athlone, where the team used AI to keep the human effort needed to a minimum. That
-      experiment was the inspiration for setting up this Discord based pipeline for my own personal brand.
-    </p>
+    <h2>Limits</h2>
+    <ul>
+      <li><b>One machine:</b> the main bot only works while my PC is on. The cloud backup covers the basics when it&rsquo;s off.</li>
+      <li><b>One person:</b> every gate is me, so nothing goes live until I&rsquo;ve looked at it.</li>
+    </ul>
 
     <h2>What comes next</h2>
     <p>
