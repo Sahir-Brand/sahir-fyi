@@ -843,6 +843,27 @@ function reviewApi() {
       const rect = canvas.getBoundingClientRect();
       return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height, front: v.z < 1 && v.z > -1 };
     },
+    /** The ground spot at a GPS fix, in map metres (same projection as scripts/build-data.mjs), or null off the map. */
+    fromGps(lat, lon) {
+      const o = campus.origin, x = (lon - o.lon) * 111320 * Math.cos((o.lat * Math.PI) / 180), z = -(lat - o.lat) * 110574;
+      if (x < -560 || x > 760 || z < -420 || z > 560) return null;
+      return { x: +x.toFixed(2), y: +terrain.heightAt(x, z).toFixed(2), z: +z.toFixed(2), building: nameOf(buildingAt(x, z)), part: 'GPS' };
+    },
+    /** Fly the map view over a spot. Only from the map view, not on the walk or inside. */
+    show(x, y, z) {
+      if (walk.active || walkingInside()) return false;
+      flyTo({ target: new THREE.Vector3(x, y, z), dist: 160 });
+      return true;
+    },
+    /** A copy of the view as it is now, at most maxW pixels wide, with how to place screen points on it. */
+    snapshot(maxW = 1024) {
+      renderer.render(scene, camera); // read straight after drawing, so the picture is not blank
+      const rect = canvas.getBoundingClientRect(), s = Math.min(1, maxW / canvas.width), c = document.createElement('canvas');
+      c.width = Math.round(canvas.width * s);
+      c.height = Math.round(canvas.height * s);
+      c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+      return { image: c, left: rect.left, top: rect.top, scale: c.width / rect.width };
+    },
   };
 }
 
