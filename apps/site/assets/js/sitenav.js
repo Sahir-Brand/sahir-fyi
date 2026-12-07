@@ -33,7 +33,7 @@
       ["Four years of the XR market", "projects.html#xr-landscape"]
     ] },
     { group: "News", years: [
-      ["2026", [["CASSINI Hackathon in Dublin", "news-cassini-dublin-2026.html"], ["XR Device Explorer Gen 2", "news-xr-device-explorer-gen2.html"], ["HackAthlone 2026", "news-hackathlone-2026.html"]]],
+      ["2026", [["How AI runs my personal brand", "news-ai-personal-brand.html"], ["CASSINI Hackathon in Dublin", "news-cassini-dublin-2026.html"], ["XR Device Explorer Gen 2", "news-xr-device-explorer-gen2.html"], ["HackAthlone 2026", "news-hackathlone-2026.html"]]],
       ["2025", [["Building a no-code tool with engineers", "news-bsci-workshops.html"], ["The sentence that rewrote my thesis", "news-transfer-viva.html"],
         ["HackAthlone 2025", "news-hackathlone-2025.html"], ["Four months in a virtual newsroom", "news-transmixr.html"],
         ["First full paper, and Rio", "news-imx-rio.html"], ["Stylus XR at EduXR", "news-eduxr-2025.html"],
@@ -165,6 +165,7 @@
     "news-transfer-viva": [C3, C4, "news-bsci-workshops.html"],
     "news-bsci-workshops": [C3, "template-sumr.html", "news-transfer-viva.html"],
     "news-hackathlone-2026": ["news-hackathlone-2025.html", "news-cassini-dublin-2026.html", HA],
+    "news-ai-personal-brand": ["news-hackathlone-2026.html", "news-cassini-dublin-2026.html", HA],
     "news-cassini-dublin-2026": ["news-hackathlone-2026.html", "news-spaceapps-limerick-2021.html", HA],
     "news-xr-device-explorer-gen2": ["news-xr-device-explorer.html", XL, "news-see-through-vs-passthrough.html"],
     "news-spaceapps-limerick-2021": ["news-hackathlone-2023.html", "news-cassini-dublin-2026.html", HA]
