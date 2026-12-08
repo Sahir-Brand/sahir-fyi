@@ -1,9 +1,12 @@
 /* Map review for the campus page on the test site. site-build.mjs loads this file on every host
    except sahir.fyi, so visitors to the live site never see it.
-   Tap Review map, then tap a spot on the map or use the phone's location, then write what is wrong
-   there and add photos. Each note keeps where it was made (building, floor, inside or outside, the
-   exact point, the view, the GPS fix) and a picture of the map. Notes stay on this device until
-   Send to bot copies them, Download .txt saves them, or Word report saves them with every photo. */
+   Two ways to make a note, and neither asks for the phone's location:
+   - Photo here: go to a spot on the map, tap it and take a photo of the real view. The note is placed
+     at the middle of the screen, where you were looking, with the photo attached.
+   - Review map: tap a spot on the map, then write what is wrong there and add photos.
+   Each note keeps where it was made (building, floor, inside or outside, the exact point, the view)
+   and a picture of the map. Notes stay on this device until Send to bot copies them, Download .txt
+   saves them, or Word report saves them with every photo. */
 (function () {
   "use strict";
   var KEY = "ss-campus-review-v1";
@@ -92,13 +95,12 @@
   css.textContent =
     ".cr-bar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;font:600 14px/1.2 system-ui,sans-serif}" +
     ".cr-btn{border:0;border-radius:999px;padding:10px 16px;background:#0D1526;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;font:inherit;white-space:nowrap}" +
-    ".cr-btn--on{background:#F2C14E;color:#0D1526}.cr-btn--ghost{background:#fff;color:#0D1526}" +
+    ".cr-btn--on{background:#F2C14E;color:#0D1526}.cr-btn--ghost{background:#fff;color:#0D1526}.cr-btn--photo{background:#1F4FD8;display:inline-flex;align-items:center}" +
     ".cr-catch{position:fixed;inset:0;z-index:55;cursor:crosshair;background:rgba(242,193,78,.06)}" +
     ".cr-hint{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 24px);text-align:center;background:#0D1526;color:#fff;border-radius:10px;padding:8px 12px;font:500 13px system-ui,sans-serif}" +
     ".cr-hint button{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:8px 14px;background:#F2C14E;color:#0D1526;font:700 13px system-ui,sans-serif;cursor:pointer}" +
     ".cr-pin{position:fixed;z-index:50;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#F2C14E;color:#0D1526;border:2px solid #0D1526;font:700 12px/20px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}" +
     ".cr-pin--draft{background:#1F4FD8;color:#fff}" +
-    ".cr-ring{position:fixed;z-index:49;border-radius:50%;border:2px solid #1F4FD8;background:rgba(31,79,216,.12);pointer-events:none;transform:translate(-50%,-50%)}" +
     ".cr-card{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:61;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:#fff;color:#0D1526;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:400 13px/1.4 system-ui,sans-serif}" +
     ".cr-card h4{margin:0 0 4px;font-size:15px}.cr-card p{margin:0 0 8px;color:#5B6578}" +
     ".cr-types{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.cr-types button{border:1px solid #D9DFEA;background:#F4F6FA;border-radius:999px;padding:6px 10px;font:600 12px system-ui,sans-serif;cursor:pointer;color:#0D1526}" +
@@ -117,56 +119,75 @@
   var bar = document.createElement("div"); bar.className = "cr-bar";
   var mark = document.createElement("button"); mark.type = "button"; mark.className = "cr-btn";
   var list = document.createElement("button"); list.type = "button"; list.className = "cr-btn cr-btn--ghost";
-  bar.appendChild(mark); bar.appendChild(list);
+  var shoot = document.createElement("label"); shoot.className = "cr-btn cr-btn--photo";
+  shoot.innerHTML = "<span>Photo here</span><input type='file' accept='image/*' capture='environment' hidden>";
+  bar.appendChild(shoot); bar.appendChild(mark); bar.appendChild(list);
   var catcher = document.createElement("div"); catcher.className = "cr-catch"; catcher.hidden = true;
   var hint = document.createElement("div"); hint.className = "cr-hint"; hint.hidden = true;
   var card = document.createElement("div"); card.className = "cr-card"; card.hidden = true;
   var pins = document.createElement("div");
-  var ring = document.createElement("div"); ring.className = "cr-ring"; ring.hidden = true;
-  document.body.appendChild(ring); document.body.appendChild(pins); document.body.appendChild(catcher); document.body.appendChild(hint); document.body.appendChild(card); document.body.appendChild(bar);
+  document.body.appendChild(pins); document.body.appendChild(catcher); document.body.appendChild(hint); document.body.appendChild(card); document.body.appendChild(bar);
 
-  function setHint(text, withGps) {
-    hint.innerHTML = esc(text) + (withGps ? "<button type='button' class='cr-gps'>Use my location</button>" : "");
-    var b = hint.querySelector(".cr-gps");
-    if (b) b.addEventListener("click", function (e) { e.stopPropagation(); locate(b); });
-  }
-  function flash(text) { hint.hidden = false; setHint(text, false); setTimeout(function () { if (!placing) hint.hidden = true; }, 2600); }
+  function setHint(text) { hint.textContent = text; }
+  function flash(text) { hint.hidden = false; setHint(text); setTimeout(function () { if (!placing) hint.hidden = true; }, 2600); }
 
   function renderBar() {
     mark.textContent = placing ? "Cancel" : "Review map";
     mark.classList.toggle("cr-btn--on", placing);
     list.textContent = "Notes (" + state.notes.length + ")";
     catcher.hidden = !placing; hint.hidden = !placing;
-    if (placing) setHint(moving ? "Tap where the pin should go." : "Tap the spot you want to note, or use where your phone is now.", true);
+    if (placing) setHint(moving ? "Tap where the pin should go." : "Tap the spot you want to note.");
   }
 
-  // ------------------------------------------------------------ GPS
-  function locate(btn) {
-    var a = api();
-    if (!a || !a.fromGps) return;
-    if (!navigator.geolocation) { flash("This browser can't share your location."); return; }
-    btn.textContent = "Finding you..."; btn.disabled = true;
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      if (!placing) return; // cancelled while the phone was looking
-      var c = pos.coords, spot = a.fromGps(c.latitude, c.longitude);
-      var gps = { lat: +c.latitude.toFixed(6), lon: +c.longitude.toFixed(6), acc: Math.round(c.accuracy) };
-      placing = false; renderBar();
-      if (!spot) { flash("You're not on the campus map right now (" + gps.lat + ", " + gps.lon + ")."); return; }
-      a.show(spot.x, spot.y, spot.z);
-      setPoint(spot, gps);
-    }, function (err) {
-      setHint(err.code === 1 ? "Location is blocked. Allow it for this site in your browser settings." : "Couldn't get your location. Try again outside, or tap the map.", placing);
-      if (!placing) flash(hint.textContent);
-    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 5000 });
+  // ------------------------------------------------------------ Photo here
+  // The spot is fixed when the button is tapped, before the camera opens: whatever is in the middle
+  // of the screen, or failing that the point the view is taken from.
+  var shotSpot = null;
+  function spotNow() {
+    var a = api(), c = a.where(), hit = a.probe(window.innerWidth / 2, window.innerHeight / 2);
+    return { point: hit || { x: c.camera.x, y: c.camera.y, z: c.camera.z, building: c.building || null, part: "view" }, where: c };
   }
+  function addPhotos(files, onto) {
+    return files.reduce(function (chain, file) {
+      return chain.then(function () {
+        return shrink(file).then(function (f) {
+          var id = uid();
+          return putFile(id, f).then(function () { added.push(id); onto.photos.push({ id: id }); });
+        }).catch(function () {});
+      });
+    }, Promise.resolve());
+  }
+  var shootInput = shoot.querySelector("input"), shootText = shoot.querySelector("span");
+  shoot.addEventListener("click", function (e) {
+    if (!api()) { e.preventDefault(); shootText.textContent = "Map still loading"; setTimeout(function () { shootText.textContent = "Photo here"; }, 1200); return; }
+    if (e.target === shootInput) return;
+    shotSpot = draft ? null : spotNow(); // with a note open, the photos join that note instead
+  });
+  shootInput.addEventListener("change", function () {
+    var picked = Array.prototype.slice.call(shootInput.files || []);
+    shootInput.value = "";
+    if (!picked.length) return;
+    if (draft) {
+      var ta = card.querySelector("textarea"); if (ta) draft.text = ta.value;
+      addPhotos(picked, draft).then(function () { if (open && draft) showDraft(); });
+      return;
+    }
+    var at = shotSpot || spotNow();
+    placing = false; moving = false; renderBar();
+    closeCard();
+    draft = { id: uid(), type: "Other", text: "", point: at.point, where: at.where, photos: [], at: new Date().toISOString(), byPhoto: true };
+    editing = -1;
+    shootText.textContent = "Adding photo...";
+    addPhotos(picked, draft).then(function () { shootText.textContent = "Photo here"; if (draft) showDraft(); });
+  });
 
   // A new spot for the draft: a fresh note, or the pin of the note being written or edited moved.
-  function setPoint(point, gps) {
+  function setPoint(point) {
     var a = api();
     if (moving && draft) {
-      draft.point = point; draft.gps = gps || draft.gps; draft.where = a.where(); draft.moved = true; moving = false;
+      draft.point = point; draft.where = a.where(); draft.moved = true; draft.byPhoto = false; moving = false;
     } else {
-      draft = { id: uid(), type: "Other", text: "", point: point, where: a.where(), gps: gps || null, photos: [], at: new Date().toISOString() };
+      draft = { id: uid(), type: "Other", text: "", point: point, where: a.where(), photos: [], at: new Date().toISOString() };
       editing = -1;
     }
     showDraft();
@@ -181,12 +202,11 @@
     bits.push(w.mode === "inside" ? "inside" + (w.place ? ", " + w.place : "") : w.mode === "map" ? "map view" : "outside, on the walk" + (w.place ? " (" + w.place + ")" : ""));
     return bits.join(", ");
   }
-  function gpsText(g) { return g ? g.lat + ", " + g.lon + " (to within about " + g.acc + " m)" : ""; }
   function noteLines(n, i) {
     var p = n.point || {}, c = (n.where || {}).camera || {}, out = [(i + 1) + ") [" + n.type + "] " + (n.text || "(no text)"), "Where: " + whereText(n)];
     out.push("Point: x " + p.x + ", y " + p.y + ", z " + p.z + (p.part ? " (" + p.part + ")" : ""));
     out.push("Seen from: x " + c.x + ", y " + c.y + ", z " + c.z + ", facing " + c.yaw + " degrees, pitch " + c.pitch);
-    if (n.gps) out.push("GPS: " + gpsText(n.gps));
+    if (n.byPhoto) out.push("Placed by Photo here: the middle of the screen when the photo was taken");
     if (n.photos && n.photos.length) out.push("Photos: " + n.photos.length + " (in the Word report)");
     return out;
   }
@@ -337,10 +357,11 @@
     card.hidden = false;
     var keepText = card.querySelector("textarea") ? card.querySelector("textarea").value : null;
     card.innerHTML =
-      "<h4>" + (editing >= 0 ? "Note " + (editing + 1) : "New note") + "</h4><p>" + esc(whereText(draft)) + (draft.gps ? "<br>GPS: " + esc(gpsText(draft.gps)) : "") + "</p>" +
+      "<h4>" + (editing >= 0 ? "Note " + (editing + 1) : "New note") + "</h4><p>" + esc(whereText(draft)) + (draft.byPhoto ? "<br>Placed where you were looking when you took the photo. Use Move pin if it is off." : "") + "</p>" +
       "<div class='cr-types'>" + TYPES.map(function (t) { return "<button type='button' aria-pressed='" + (draft.type === t) + "'>" + esc(t) + "</button>"; }).join("") + "</div>" +
       "<textarea placeholder='What is wrong here, and what should it be?'></textarea>" + photoStrip() +
-      "<div class='cr-row'><label>Add photo<input type='file' accept='image/*' multiple></label><button type='button' class='cr-move'>Move pin</button></div>" +
+      "<div class='cr-row'><label>Take photo<input type='file' accept='image/*' capture='environment'></label><label>From gallery<input type='file' accept='image/*' multiple></label></div>" +
+      "<div class='cr-row'><button type='button' class='cr-move'>Move pin</button></div>" +
       "<div class='cr-row'><button type='button' class='cr-main'>Save note</button><button type='button' class='cr-cancel'>Cancel</button></div>";
     var ta = card.querySelector("textarea");
     ta.value = keepText != null ? keepText : draft.text;
@@ -359,20 +380,15 @@
         showDraft();
       });
     });
-    var input = card.querySelector("input[type=file]"), label = input.parentNode;
-    input.addEventListener("change", function () {
-      var picked = Array.prototype.slice.call(input.files || []);
-      if (!picked.length) return;
-      label.firstChild.textContent = "Adding " + picked.length + "...";
-      draft.text = ta.value;
-      picked.reduce(function (chain, file) {
-        return chain.then(function () {
-          return shrink(file).then(function (f) {
-            var id = uid();
-            return putFile(id, f).then(function () { added.push(id); draft.photos.push({ id: id }); });
-          }).catch(function () {});
-        });
-      }, Promise.resolve()).then(function () { if (open && draft) showDraft(); });
+    each("input[type=file]", function (input) {
+      var label = input.parentNode;
+      input.addEventListener("change", function () {
+        var picked = Array.prototype.slice.call(input.files || []);
+        if (!picked.length) return;
+        label.firstChild.textContent = "Adding " + picked.length + "...";
+        draft.text = ta.value;
+        addPhotos(picked, draft).then(function () { if (open && draft) showDraft(); });
+      });
     });
     card.querySelector(".cr-move").addEventListener("click", function () {
       draft.text = ta.value; moving = true; placing = true; card.hidden = true; renderBar();
@@ -414,8 +430,8 @@
         var k = (x.photos || []).length;
         return "<li><b>" + esc(x.type) + "</b>: " + esc(x.text || "(no text)") +
           "<button type='button' class='cr-edit' data-i='" + i + "'>Edit</button><button type='button' class='cr-del' data-i='" + i + "' aria-label='Delete note " + (i + 1) + "'>Delete</button>" +
-          "<small>" + esc(whereText(x)) + (x.gps ? ", GPS" : "") + (k ? ", " + k + " photo" + (k === 1 ? "" : "s") : "") + "</small></li>";
-      }).join("") + "</ol>" : "<p>No notes yet. Tap Review map, then a spot on the map or Use my location.</p>") +
+          "<small>" + esc(whereText(x)) + (x.byPhoto ? ", from a photo" : "") + (k ? ", " + k + " photo" + (k === 1 ? "" : "s") : "") + "</small></li>";
+      }).join("") + "</ol>" : "<p>No notes yet. Tap Photo here to snap the real view where you are on the map, or Review map and then a spot.</p>") +
       "<div class='cr-row'><button type='button' class='cr-main cr-doc'>Word report</button></div>" +
       "<div class='cr-row'><button type='button' class='cr-send'>Send to bot</button><button type='button' class='cr-file'>Download .txt</button></div>" +
       "<div class='cr-row'><button type='button' class='cr-clear'>Clear all</button><button type='button' class='cr-cancel'>Close</button></div>";
@@ -485,15 +501,15 @@
   catcher.addEventListener("click", function (e) {
     var a = api(); if (!a) return;
     var hit = a.probe(e.clientX, e.clientY);
-    if (!hit) { setHint("Nothing there to note. Try again on a building or the ground.", true); return; }
+    if (!hit) { setHint("Nothing there to note. Try again on a building or the ground."); return; }
     placing = false; renderBar();
-    setPoint(hit, null);
+    setPoint(hit);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && (placing || open)) { placing = false; moving = false; if (draft) cancelDraft(); else closeCard(); renderBar(); }
   });
 
-  // numbered pins that stay on their spots as the view moves, and how sure the GPS is around a new one
+  // numbered pins that stay on their spots as the view moves
   function drawPins() {
     var a = api(), all = state.notes.slice();
     if (draft) { if (editing >= 0) all[editing] = draft; else all.push(draft); }
@@ -506,12 +522,6 @@
       if (s) { el.style.left = s.x + "px"; el.style.top = s.y + "px"; }
       el.textContent = n === draft && editing < 0 ? "+" : String(i + 1);
     });
-    var g = draft && draft.gps && draft.point && draft.point.part === "GPS" && a ? draft.point : null, c = g && a.project(g.x, g.y, g.z), edge = g && a.project(g.x + draft.gps.acc, g.y, g.z);
-    ring.hidden = !(c && c.front && edge && edge.front);
-    if (!ring.hidden) {
-      var r = Math.max(14, Math.hypot(edge.x - c.x, edge.y - c.y));
-      ring.style.left = c.x + "px"; ring.style.top = c.y + "px"; ring.style.width = ring.style.height = 2 * r + "px";
-    }
     requestAnimationFrame(drawPins);
   }
   renderBar();
