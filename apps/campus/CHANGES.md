@@ -22,6 +22,13 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.3.3, 8 December 2026
+Asked for by Sahir: jump with the space bar, and a double jump by holding it.
+- **Upstream: jumping on the walk** (`src/jump.js`, `src/walk.js`, `src/inside.js`):
+  - Tap Space for a hop of about 0.6 m, or hold it through the top for a second hop, about 1.3 m in all.
+  - Works on the path, walking off the path and inside buildings, where it stays under the ceiling.
+  - In free flight Space still rises, as before. Walking off the path, Space now jumps instead of switching to flying; E still flies up.
+
 ### v0.3.2, 8 December 2026
 Asked for by Sahir: the location prompts got in the way, and a photo of the real view is what he needs, not the phone's GPS.
 - **Site only: review tool without location** (`apps/site/assets/js/campus-review.js`):

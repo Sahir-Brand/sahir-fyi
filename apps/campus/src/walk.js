@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { ROUTE, STOPS } from './route.js';
 import { barriers as groundBarriers } from './campus-ground-data.js';
+import { createJump } from './jump.js';
 
 const EYE = 1.7;
 const WALK_SPEED = 6; // metres a second along the path
@@ -74,6 +75,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   };
   const keys = new Set();
   const held = new Set();
+  const jumper = createJump(); // Space on the path or walking off it; in free flight Space still rises
   const on = (...names) => names.some((n) => keys.has(n) || held.has(n));
   const yawOf = (t) => Math.atan2(-t.x, -t.z);
   const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
@@ -238,6 +240,8 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   function update(dt) {
     if (!st.active) return;
     dt = Math.min(dt, 0.1);
+    jumper.held = keys.has('Space');
+    const hop = !st.free || st.stroll ? jumper.update(dt) : (jumper.reset(), 0);
     const fast = on('ShiftLeft', 'ShiftRight') ? 2.6 : 1;
     const fwd = (on('ArrowUp', 'KeyW', 'fwd') ? 1 : 0) - (on('ArrowDown', 'KeyS', 'back') ? 1 : 0);
     let yaw;
@@ -264,13 +268,13 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
         st.look *= Math.exp(-dt * 0.9);
         st.pitch *= Math.exp(-dt * 0.9);
       }
-      goal.set(p.x, groundAt(p.x, p.z) + EYE, p.z);
+      goal.set(p.x, groundAt(p.x, p.z) + EYE + hop, p.z);
       yaw = st.heading + st.look;
     } else {
       // A and D turn while strolling, as they do on the path; when flying they step sideways
       const turn = (on('ArrowLeft', 'left') || (st.stroll && on('KeyA')) ? 1 : 0) - (on('ArrowRight', 'right') || (st.stroll && on('KeyD')) ? 1 : 0);
       const strafe = st.stroll ? 0 : (on('KeyD') ? 1 : 0) - (on('KeyA') ? 1 : 0);
-      const lift = (on('KeyE', 'Space', 'up') ? 1 : 0) - (on('KeyQ', 'down') ? 1 : 0);
+      const lift = (on('KeyE', 'up') || (!st.stroll && on('Space')) ? 1 : 0) - (on('KeyQ', 'down') ? 1 : 0);
       if (lift) st.stroll = false; // rising or falling: back to flying
       st.yaw = wrap(st.yaw + turn * TURN * dt);
       // strolling to a door: ease onto the line straight out from its middle, so the walker meets the opening square on
@@ -287,7 +291,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
       const dy = (sp * fwd + lift) * step;
       if (!solidAt(st.pos.x + dx, st.pos.y, st.pos.z) && !fenced(st.pos.x, st.pos.y, st.pos.z, st.pos.x + dx, st.pos.z)) st.pos.x += dx;
       if (!solidAt(st.pos.x, st.pos.y, st.pos.z + dz) && !fenced(st.pos.x, st.pos.y, st.pos.z, st.pos.x, st.pos.z + dz)) st.pos.z += dz;
-      const y = st.stroll ? groundAt(st.pos.x, st.pos.z) + EYE : THREE.MathUtils.clamp(st.pos.y + dy, groundAt(st.pos.x, st.pos.z) + 1.2, 600);
+      const y = st.stroll ? groundAt(st.pos.x, st.pos.z) + EYE + hop : THREE.MathUtils.clamp(st.pos.y + dy, groundAt(st.pos.x, st.pos.z) + 1.2, 600);
       if (!solidAt(st.pos.x, y, st.pos.z)) st.pos.y = y;
       // already inside (free mode was switched on beside a wall): rise out through the roof
       const stuck = solidAt(st.pos.x, st.pos.y, st.pos.z);
@@ -310,6 +314,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   window.addEventListener('keydown', (e) => {
     if (!st.active || e.target.matches?.('input, textarea')) return;
     if (MOVE.has(e.code)) { keys.add(e.code); e.preventDefault(); }
+    if (e.code === 'Space' && !e.repeat && (!st.free || st.stroll)) jumper.press();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
   window.addEventListener('blur', () => { keys.clear(); held.clear(); });
