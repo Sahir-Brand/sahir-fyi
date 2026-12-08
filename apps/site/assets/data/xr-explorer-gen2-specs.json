@@ -81,7 +81,13 @@
     "https://developers.meta.com/horizon/blog/introducing-oculus-quest-2-the-next-generation-of-all-in-one-vr/"
    ],
    "g1": 1,
-   "pn": "64 GB"
+   "pn": "64 GB",
+   "ph": {
+    "f": "meta-quest-2.jpg",
+    "by": "KKPCW",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Oculus_Quest_2_-_2.jpg"
+   }
   },
   {
    "n": "Meta VR Glasses",
@@ -256,7 +262,13 @@
    ],
    "s": [
     "https://www.pcgamer.com/hardware/vr-hardware/steam-frame-specs-availability/"
-   ]
+   ],
+   "ph": {
+    "f": "valve-steam-frame.jpg",
+    "by": "Davepape",
+    "lic": "CC BY 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Steam_Frame_front_1.jpg"
+   }
   },
   {
    "n": "AjnaXR Enterprise Edition",
@@ -285,7 +297,13 @@
    "s": [
     "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/"
    ],
-   "pxn": "23 million pixels across two displays"
+   "pxn": "23 million pixels across two displays",
+   "ph": {
+    "f": "apple-vision-pro.jpg",
+    "by": "Miyako Fujimiya",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Apple_Vision_Pro_with_charger_(cropped).jpg"
+   }
   },
   {
    "n": "Apple Vision Pro (M5)",
@@ -401,7 +419,13 @@
     "https://about.fb.com/news/2023/09/meet-meta-quest-3/",
     "https://www.meta.com/quest/quest-3/"
    ],
-   "pn": "128 GB"
+   "pn": "128 GB",
+   "ph": {
+    "f": "meta-quest-3.jpg",
+    "by": "Roy.wonder.cohen",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Meta_Quest_3_front_View.jpg"
+   }
   },
   {
    "n": "Meta Quest 3S",
@@ -418,7 +442,13 @@
    "s": [
     "https://www.uploadvr.com/quest-3s-specs/"
    ],
-   "pn": "128 GB"
+   "pn": "128 GB",
+   "ph": {
+    "f": "meta-quest-3s.jpg",
+    "by": "Loafhouse",
+    "lic": "CC BY 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Meta_Quest_3s_with_controllers.jpg"
+   }
   },
   {
    "n": "Meta Quest Pro",
@@ -452,7 +482,13 @@
    "s": [
     "https://www.picoxr.com/global/about/newsroom/pico-4-ultra-mixed-reality-headset"
    ],
-   "pn": "EUR 599"
+   "pn": "EUR 599",
+   "ph": {
+    "f": "pico-4-ultra.jpg",
+    "by": "Kachi-lan",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Pico_4_ultra_headset.jpg"
+   }
   },
   {
    "n": "Pico 4 Ultra Enterprise",
@@ -896,7 +932,13 @@
     "https://www.roadtovr.com/magic-leap-2-release-date-price-specs/"
    ],
    "g1": 1,
-   "st": "production ended 2024"
+   "st": "production ended 2024",
+   "ph": {
+    "f": "microsoft-hololens-2.jpg",
+    "by": "Microsoft Sweden",
+    "lic": "CC BY 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:HoloLens_2.jpeg"
+   }
   },
   {
    "n": "Nreal Air",
@@ -913,7 +955,13 @@
    "s": [
     "https://xreal.gitbook.io/nrsdk/nrsdk-fundamentals/xreal-devices/readme"
    ],
-   "g1": 1
+   "g1": 1,
+   "ph": {
+    "f": "nreal-air.jpg",
+    "by": "KKPCW（Kyu3）",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Nreal_Air_-_1.jpg"
+   }
   },
   {
    "n": "Nreal Light",
@@ -930,7 +978,13 @@
    "s": [
     "https://xreal.gitbook.io/nrsdk/nrsdk-fundamentals/xreal-devices/readme"
    ],
-   "g1": 1
+   "g1": 1,
+   "ph": {
+    "f": "nreal-light.jpg",
+    "by": "Mkkwan",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Nreal_Light_Consumer_Kit.jpg"
+   }
   },
   {
    "n": "RayNeo Air 3s",
@@ -1496,7 +1550,13 @@
    "px": null,
    "s": [
     "https://www.tomsguide.com/computing/smart-glasses/ray-ban-meta-ai-glasses-gen-1-vs-gen-2"
-   ]
+   ],
+   "ph": {
+    "f": "ray-ban-meta.jpg",
+    "by": "CCadio",
+    "lic": "CC BY 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg"
+   }
   },
   {
    "n": "Ray-Ban Meta (Gen 2)",
