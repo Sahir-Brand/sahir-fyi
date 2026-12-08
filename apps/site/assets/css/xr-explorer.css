@@ -259,3 +259,4 @@
 .xrv-card__art--screen{--a:var(--a-screen)}.xrv-card__art--senses{--a:var(--a-senses)}
 .xrv__sep--edge{stroke:var(--text-2);stroke-width:1.5;stroke-dasharray:6 4}
 .xrd__proto{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px dashed var(--line);border-radius:100px;padding:1px 6px}
+.xrv__n{color:var(--muted);font-size:.92em}.xrv__types button:disabled{opacity:.45;cursor:default}.xrv__sel option:disabled{color:var(--muted)}

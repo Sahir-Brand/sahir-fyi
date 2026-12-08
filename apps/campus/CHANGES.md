@@ -22,6 +22,29 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.3.4, 8 December 2026
+Asked for by Sahir: a 1 m jump on a tap and a double on a hold, for game mechanics.
+- **Upstream: higher, exact jumps** (`src/jump.js`, `src/walk.js`, `src/inside.js`):
+  - A tap of Space is a 1 m hop, and holding it through the top gives a second hop, 2 m in all.
+  - The hop is added after the camera's easing, so the view rises the full height, and the height is the same at any frame rate.
+  - Inside buildings the jump stops at 1.1 m, under the ceiling.
+
+### v0.3.3, 8 December 2026
+Asked for by Sahir: jump with the space bar, and a double jump by holding it.
+- **Upstream: jumping on the walk** (`src/jump.js`, `src/walk.js`, `src/inside.js`):
+  - Tap Space for a hop of about 0.6 m, or hold it through the top for a second hop, about 1.3 m in all.
+  - Works on the path, walking off the path and inside buildings, where it stays under the ceiling.
+  - In free flight Space still rises, as before. Walking off the path, Space now jumps instead of switching to flying; E still flies up.
+
+### v0.3.2, 8 December 2026
+Asked for by Sahir: the location prompts got in the way, and a photo of the real view is what he needs, not the phone's GPS.
+- **Site only: review tool without location** (`apps/site/assets/js/campus-review.js`):
+  - Use my location and the blue accuracy circle are gone, so the browser never asks for location.
+  - New Photo here button, always on screen while reviewing. It opens the camera straight away (no file picker). Take a photo, and a note is made at the middle of the screen (where you were looking on the map), with the photo attached. With a note already open, the photo joins that note instead.
+  - The note card now has Take photo (camera) and From gallery, instead of one Add photo that only offered uploads on some phones.
+  - Tapping a spot, writing text and Move pin work as before.
+- `fromGps` stays on `window.__campus.review` for now, unused, so the built map does not need a rebuild.
+
 ### v0.3.1, 7 December 2026
 Asked for by Sahir: take photos at spots round the campus, place notes from the phone's real location, and send everything as one Word report.
 - **Upstream: more review helpers** on `window.__campus.review` (`src/main.js`):

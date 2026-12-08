@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { roofY as arenaRoofY } from './buildings/arena.js';
 import { createFittings, createTrack } from './inside-fit.js';
+import { createJump } from './jump.js';
 
 /** A building frame turned by an angle: u runs along the building, v across it. */
 const turned = (origin, angle) => ({ origin, un: [Math.cos(angle), Math.sin(angle)], vn: [-Math.sin(angle), Math.cos(angle)] });
@@ -1441,6 +1442,8 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   // ------------------------------------------------------------------ walking
   const st = { active: false, x: 0, z: 0, y: 0, yaw: 0, pitch: 0, floor: 0, place: '', snap: false, glide: 0 };
   const keys = new Set(), held = new Set();
+  let lastHop = 0;
+  const jumper = createJump({ cap: 1.1 }); // Space: a hop, held for a second one, kept under the ceiling
   const on = (...names) => names.some((n) => keys.has(n) || held.has(n));
   const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
   const relief = trackHall ? trackHall.relief : null; // extra height of the ground floor at a point (terraces, a banked track)
@@ -1575,6 +1578,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     throughDoors(false);
     group.visible = true;
     st.active = true;
+    lastHop = 0; jumper.reset();
     st.pitch = 0;
     if (x != null && z != null && floor != null && standAt(x, z, F[floor].y) != null) {
       st.x = x; st.z = z; st.y = standAt(x, z, F[floor].y); st.yaw = yaw ?? 0;
@@ -1598,6 +1602,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   }
   function exit() {
     st.active = false;
+    lastHop = 0; jumper.reset();
     keys.clear();
     held.clear();
     if (group) group.visible = false;
@@ -1619,6 +1624,8 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   function update(dt) {
     if (!st.active) return;
     dt = Math.min(dt, 0.1);
+    jumper.held = keys.has('Space');
+    const hop = jumper.update(dt);
     const fast = on('ShiftLeft', 'ShiftRight') ? 2 : 1;
     const fwd = (on('ArrowUp', 'KeyW', 'fwd') ? 1 : 0) - (on('ArrowDown', 'KeyS', 'back') ? 1 : 0);
     const strafe = (on('KeyD') ? 1 : 0) - (on('KeyA') ? 1 : 0);
@@ -1633,7 +1640,9 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     st.snap = false;
     st.glide -= dt;
     goal.set(st.x, st.y + EYE, st.z);
+    camera.position.y -= lastHop; // the hop goes on after the easing, so the jump is exactly its height
     camera.position.lerp(goal, k);
+    camera.position.y += hop; lastHop = hop;
     euler.set(st.pitch, st.yaw, 0);
     want.setFromEuler(euler);
     camera.quaternion.slerp(want, k);
@@ -1725,10 +1734,11 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   }
 
   // ---- input
-  const MOVE = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight']);
+  const MOVE = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'Space']);
   window.addEventListener('keydown', (e) => {
     if (!st.active || e.target.matches?.('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (MOVE.has(e.code)) { keys.add(e.code); e.preventDefault(); }
+    if (e.code === 'Space' && !e.repeat) jumper.press();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
   window.addEventListener('blur', () => { keys.clear(); held.clear(); });

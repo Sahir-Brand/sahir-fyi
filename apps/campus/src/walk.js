@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { ROUTE, STOPS } from './route.js';
 import { barriers as groundBarriers } from './campus-ground-data.js';
+import { createJump } from './jump.js';
 
 const EYE = 1.7;
 const WALK_SPEED = 6; // metres a second along the path
@@ -74,6 +75,8 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   };
   const keys = new Set();
   const held = new Set();
+  let lastHop = 0;
+  const jumper = createJump(); // Space on the path or walking off it; in free flight Space still rises
   const on = (...names) => names.some((n) => keys.has(n) || held.has(n));
   const yawOf = (t) => Math.atan2(-t.x, -t.z);
   const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
@@ -164,6 +167,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   /** Start on the path, nearest the point `from`. With `glide` the camera eases there (coming out of a building). */
   function start(from, glide = false) {
     st.active = true;
+    lastHop = 0; jumper.reset();
     st.free = false;
     if (from) st.s = nearest(from[0], from[1]);
     st.look = 0;
@@ -176,6 +180,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   /** Start in free mode at a point, facing `yaw` (coming back out of a building). */
   function startFree(x, y, z, yaw, stroll = false, glide = false) {
     st.active = true;
+    lastHop = 0; jumper.reset();
     st.free = true;
     st.stroll = stroll;
     st.door = null;
@@ -189,6 +194,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   }
   function stop() {
     st.active = false;
+    lastHop = 0; jumper.reset();
     keys.clear();
     held.clear();
     line.visible = false;
@@ -238,6 +244,8 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   function update(dt) {
     if (!st.active) return;
     dt = Math.min(dt, 0.1);
+    jumper.held = keys.has('Space');
+    const hop = !st.free || st.stroll ? jumper.update(dt) : (jumper.reset(), 0);
     const fast = on('ShiftLeft', 'ShiftRight') ? 2.6 : 1;
     const fwd = (on('ArrowUp', 'KeyW', 'fwd') ? 1 : 0) - (on('ArrowDown', 'KeyS', 'back') ? 1 : 0);
     let yaw;
@@ -270,7 +278,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
       // A and D turn while strolling, as they do on the path; when flying they step sideways
       const turn = (on('ArrowLeft', 'left') || (st.stroll && on('KeyA')) ? 1 : 0) - (on('ArrowRight', 'right') || (st.stroll && on('KeyD')) ? 1 : 0);
       const strafe = st.stroll ? 0 : (on('KeyD') ? 1 : 0) - (on('KeyA') ? 1 : 0);
-      const lift = (on('KeyE', 'Space', 'up') ? 1 : 0) - (on('KeyQ', 'down') ? 1 : 0);
+      const lift = (on('KeyE', 'up') || (!st.stroll && on('Space')) ? 1 : 0) - (on('KeyQ', 'down') ? 1 : 0);
       if (lift) st.stroll = false; // rising or falling: back to flying
       st.yaw = wrap(st.yaw + turn * TURN * dt);
       // strolling to a door: ease onto the line straight out from its middle, so the walker meets the opening square on
@@ -297,7 +305,9 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
     }
     const k = st.snap ? 1 : 1 - Math.exp(-dt * (st.entering ? 3.2 : 12));
     st.snap = false;
+    camera.position.y -= lastHop; // the hop goes on after the easing, so the jump is exactly its height
     camera.position.lerp(goal, k);
+    camera.position.y += hop; lastHop = hop;
     euler.set(st.pitch, yaw, 0);
     want.setFromEuler(euler);
     camera.quaternion.slerp(want, k);
@@ -310,6 +320,7 @@ export function createWalk({ camera, scene, canvas, terrain, solids = [], stopSh
   window.addEventListener('keydown', (e) => {
     if (!st.active || e.target.matches?.('input, textarea')) return;
     if (MOVE.has(e.code)) { keys.add(e.code); e.preventDefault(); }
+    if (e.code === 'Space' && !e.repeat && (!st.free || st.stroll)) jumper.press();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
   window.addEventListener('blur', () => { keys.clear(); held.clear(); });
