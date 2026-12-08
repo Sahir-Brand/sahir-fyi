@@ -22,6 +22,13 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.3.4, 8 December 2026
+Asked for by Sahir: a 1 m jump on a tap and a double on a hold, for game mechanics.
+- **Upstream: higher, exact jumps** (`src/jump.js`, `src/walk.js`, `src/inside.js`):
+  - A tap of Space is a 1 m hop, and holding it through the top gives a second hop, 2 m in all.
+  - The hop is added after the camera's easing, so the view rises the full height, and the height is the same at any frame rate.
+  - Inside buildings the jump stops at 1.1 m, under the ceiling.
+
 ### v0.3.3, 8 December 2026
 Asked for by Sahir: jump with the space bar, and a double jump by holding it.
 - **Upstream: jumping on the walk** (`src/jump.js`, `src/walk.js`, `src/inside.js`):
