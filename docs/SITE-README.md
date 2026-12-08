@@ -1,7 +1,8 @@
 # Research portfolio website, Sahir Sharma
 
-A static, no-build website. Seven pages plus five news posts, one stylesheet,
-two small scripts and a locally vendored copy of three.js. There is nothing to
+A static, no-build website: seven main pages, 26 news posts, five template
+pages, the brand guidelines and a 3D campus map, with one main stylesheet, a
+few small scripts and locally vendored copies of three.js. There is nothing to
 install and nothing to compile. Double-click `index.html` and it works, offline
 included.
 
@@ -28,34 +29,112 @@ Once you have a domain, change `https://example.com/` in `sitemap.xml` and
 
 ## 2. Structure
 
+Everything that goes on sahir.fyi is in `apps/site/`. Vercel serves that folder
+as it is, so nothing outside it is public. Map checked on 8 December 2026.
+
 ```
-research-portfolio-website/
-├── index.html                  Home: hero, partners, evidence, case teasers, latest news
-├── about.html                  About and bio: narrative, competency matrix, five positions
-├── portfolio.html              Six STAR case studies, publications, theses, posters and service
-├── projects.html               Read-more pages for the four strands outside the doctorate
-├── news.html                   News index
-├── news-transfer-viva.html     |
-├── news-hackathlone.html       |
-├── news-imx-rio.html           | five posts, drafted from the weekly reports
-├── news-mmsys-stellenbosch.html|
-├── news-itag-award.html        |
-├── cv.html                     Web CV
-├── contact.html                Contact form, profiles, location
-├── 404.html                    Not-found page
-├── robots.txt, sitemap.xml, .nojekyll
-├── CONTENT-SOURCES.md          Which weekly report backs which claim. Read this.
-├── cv-latex/                   Editable LaTeX source for the downloadable CV
+apps/site/
+├── index.html                    Home: hero, numbers, partners, the work, projects, latest three news posts
+├── about.html                    About: narrative, skill strips, five lessons, references
+├── portfolio.html                Six STAR case studies, publications, theses, posters and service
+├── projects.html                 Work beside the PhD: TRANSMIXR, volumetric capture, HackAthlone, vendor review
+├── cv.html                       Web CV (the PDF is assets/docs/Sahir-Sharma-CV.pdf)
+├── contact.html                  Contact form, profiles, location
+├── news.html                     News list: one <li> per post, turned into a timeline by news.js
+├── news-*.html                   26 posts, one file each (see the list below)
+├── template-suvr.html            |
+├── template-sumr.html            |
+├── template-stylus-xr.html       | one page per XR template: roadmap, what it can do, what it taught us
+├── template-muvr.html            |
+├── template-mumr.html            |
+├── 404.html                      Not found page
+├── brand/                        Brand guidelines page and the public brand kit (zip, PDF, assets/)
+├── campus/                       3D campus map, BUILT output. Edit apps/campus/ and rebuild, never by hand
+├── vercel.json                   Headers, caching, redirects
+├── robots.txt, sitemap.xml       Add every new page to sitemap.xml
 └── assets/
-    ├── css/site.css            The whole design system, commented by section
-    ├── js/main.js              Theme toggle, mobile nav, scroll reveal, form, lazy video
-    ├── js/scenes.js            The two WebGL scenes
-    ├── vendor/three.min.js     three.js r159 (MIT), vendored, see section 8
-    ├── fonts/                  Space Grotesk and JetBrains Mono, latin subset
-    ├── img/                    Photographs, favicon, and the logos/ drop folder
-    ├── media/                  Short MP4 clips with poster frames
-    └── docs/                   Sahir-Sharma-CV.pdf
+    ├── css/
+    │   ├── site.css              The whole design system, used by every page
+    │   ├── sitenav.css           Site directory side panels (loaded by sitenav.js)
+    │   ├── about.css, cv.css, news.css            Extras for those pages only
+    │   ├── gallery.css           Photo galleries (IMX Rio and Engineering Expo posts)
+    │   └── xr-explorer.css       Both XR Device Explorer posts
+    ├── js/
+    │   ├── main.js               Every page: theme, menu, scroll reveal, contact form, lazy video
+    │   ├── sitenav.js            Every page: site directory and "On this page" panels
+    │   ├── peek.js               Hover and tap cards: "i" buttons and roadmap tags (news and template pages)
+    │   ├── review.js             Review mode on test only (main.js skips it on sahir.fyi)
+    │   ├── scenes.js             The WebGL scenes on Home and Portfolio (uses vendor/three.min.js)
+    │   ├── news.js               Timeline and card view on news.html
+    │   ├── gallery.js            Gallery viewer (with gallery.css)
+    │   ├── cv.js                 Picture column on cv.html
+    │   ├── skills.js             Moving skill strips on about.html
+    │   ├── walk3d.js             Walkable 3D rooms in the TRANSMIXR post (uses vendor/three-r183, models/)
+    │   ├── xr-explorer.js        XR Device Explorer Gen 1 (data/xr-explorer-gen1.json)
+    │   ├── xr-gen2.js            XR Device Explorer Gen 2 (data/xr-explorer-gen2-specs.json)
+    │   └── campus-review.js      Map review on the test campus page only
+    ├── data/                     JSON for the two XR Device Explorers
+    ├── docs/                     CV PDF and the IMVIP short paper
+    ├── fonts/                    Space Grotesk and JetBrains Mono, latin subset, with licences
+    ├── img/                      Photos and drawings, named by topic (study-, drawn-, hackathlone-2026-...)
+    │   ├── logos/                Partner logos on the home page
+    │   ├── news/                 News thumbnails
+    │   ├── rio/, expo/           Gallery photos for those posts
+    │   └── skills/               Pictures for the About skill strips
+    ├── media/                    Short MP4 clips, each with a .jpg poster frame
+    ├── models/                   .glb models for walk3d.js
+    └── vendor/                   three.js r159 (three.min.js) and r183 (three-r183/), MIT
 ```
+
+### News posts
+
+| File | Title |
+| --- | --- |
+| `news-ai-personal-brand.html` | How AI Runs My Personal Brand |
+| `news-bsci-workshops.html` | Building a No-Code Tool With the Engineers Who Use It |
+| `news-cassini-dublin-2026.html` | Mentoring at the CASSINI Hackathon in Dublin |
+| `news-cleanroom-mr.html` | From a Factory in VR to a Cleanroom in Mixed Reality |
+| `news-confirm-2022.html` | My First Conference, on My Birthday |
+| `news-design-review-study.html` | Experiment One: Twenty Eight Engineers and a Headset |
+| `news-dmi-digital-twins.html` | Three Kinds of Digital Twin, and Where XR Fits |
+| `news-eduxr-2025.html` | Stylus XR at the EduXR Symposium |
+| `news-factory-in-vr.html` | A Whole Factory in Seven and a Half Minutes |
+| `news-graphic-medicine-2024.html` | A Week of Comics and Medicine at TUS |
+| `news-hackathlone-2023.html` | HackAthlone 2023: The First One |
+| `news-hackathlone-2024.html` | HackAthlone 2024: Growing Up |
+| `news-hackathlone-2025.html` | HackAthlone 2025: Learn, Launch, Lead |
+| `news-hackathlone-2026.html` | HackAthlone 2026: The Fourth Edition |
+| `news-imx-rio.html` | First Full Paper, and a Long Way to Rio |
+| `news-itag-award.html` | An Industry Award for a Project That Nearly Was Not |
+| `news-mmsys-stellenbosch.html` | Taking a Stylus to Stellenbosch |
+| `news-see-through-vs-passthrough.html` | See Through or Passthrough: Two Ways to Put CAD in a Room |
+| `news-spaceapps-limerick-2021.html` | Space Apps Comes to Ireland, Online |
+| `news-starting-the-phd.html` | A Year Between the Interview and Day One |
+| `news-thirty-minute-rule.html` | The Thirty Minute Rule |
+| `news-transfer-viva.html` | The Sentence That Rewrote My Thesis |
+| `news-transmixr.html` | Four Months in a Virtual Newsroom |
+| `news-tus-engineering-expo.html` | Three Years at the TUS Engineering Expo |
+| `news-xr-device-explorer-gen2.html` | XR Device Explorer Gen 2: Four Years of XR Headsets |
+| `news-xr-device-explorer.html` | XR Device Explorer Gen 1: 29 Headsets Compared |
+
+### Where to change what
+
+| To change | Edit |
+| --- | --- |
+| Menu or footer | The `<header>` and `<footer>` blocks, repeated in every page. Change them all together. |
+| Site directory panel | `assets/js/sitenav.js` |
+| Colours, fonts, spacing, cards | `assets/css/site.css` |
+| Latest news on Home | The three item list near the end of `index.html` |
+| Add a news post | Section 7 below |
+| Numbers on Home (templates, experts, sites, papers) | `index.html`, and check `portfolio.html` and `cv.html` say the same |
+| A template's roadmap or demos | Its `template-*.html` page (the hover cards use `data-peek`, see peek.js) |
+| Publications | `portfolio.html` and `cv.html`, both |
+| Downloadable CV | `assets/docs/Sahir-Sharma-CV.pdf`, built from `cv-latex/` at the repo root (section 6) |
+| Campus map | `apps/campus/`, then `npm run build:campus` from the repo root |
+| Redirects or headers | `vercel.json` |
+
+Where each claim comes from is in `docs/CONTENT-SOURCES.md`. Read it before
+changing research facts.
 
 Content lives directly in the HTML rather than in a data file, so it is
 editable without a build step and readable by search engines with JavaScript
