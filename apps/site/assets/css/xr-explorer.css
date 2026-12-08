@@ -138,9 +138,9 @@
 .xrd__g1{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-wash);background:var(--accent-wash);border-radius:100px;padding:2px 7px}
 
 /* Generation 2: sourced spec charts (xr-gen2.js) and the device list. */
-.xrd,.xrv,.xrv-t{--a-vr:#257de0;--a-video:#f47230;--a-optical:#00b894;--a-none:#7d55c7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.xrd,.xrv,.xrv-t){--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0}}
-:root[data-theme="dark"] :is(.xrd,.xrv,.xrv-t){--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0}
+.xrd,.xrv,.xrv-t{--a-vr:#257de0;--a-video:#f47230;--a-optical:#00b894;--a-none:#7d55c7;--a-screen:#c93a8b;--a-senses:#9a6a2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.xrd,.xrv,.xrv-t){--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0;--a-screen:#e35fa9;--a-senses:#c99055}}
+:root[data-theme="dark"] :is(.xrd,.xrv,.xrv-t){--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0;--a-screen:#e35fa9;--a-senses:#c99055}
 .xrx__key--none{background:var(--a-none)}
 .xrd__ai{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:1px 6px}
 .xrv{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:14px 14px 12px}
@@ -178,9 +178,9 @@
 .xrv__nc::before{content:"not confirmed";color:var(--muted);font-size:12px}
 
 /* Device card for Generation 2 (hover a dot or a device, tap on phones). */
-.xrv-card{--a-vr:#257de0;--a-video:#f47230;--a-optical:#00b894;--a-none:#7d55c7;position:fixed;z-index:1000;width:300px;max-width:calc(100vw - 16px);padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13.5px;line-height:1.45;pointer-events:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xrv-card{--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0}}
-:root[data-theme="dark"] .xrv-card{--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0}
+.xrv-card{--a-vr:#257de0;--a-video:#f47230;--a-optical:#00b894;--a-none:#7d55c7;--a-screen:#c93a8b;--a-senses:#9a6a2e;position:fixed;z-index:1000;width:300px;max-width:calc(100vw - 16px);padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13.5px;line-height:1.45;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xrv-card{--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0;--a-screen:#e35fa9;--a-senses:#c99055}}
+:root[data-theme="dark"] .xrv-card{--a-vr:#338ced;--a-video:#e76624;--a-optical:#00a888;--a-none:#9a78e0;--a-screen:#e35fa9;--a-senses:#c99055}
 .xrv-card.is-pinned{pointer-events:auto}
 .xrv-card.is-sheet{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-width:none}
 .xrv-card__top{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:start}
@@ -250,3 +250,12 @@
 .xrv__fd[open]>summary{margin-bottom:10px}
 .xrv__fbody{display:grid;gap:10px}
 @media (max-width:600px){.xrv__types button,.xrv__tog{font-size:12.5px;padding:4px 9px}}
+
+/* December: glasses free 3D screens and devices for other senses, placed after the continuum */
+.xrx__key--screen{background:var(--a-screen)}.xrx__key--senses{background:var(--a-senses)}
+.xrv__pt--screen .xrv__dot{fill:var(--a-screen)}.xrv__pt--senses .xrv__dot{fill:var(--a-senses)}
+.xrv__pt--screen .xrv__dot--nc{stroke:var(--a-screen)}.xrv__pt--senses .xrv__dot--nc{stroke:var(--a-senses)}
+.xrv__pt--screen .xrv__range{stroke:var(--a-screen)}.xrv__pt--senses .xrv__range{stroke:var(--a-senses)}
+.xrv-card__art--screen{--a:var(--a-screen)}.xrv-card__art--senses{--a:var(--a-senses)}
+.xrv__sep--edge{stroke:var(--text-2);stroke-width:1.5;stroke-dasharray:6 4}
+.xrd__proto{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px dashed var(--line);border-radius:100px;padding:1px 6px}
