@@ -11,9 +11,12 @@
 
   var GROUPS = [
     { id: "none", label: "AI glasses, no display", plain: "Smart glasses, no screen", band: "Real world", short: "Real" },
-    { id: "optical", label: "Optical see through", plain: "See through glasses (AR)", band: "Augmented reality", short: "Augmented" },
-    { id: "video", label: "Video passthrough", plain: "Headset that shows the room (MR)", band: "Mixed, via cameras", short: "Mixed" },
-    { id: "vr", label: "Virtual reality", plain: "Fully virtual headset (VR)", band: "Virtual world", short: "Virtual" }
+    { id: "optical", label: "Optical see through", plain: "See through glasses (AR)", band: "Augmented reality", short: "AR" },
+    { id: "video", label: "Video passthrough", plain: "Headset that shows the room (MR)", band: "Mixed, via cameras", short: "MR" },
+    { id: "vr", label: "Virtual reality", plain: "Fully virtual headset (VR)", band: "Virtual world", short: "VR" },
+    /* beyond the headset: these sit after the continuum, not on it */
+    { id: "screen", label: "Glasses free 3D screen", plain: "3D screen, no headset", band: "3D screen", short: "3D", off: true },
+    { id: "senses", label: "Beyond sight", plain: "Touch, smell, motion and body signals", band: "Other senses", short: "Senses", off: true }
   ];
   var GI = {}; GROUPS.forEach(function (g, i) { GI[g.id] = i; });
 
@@ -24,13 +27,13 @@
     year: { x: "year", y: "price", title: "Launch price over time" }
   };
   var Y = {
-    price: { label: "Launch price, US dollars (log scale)", ticks: [100, 300, 1000, 3000, 10000], get: function (d) { return d.p; },
+    price: { label: "Launch price, US dollars (log scale)", ticks: [100, 300, 1000, 3000, 10000, 30000], get: function (d) { return d.p; },
       missing: "No confirmed US price" },
-    weight: { label: "Weight, grams (log scale)", ticks: [30, 100, 300, 1000], get: function (d) { return d.w; },
-      missing: "No confirmed weight" },
+    weight: { label: "Weight, grams (log scale)", ticks: [10, 30, 100, 300, 1000], get: function (d) { return d.w; },
+      missing: "No confirmed weight, or not worn" },
     pixels: { label: "Megapixels per eye (log scale)", ticks: [0.1, 0.2, 0.5, 1, 2, 5, 10, 20],
       get: function (d) { return d.px ? d.px[0] * d.px[1] / 1e6 : null; },
-      missing: "No display, or not confirmed" }
+      missing: "No display per eye, or not confirmed" }
   };
 
   /* Fixed filter choices, in plain words for buyers */
@@ -40,16 +43,23 @@
     weight: { label: "Weight", opts: [
       ["", "Any weight"], ["0-100", "Under 100 g, like glasses"], ["100-300", "100 to 300 g"], ["300-", "Over 300 g, a headset"]] },
     year: { label: "Released", opts: [
-      ["", "Any year"], ["2025-", "2025 or later"], ["2023-2024", "2023 to 2024"], ["-2022", "2022 or earlier"]] }
+      ["", "Any year"], ["2025-", "2025 or later"], ["2023-2024", "2023 to 2024"], ["-2022", "2022 or earlier"]] },
+    buy: { label: "Can you buy it?", opts: [
+      ["", "Any"], ["sale", "On sale, or was sold"], ["soon", "Announced, not shipping yet"], ["proto", "Prototype, or never sold"]] }
   };
+  function avail(d) {
+    if (d.proto || /will not launch|cancelled/.test(d.st || "")) return "proto";
+    if (/^announced/.test(d.st || "")) return "soon";
+    return "sale";
+  }
   var TOGGLES = [
-    ["ai", "Has an AI assistant", function (d) { return !!d.ai || d.g === "none"; }],
+    ["ai", "Has an AI assistant", function (d) { return !!d.ai || (d.g === "none" && !d.proto); }],
     ["photo", "Has a real photo", function (d) { return !!d.ph; }],
     ["g1", "Also in Gen 1 (2022)", function (d) { return !!d.g1; }]
   ];
 
   var data = [], view = "price";
-  var F = { makers: [], types: [], price: "", weight: "", year: "", ai: false, photo: false, g1: false };
+  var F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", ai: false, photo: false, g1: false };
   var sel = [];
   var plot = root.querySelector(".xrv__plot");
   var foot = root.querySelector(".xrv__foot");
@@ -97,11 +107,12 @@
     if (F.makers.length && !families(d.m).some(function (f) { return F.makers.indexOf(f) >= 0; })) return false;
     if (F.types.length && F.types.indexOf(d.g) < 0) return false;
     if (!inBand(d.p, F.price) || !inBand(d.w, F.weight) || !inYear(d.y, F.year)) return false;
+    if (F.buy && avail(d) !== F.buy) return false;
     for (var i = 0; i < TOGGLES.length; i++) if (F[TOGGLES[i][0]] && !TOGGLES[i][2](d)) return false;
     return true;
   }
   function anyFilter() {
-    return F.makers.length || F.types.length || F.price || F.weight || F.year || F.ai || F.photo || F.g1;
+    return F.makers.length || F.types.length || F.price || F.weight || F.year || F.buy || F.ai || F.photo || F.g1;
   }
 
   /* ---- Chart ---- */
@@ -116,7 +127,7 @@
     plot.textContent = "";
     var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": v.title + ". The same data is in the table below." }, plot);
 
-    var lo = Math.log(ya.ticks[0] * 0.8), hi = Math.log(ya.ticks[ya.ticks.length - 1] * 1.1);
+    var lo = Math.log(ya.ticks[0] * 0.7), hi = Math.log(ya.ticks[ya.ticks.length - 1] * 1.1);
     var yPos = function (val) { return m.t + ih - (Math.log(val) - lo) / (hi - lo) * ih; };
 
     var xPos, xTicks, cols;
@@ -132,7 +143,10 @@
       xTicks = []; for (var yr = y0; yr <= y1; yr++) xTicks.push({ x: m.l + iw * (yr - y0 + 0.5) / cols, t: String(yr) });
       xTicks.push({ x: m.l + iw * (cols - 0.5) / cols, t: narrow ? "?" : "No year" });
     }
-    for (var c = 1; c < cols; c++) el("line", { x1: m.l + iw * c / cols, x2: m.l + iw * c / cols, y1: m.t, y2: m.t + ih + gap + lane, class: "xrv__sep" }, svg);
+    for (var c = 1; c < cols; c++) {
+      var edge = v.x === "band" && GROUPS[c].off && !GROUPS[c - 1].off; // where the continuum ends
+      el("line", { x1: m.l + iw * c / cols, x2: m.l + iw * c / cols, y1: m.t, y2: m.t + ih + gap + lane, class: edge ? "xrv__sep xrv__sep--edge" : "xrv__sep" }, svg);
+    }
 
     ya.ticks.forEach(function (t) {
       var y = yPos(t);
@@ -148,7 +162,7 @@
       el("text", { x: t.x, y: H - 8, class: "xrv__tick", "text-anchor": "middle" }, svg).textContent = t.t;
     });
     ylab.textContent = ya.label;
-    xlab.textContent = v.x === "band" ? "Real world to virtual world, after Milgram and colleagues (1994)" : "Year released, or announced if not yet shipped";
+    xlab.textContent = v.x === "band" ? "Real world to virtual world, after Milgram and colleagues (1994), then devices beyond the headset" : "Year released, or announced if not yet shipped";
 
     var shown = 0, matched = 0, nc = 0, top = [];
     data.forEach(function (d) {
@@ -197,7 +211,7 @@
   }
 
   /* ---- Device card: shown on hover, pinned on tap or click ---- */
-  var NOUN = { none: "AI glasses without a display", optical: "see through devices", video: "video passthrough headsets", vr: "VR headsets" };
+  var NOUN = { none: "AI glasses without a display", optical: "see through devices", video: "video passthrough headsets", vr: "VR headsets", screen: "3D screens", senses: "devices for other senses" };
   var card = document.createElement("div");
   card.className = "xrv-card"; card.hidden = true; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Device details");
   document.body.appendChild(card);
@@ -205,7 +219,14 @@
 
   function art(d) {
     var A = '<svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
-    if (d.g === "vr" || d.g === "video") {
+    if (d.g === "screen") {
+      A += '<rect class="o" x="22" y="6" width="76" height="44" rx="4"/><path class="o" d="M60 50v8M44 58h32"/>' +
+        '<path class="a" d="M48 34l12-7 12 7-12 7z"/><path class="a" d="M48 34v-10l12-7 12 7v10"/>';
+    } else if (d.g === "senses") {
+      A += '<rect class="o" x="44" y="30" width="34" height="28" rx="9"/><rect class="o" x="45" y="12" width="7" height="22" rx="3.5"/>' +
+        '<rect class="o" x="54" y="8" width="7" height="26" rx="3.5"/><rect class="o" x="63" y="10" width="7" height="24" rx="3.5"/><rect class="o" x="72" y="16" width="7" height="20" rx="3.5"/>' +
+        '<path class="a" d="M30 26c-4 4-4 12 0 16M22 20c-8 8-8 20 0 28M90 26c4 4 4 12 0 16M98 20c8 8 8 20 0 28"/>';
+    } else if (d.g === "vr" || d.g === "video") {
       A += '<path class="o" d="M10 30c0-10 6-16 16-16h68c10 0 16 6 16 16v6c0 9-6 14-14 14H82c-5 0-8-6-12-10-3-2-7-2-10 0-4 4-7 10-12 10H24c-8 0-14-5-14-14z"/>' +
         '<path class="o" d="M10 28H4M110 28h6"/>';
       if (d.g === "video") A += '<circle class="a" cx="34" cy="31" r="5"/><circle class="a" cx="86" cy="31" r="5"/><circle class="f" cx="60" cy="22" r="2.5"/>';
@@ -247,6 +268,7 @@
   function fill(d) {
     var tags = [];
     if (d.g1) tags.push("In Gen 1");
+    if (avail(d) === "proto" && !d.st) tags.push("prototype");
     if (d.ai) tags.push("AI glasses");
     if (d.st) tags.push(d.st);
     var active = { price: "p", year: "p", weight: "w", pixels: "x" }[view];
@@ -387,7 +409,7 @@
   });
 
   var bandsRow = panel.querySelector(".xrv__frow--bands");
-  ["price", "weight", "year"].forEach(function (k) {
+  ["price", "weight", "year", "buy"].forEach(function (k) {
     var lab = document.createElement("label"); lab.className = "xrv__band";
     var s = document.createElement("span"); s.className = "xrv__flab"; s.textContent = BANDS[k].label;
     var select = document.createElement("select"); select.className = "xrv__sel"; select.dataset.band = k;
@@ -411,7 +433,7 @@
     if (v && F.makers.indexOf(v) < 0) { F.makers.push(v); refresh(); }
   });
   panel.querySelector(".xrv__clear").addEventListener("click", function () {
-    F = { makers: [], types: [], price: "", weight: "", year: "", ai: false, photo: false, g1: false };
+    F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", ai: false, photo: false, g1: false };
     sel = [];
     panel.querySelectorAll("select[data-band]").forEach(function (s) { s.value = ""; });
     refresh();

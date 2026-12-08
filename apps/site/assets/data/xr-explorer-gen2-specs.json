@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-05",
- "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source.",
+ "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source. New in December: glasses free 3D screens (g screen) and devices for other senses (g senses). proto marks a prototype or a device never sold. wn notes why a weight is missing (not worn means the device is not worn on the body).",
  "devices": [
   {
    "n": "Bigscreen Beyond",
@@ -1597,6 +1597,404 @@
     "https://www.gizmochina.com/2025/06/26/xiaomi-launches-its-first-ai-glasses-with-2k-video-recording-voice-assistant-and-a-1999-yuan-price-tag/"
    ],
    "pn": "CNY 1,999"
+  },
+  {
+   "n": "Meta Orion",
+   "m": "Meta",
+   "g": "optical",
+   "y": 2024,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://about.fb.com/news/2024/09/introducing-orion-our-first-true-augmented-reality-glasses/",
+    "https://uploadvr.com/meta-connect-2024-orion-prototype-ar-glasses"
+   ],
+   "wn": "under 100 (glasses only, says Meta)",
+   "pxn": "not published",
+   "st": "prototype, not for sale",
+   "proto": 1
+  },
+  {
+   "n": "CREAL Clarity",
+   "m": "CREAL",
+   "g": "optical",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://prnewswire.com/news-releases/creal-unveils-its-new-light-field-display-for-augmented-reality-the-next-generation-of-ar-coming-today-302356519.html",
+    "https://mixed-news.com/en/creal-clarity/"
+   ],
+   "pxn": "light field display, not a pixel panel",
+   "st": "display for makers to build in, not a product",
+   "proto": 1
+  },
+  {
+   "n": "Mojo Lens",
+   "m": "Mojo Vision",
+   "g": "optical",
+   "y": 2022,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://spectrum.ieee.org/looking-through-mojo-visions-newest-ar-contact-lens",
+    "https://www.axios.com/2022/03/30/smart-contact-lenses-augmented-reality"
+   ],
+   "pxn": "14,000 pixels per inch microLED, under 0.5 mm across",
+   "st": "prototype contact lens, not for sale",
+   "proto": 1
+  },
+  {
+   "n": "Sightful Spacetop G1",
+   "m": "Sightful",
+   "g": "optical",
+   "y": 2024,
+   "p": 1900,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://roadtovr.com/sightful-spacetop-g1-ar-headset-laptop-release/",
+    "https://www.engadget.com/ar-vr/spacetop-ar-is-now-an-expensive-windows-app-instead-of-a-useless-screenless-laptop-140030911.html"
+   ],
+   "pn": "with XREAL Air 2 Ultra glasses",
+   "st": "cancelled, became Windows software in 2025",
+   "proto": 1
+  },
+  {
+   "n": "StarVR One",
+   "m": "StarVR",
+   "g": "vr",
+   "y": 2020,
+   "p": 3200,
+   "w": null,
+   "wb": "",
+   "px": [
+    1830,
+    1464
+   ],
+   "s": [
+    "https://www.roadtovr.com/starvr-one-launch-acer-starbreeze/",
+    "https://techpowerup.com/265626/starvr-one-vr-headset-now-available-for-purchase"
+   ],
+   "pn": "headset only, enterprise"
+  },
+  {
+   "n": "Meta Boba 3",
+   "m": "Meta",
+   "g": "vr",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.meta.com/blog/reality-labs-research-tiramisu-boba-3-siggraph-2025-ultrawide-fov-hyperrealistic-vr/",
+    "https://uploadvr.com/meta-details-boba-3-ultra-wide-field-of-view-tiramisu-hyperrealistic-vr-headset-prototypes"
+   ],
+   "pxn": "about 4K by 4K, over a 180 degree view",
+   "st": "research prototype, not for sale",
+   "proto": 1
+  },
+  {
+   "n": "Meta Tiramisu",
+   "m": "Meta",
+   "g": "vr",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.meta.com/blog/reality-labs-research-tiramisu-boba-3-siggraph-2025-ultrawide-fov-hyperrealistic-vr/",
+    "https://uploadvr.com/meta-details-boba-3-ultra-wide-field-of-view-tiramisu-hyperrealistic-vr-headset-prototypes"
+   ],
+   "pxn": "90 pixels per degree, over a 33 degree view",
+   "st": "research prototype, not for sale",
+   "proto": 1
+  },
+  {
+   "n": "Meta Aria Gen 2",
+   "m": "Meta",
+   "g": "none",
+   "y": 2025,
+   "p": null,
+   "w": 75,
+   "wb": "about, by frame size",
+   "px": null,
+   "s": [
+    "https://www.meta.com/blog/project-aria-gen-2-next-generation-egocentric-research-glasses-reality-labs-ai-robotics/",
+    "https://www.uploadvr.com/meta-aria-gen-2-upgraded-research-glasses/"
+   ],
+   "st": "research partners only, not for sale",
+   "proto": 1
+  },
+  {
+   "n": "Looking Glass Go",
+   "m": "Looking Glass",
+   "g": "screen",
+   "y": 2023,
+   "p": 300,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://mezha.ua/en/2023/12/06/looking-glass-go-a-portable-3d-display-for-300/",
+    "https://techcrunch.com/2024/08/08/looking-glass-new-lineup-includes-a-300-phone-sized-holographic-display/"
+   ],
+   "pn": "retail, $199 early on Kickstarter",
+   "wn": "not worn",
+   "pxn": "6 inch 2560 x 1440 panel, shared across many views"
+  },
+  {
+   "n": "Sony Spatial Reality Display ELF-SR2",
+   "m": "Sony",
+   "g": "screen",
+   "y": 2023,
+   "p": 5000,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.thefpsreview.com/2023/04/04/sony-launches-27-4k-spatial-reality-display-with-glasses-free-3d-technology-and-5000-price/",
+    "https://www.tvtechnology.com/news/sony-electronics-introduces-new-spatial-reality-display"
+   ],
+   "wn": "not worn",
+   "pxn": "27 inch 3840 x 2160 panel, with eye tracking"
+  },
+  {
+   "n": "Acer SpatialLabs View Pro 27",
+   "m": "Acer",
+   "g": "screen",
+   "y": 2024,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://news.acer.com/new-acer-spatiallabs-view-pro-27-display-elevates-glasses-free-stereoscopic-3d-experiences",
+    "https://www.tomshardware.com/news/acer-spatiallabs-view-pro-glasses-free-3d"
+   ],
+   "pn": "price not announced at launch",
+   "wn": "not worn",
+   "pxn": "27 inch 3840 x 2160 panel, with eye tracking"
+  },
+  {
+   "n": "HaptX Gloves G1",
+   "m": "HaptX",
+   "g": "senses",
+   "y": 2022,
+   "p": 5495,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.roadtovr.com/haptx-haptic-gloves-g1-price-release-date/",
+    "https://uploadvr.com/haptx-gloves-g1-price-shipping/"
+   ],
+   "pn": "per pair, plus a subscription from $495 a month"
+  },
+  {
+   "n": "SenseGlove Nova 2",
+   "m": "SenseGlove",
+   "g": "senses",
+   "y": 2023,
+   "p": 5999,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.senseglove.com/product/nova-2/",
+    "https://mixed-news.com/en/senseglove-nova-2-wireless-vr-glove-with-palm-feedback-soon-available-worldwide/"
+   ],
+   "pn": "set of two gloves"
+  },
+  {
+   "n": "bHaptics TactGlove DK2",
+   "m": "bHaptics",
+   "g": "senses",
+   "y": 2024,
+   "p": 249,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://bhaptics.com/en/shop/tactglove"
+   ],
+   "pn": "pair"
+  },
+  {
+   "n": "bHaptics TactSuit Pro",
+   "m": "bHaptics",
+   "g": "senses",
+   "y": 2024,
+   "p": 499,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://roadtovr.com/bhaptics-new-tactsuit-vr-haptic-pre-orders/",
+    "https://www.uploadvr.com/bhaptics-tactsuit-pro-tactsuit-air-tactsleeve/"
+   ]
+  },
+  {
+   "n": "Teslasuit XR5",
+   "m": "Teslasuit",
+   "g": "senses",
+   "y": 2026,
+   "p": 9900,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://teslasuit.io/blog/teslasuit-unveils-xr5-the-next-generation-haptic-interface/",
+    "https://hiverlab.com/teslasuit-xr5-unveiled-in-2026"
+   ],
+   "pn": "list price"
+  },
+  {
+   "n": "Emerge Wave-1",
+   "m": "Emerge",
+   "g": "senses",
+   "y": 2022,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://prnewswire.com/news-releases/emerge-launches-its-first-product-to-bring-physical-touch-to-the-metaverse-301470423.html",
+    "https://www.auganix.org/emerge-launches-kickstarter-campaign-to-bring-bare-hands-tactile-experiences-to-virtual-reality-with-its-ultrasonic-device"
+   ],
+   "pn": "Kickstarter pledges from $350",
+   "wn": "not worn"
+  },
+  {
+   "n": "OVR Technology Omara",
+   "m": "OVR Technology",
+   "g": "senses",
+   "y": 2026,
+   "p": 549,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.gamespress.com/New-Gaming-Kickstarter-The-Omara-Scent-Display"
+   ],
+   "pn": "launch bundle",
+   "wn": "not worn",
+   "st": "announced, ships late 2026"
+  },
+  {
+   "n": "OpenBCI Galea",
+   "m": "OpenBCI",
+   "g": "senses",
+   "y": 2022,
+   "p": 25000,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://varjo.com/news/openbci-and-varjo-partner-to-bring-neurotechnology-to-spatial-computing",
+    "https://www.freethink.com/ar-vr/galea-beta",
+    "https://skarredghost.com/2022/05/31/galea-openbci-varjo-aero/"
+   ],
+   "pn": "beta, with a Varjo Aero headset"
+  },
+  {
+   "n": "Meta Neural Band",
+   "m": "Meta",
+   "g": "senses",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+    "https://www.meta.com/ai-glasses/accessories/neural-band/"
+   ],
+   "pn": "comes with Meta Ray-Ban Display ($799)"
+  },
+  {
+   "n": "AlterEgo",
+   "m": "AlterEgo",
+   "g": "senses",
+   "y": 2025,
+   "p": null,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://www.axios.com/2025/09/08/startup-query-ai-silent-speech-neural-interface",
+    "https://www.media.mit.edu/projects/alterego/overview/"
+   ],
+   "st": "shown, not for sale yet",
+   "proto": 1
+  },
+  {
+   "n": "Virtuix Omni One",
+   "m": "Virtuix",
+   "g": "senses",
+   "y": 2024,
+   "p": 2595,
+   "w": null,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://virtuix.com/blogs/news/omni-one-virtuix-s-full-body-vr-gaming-system-launches-today",
+    "https://roadtovr.com/virtuix-omni-one-vr-treadmill-price-release-date/"
+   ],
+   "pn": "includes a Pico headset",
+   "wn": "not worn"
+  },
+  {
+   "n": "Sony mocopi",
+   "m": "Sony",
+   "g": "senses",
+   "y": 2023,
+   "p": 449,
+   "w": 8,
+   "wb": "each of six sensors",
+   "px": null,
+   "s": [
+    "https://gizmodo.com/sony-mocopi-motion-tracking-us-launch-449-1850571826",
+    "https://www.sportsvideo.org/2023/07/06/sony-electronics-announces-mobile-motion-capture-system-mocopi-in-the-u-s-market/"
+   ],
+   "pn": "US launch, six sensors"
+  },
+  {
+   "n": "HTC Vive Ultimate Tracker",
+   "m": "HTC",
+   "g": "senses",
+   "y": 2023,
+   "p": 199,
+   "w": 94,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://prnewswire.com/news-releases/htc-vive-announces-vive-ultimate-tracker-for-all-in-one-xr-headsets-and-pc-vr-streaming-301999898.html",
+    "https://roadtovr.com/htc-vive-ultimate-tracker-price-release/"
+   ]
+  },
+  {
+   "n": "Ultraleap Leap Motion Controller 2",
+   "m": "Ultraleap",
+   "g": "senses",
+   "y": 2023,
+   "p": 139,
+   "w": 29,
+   "wb": "",
+   "px": null,
+   "s": [
+    "https://prnewswire.com/news-releases/ultraleap-launches-second-generation-of-iconic-hand-tracking-camera--leap-motion-controller-2-301838782.html",
+    "https://www.ultraleap.com/product/leap-2/"
+   ]
   }
  ]
 }
