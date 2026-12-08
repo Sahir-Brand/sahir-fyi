@@ -1,15 +1,22 @@
-/* XR Device Explorer Gen 2: sourced spec charts and data table.
-   Data: assets/data/xr-explorer-gen2-specs.json. Plain JS and SVG, no libraries. */
+/* XR Device Explorer Gen 2: sourced spec charts, buyer friendly filters and the data table.
+   Data: assets/data/xr-explorer-gen2-specs.json. Plain JS and SVG, no libraries.
+   Every device appears on every chart. A device with no confirmed value for a view sits in the
+   "not confirmed yet" strip at the bottom (or the "no year" column), never at a guessed spot.
+   Filters are fixed choices only. Devices that do not match fade on the chart and leave the table.
+   Up to three devices can be highlighted; the highlight follows them across every view. */
 (function () {
   "use strict";
   var root = document.getElementById("xrv");
   if (!root) return;
 
   var GROUPS = [
-    { id: "none", label: "AI glasses, no display", band: "Real world", short: "Real" },
-    { id: "optical", label: "Optical see through", band: "Augmented reality", short: "Augmented" },
-    { id: "video", label: "Video passthrough", band: "Mixed, via cameras", short: "Mixed" },
-    { id: "vr", label: "Virtual reality", band: "Virtual world", short: "Virtual" }
+    { id: "none", label: "AI glasses, no display", plain: "Smart glasses, no screen", band: "Real world", short: "Real" },
+    { id: "optical", label: "Optical see through", plain: "See through glasses (AR)", band: "Augmented reality", short: "AR" },
+    { id: "video", label: "Video passthrough", plain: "Headset that shows the room (MR)", band: "Mixed, via cameras", short: "MR" },
+    { id: "vr", label: "Virtual reality", plain: "Fully virtual headset (VR)", band: "Virtual world", short: "VR" },
+    /* beyond the headset: these sit after the continuum, not on it */
+    { id: "screen", label: "Glasses free 3D screen", plain: "3D screen, no headset", band: "3D screen", short: "3D", off: true },
+    { id: "senses", label: "Beyond sight", plain: "Touch, smell, motion and body signals", band: "Other senses", short: "Senses", off: true }
   ];
   var GI = {}; GROUPS.forEach(function (g, i) { GI[g.id] = i; });
 
@@ -20,16 +27,40 @@
     year: { x: "year", y: "price", title: "Launch price over time" }
   };
   var Y = {
-    price: { label: "Launch price, US dollars (log scale)", ticks: [100, 300, 1000, 3000, 10000], get: function (d) { return d.p; },
-      fmt: function (v) { return "$" + v.toLocaleString("en-US"); } },
-    weight: { label: "Weight, grams (log scale)", ticks: [30, 100, 300, 1000], get: function (d) { return d.w; },
-      fmt: function (v) { return v + " g"; } },
+    price: { label: "Launch price, US dollars (log scale)", ticks: [100, 300, 1000, 3000, 10000, 30000], get: function (d) { return d.p; },
+      missing: "No confirmed US price" },
+    weight: { label: "Weight, grams (log scale)", ticks: [10, 30, 100, 300, 1000], get: function (d) { return d.w; },
+      missing: "No confirmed weight, or not worn" },
     pixels: { label: "Megapixels per eye (log scale)", ticks: [0.1, 0.2, 0.5, 1, 2, 5, 10, 20],
       get: function (d) { return d.px ? d.px[0] * d.px[1] / 1e6 : null; },
-      fmt: function (v) { return (v < 1 ? v.toFixed(2) : v.toFixed(1)) + " MP"; } }
+      missing: "No display per eye, or not confirmed" }
   };
 
+  /* Fixed filter choices, in plain words for buyers */
+  var BANDS = {
+    price: { label: "Budget", opts: [
+      ["", "Any price"], ["0-500", "Under $500"], ["500-1000", "$500 to $1,000"], ["1000-2000", "$1,000 to $2,000"], ["2000-", "Over $2,000"]] },
+    weight: { label: "Weight", opts: [
+      ["", "Any weight"], ["0-100", "Under 100 g, like glasses"], ["100-300", "100 to 300 g"], ["300-", "Over 300 g, a headset"]] },
+    year: { label: "Released", opts: [
+      ["", "Any year"], ["2025-", "2025 or later"], ["2023-2024", "2023 to 2024"], ["-2022", "2022 or earlier"]] },
+    buy: { label: "Can you buy it?", opts: [
+      ["", "Any"], ["sale", "On sale, or was sold"], ["soon", "Announced, not shipping yet"], ["proto", "Prototype, or never sold"]] }
+  };
+  function avail(d) {
+    if (d.proto || /will not launch|cancelled/.test(d.st || "")) return "proto";
+    if (/^announced/.test(d.st || "")) return "soon";
+    return "sale";
+  }
+  var TOGGLES = [
+    ["ai", "Has an AI assistant", function (d) { return !!d.ai || (d.g === "none" && !d.proto); }],
+    ["photo", "Has a real photo", function (d) { return !!d.ph; }],
+    ["g1", "Also in Gen 1 (2022)", function (d) { return !!d.g1; }]
+  ];
+
   var data = [], view = "price";
+  var F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", ai: false, photo: false, g1: false };
+  var sel = [];
   var plot = root.querySelector(".xrv__plot");
   var foot = root.querySelector(".xrv__foot");
   var ylab = root.querySelector(".xrv__ylab"), xlab = root.querySelector(".xrv__xlab");
@@ -37,6 +68,7 @@
 
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
   function el(name, attrs, parent) { var n = document.createElementNS(svgNS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function money(d) {
     if (d.p == null) return d.pn || "";
     return "$" + d.p.toLocaleString("en-US") + (d.pn ? " (" + d.pn + ")" : "");
@@ -51,29 +83,69 @@
     return d.px[0] + " x " + d.px[1] + (d.mono ? " (one eye)" : "");
   }
 
+  /* ---- Companies: "Meta and Ray-Ban" counts for Meta and for Ray-Ban; "(then Nreal)" is an old name ---- */
+  function families(m) {
+    return m.split(/\s+and\s+|\s*\(\s*|\s*\)\s*/).map(function (s) { return s.trim(); })
+      .filter(function (s) { return s && !/^then\s/i.test(s); });
+  }
+
+  /* ---- Filtering ---- */
+  function inBand(v, band) {
+    if (!band) return true;
+    if (v == null) return false;
+    var p = band.split("-"), lo = p[0] === "" ? -Infinity : +p[0], hi = p[1] === "" ? Infinity : +p[1];
+    if (Array.isArray(v)) return v[1] >= lo && v[0] < hi;
+    return v >= lo && v < hi;
+  }
+  function inYear(y, band) {
+    if (!band) return true;
+    if (!y) return false;
+    var p = band.split("-"), lo = p[0] === "" ? -Infinity : +p[0], hi = p[1] === "" ? Infinity : +p[1];
+    return y >= lo && y <= hi;
+  }
+  function matches(d) {
+    if (F.makers.length && !families(d.m).some(function (f) { return F.makers.indexOf(f) >= 0; })) return false;
+    if (F.types.length && F.types.indexOf(d.g) < 0) return false;
+    if (!inBand(d.p, F.price) || !inBand(d.w, F.weight) || !inYear(d.y, F.year)) return false;
+    if (F.buy && avail(d) !== F.buy) return false;
+    for (var i = 0; i < TOGGLES.length; i++) if (F[TOGGLES[i][0]] && !TOGGLES[i][2](d)) return false;
+    return true;
+  }
+  function anyFilter() {
+    return F.makers.length || F.types.length || F.price || F.weight || F.year || F.buy || F.ai || F.photo || F.g1;
+  }
+
+  /* ---- Chart ---- */
   function draw() {
     var v = VIEWS[view], ya = Y[v.y];
-    var W = Math.max(280, plot.clientWidth), H = Math.round(Math.min(440, Math.max(340, W * 0.6)));
+    var W = Math.max(280, plot.clientWidth), H = Math.round(Math.min(480, Math.max(380, W * 0.64)));
     var narrow = W < 560;
-    var m = { l: narrow ? 40 : 52, r: 10, t: 10, b: 28 };
+    var lane = narrow ? 44 : 36, gap = 18;
+    var m = { l: narrow ? 40 : 52, r: 10, t: 10, b: 28 + lane + gap };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var laneY = m.t + ih + gap + lane / 2;
     plot.textContent = "";
     var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": v.title + ". The same data is in the table below." }, plot);
 
-    var lo = Math.log(ya.ticks[0] * 0.8), hi = Math.log(ya.ticks[ya.ticks.length - 1] * 1.1);
+    var lo = Math.log(ya.ticks[0] * 0.7), hi = Math.log(ya.ticks[ya.ticks.length - 1] * 1.1);
     var yPos = function (val) { return m.t + ih - (Math.log(val) - lo) / (hi - lo) * ih; };
 
-    var xPos, xTicks;
+    var xPos, xTicks, cols;
     if (v.x === "band") {
-      var bw = iw / GROUPS.length;
-      xPos = function (d) { return m.l + bw * (GI[d.g] + 0.18 + 0.64 * hash(d.n)); };
+      cols = GROUPS.length;
+      var bw = iw / cols;
+      xPos = function (d) { return m.l + bw * (GI[d.g] + 0.14 + 0.72 * hash(d.n)); };
       xTicks = GROUPS.map(function (g, i) { return { x: m.l + bw * (i + 0.5), t: narrow ? g.short : g.band }; });
-      for (var i = 1; i < GROUPS.length; i++) el("line", { x1: m.l + bw * i, x2: m.l + bw * i, y1: m.t, y2: m.t + ih, class: "xrv__sep" }, svg);
     } else {
-      var y0 = 2019, y1 = 2026, span = y1 - y0 + 1;
-      xPos = function (d) { return m.l + iw * ((d.y - y0) + 0.2 + 0.6 * hash(d.n)) / span; };
-      xTicks = []; for (var yr = y0; yr <= y1; yr++) xTicks.push({ x: m.l + iw * (yr - y0 + 0.5) / span, t: String(yr) });
-      for (var k = 1; k < span; k++) el("line", { x1: m.l + iw * k / span, x2: m.l + iw * k / span, y1: m.t, y2: m.t + ih, class: "xrv__sep" }, svg);
+      var y0 = 2019, y1 = 2026;
+      cols = y1 - y0 + 2; // one extra column for "no year"
+      xPos = function (d) { var c = d.y ? d.y - y0 : cols - 1; return m.l + iw * (c + 0.18 + 0.64 * hash(d.n)) / cols; };
+      xTicks = []; for (var yr = y0; yr <= y1; yr++) xTicks.push({ x: m.l + iw * (yr - y0 + 0.5) / cols, t: String(yr) });
+      xTicks.push({ x: m.l + iw * (cols - 0.5) / cols, t: narrow ? "?" : "No year" });
+    }
+    for (var c = 1; c < cols; c++) {
+      var edge = v.x === "band" && GROUPS[c].off && !GROUPS[c - 1].off; // where the continuum ends
+      el("line", { x1: m.l + iw * c / cols, x2: m.l + iw * c / cols, y1: m.t, y2: m.t + ih + gap + lane, class: edge ? "xrv__sep xrv__sep--edge" : "xrv__sep" }, svg);
     }
 
     ya.ticks.forEach(function (t) {
@@ -81,39 +153,65 @@
       el("line", { x1: m.l, x2: m.l + iw, y1: y, y2: y, class: "xrv__grid" }, svg);
       el("text", { x: m.l - 6, y: y + 4, class: "xrv__tick", "text-anchor": "end" }, svg).textContent = v.y === "price" ? (t >= 1000 ? "$" + t / 1000 + "k" : "$" + t) : String(t);
     });
+    /* the strip for devices with no confirmed value */
+    el("rect", { x: m.l, y: m.t + ih + gap, width: iw, height: lane, rx: 6, class: "xrv__lane" }, svg);
+    el("text", { x: m.l + iw - 4, y: m.t + ih + gap - 4, class: "xrv__lanelab", "text-anchor": "end" }, svg).textContent = ya.missing + " ↓";
+
     xTicks.forEach(function (t) {
-      if (narrow && v.x === "year" && t.t % 2) return;
-      el("text", { x: t.x, y: m.t + ih + 18, class: "xrv__tick", "text-anchor": "middle" }, svg).textContent = t.t;
+      if (narrow && v.x === "year" && /^\d+$/.test(t.t) && t.t % 2) return;
+      el("text", { x: t.x, y: H - 8, class: "xrv__tick", "text-anchor": "middle" }, svg).textContent = t.t;
     });
     ylab.textContent = ya.label;
-    xlab.textContent = v.x === "band" ? "Real world to virtual world, after Milgram and colleagues (1994)" : "Year released, or announced if not yet shipped";
+    xlab.textContent = v.x === "band" ? "Real world to virtual world, after Milgram and colleagues (1994), then devices beyond the headset" : "Year released, or announced if not yet shipped";
 
-    if (v.y === "pixels") el("text", { x: m.l + iw / 8, y: m.t + ih / 2, class: "xrv__tick", "text-anchor": "middle" }, svg).textContent = "no display";
-    var shown = 0, total = 0;
+    var shown = 0, matched = 0, nc = 0, top = [];
     data.forEach(function (d) {
-      total++;
-      var val = ya.get(d);
-      if (val == null || (v.x === "year" && !d.y)) return;
-      shown++;
-      var x = xPos(d), g = el("g", { class: "xrv__pt xrv__pt--" + d.g }, svg);
-      if (Array.isArray(val)) {
+      var ok = matches(d); if (ok) matched++;
+      var val = ya.get(d), x = xPos(d);
+      var g = el("g", { class: "xrv__pt xrv__pt--" + d.g + (ok ? "" : " is-dim") + (sel.indexOf(d.n) >= 0 ? " is-sel" : "") }, null);
+      var cy;
+      if (val == null) {
+        nc++;
+        cy = laneY + (hash(d.n + "y") - 0.5) * (lane - 14);
+        el("circle", { cx: x, cy: cy, r: 4.5, class: "xrv__dot xrv__dot--nc" }, g);
+        el("circle", { cx: x, cy: cy, r: 10, class: "xrv__hit" }, g);
+      } else if (Array.isArray(val)) {
+        shown++;
         var ya1 = yPos(val[0]), ya2 = yPos(val[1]);
+        cy = (ya1 + ya2) / 2;
         el("line", { x1: x, x2: x, y1: ya1, y2: ya2, class: "xrv__range" }, g);
         el("line", { x1: x - 4, x2: x + 4, y1: ya1, y2: ya1, class: "xrv__range" }, g);
         el("line", { x1: x - 4, x2: x + 4, y1: ya2, y2: ya2, class: "xrv__range" }, g);
         el("rect", { x: x - 10, y: Math.min(ya1, ya2) - 6, width: 20, height: Math.abs(ya1 - ya2) + 12, class: "xrv__hit" }, g);
       } else {
-        var cy = yPos(val);
+        shown++;
+        cy = yPos(val);
         el("circle", { cx: x, cy: cy, r: 5, class: "xrv__dot" }, g);
         el("circle", { cx: x, cy: cy, r: 11, class: "xrv__hit" }, g);
       }
+      if (sel.indexOf(d.n) >= 0) { el("circle", { cx: x, cy: cy, r: 10, class: "xrv__ring" }, g); top.push({ d: d, x: x, y: cy, g: g }); }
+      else svg.appendChild(g);
       bind(g, d);
     });
-    foot.textContent = shown + " of " + total + " devices have a confirmed value for this view. The rest are left out rather than estimated.";
+    /* highlighted devices last, so they sit on top, with a name label */
+    top.forEach(function (t) {
+      svg.appendChild(t.g);
+      var right = t.x < m.l + iw * 0.7;
+      var lab = el("text", { x: t.x + (right ? 14 : -14), y: t.y + 4, class: "xrv__sellab", "text-anchor": right ? "start" : "end" }, svg);
+      lab.textContent = t.d.n;
+    });
+
+    var total = data.length;
+    var msg = "All " + total + " devices are on this chart. " + shown + " have a confirmed value; " + nc +
+      " sit in the strip at the bottom" + (v.x === "year" ? ", and devices with no confirmed year sit in the last column" : "") + ", rather than at a guessed spot.";
+    if (anyFilter()) msg = matched + " of " + total + " devices match your choices; the rest are faded. " + msg;
+    foot.textContent = msg;
+    countEl.textContent = anyFilter() ? matched + " of " + total + " match" : "All " + total + " devices";
+    sumEl.textContent = anyFilter() ? matched + " of " + total + " match" : "none on, all " + total + " shown";
   }
 
   /* ---- Device card: shown on hover, pinned on tap or click ---- */
-  var NOUN = { none: "AI glasses without a display", optical: "see through devices", video: "video passthrough headsets", vr: "VR headsets" };
+  var NOUN = { none: "AI glasses without a display", optical: "see through devices", video: "video passthrough headsets", vr: "VR headsets", screen: "3D screens", senses: "devices for other senses" };
   var card = document.createElement("div");
   card.className = "xrv-card"; card.hidden = true; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Device details");
   document.body.appendChild(card);
@@ -121,7 +219,14 @@
 
   function art(d) {
     var A = '<svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
-    if (d.g === "vr" || d.g === "video") {
+    if (d.g === "screen") {
+      A += '<rect class="o" x="22" y="6" width="76" height="44" rx="4"/><path class="o" d="M60 50v8M44 58h32"/>' +
+        '<path class="a" d="M48 34l12-7 12 7-12 7z"/><path class="a" d="M48 34v-10l12-7 12 7v10"/>';
+    } else if (d.g === "senses") {
+      A += '<rect class="o" x="44" y="30" width="34" height="28" rx="9"/><rect class="o" x="45" y="12" width="7" height="22" rx="3.5"/>' +
+        '<rect class="o" x="54" y="8" width="7" height="26" rx="3.5"/><rect class="o" x="63" y="10" width="7" height="24" rx="3.5"/><rect class="o" x="72" y="16" width="7" height="20" rx="3.5"/>' +
+        '<path class="a" d="M30 26c-4 4-4 12 0 16M22 20c-8 8-8 20 0 28M90 26c4 4 4 12 0 16M98 20c8 8 8 20 0 28"/>';
+    } else if (d.g === "vr" || d.g === "video") {
       A += '<path class="o" d="M10 30c0-10 6-16 16-16h68c10 0 16 6 16 16v6c0 9-6 14-14 14H82c-5 0-8-6-12-10-3-2-7-2-10 0-4 4-7 10-12 10H24c-8 0-14-5-14-14z"/>' +
         '<path class="o" d="M10 28H4M110 28h6"/>';
       if (d.g === "video") A += '<circle class="a" cx="34" cy="31" r="5"/><circle class="a" cx="86" cy="31" r="5"/><circle class="f" cx="60" cy="22" r="2.5"/>';
@@ -142,9 +247,10 @@
     var beat = peers.filter(function (o) { return lowerIsBetter ? get(o) > v : get(o) < v; }).length;
     var words = { weight: ["Lighter", "lightest", "heaviest"], price: ["Cheaper", "cheapest", "most expensive"], pixels: ["More pixels per eye", "highest resolution", "lowest resolution"] }[key];
     var n = NOUN[d.g], m = peers.length + 1;
-    if (beat === peers.length) return "The " + words[1] + " of the " + m + " " + n + " with a confirmed " + (key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight") + ".";
-    if (beat === 0 && !peers.some(function (o) { return get(o) === v; })) return "The " + words[2] + " of the " + m + " " + n + " with a confirmed " + (key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight") + ".";
-    return words[0] + " than " + beat + " of the " + peers.length + " other " + n + " with a confirmed " + (key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight") + ".";
+    var what = key === "pixels" ? "resolution" : key === "price" ? "US price" : "weight";
+    if (beat === peers.length) return "The " + words[1] + " of the " + m + " " + n + " with a confirmed " + what + ".";
+    if (beat === 0 && !peers.some(function (o) { return get(o) === v; })) return "The " + words[2] + " of the " + m + " " + n + " with a confirmed " + what + ".";
+    return words[0] + " than " + beat + " of the " + peers.length + " other " + n + " with a confirmed " + what + ".";
   }
   function insights(d) {
     var order = view === "weight" ? ["weight", "price", "pixels"] : view === "pixels" ? ["pixels", "price", "weight"] : ["price", "weight", "pixels"];
@@ -158,11 +264,11 @@
     });
     return out;
   }
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function fill(d) {
     var tags = [];
     if (d.g1) tags.push("In Gen 1");
+    if (avail(d) === "proto" && !d.st) tags.push("prototype");
     if (d.ai) tags.push("AI glasses");
     if (d.st) tags.push(d.st);
     var active = { price: "p", year: "p", weight: "w", pixels: "x" }[view];
@@ -172,21 +278,28 @@
       ["w", "Weight", weight(d) ? weight(d).replace(/^([\d.]+( to [\d.]+)?)/, "$1 g") : ""],
       ["x", "Pixels per eye", pixels(d)]
     ];
-    var h = '<div class="xrv-card__top"><div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + '</div><div>' +
+    var isSel = sel.indexOf(d.n) >= 0;
+    var h = "";
+    if (d.ph) h += '<figure class="xrv-card__photo"><img src="assets/img/xr-devices/' + esc(d.ph.f) + '" alt="' + esc(d.n) + '" loading="lazy"></figure>';
+    h += '<div class="xrv-card__top' + (d.ph ? " xrv-card__top--photo" : "") + '">' +
+      (d.ph ? "" : '<div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + "</div>") + "<div>" +
       '<b class="xrv-card__name">' + esc(d.n) + '</b><span class="xrv-card__sub"><span class="xrx__key xrx__key--' + d.g + '"></span>' +
       esc(d.m) + ", " + esc(GROUPS[GI[d.g]].label.toLowerCase()) + "</span>" +
       (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
       '</div><button type="button" class="xrv-card__x" aria-label="Close">&times;</button></div><dl class="xrv-card__stats">';
     rows.forEach(function (r) {
-      h += '<div' + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (r[2] ? "" : ' class="xrv__nc"') + ">" + esc(r[2]) + "</dd></div>";
+      h += "<div" + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (r[2] ? "" : ' class="xrv__nc"') + ">" + esc(r[2]) + "</dd></div>";
     });
     h += "</dl>";
     var ins = insights(d);
     if (ins.length) h += '<ul class="xrv-card__ins">' + ins.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    h += '<button type="button" class="xrv-card__hl">' + (isSel ? "Remove the highlight" : "Highlight it on every chart") + "</button>";
     if (d.s.length) h += '<p class="xrv-card__src">Source: ' + d.s.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(new URL(u).hostname.replace(/^www\d?\./, "")) + "</a>"; }).join(", ") + "</p>";
     else h += '<p class="xrv-card__src">No maker or launch source confirmed yet.</p>';
+    if (d.ph) h += '<p class="xrv-card__src">Photo: <a href="' + esc(d.ph.u) + '" target="_blank" rel="noopener">' + esc(d.ph.by) + "</a>, " + esc(d.ph.lic) + "</p>";
     card.innerHTML = h;
     card.querySelector(".xrv-card__x").addEventListener("click", function () { pinned = false; hide(); });
+    card.querySelector(".xrv-card__hl").addEventListener("click", function (e) { e.stopPropagation(); toggleSel(d.n); fill(d); });
   }
   function show(e, d, pin) {
     if (pinned && !pin) return;
@@ -218,6 +331,15 @@
     });
   }
 
+  /* ---- Highlighted devices ---- */
+  function toggleSel(n) {
+    var i = sel.indexOf(n);
+    if (i >= 0) sel.splice(i, 1); else { sel.push(n); if (sel.length > 3) sel.shift(); }
+    refresh();
+  }
+
+  /* ---- Table ---- */
+  var rowsByName = {};
   function table() {
     var body = document.getElementById("xrv-rows"); if (!body) return;
     var frag = document.createDocumentFragment();
@@ -241,10 +363,109 @@
       });
       if (!d.s.length) sc.className = "xrv__nc";
       tr.appendChild(sc);
+      rowsByName[d.n] = tr;
       frag.appendChild(tr);
     });
     body.textContent = ""; body.appendChild(frag);
   }
+  function filterTable() {
+    data.forEach(function (d) {
+      var tr = rowsByName[d.n]; if (!tr) return;
+      tr.hidden = !matches(d);
+      tr.classList.toggle("is-sel", sel.indexOf(d.n) >= 0);
+    });
+  }
+
+  /* ---- Filter panel, built here so the page without JavaScript stays a plain table ---- */
+  var panel = document.createElement("div");
+  panel.className = "xrv__filters";
+  panel.innerHTML =
+    '<details class="xrv__fd" open><summary><b>Filters</b> <span class="xrv__sum"></span></summary><div class="xrv__fbody">' +
+    '<p class="xrv__fhint">Narrow it down to what you need. The chart fades the devices that do not fit, and the table below keeps only the ones that do.</p>' +
+    '<div class="xrv__frow"><span class="xrv__flab">What kind</span><div class="xrv__types" role="group" aria-label="What kind of device"></div></div>' +
+    '<div class="xrv__frow"><span class="xrv__flab">Company</span><div class="xrv__chips" aria-live="polite"></div>' +
+    '<select class="xrv__sel" aria-label="Add a company"><option value="">Add a company</option></select></div>' +
+    '<div class="xrv__frow xrv__frow--bands"></div>' +
+    '<div class="xrv__frow xrv__frow--toggles"></div>' +
+    '<div class="xrv__frow xrv__frow--sel" hidden><span class="xrv__flab">Highlighted</span><div class="xrv__selchips"></div></div>' +
+    '<div class="xrv__frow xrv__frow--end"><b class="xrv__count"></b><button type="button" class="xrv__clear">Clear all</button></div></div></details>';
+  if (window.innerWidth < 600) panel.querySelector(".xrv__fd").open = false;
+  var legend = root.querySelector(".xrv__legend");
+  root.insertBefore(panel, legend || root.querySelector(".xrv__ylab"));
+  if (legend) legend.hidden = true; // the "What kind" buttons now carry the colour key
+  var countEl = panel.querySelector(".xrv__count"), sumEl = panel.querySelector(".xrv__sum");
+
+  var typesBox = panel.querySelector(".xrv__types");
+  GROUPS.forEach(function (g) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", "false"); b.dataset.type = g.id;
+    b.innerHTML = '<span class="xrx__key xrx__key--' + g.id + '"></span>' + esc(g.plain);
+    b.addEventListener("click", function () {
+      var i = F.types.indexOf(g.id);
+      if (i >= 0) F.types.splice(i, 1); else F.types.push(g.id);
+      refresh();
+    });
+    typesBox.appendChild(b);
+  });
+
+  var bandsRow = panel.querySelector(".xrv__frow--bands");
+  ["price", "weight", "year", "buy"].forEach(function (k) {
+    var lab = document.createElement("label"); lab.className = "xrv__band";
+    var s = document.createElement("span"); s.className = "xrv__flab"; s.textContent = BANDS[k].label;
+    var select = document.createElement("select"); select.className = "xrv__sel"; select.dataset.band = k;
+    BANDS[k].opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; select.appendChild(op); });
+    select.addEventListener("change", function () { F[k] = select.value; refresh(); });
+    lab.appendChild(s); lab.appendChild(select); bandsRow.appendChild(lab);
+  });
+
+  var togRow = panel.querySelector(".xrv__frow--toggles");
+  TOGGLES.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "xrv__tog"; b.setAttribute("aria-pressed", "false"); b.textContent = t[1];
+    b.addEventListener("click", function () { F[t[0]] = !F[t[0]]; refresh(); });
+    b.dataset.tog = t[0];
+    togRow.appendChild(b);
+  });
+
+  var makerSel = panel.querySelector(".xrv__chips + .xrv__sel");
+  makerSel.addEventListener("change", function () {
+    var v = makerSel.value; makerSel.value = "";
+    if (v && F.makers.indexOf(v) < 0) { F.makers.push(v); refresh(); }
+  });
+  panel.querySelector(".xrv__clear").addEventListener("click", function () {
+    F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", ai: false, photo: false, g1: false };
+    sel = [];
+    panel.querySelectorAll("select[data-band]").forEach(function (s) { s.value = ""; });
+    refresh();
+  });
+
+  function chip(text, onRemove, cls) {
+    var c = document.createElement("span"); c.className = "xrv__chip" + (cls ? " " + cls : "");
+    c.appendChild(document.createTextNode(text));
+    var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Remove " + text); x.innerHTML = "&times;";
+    x.addEventListener("click", function (e) { e.stopPropagation(); onRemove(); });
+    c.appendChild(x); return c;
+  }
+  function syncPanel() {
+    typesBox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(F.types.indexOf(b.dataset.type) >= 0)); });
+    togRow.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(!!F[b.dataset.tog])); });
+    var chips = panel.querySelector(".xrv__chips"); chips.textContent = "";
+    F.makers.forEach(function (mk) { chips.appendChild(chip(mk, function () { F.makers.splice(F.makers.indexOf(mk), 1); refresh(); })); });
+    Array.prototype.forEach.call(makerSel.options, function (o) { if (o.value) o.disabled = F.makers.indexOf(o.value) >= 0; });
+    var selRow = panel.querySelector(".xrv__frow--sel"), selBox = panel.querySelector(".xrv__selchips");
+    selRow.hidden = !sel.length; selBox.textContent = "";
+    sel.forEach(function (n) { selBox.appendChild(chip(n, function () { toggleSel(n); }, "xrv__chip--sel")); });
+    panel.querySelector(".xrv__clear").disabled = !anyFilter() && !sel.length;
+  }
+  function fillMakers() {
+    var count = {};
+    data.forEach(function (d) { families(d.m).forEach(function (f) { count[f] = (count[f] || 0) + 1; }); });
+    Object.keys(count).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (f) {
+      var o = document.createElement("option"); o.value = f; o.textContent = f + " (" + count[f] + ")"; makerSel.appendChild(o);
+    });
+  }
+
+  function refresh() { syncPanel(); draw(); filterTable(); }
 
   root.querySelectorAll("[data-view]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -260,6 +481,6 @@
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
 
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) {
-    data = j.devices; draw(); table(); bindList();
+    data = j.devices; fillMakers(); table(); bindList(); refresh();
   }).catch(function () { foot.textContent = "The chart data could not be loaded."; });
 })();
