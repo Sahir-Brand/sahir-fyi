@@ -103,12 +103,21 @@
     var p = band.split("-"), lo = p[0] === "" ? -Infinity : +p[0], hi = p[1] === "" ? Infinity : +p[1];
     return y >= lo && y <= hi;
   }
-  function matches(d) {
-    if (F.makers.length && !families(d.m).some(function (f) { return F.makers.indexOf(f) >= 0; })) return false;
-    if (F.types.length && F.types.indexOf(d.g) < 0) return false;
-    if (!inBand(d.p, F.price) || !inBand(d.w, F.weight) || !inYear(d.y, F.year)) return false;
-    if (F.buy && avail(d) !== F.buy) return false;
-    for (var i = 0; i < TOGGLES.length; i++) if (F[TOGGLES[i][0]] && !TOGGLES[i][2](d)) return false;
+  /* one choice for one filter: does device d fit value v of filter k? */
+  function fits(d, k, v) {
+    if (!v) return true;
+    if (k === "price") return inBand(d.p, v);
+    if (k === "weight") return inBand(d.w, v);
+    if (k === "year") return inYear(d.y, v);
+    if (k === "buy") return avail(d) === v;
+    return true;
+  }
+  /* skip leaves one filter out, so its own menu can count what each choice would give */
+  function matches(d, skip) {
+    if (skip !== "makers" && F.makers.length && !families(d.m).some(function (f) { return F.makers.indexOf(f) >= 0; })) return false;
+    if (skip !== "types" && F.types.length && F.types.indexOf(d.g) < 0) return false;
+    for (var k in BANDS) if (skip !== k && !fits(d, k, F[k])) return false;
+    for (var i = 0; i < TOGGLES.length; i++) if (skip !== TOGGLES[i][0] && F[TOGGLES[i][0]] && !TOGGLES[i][2](d)) return false;
     return true;
   }
   function anyFilter() {
@@ -399,7 +408,7 @@
   GROUPS.forEach(function (g) {
     var b = document.createElement("button");
     b.type = "button"; b.setAttribute("aria-pressed", "false"); b.dataset.type = g.id;
-    b.innerHTML = '<span class="xrx__key xrx__key--' + g.id + '"></span>' + esc(g.plain);
+    b.innerHTML = '<span class="xrx__key xrx__key--' + g.id + '"></span>' + esc(g.plain) + ' <span class="xrv__n"></span>';
     b.addEventListener("click", function () {
       var i = F.types.indexOf(g.id);
       if (i >= 0) F.types.splice(i, 1); else F.types.push(g.id);
@@ -447,21 +456,45 @@
     c.appendChild(x); return c;
   }
   function syncPanel() {
-    typesBox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(F.types.indexOf(b.dataset.type) >= 0)); });
+    var pool = data.filter(function (d) { return matches(d, "types"); });
+    typesBox.querySelectorAll("button").forEach(function (b) {
+      var on = F.types.indexOf(b.dataset.type) >= 0, n = pool.filter(function (d) { return d.g === b.dataset.type; }).length;
+      b.setAttribute("aria-pressed", String(on));
+      b.querySelector(".xrv__n").textContent = "(" + n + ")";
+      b.disabled = !n && !on;
+    });
     togRow.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(!!F[b.dataset.tog])); });
     var chips = panel.querySelector(".xrv__chips"); chips.textContent = "";
     F.makers.forEach(function (mk) { chips.appendChild(chip(mk, function () { F.makers.splice(F.makers.indexOf(mk), 1); refresh(); })); });
-    Array.prototype.forEach.call(makerSel.options, function (o) { if (o.value) o.disabled = F.makers.indexOf(o.value) >= 0; });
+    fillMakers(); fillBands();
     var selRow = panel.querySelector(".xrv__frow--sel"), selBox = panel.querySelector(".xrv__selchips");
     selRow.hidden = !sel.length; selBox.textContent = "";
     sel.forEach(function (n) { selBox.appendChild(chip(n, function () { toggleSel(n); }, "xrv__chip--sel")); });
     panel.querySelector(".xrv__clear").disabled = !anyFilter() && !sel.length;
   }
+  /* The menus follow the other filters: each choice shows how many devices it would leave, companies
+     with none left drop out of the list, and choices that would leave nothing are greyed out. */
   function fillMakers() {
     var count = {};
-    data.forEach(function (d) { families(d.m).forEach(function (f) { count[f] = (count[f] || 0) + 1; }); });
-    Object.keys(count).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (f) {
+    data.forEach(function (d) { if (matches(d, "makers")) families(d.m).forEach(function (f) { count[f] = (count[f] || 0) + 1; }); });
+    var names = Object.keys(count).filter(function (f) { return F.makers.indexOf(f) < 0; }).sort(function (a, b) { return a.localeCompare(b); });
+    makerSel.textContent = "";
+    var first = document.createElement("option"); first.value = "";
+    first.textContent = names.length ? "Add a company (" + names.length + ")" : "No other company fits";
+    makerSel.appendChild(first);
+    names.forEach(function (f) {
       var o = document.createElement("option"); o.value = f; o.textContent = f + " (" + count[f] + ")"; makerSel.appendChild(o);
+    });
+    makerSel.disabled = !names.length;
+  }
+  function fillBands() {
+    panel.querySelectorAll("select[data-band]").forEach(function (select) {
+      var k = select.dataset.band, pool = data.filter(function (d) { return matches(d, k); });
+      Array.prototype.forEach.call(select.options, function (o, i) {
+        var n = pool.filter(function (d) { return fits(d, k, o.value); }).length;
+        o.textContent = BANDS[k].opts[i][1] + " (" + n + ")";
+        o.disabled = !n && o.value !== F[k];
+      });
     });
   }
 
@@ -481,6 +514,6 @@
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
 
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) {
-    data = j.devices; fillMakers(); table(); bindList(); refresh();
+    data = j.devices; table(); bindList(); refresh();
   }).catch(function () { foot.textContent = "The chart data could not be loaded."; });
 })();
