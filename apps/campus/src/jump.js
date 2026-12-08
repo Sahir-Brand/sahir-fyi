@@ -1,8 +1,8 @@
-// Jumping while walking: tap Space for one hop, hold it for a second hop at the top (a double jump).
+// Jumping while walking: tap Space for a 1 m hop, hold it for a second hop at the top (a double jump, 2 m).
 // update(dt) returns how far above the ground the walker is now, in metres. Upstream candidate.
 
-const GRAVITY = 24; // metres a second, per second
-const HOP = 7; // take-off speed: the camera eases after the walker, so one hop shows as about 0.6 m and two as about 1.3 m
+const GRAVITY = 25; // metres a second, per second
+const HOP = Math.sqrt(2 * GRAVITY * 1); // take-off speed for a 1 m hop; two hops reach 2 m
 
 export function createJump({ cap = Infinity } = {}) {
   let h = 0, vy = 0, air = false, doubled = false, down = false;
@@ -17,8 +17,8 @@ export function createJump({ cap = Infinity } = {}) {
     update(dt) {
       if (!air) return 0;
       if (down && !doubled && vy <= 0) { vy = HOP; doubled = true; }
+      h += vy * dt - 0.5 * GRAVITY * dt * dt; // exact for steady gravity, so the hop is 1 m at any frame rate
       vy -= GRAVITY * dt;
-      h += vy * dt;
       if (h > cap) { h = cap; if (vy > 0) vy = 0; } // a ceiling overhead
       if (h <= 0) { h = 0; vy = 0; air = false; }
       return h;

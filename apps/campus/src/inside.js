@@ -1442,7 +1442,8 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   // ------------------------------------------------------------------ walking
   const st = { active: false, x: 0, z: 0, y: 0, yaw: 0, pitch: 0, floor: 0, place: '', snap: false, glide: 0 };
   const keys = new Set(), held = new Set();
-  const jumper = createJump({ cap: 0.9 }); // Space: a hop, held for a second one, kept under the ceiling
+  let lastHop = 0;
+  const jumper = createJump({ cap: 1.1 }); // Space: a hop, held for a second one, kept under the ceiling
   const on = (...names) => names.some((n) => keys.has(n) || held.has(n));
   const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
   const relief = trackHall ? trackHall.relief : null; // extra height of the ground floor at a point (terraces, a banked track)
@@ -1577,6 +1578,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     throughDoors(false);
     group.visible = true;
     st.active = true;
+    lastHop = 0; jumper.reset();
     st.pitch = 0;
     if (x != null && z != null && floor != null && standAt(x, z, F[floor].y) != null) {
       st.x = x; st.z = z; st.y = standAt(x, z, F[floor].y); st.yaw = yaw ?? 0;
@@ -1600,6 +1602,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   }
   function exit() {
     st.active = false;
+    lastHop = 0; jumper.reset();
     keys.clear();
     held.clear();
     if (group) group.visible = false;
@@ -1636,8 +1639,10 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     const k = st.snap ? 1 : 1 - Math.exp(-dt * (st.glide > 0 ? 5 : 14));
     st.snap = false;
     st.glide -= dt;
-    goal.set(st.x, st.y + EYE + hop, st.z);
+    goal.set(st.x, st.y + EYE, st.z);
+    camera.position.y -= lastHop; // the hop goes on after the easing, so the jump is exactly its height
     camera.position.lerp(goal, k);
+    camera.position.y += hop; lastHop = hop;
     euler.set(st.pitch, st.yaw, 0);
     want.setFromEuler(euler);
     camera.quaternion.slerp(want, k);
