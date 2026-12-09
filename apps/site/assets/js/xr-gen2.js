@@ -584,7 +584,27 @@
 
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
 
+  /* On the test site only, load the data review tool and give it a few handles on the explorer. */
+  function reviewTool() {
+    if (!/^test\.sahir\.fyi$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+    window.__xrv = {
+      data: data,
+      row: function (n) { return rowsByName[n] || null; },
+      open: function (n) {
+        var d = data.filter(function (o) { return o.n === n; })[0]; if (!d) return;
+        var r = root.getBoundingClientRect();
+        show({ clientX: Math.max(20, r.left + 40), clientY: Math.min(window.innerHeight / 2, Math.max(160, r.top + 200)) }, d, true);
+      },
+      mark: function (n) { if (sel.indexOf(n) < 0) toggleSel(n); },
+      clear: function () { panel.querySelector(".xrv__clear").click(); if (tFind) { tFind.input.value = ""; tq = ""; filterTable(); } }
+    };
+    var s = document.createElement("script");
+    s.src = "assets/js/xr-review.js?v=" + ((document.querySelector('script[src*="xr-gen2.js"]') || {}).src || "").split("v=")[1];
+    s.defer = true; document.head.appendChild(s);
+  }
+
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) {
     data = j.devices; table(); findInTable(); findInList(); bindList(); refresh();
+    reviewTool();
   }).catch(function () { foot.textContent = "The chart data could not be loaded."; });
 })();
