@@ -274,6 +274,35 @@
     return out;
   }
 
+  /* The 9 December 2026 evidence review: a state per field (validated, qualified, open, does not apply),
+     shown as a mark on the card's figures, with the notes, markets and research access folded below. */
+  var EV_FIELDS = { y: ["ann", "ship"], p: ["price"], w: ["weight"], x: ["display"] };
+  var EV_WORD = { v: "Validated", q: "Qualified: read the note", o: "Open: no source yet", na: "Does not apply" };
+  var EV_NAME = { ann: "Announced", ship: "Shipped", life: "Status", price: "Price", weight: "Weight", display: "Display", market: "Markets", class: "What it is" };
+  var EV_RANK = { o: 3, q: 2, na: 1, v: 0 };
+  function evState(d, key) {
+    var best = "";
+    (d.ev || []).forEach(function (e) { if (EV_FIELDS[key].indexOf(e.f) >= 0 && (!best || EV_RANK[e.s] > EV_RANK[best])) best = e.s; });
+    return best;
+  }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\d?\./, ""); } catch (e) { return u; } }
+  function links(us) { return us.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host(u)) + "</a>"; }).join(", "); }
+  function evNotes(d) {
+    var h = "";
+    if (d.ev && d.ev.length) {
+      h += '<details class="xrv-card__more"><summary>Review notes (' + d.ev.length + ")</summary><ul>" + d.ev.map(function (e) {
+        return '<li><b class="xrv-ev xrv-ev--' + e.s + '">' + esc(EV_NAME[e.f]) + ", " + esc(EV_WORD[e.s].split(":")[0].toLowerCase()) + "</b> " +
+          esc(e.t) + (e.n ? ". " + esc(e.n) : "") + (e.u.length ? " <span>" + links(e.u) + "</span>" : "") + "</li>";
+      }).join("") + "</ul><p>Checked " + esc(d.ev[0].d) + ".</p></details>";
+    }
+    if (d.ra && d.ra.length) {
+      h += '<details class="xrv-card__more"><summary>Research access (' + d.ra.length + ")</summary><ul>" + d.ra.map(function (a) {
+        return "<li><b>" + esc(a.w) + ": " + esc(a.a.toLowerCase()) + ".</b> " + esc(a.c) + " " + esc(a.l) + (a.u.length ? " <span>" + links(a.u) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></details>";
+    }
+    if (d.mk) h += '<p class="xrv-card__src">Markets: ' + esc(d.mk) + "</p>";
+    return h;
+  }
   function fill(d) {
     var tags = [];
     if (d.g1) tags.push("In Gen 1");
@@ -282,7 +311,7 @@
     if (d.st) tags.push(d.st);
     var active = { price: "p", year: "p", weight: "w", pixels: "x" }[view];
     var rows = [
-      ["y", "Year", d.y ? String(d.y) : ""],
+      ["y", "Year", d.yn ? d.yn : d.y ? String(d.y) : ""],
       ["p", "Launch price", money(d)],
       ["w", "Weight", weight(d) ? weight(d).replace(/^([\d.]+( to [\d.]+)?)/, "$1 g") : ""],
       ["x", "Pixels per eye", pixels(d)]
@@ -297,9 +326,12 @@
       (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
       '</div><button type="button" class="xrv-card__x" aria-label="Close">&times;</button></div><dl class="xrv-card__stats">';
     rows.forEach(function (r) {
-      h += "<div" + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (r[2] ? "" : ' class="xrv__nc"') + ">" + esc(r[2]) + "</dd></div>";
+      var st = evState(d, r[0]), cls = (r[2] ? "" : "xrv__nc") + (st ? " xrv-ev xrv-ev--" + st : "");
+      h += "<div" + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") +
+        (st ? ' title="' + EV_WORD[st] + '"' : "") + ">" + esc(r[2]) + "</dd></div>";
     });
     h += "</dl>";
+    h += evNotes(d);
     var ins = insights(d);
     if (ins.length) h += '<ul class="xrv-card__ins">' + ins.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
     h += '<button type="button" class="xrv-card__hl">' + (isSel ? "Remove the highlight" : "Highlight it on every chart") + "</button>";
