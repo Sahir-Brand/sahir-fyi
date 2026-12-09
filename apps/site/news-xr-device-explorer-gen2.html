@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css?v=20261206f">
-<link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261208c">
+<link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261209a">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -207,8 +207,10 @@
       <p class="xrv__xlab"></p>
       <p class="xrv__foot"></p>
     </div>
-    <p class="xrd__intro" style="margin-top:18px;font-size:14.5px">
-      How to read the numbers. Price is the launch list price in US dollars, from the maker or its
+    <details class="xrd__more">
+    <summary>How to read the numbers</summary>
+    <p class="xrd__intro" style="font-size:14.5px">
+      Price is the launch list price in US dollars, from the maker or its
       launch coverage. Where a device launched in another currency, that price is shown in the table
       and on the price charts the device sits in the strip at the bottom, because converting it would
       add a number nobody published. The same strip holds every device with no confirmed figure for
@@ -221,6 +223,7 @@
       You can
       <a class="inline" href="assets/data/xr-explorer-gen2-specs.json" download>download the data</a>.
     </p>
+    </details>
     <div class="xrv-t">
       <table>
         <caption class="xrc__sr">Launch facts for all 125 devices, with sources</caption>
@@ -243,9 +246,8 @@
       is on sale is part of the data.
     </p>
     <div class="xrd">
-    <div class="xrd__group">
-      <h3><span class="xrx__key xrx__key--vr"></span>Virtual reality <span class="xrd__n">19</span></h3>
-      <p class="xrd__blurb">Fully immersive headsets.</p>
+    <details class="xrd__group">
+      <summary><h3><span class="xrx__key xrx__key--vr"></span>Virtual reality <span class="xrd__n">19</span></h3><span class="xrd__blurb">Fully immersive headsets.</span></summary>
       <ul class="xrd__list">
         <li><span class="xrd__name">Bigscreen Beyond</span><span class="xrd__maker">Bigscreen</span></li>
         <li><span class="xrd__name">Bigscreen Beyond 2</span><span class="xrd__maker">Bigscreen</span></li>
@@ -267,10 +269,9 @@
         <li><span class="xrd__name">StarVR One</span><span class="xrd__maker">StarVR</span></li>
         <li><span class="xrd__name">Valve Steam Frame</span><span class="xrd__maker">Valve</span></li>
       </ul>
-    </div>
-    <div class="xrd__group">
-      <h3><span class="xrx__key xrx__key--video"></span>Video passthrough <span class="xrd__n">20</span></h3>
-      <p class="xrd__blurb">Headsets that show the room through cameras.</p>
+    </details>
+    <details class="xrd__group">
+      <summary><h3><span class="xrx__key xrx__key--video"></span>Video passthrough <span class="xrd__n">20</span></h3><span class="xrd__blurb">Headsets that show the room through cameras.</span></summary>
       <ul class="xrd__list">
         <li><span class="xrd__name">AjnaXR Enterprise Edition</span><span class="xrd__maker">AjnaLens</span><span class="xrd__g1">Gen 1</span></li>
         <li><span class="xrd__name">Apple Vision Pro</span><span class="xrd__maker">Apple</span></li>
@@ -293,10 +294,9 @@
         <li><span class="xrd__name">Varjo XR-4</span><span class="xrd__maker">Varjo</span></li>
         <li><span class="xrd__name">Varjo XR-4 Focal Edition</span><span class="xrd__maker">Varjo</span></li>
       </ul>
-    </div>
-    <div class="xrd__group">
-      <h3><span class="xrx__key xrx__key--optical"></span>Optical see through <span class="xrd__n">62</span></h3>
-      <p class="xrd__blurb">Glasses and visors you look through.</p>
+    </details>
+    <details class="xrd__group">
+      <summary><h3><span class="xrx__key xrx__key--optical"></span>Optical see through <span class="xrd__n">62</span></h3><span class="xrd__blurb">Glasses and visors you look through.</span></summary>
       <ul class="xrd__list">
         <li><span class="xrd__name">Acer AR Vision GR0</span><span class="xrd__maker">Acer</span></li>
         <li><span class="xrd__name">ASUS ROG XREAL R1</span><span class="xrd__maker">ASUS and XREAL</span></li>
@@ -361,10 +361,9 @@
         <li><span class="xrd__name">XREAL One</span><span class="xrd__maker">XREAL</span></li>
         <li><span class="xrd__name">XREAL One Pro</span><span class="xrd__maker">XREAL</span></li>
       </ul>
-    </div>
-    <div class="xrd__group">
-      <h3><span class="xrx__key xrx__key--none"></span>AI glasses, no display <span class="xrd__n">7</span></h3>
-      <p class="xrd__blurb">A camera, speakers and an assistant, but no screen.</p>
+    </details>
+    <details class="xrd__group">
+      <summary><h3><span class="xrx__key xrx__key--none"></span>AI glasses, no display <span class="xrd__n">7</span></h3><span class="xrd__blurb">A camera, speakers and an assistant, but no screen.</span></summary>
       <ul class="xrd__list">
         <li><span class="xrd__name">Meta Aria Gen 2</span><span class="xrd__maker">Meta</span><span class="xrd__proto">Prototype</span></li>
         <li><span class="xrd__name">Oakley Meta HSTN</span><span class="xrd__maker">Meta and Oakley</span></li>
@@ -374,19 +373,17 @@
         <li><span class="xrd__name">Rokid AI Glasses Style</span><span class="xrd__maker">Rokid</span></li>
         <li><span class="xrd__name">Xiaomi AI Glasses</span><span class="xrd__maker">Xiaomi</span></li>
       </ul>
-    </div>
-    <div class="xrd__group">
-      <h3><span class="xrx__key xrx__key--screen"></span>Glasses free 3D screen <span class="xrd__n">3</span></h3>
-      <p class="xrd__blurb">Screens that show depth without a headset.</p>
+    </details>
+    <details class="xrd__group">
+      <summary><h3><span class="xrx__key xrx__key--screen"></span>Glasses free 3D screen <span class="xrd__n">3</span></h3><span class="xrd__blurb">Screens that show depth without a headset.</span></summary>
       <ul class="xrd__list">
         <li><span class="xrd__name">Acer SpatialLabs View Pro 27</span><span class="xrd__maker">Acer</span></li>
         <li><span class="xrd__name">Looking Glass Go</span><span class="xrd__maker">Looking Glass</span></li>
         <li><span class="xrd__name">Sony Spatial Reality Display ELF-SR2</span><span class="xrd__maker">Sony</span></li>
       </ul>
-    </div>
-    <div class="xrd__group">
-      <h3><span class="xrx__key xrx__key--senses"></span>Beyond sight <span class="xrd__n">14</span></h3>
-      <p class="xrd__blurb">Touch, smell, movement and signals from the body.</p>
+    </details>
+    <details class="xrd__group">
+      <summary><h3><span class="xrx__key xrx__key--senses"></span>Beyond sight <span class="xrd__n">14</span></h3><span class="xrd__blurb">Touch, smell, movement and signals from the body.</span></summary>
       <ul class="xrd__list">
         <li><span class="xrd__name">AlterEgo</span><span class="xrd__maker">AlterEgo</span><span class="xrd__proto">Prototype</span></li>
         <li><span class="xrd__name">bHaptics TactGlove DK2</span><span class="xrd__maker">bHaptics</span></li>
@@ -403,7 +400,7 @@
         <li><span class="xrd__name">Ultraleap Leap Motion Controller 2</span><span class="xrd__maker">Ultraleap</span></li>
         <li><span class="xrd__name">Virtuix Omni One</span><span class="xrd__maker">Virtuix</span></li>
       </ul>
-    </div>
+    </details>
     </div>
     <p class="xrd__intro" style="margin-top:22px">
       Missing a device, or spotted one in the wrong group?
@@ -467,7 +464,7 @@
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
 <script src="/assets/js/sitenav.js?v=20261207a" defer></script>
-<script src="assets/js/xr-gen2.js?v=20261208c" defer></script>
+<script src="assets/js/xr-gen2.js?v=20261209a" defer></script>
 
 </body>
 </html>

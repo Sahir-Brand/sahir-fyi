@@ -377,12 +377,51 @@
     });
     body.textContent = ""; body.appendChild(frag);
   }
+  /* a search box, made here so the page without JavaScript stays plain */
+  function searchBox(label, hint, before) {
+    var wrap = document.createElement("div"); wrap.className = "xrd__find";
+    wrap.innerHTML = '<input type="search" autocomplete="off" spellcheck="false"><span class="xrd__found" aria-live="polite"></span>';
+    var input = wrap.querySelector("input"); input.placeholder = hint; input.setAttribute("aria-label", label);
+    before.parentNode.insertBefore(wrap, before);
+    return { input: input, note: wrap.querySelector(".xrd__found") };
+  }
+  var norm = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  var hits = function (q, d) { return !q || norm(d.n + " " + d.m).indexOf(q) >= 0; };
+  var tq = "", tFind = null;
+  function findInTable() {
+    var t = document.querySelector(".xrv-t"); if (!t) return;
+    tFind = searchBox("Search the table", "Search the table, like Quest or XREAL", t);
+    tFind.input.addEventListener("input", function () { tq = norm(tFind.input.value); filterTable(); });
+  }
+  function findInList() {
+    var list = document.querySelector(".xrd"); if (!list) return;
+    var f = searchBox("Find a device in the list", "Find a device, like Vision Pro", list);
+    var byName = {}; data.forEach(function (d) { byName[d.n] = d; });
+    f.input.addEventListener("input", function () {
+      var q = norm(f.input.value), shown = 0;
+      list.querySelectorAll(".xrd__group").forEach(function (g) {
+        var any = 0;
+        g.querySelectorAll(".xrd__list li").forEach(function (li) {
+          var nm = li.querySelector(".xrd__name"), d = byName[nm.textContent] || { n: nm.textContent, m: "" };
+          var ok = hits(q, d); li.hidden = !ok; if (ok) any++;
+        });
+        if (q) { if (!("was" in g.dataset)) g.dataset.was = g.open ? "1" : ""; g.open = any > 0; g.hidden = !any; }
+        else restore(g);
+        shown += any;
+      });
+      f.note.textContent = q ? (shown ? shown + " found" : "No device matches") : "";
+    });
+    function restore(g) { g.hidden = false; if ("was" in g.dataset) { g.open = !!g.dataset.was; delete g.dataset.was; } }
+  }
   function filterTable() {
+    var shown = 0;
     data.forEach(function (d) {
       var tr = rowsByName[d.n]; if (!tr) return;
-      tr.hidden = !matches(d);
+      tr.hidden = !matches(d) || !hits(tq, d);
+      if (!tr.hidden) shown++;
       tr.classList.toggle("is-sel", sel.indexOf(d.n) >= 0);
     });
+    if (tFind) tFind.note.textContent = shown + " of " + data.length + " rows";
   }
 
   /* ---- Filter panel, built here so the page without JavaScript stays a plain table ---- */
@@ -514,6 +553,6 @@
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
 
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) {
-    data = j.devices; table(); bindList(); refresh();
+    data = j.devices; table(); findInTable(); findInList(); bindList(); refresh();
   }).catch(function () { foot.textContent = "The chart data could not be loaded."; });
 })();
