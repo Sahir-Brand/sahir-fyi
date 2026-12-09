@@ -1,11 +1,34 @@
 /* CV page: the side column shows a picture of whichever entry is being read, with a caption,
    and crossfades as the reader scrolls. On phones each picture sits under its entry instead.
-   Entries opt in with data-frame (an image) or data-frame-tile (a plain name tile). */
+   Entries opt in with data-frame (an image) or data-frame-tile (a plain name tile).
+   Photos from elsewhere add data-frame-credit (author), data-frame-src (source page),
+   data-frame-lic (licence name) and data-frame-lic-url, shown as a credit line under the picture. */
 (function () {
   "use strict";
   var frame = document.querySelector("[data-cv-frame]");
   var targets = Array.prototype.slice.call(document.querySelectorAll("[data-frame],[data-frame-tile]"));
   if (!frame || !targets.length) return;
+
+  // "Photo: Author, CC BY-SA 4.0" with links to the source page and the licence
+  function credit(el, cls, focusable) {
+    var who = el.getAttribute("data-frame-credit");
+    if (!who) return null;
+    var p = document.createElement("p");
+    p.className = cls;
+    function link(text, href) {
+      if (!href) return document.createTextNode(text);
+      var a = document.createElement("a");
+      a.className = "inline"; a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text;
+      if (!focusable) a.tabIndex = -1;
+      return a;
+    }
+    p.appendChild(document.createTextNode("Photo: "));
+    p.appendChild(link(who, el.getAttribute("data-frame-src")));
+    var lic = el.getAttribute("data-frame-lic");
+    if (lic) { p.appendChild(document.createTextNode(", ")); p.appendChild(link(lic, el.getAttribute("data-frame-lic-url"))); }
+    p.appendChild(document.createTextNode(", via Wikimedia Commons"));
+    return p;
+  }
 
   // Inline pictures for phones (images only, tiles would just repeat the text)
   targets.forEach(function (el) {
@@ -21,6 +44,8 @@
       var where = el.querySelector(".tl__where");
       el.insertBefore(fig, where ? where.nextSibling : el.firstChild);
     }
+    var cr = credit(el, "tl__credit", true);
+    if (cr) fig.parentNode.insertBefore(cr, fig.nextSibling);
   });
 
   // The side frame: two layers that take turns, so each change is a crossfade
@@ -72,6 +97,8 @@
       cap.appendChild(w);
     }
     cap.appendChild(document.createTextNode(c.text));
+    var cr = credit(el, "cv-frame__credit", false);
+    if (cr) cap.appendChild(cr);
   }
   function pick() {
     if (!desktop.matches) return;
