@@ -154,6 +154,7 @@
     toggle.textContent = on ? "Done (" + n + ")" : "Review" + (n ? " (" + n + ")" : "");
     toggle.classList.toggle("rv-btn--on", on);
     document.body.classList.toggle("rv-on", on);
+    document.dispatchEvent(new CustomEvent("rv:mode", { detail: { on: on } })); // page tools, like the explorer's data review, can follow it
     panel.hidden = !on;
     if (!on) return;
     panel.innerHTML =
@@ -187,7 +188,7 @@
   toggle.addEventListener("click", function () { on = !on; render(); });
 
   document.addEventListener("click", function (e) {
-    if (!on || bar.contains(e.target)) return;
+    if (!on || bar.contains(e.target) || e.target.closest("[data-rv-skip]")) return; // page tools that handle their own taps
     var el = e.target.closest(EDITABLE);
     var link = e.target.closest("a");
     if (link) e.preventDefault(); // tapping text inside a link edits it instead of leaving the page
