@@ -283,3 +283,19 @@
 .xrd__found{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
 .xrd__find+.xrv-t{margin-top:10px}
 @media (max-width:600px){.xrv-t{max-height:62vh}}
+
+/* 9 December 2026 evidence review on the card: a mark per figure, then notes and research access folded away */
+.xrv-card{max-height:min(86vh,720px);overflow-y:auto;overscroll-behavior:contain}
+.xrv-ev::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.xrv-ev--v::after{background:#1f9d55}
+.xrv-ev--q::after{background:#e8890c}
+.xrv-ev--o::after{background:#d64545}
+.xrv-ev--na::after{background:#9aa3b2}
+.xrv-card__more{margin:8px 0 0;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px;color:var(--text-2)}
+.xrv-card__more summary{cursor:pointer;font-weight:600;color:var(--text);font-size:12.5px}
+.xrv-card__more ul{margin:6px 0 0;padding:0 0 0 16px}
+.xrv-card__more li+li{margin-top:5px}
+.xrv-card__more li span{color:var(--muted)}
+.xrv-card__more a{color:var(--accent)}
+.xrv-card__more p{margin:6px 0 0;color:var(--muted)}
+.xrv-card__more b.xrv-ev{font-weight:600}
