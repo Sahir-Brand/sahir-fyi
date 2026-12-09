@@ -33,6 +33,7 @@ jobs:
           args: >-
             --offline
             --no-progress
+            --exclude '/_vercel/'
             --root-dir ${{ github.workspace }}/apps/site
             'apps/site/**/*.html'
           fail: true
