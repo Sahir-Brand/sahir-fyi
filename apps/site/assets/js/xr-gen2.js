@@ -274,6 +274,35 @@
     return out;
   }
 
+  /* The 9 December 2026 evidence review: a state per field (validated, qualified, open, does not apply),
+     shown as a mark on the card's figures, with the notes, markets and research access folded below. */
+  var EV_FIELDS = { y: ["ann", "ship"], p: ["price"], w: ["weight"], x: ["display"] };
+  var EV_WORD = { v: "Validated", q: "Qualified: read the note", o: "Open: no source yet", na: "Does not apply" };
+  var EV_NAME = { ann: "Announced", ship: "Shipped", life: "Status", price: "Price", weight: "Weight", display: "Display", market: "Markets", class: "What it is" };
+  var EV_RANK = { o: 3, q: 2, na: 1, v: 0 };
+  function evState(d, key) {
+    var best = "";
+    (d.ev || []).forEach(function (e) { if (EV_FIELDS[key].indexOf(e.f) >= 0 && (!best || EV_RANK[e.s] > EV_RANK[best])) best = e.s; });
+    return best;
+  }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\d?\./, ""); } catch (e) { return u; } }
+  function links(us) { return us.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host(u)) + "</a>"; }).join(", "); }
+  function evNotes(d) {
+    var h = "";
+    if (d.ev && d.ev.length) {
+      h += '<details class="xrv-card__more"><summary>Review notes (' + d.ev.length + ")</summary><ul>" + d.ev.map(function (e) {
+        return '<li><b class="xrv-ev xrv-ev--' + e.s + '">' + esc(EV_NAME[e.f]) + ", " + esc(EV_WORD[e.s].split(":")[0].toLowerCase()) + "</b> " +
+          esc(e.t) + (e.n ? ". " + esc(e.n) : "") + (e.u.length ? " <span>" + links(e.u) + "</span>" : "") + "</li>";
+      }).join("") + "</ul><p>Checked " + esc(d.ev[0].d) + ".</p></details>";
+    }
+    if (d.ra && d.ra.length) {
+      h += '<details class="xrv-card__more"><summary>Research access (' + d.ra.length + ")</summary><ul>" + d.ra.map(function (a) {
+        return "<li><b>" + esc(a.w) + ": " + esc(a.a.toLowerCase()) + ".</b> " + esc(a.c) + " " + esc(a.l) + (a.u.length ? " <span>" + links(a.u) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></details>";
+    }
+    if (d.mk) h += '<p class="xrv-card__src">Markets: ' + esc(d.mk) + "</p>";
+    return h;
+  }
   function fill(d) {
     var tags = [];
     if (d.g1) tags.push("In Gen 1");
@@ -282,7 +311,7 @@
     if (d.st) tags.push(d.st);
     var active = { price: "p", year: "p", weight: "w", pixels: "x" }[view];
     var rows = [
-      ["y", "Year", d.y ? String(d.y) : ""],
+      ["y", "Year", d.yn ? d.yn : d.y ? String(d.y) : ""],
       ["p", "Launch price", money(d)],
       ["w", "Weight", weight(d) ? weight(d).replace(/^([\d.]+( to [\d.]+)?)/, "$1 g") : ""],
       ["x", "Pixels per eye", pixels(d)]
@@ -297,9 +326,12 @@
       (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
       '</div><button type="button" class="xrv-card__x" aria-label="Close">&times;</button></div><dl class="xrv-card__stats">';
     rows.forEach(function (r) {
-      h += "<div" + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (r[2] ? "" : ' class="xrv__nc"') + ">" + esc(r[2]) + "</dd></div>";
+      var st = evState(d, r[0]), cls = (r[2] ? "" : "xrv__nc") + (st ? " xrv-ev xrv-ev--" + st : "");
+      h += "<div" + (r[0] === active ? ' class="is-on"' : "") + "><dt>" + r[1] + "</dt><dd" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") +
+        (st ? ' title="' + EV_WORD[st] + '"' : "") + ">" + esc(r[2]) + "</dd></div>";
     });
     h += "</dl>";
+    h += evNotes(d);
     var ins = insights(d);
     if (ins.length) h += '<ul class="xrv-card__ins">' + ins.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
     h += '<button type="button" class="xrv-card__hl">' + (isSel ? "Remove the highlight" : "Highlight it on every chart") + "</button>";
@@ -377,12 +409,51 @@
     });
     body.textContent = ""; body.appendChild(frag);
   }
+  /* a search box, made here so the page without JavaScript stays plain */
+  function searchBox(label, hint, before) {
+    var wrap = document.createElement("div"); wrap.className = "xrd__find";
+    wrap.innerHTML = '<input type="search" autocomplete="off" spellcheck="false"><span class="xrd__found" aria-live="polite"></span>';
+    var input = wrap.querySelector("input"); input.placeholder = hint; input.setAttribute("aria-label", label);
+    before.parentNode.insertBefore(wrap, before);
+    return { input: input, note: wrap.querySelector(".xrd__found") };
+  }
+  var norm = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  var hits = function (q, d) { return !q || norm(d.n + " " + d.m).indexOf(q) >= 0; };
+  var tq = "", tFind = null;
+  function findInTable() {
+    var t = document.querySelector(".xrv-t"); if (!t) return;
+    tFind = searchBox("Search the table", "Search the table, like Quest or XREAL", t);
+    tFind.input.addEventListener("input", function () { tq = norm(tFind.input.value); filterTable(); });
+  }
+  function findInList() {
+    var list = document.querySelector(".xrd"); if (!list) return;
+    var f = searchBox("Find a device in the list", "Find a device, like Vision Pro", list);
+    var byName = {}; data.forEach(function (d) { byName[d.n] = d; });
+    f.input.addEventListener("input", function () {
+      var q = norm(f.input.value), shown = 0;
+      list.querySelectorAll(".xrd__group").forEach(function (g) {
+        var any = 0;
+        g.querySelectorAll(".xrd__list li").forEach(function (li) {
+          var nm = li.querySelector(".xrd__name"), d = byName[nm.textContent] || { n: nm.textContent, m: "" };
+          var ok = hits(q, d); li.hidden = !ok; if (ok) any++;
+        });
+        if (q) { if (!("was" in g.dataset)) g.dataset.was = g.open ? "1" : ""; g.open = any > 0; g.hidden = !any; }
+        else restore(g);
+        shown += any;
+      });
+      f.note.textContent = q ? (shown ? shown + " found" : "No device matches") : "";
+    });
+    function restore(g) { g.hidden = false; if ("was" in g.dataset) { g.open = !!g.dataset.was; delete g.dataset.was; } }
+  }
   function filterTable() {
+    var shown = 0;
     data.forEach(function (d) {
       var tr = rowsByName[d.n]; if (!tr) return;
-      tr.hidden = !matches(d);
+      tr.hidden = !matches(d) || !hits(tq, d);
+      if (!tr.hidden) shown++;
       tr.classList.toggle("is-sel", sel.indexOf(d.n) >= 0);
     });
+    if (tFind) tFind.note.textContent = shown + " of " + data.length + " rows";
   }
 
   /* ---- Filter panel, built here so the page without JavaScript stays a plain table ---- */
@@ -513,7 +584,27 @@
 
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
 
+  /* On the test site only, load the data review tool and give it a few handles on the explorer. */
+  function reviewTool() {
+    if (!/^test\.sahir\.fyi$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+    window.__xrv = {
+      data: data,
+      row: function (n) { return rowsByName[n] || null; },
+      open: function (n) {
+        var d = data.filter(function (o) { return o.n === n; })[0]; if (!d) return;
+        var r = root.getBoundingClientRect();
+        show({ clientX: Math.max(20, r.left + 40), clientY: Math.min(window.innerHeight / 2, Math.max(160, r.top + 200)) }, d, true);
+      },
+      mark: function (n) { if (sel.indexOf(n) < 0) toggleSel(n); },
+      clear: function () { panel.querySelector(".xrv__clear").click(); if (tFind) { tFind.input.value = ""; tq = ""; filterTable(); } }
+    };
+    var s = document.createElement("script");
+    s.src = "assets/js/xr-review.js?v=" + ((document.querySelector('script[src*="xr-gen2.js"]') || {}).src || "").split("v=")[1];
+    s.defer = true; document.head.appendChild(s);
+  }
+
   fetch(root.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) {
-    data = j.devices; table(); bindList(); refresh();
+    data = j.devices; table(); findInTable(); findInList(); bindList(); refresh();
+    reviewTool();
   }).catch(function () { foot.textContent = "The chart data could not be loaded."; });
 })();

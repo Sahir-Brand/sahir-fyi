@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-05",
- "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source. New in December: glasses free 3D screens (g screen) and devices for other senses (g senses). proto marks a prototype or a device never sold. wn notes why a weight is missing (not worn means the device is not worn on the body).",
+ "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source. New in December: glasses free 3D screens (g screen) and devices for other senses (g senses). proto marks a prototype or a device never sold. wn notes why a weight is missing (not worn means the device is not worn on the body). ev lists the 9 December 2026 evidence review per field (f: ann, ship, life, price, weight, display, market, class; s: v validated, q qualified, o open, na does not apply; t the reviewed entry, n the note, u sources). yn notes announced and shipped years, mk the markets, ra research access (w workflow, a access, c capability, l limits, r what to record).",
  "devices": [
   {
    "n": "Bigscreen Beyond",
@@ -50,6 +50,34 @@
    ],
    "s": [
     "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
+   ],
+   "ev": [
+    {
+     "id": "XR-001",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "≈108 g, visor-only estimate",
+     "n": "Launch coverage gives 107 g for Beyond 2 and a 1.05 g increment for the 2e. Rounded derived figure; keep out of exact-weight rankings.",
+     "u": [
+      "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "wn": "about 108 g, visor only, an estimate",
+   "ra": [
+    {
+     "w": "Gaze and low-load PC VR",
+     "a": "Hardware confirmed; API open",
+     "c": "2e adds eye tracking to Beyond 2; device has SteamVR base-station tracking dependency.",
+     "l": "Launch coverage described avatar-eye use and an evolving foveated-rendering roadmap. Public general-purpose gaze API and export behavior need current verification.",
+     "r": "Record exact variant, runtime, accessory fit, required base stations and SDK build.",
+     "u": [
+      "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -63,7 +91,22 @@
    "px": null,
    "s": [
     "https://www.uploadvr.com/dpvr-e4-steamvr-headset"
-   ]
+   ],
+   "ev": [
+    {
+     "id": "XR-002",
+     "pr": "P1",
+     "f": "display",
+     "s": "q",
+     "t": "≈1720 × 1890 visible pixels per eye",
+     "n": "Published visible area estimate. Keep distinct from physical panel pixels and input resolution.",
+     "u": [
+      "https://www.uploadvr.com/dpvr-e4-steamvr-headset"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pxn": "about 1720 x 1890 visible pixels per eye"
   },
   {
    "n": "Meta Quest 2",
@@ -71,14 +114,15 @@
    "g": "vr",
    "y": 2020,
    "p": 299,
-   "w": null,
-   "wb": "",
+   "w": 503,
+   "wb": "configuration not stated",
    "px": [
     1832,
     1920
    ],
    "s": [
-    "https://developers.meta.com/horizon/blog/introducing-oculus-quest-2-the-next-generation-of-all-in-one-vr/"
+    "https://developers.meta.com/horizon/blog/introducing-oculus-quest-2-the-next-generation-of-all-in-one-vr/",
+    "https://www.roadtovr.com/oculus-quest-2-review-better-in-almost-every-way/"
    ],
    "g1": 1,
    "pn": "64 GB",
@@ -87,7 +131,21 @@
     "by": "KKPCW",
     "lic": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Oculus_Quest_2_-_2.jpg"
-   }
+   },
+   "ev": [
+    {
+     "id": "XR-003",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "503 g; configuration unspecified in launch review",
+     "n": "Published headset weight. Strap, facial interface and accessories need an explicit basis for lab comparison.",
+     "u": [
+      "https://www.roadtovr.com/oculus-quest-2-review-better-in-almost-every-way/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Meta VR Glasses",
@@ -95,13 +153,92 @@
    "g": "vr",
    "y": 2026,
    "p": 1299.99,
-   "w": null,
-   "wb": "",
+   "w": 100,
+   "wb": "about, glasses only; tethered compute and battery separate",
    "px": null,
    "s": [
-    "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+    "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/",
+    "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/"
    ],
-   "st": "announced, ships 2027"
+   "st": "announced; US sale planned for spring 2027",
+   "ev": [
+    {
+     "id": "XR-004",
+     "pr": "P0",
+     "f": "ann",
+     "s": "v",
+     "t": "2026",
+     "n": "September 2026 announcement.",
+     "u": [
+      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-005",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Announced; US sale planned for spring 2027",
+     "n": "A specific timeline was announced. As of the review date this is an expected event.",
+     "u": [
+      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-006",
+     "pr": "P0",
+     "f": "price",
+     "s": "q",
+     "t": "USD 1,299.99, announced US list price",
+     "n": "Separate announced price from shipped-device launch prices.",
+     "u": [
+      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-007",
+     "pr": "P0",
+     "f": "weight",
+     "s": "q",
+     "t": "≈100 g glasses; tethered compute and battery excluded",
+     "n": "Official source confirms about 100 g and separate puck. Comparison coverage also reports an approximate 300 g puck; keep it separate.",
+     "u": [
+      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/",
+      "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-008",
+     "pr": "P1",
+     "f": "display",
+     "s": "o",
+     "t": "Open: exact pixels per eye not disclosed in announcement",
+     "n": "Manufacturer quotes 5K branding and 37 PPD. Neither supports an exact per-eye matrix.",
+     "u": [
+      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pn": "announced US list price",
+   "ra": [
+    {
+     "w": "Computer vision and MR",
+     "a": "Announced hardware, documented API",
+     "c": "Listed by Meta's Passthrough Camera API. Manufacturer announces glasses with tethered compute and battery.",
+     "l": "Spring 2027 sale planned. Published maximum API frame size 1280 × 1280. Verify on a shipping device.",
+     "r": "Record production SKU, camera mode, clock behavior and power configuration.",
+     "u": [
+      "https://developers.meta.com/horizon/documentation/unity/unity-pca-overview/",
+      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Pimax Crystal",
@@ -125,15 +262,44 @@
    "g": "vr",
    "y": 2024,
    "p": null,
-   "w": null,
-   "wb": "",
+   "w": 815,
+   "wb": "headset, maker figure",
    "px": [
     2880,
     2880
    ],
    "s": [
-    "https://pimax.com/pages/crystal-light"
-   ]
+    "https://pimax.com/pages/crystal-light",
+    "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/"
+   ],
+   "ev": [
+    {
+     "id": "XR-009",
+     "pr": "P1",
+     "f": "price",
+     "s": "q",
+     "t": "USD 700 announced base; USD 900 announced local-dimming option",
+     "n": "Announcement prices are rounded and the configuration varies. Retail launch invoice or contemporaneous SKU listing needed for exact MSRP.",
+     "u": [
+      "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/",
+      "https://pimax.com/pages/crystal-light"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-010",
+     "pr": "P1",
+     "f": "weight",
+     "s": "v",
+     "t": "815 g, headset (OEM basis)",
+     "n": "Vendor spec says headset. Included fit components are unspecified.",
+     "u": [
+      "https://pimax.com/pages/crystal-light"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pn": "about $700 announced; $900 with local dimming"
   },
   {
    "n": "Pimax Crystal Super",
@@ -149,7 +315,23 @@
    ],
    "s": [
     "https://pimax.com/blogs/blogs/pimax-launches-the-worlds-first-retina-level-vr-headset-with-the-crystal-super-reaching-57-ppd",
-    "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/"
+    "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/",
+    "https://pimax.com/products/pimax-crystal-super"
+   ],
+   "ev": [
+    {
+     "id": "XR-011",
+     "pr": "P1",
+     "f": "display",
+     "s": "q",
+     "t": "3840 × 3840 per eye on QLED engine; confirm optical engine",
+     "n": "Crystal Super is a family with interchangeable QLED and micro-OLED options. Scope the resolution to the QLED engine.",
+     "u": [
+      "https://pimax.com/blogs/blogs/pimax-launches-the-worlds-first-retina-level-vr-headset-with-the-crystal-super-reaching-57-ppd",
+      "https://pimax.com/products/pimax-crystal-super"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -165,9 +347,24 @@
     3552
    ],
    "s": [
-    "https://pimax.com/product/dream-air"
+    "https://pimax.com/product/dream-air",
+    "https://pimax.com/products/pimax-dream-air"
    ],
-   "wn": "under 170, headset only"
+   "wn": "under 170, headset",
+   "ev": [
+    {
+     "id": "XR-012",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "<170 g, headset",
+     "n": "Upper bound. Use a bound mark if charted and exclude from point rankings.",
+     "u": [
+      "https://pimax.com/products/pimax-dream-air"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Pimax Dream Air SE",
@@ -183,7 +380,22 @@
    ],
    "s": [
     "https://pimax.com/products/pimax-dream-air-se"
-   ]
+   ],
+   "ev": [
+    {
+     "id": "XR-013",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "<140 g, headset",
+     "n": "Upper bound. Current store price is a different field from the legacy launch price.",
+     "u": [
+      "https://pimax.com/products/pimax-dream-air-se"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "wn": "under 140, headset"
   },
   {
    "n": "Shiftall MeganeX Business Edition",
@@ -203,8 +415,8 @@
    "g": "vr",
    "y": 2024,
    "p": 1899,
-   "w": null,
-   "wb": "",
+   "w": 179,
+   "wb": "visor; headband and cable not included",
    "px": [
     3552,
     3840
@@ -212,7 +424,20 @@
    "s": [
     "https://en.shiftall.net/products/meganex8k"
    ],
-   "wn": "under 185"
+   "ev": [
+    {
+     "id": "XR-014",
+     "pr": "P1",
+     "f": "weight",
+     "s": "v",
+     "t": "179 g, visor; headband and cable excluded",
+     "n": "Use the OEM product specification and keep mass basis explicit.",
+     "u": [
+      "https://en.shiftall.net/products/meganex8k"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Somnium VR1",
@@ -237,38 +462,141 @@
    "g": "vr",
    "y": 2023,
    "p": 549.99,
-   "w": null,
-   "wb": "",
+   "w": 560,
+   "wb": "about, headset without cables",
    "px": [
     2000,
     2040
    ],
    "s": [
-    "https://www.playstation.com/en-gb/ps-vr2/ps-vr2-tech-specs/"
+    "https://www.playstation.com/en-gb/ps-vr2/ps-vr2-tech-specs/",
+    "https://blog.playstation.com/2023/02/06/playstation-vr2-the-ultimate-faq/"
    ],
-   "g1": 1
+   "g1": 1,
+   "ev": [
+    {
+     "id": "XR-015",
+     "pr": "P0",
+     "f": "weight",
+     "s": "v",
+     "t": "≈560 g, headset excluding cables",
+     "n": "Sony lists the original PS VR separately at about 600 g; use the PS VR2 column.",
+     "u": [
+      "https://blog.playstation.com/2023/02/06/playstation-vr2-the-ultimate-faq/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Gaze and PC-based VR",
+     "a": "Unavailable on supported PC path",
+     "c": "Sony documents eye tracking on PS5. The official PC adapter path excludes eye tracking, HDR and certain haptics.",
+     "l": "Use a PC gaze tracker or another headset for a PC gaze protocol. Do not treat PS5 hardware features as PC API claims.",
+     "r": "Record host platform, adapter, firmware, SteamVR version and tested feature support.",
+     "u": [
+      "https://blog.playstation.com/2024/06/03/playstation-vr2-players-can-access-games-on-pc-with-adapter-starting-on-august-7/",
+      "https://blog.playstation.com/2023/02/06/playstation-vr2-the-ultimate-faq/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Valve Steam Frame",
    "m": "Valve",
    "g": "vr",
    "y": 2026,
-   "p": null,
-   "w": null,
-   "wb": "",
+   "p": 1059,
+   "w": 435,
+   "wb": "assembled, from the launch review; core alone about 190 g",
    "px": [
     2160,
     2160
    ],
    "s": [
-    "https://www.pcgamer.com/hardware/vr-hardware/steam-frame-specs-availability/"
+    "https://www.pcgamer.com/hardware/vr-hardware/steam-frame-specs-availability/",
+    "https://www.uploadvr.com/valve-steam-frame-official-announcement-features-details/",
+    "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/",
+    "https://roadtovr.com/valve-steam-frame-strong-start-survey-oct-26/",
+    "https://roadtovr.com/steam-frame-backorder-queue-2027/",
+    "https://roadtovr.com/valve-steam-frame-review/"
    ],
    "ph": {
     "f": "valve-steam-frame.jpg",
     "by": "Davepape",
     "lic": "CC BY 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Steam_Frame_front_1.jpg"
-   }
+   },
+   "ev": [
+    {
+     "id": "XR-016",
+     "pr": "P0",
+     "f": "ann",
+     "s": "v",
+     "t": "2025",
+     "n": "November 2025 announcement. The legacy 2026 value represents release.",
+     "u": [
+      "https://www.uploadvr.com/valve-steam-frame-official-announcement-features-details/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-017",
+     "pr": "P0",
+     "f": "ship",
+     "s": "v",
+     "t": "2026",
+     "n": "September 2026 launch reported; survey coverage corroborates units in use.",
+     "u": [
+      "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/",
+      "https://roadtovr.com/valve-steam-frame-strong-start-survey-oct-26/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-018",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Shipped; regional reservation queues and backorders",
+     "n": "October coverage reports some windows into 2027. Verify current lead time by region for procurement.",
+     "u": [
+      "https://roadtovr.com/steam-frame-backorder-queue-2027/",
+      "https://roadtovr.com/valve-steam-frame-strong-start-survey-oct-26/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-019",
+     "pr": "P0",
+     "f": "price",
+     "s": "v",
+     "t": "USD 1,059 (256 GB); USD 1,299 (1 TB)",
+     "n": "Cite September 2026 coverage. The older announcement left price undetermined.",
+     "u": [
+      "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/",
+      "https://roadtovr.com/valve-steam-frame-strong-start-survey-oct-26/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-020",
+     "pr": "P0",
+     "f": "weight",
+     "s": "q",
+     "t": "435 g assembled in launch review; 190 g core in preview",
+     "n": "Earlier UploadVR announcement quotes 440 g assembled and 185 g bare. Use one basis and label article vintage; retain the discrepancy in the ledger note instead of averaging.",
+     "u": [
+      "https://roadtovr.com/valve-steam-frame-review/",
+      "https://www.pcgamer.com/hardware/vr-hardware/steam-frame-specs-availability/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "yn": "announced 2025, shipped 2026",
+   "st": "shipped; reservation queues in some regions",
+   "pn": "256 GB; 1 TB is $1,299"
   },
   {
    "n": "AjnaXR Enterprise Edition",
@@ -295,7 +623,9 @@
    "wb": "by configuration",
    "px": null,
    "s": [
-    "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/"
+    "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/",
+    "https://www.apple.com/newsroom/2024/06/apple-vision-pro-arrives-in-new-countries-and-regions-beginning-june-28/",
+    "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro"
    ],
    "pxn": "23 million pixels across two displays",
    "ph": {
@@ -303,7 +633,59 @@
     "by": "Miyako Fujimiya",
     "lic": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Apple_Vision_Pro_with_charger_(cropped).jpg"
-   }
+   },
+   "ev": [
+    {
+     "id": "XR-021",
+     "pr": "P0",
+     "f": "display",
+     "s": "q",
+     "t": "23 million pixels across two displays",
+     "n": "Manufacturer publishes combined panel pixels. Keep exact per-eye matrix blank.",
+     "u": [
+      "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-075",
+     "pr": "P1",
+     "f": "market",
+     "s": "o",
+     "t": "Official Ireland and India purchase routes unverified",
+     "n": "2024 expansion list did not include either. The tested Irish buy URL redirected to the general shop and Indian product path returned 404. Treat as unresolved, not evidence of blanket unavailability.",
+     "u": [
+      "https://www.apple.com/newsroom/2024/06/apple-vision-pro-arrives-in-new-countries-and-regions-beginning-june-28/",
+      "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "mk": "Official Ireland and India purchase routes unverified",
+   "ra": [
+    {
+     "w": "Gaze and behavioral studies",
+     "a": "Restricted",
+     "c": "System eye tracking drives interaction. visionOS privacy documentation describes where-you-look data as private to the system before selection.",
+     "l": "Use recorded selections for an interaction study if appropriate. Standard apps cannot assume a continuous raw gaze stream.",
+     "r": "Record model, OS, input event semantics and timing. Validate against an external eye tracker if the protocol requires continuous gaze.",
+     "u": [
+      "https://www.apple.com/privacy/docs/Apple_Vision_Pro_Privacy_Overview.pdf"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "w": "Computer vision and MR",
+     "a": "Restricted",
+     "c": "Main-camera feeds are exposed through a controlled enterprise API path.",
+     "l": "Apple documents use of entitlement and in-house enterprise app distribution. Verify current eligibility and license conditions before procurement.",
+     "r": "Record enterprise entitlement, OS, resolution, timestamp source and internal distribution route.",
+     "u": [
+      "https://developer.apple.com/wwdc24/10139"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Apple Vision Pro (M5)",
@@ -315,12 +697,78 @@
     750,
     800
    ],
-   "wb": "with Light Seal and Dual Knit Band",
+   "wb": "on the head, with Light Seal and Dual Knit Band; battery 353 g separate",
    "px": null,
    "s": [
-    "https://www.apple.com/apple-vision-pro/specs/"
+    "https://www.apple.com/apple-vision-pro/specs/",
+    "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro",
+    "https://www.apple.com/in/apple-vision-pro/"
    ],
-   "pxn": "23 million pixels across two displays"
+   "pxn": "23 million pixels across two displays",
+   "ev": [
+    {
+     "id": "XR-022",
+     "pr": "P0",
+     "f": "weight",
+     "s": "v",
+     "t": "750 to 800 g on head; 353 g separate battery",
+     "n": "Mass includes Light Seal and counterbalanced Dual Knit Band. Keep each basis separate in charts and exports.",
+     "u": [
+      "https://www.apple.com/apple-vision-pro/specs/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-023",
+     "pr": "P0",
+     "f": "display",
+     "s": "q",
+     "t": "23 million pixels across two displays",
+     "n": "Keep combined resolution in its own measure. Exact per-eye matrix remains blank.",
+     "u": [
+      "https://www.apple.com/apple-vision-pro/specs/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-076",
+     "pr": "P1",
+     "f": "market",
+     "s": "o",
+     "t": "Official Ireland and India purchase routes unverified",
+     "n": "The tested Irish buy URL landed on the general shop and Indian product URL returned 404. Parallel import, warranty and local support remain separate questions.",
+     "u": [
+      "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro",
+      "https://www.apple.com/in/apple-vision-pro/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "mk": "Official Ireland and India purchase routes unverified",
+   "ra": [
+    {
+     "w": "Gaze and behavioral studies",
+     "a": "Restricted",
+     "c": "System eye tracking drives interaction. visionOS privacy documentation describes where-you-look data as private to the system before selection.",
+     "l": "Use recorded selections for an interaction study if appropriate. Standard apps cannot assume a continuous raw gaze stream.",
+     "r": "Record model, OS, input event semantics and timing. Validate against an external eye tracker if the protocol requires continuous gaze.",
+     "u": [
+      "https://www.apple.com/privacy/docs/Apple_Vision_Pro_Privacy_Overview.pdf"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "w": "Computer vision and MR",
+     "a": "Restricted",
+     "c": "Main-camera feeds are exposed through a controlled enterprise API path.",
+     "l": "Apple documents use of entitlement and in-house enterprise app distribution. Verify current eligibility and license conditions before procurement.",
+     "r": "Record enterprise entitlement, OS, resolution, timestamp source and internal distribution route.",
+     "u": [
+      "https://developer.apple.com/wwdc24/10139"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "HTC Vive Focus Vision",
@@ -336,6 +784,20 @@
    ],
    "s": [
     "https://www.vive.com/us/product/vive-focus-vision/specs/"
+   ],
+   "ra": [
+    {
+     "w": "PC VR and eye tracking",
+     "a": "Hardware confirmed; API scope open",
+     "c": "OEM lists eye tracking and DisplayPort PC VR via streaming kit.",
+     "l": "A hardware spec cannot establish which tracking channels and rates are exposed in standalone versus PC-connected mode.",
+     "r": "Record standalone/PC transport, runtime, toolkit, calibration, frame synchronization and API extension enumeration.",
+     "u": [
+      "https://www.vive.com/us/product/vive-focus-vision/specs/",
+      "https://www.vive.com/us/product/vive-focus-vision/overview/"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -385,9 +847,26 @@
     1600
    ],
    "s": [
-    "https://www.uploadvr.com/lynx-r1-standalone-passthrough/"
+    "https://www.uploadvr.com/lynx-r1-standalone-passthrough/",
+    "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
    ],
-   "g1": 1
+   "g1": 1,
+   "ev": [
+    {
+     "id": "XR-024",
+     "pr": "P0",
+     "f": "life",
+     "s": "q",
+     "t": "R1 shipped to some backers; vendor in liquidation",
+     "n": "Evidence concerns the R1 family. Enterprise-specific shipping date or MSRP still needs a source keyed to the exact SKU.",
+     "u": [
+      "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/",
+      "https://www.uploadvr.com/lynx-r1-standalone-passthrough/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "st": "R1 shipped to some backers; maker in liquidation"
   },
   {
    "n": "Lynx R2",
@@ -401,7 +880,34 @@
    "s": [
     "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
    ],
-   "st": "revealed, will not launch"
+   "st": "cancelled; maker in liquidation",
+   "ev": [
+    {
+     "id": "XR-025",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Canceled; developer entered liquidation",
+     "n": "No retail release. Suppress the buy path and exclude from shipped cohorts.",
+     "u": [
+      "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-026",
+     "pr": "P0",
+     "f": "price",
+     "s": "na",
+     "t": "No retail launch price: canceled",
+     "n": "Retain an announced price separately if one is later documented for this SKU.",
+     "u": [
+      "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pn": "no retail price, cancelled"
   },
   {
    "n": "Meta Quest 3",
@@ -410,14 +916,16 @@
    "y": 2023,
    "p": 499.99,
    "w": 515,
-   "wb": "without facial interface",
+   "wb": "total headset",
    "px": [
     2064,
     2208
    ],
    "s": [
     "https://about.fb.com/news/2023/09/meet-meta-quest-3/",
-    "https://www.meta.com/quest/quest-3/"
+    "https://www.meta.com/quest/quest-3/",
+    "https://www.uploadvr.com/quest-3s-specs/",
+    "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/"
    ],
    "pn": "128 GB",
    "ph": {
@@ -425,14 +933,43 @@
     "by": "Roy.wonder.cohen",
     "lic": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Meta_Quest_3_front_View.jpg"
-   }
+   },
+   "ev": [
+    {
+     "id": "XR-027",
+     "pr": "P0",
+     "f": "weight",
+     "s": "q",
+     "t": "515 g, total headset in comparison table",
+     "n": "The public source calls this total weight. The legacy exclusion of the facial interface is unsupported by these sources. Confirm exact fit components for load studies.",
+     "u": [
+      "https://www.uploadvr.com/quest-3s-specs/",
+      "https://roadtovr.com/meta-vr-glasses-quest-3-steam-frame-compared-specs/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Computer vision and MR",
+     "a": "Documented API",
+     "c": "Forward-facing color camera frames through Passthrough Camera API / MRUK.",
+     "l": "Permission required. In-app camera texture crops relative to the user's composed view. Platform and firmware affect availability.",
+     "r": "Record Horizon OS and SDK versions, permission, actual frame size, timestamps and processing path. Vendor docs list 1280 × 960, 1280 × 1280 and up to 1728 × 1728 with v209 or later on Quest 3 / 3S.",
+     "u": [
+      "https://developers.meta.com/horizon/documentation/unity/unity-pca-overview/",
+      "https://about.fb.com/news/2023/09/meet-meta-quest-3/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Meta Quest 3S",
    "m": "Meta",
    "g": "video",
    "y": 2024,
-   "p": 299,
+   "p": 299.99,
    "w": 514,
    "wb": "",
    "px": [
@@ -440,7 +977,8 @@
     1920
    ],
    "s": [
-    "https://www.uploadvr.com/quest-3s-specs/"
+    "https://www.uploadvr.com/quest-3s-specs/",
+    "https://about.fb.com/news/2024/09/meta-quest-3s-our-most-affordable-mixed-reality-headset/"
    ],
    "pn": "128 GB",
    "ph": {
@@ -448,7 +986,35 @@
     "by": "Loafhouse",
     "lic": "CC BY 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Meta_Quest_3s_with_controllers.jpg"
-   }
+   },
+   "ev": [
+    {
+     "id": "XR-028",
+     "pr": "P1",
+     "f": "price",
+     "s": "v",
+     "t": "USD 299.99, 128 GB",
+     "n": "Separate the 256 GB SKU and current retail price.",
+     "u": [
+      "https://about.fb.com/news/2024/09/meta-quest-3s-our-most-affordable-mixed-reality-headset/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Computer vision and MR",
+     "a": "Documented API",
+     "c": "Forward-facing color camera frames through Passthrough Camera API / MRUK.",
+     "l": "Permission required. In-app camera texture crops relative to the user's composed view. Platform and firmware affect availability.",
+     "r": "Record Horizon OS and SDK versions, permission, actual frame size, timestamps and processing path. Vendor docs list 1280 × 960, 1280 × 1280 and up to 1728 × 1728 with v209 or later on Quest 3 / 3S.",
+     "u": [
+      "https://developers.meta.com/horizon/documentation/unity/unity-pca-overview/",
+      "https://about.fb.com/news/2023/09/meet-meta-quest-3/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Meta Quest Pro",
@@ -465,7 +1031,20 @@
    "s": [
     "https://www.roadtovr.com/meta-quest-pro-release-date-specs-price/"
    ],
-   "g1": 1
+   "g1": 1,
+   "ra": [
+    {
+     "w": "Gaze and behavioral studies",
+     "a": "Documented API",
+     "c": "Movement SDK exposes eye tracking to approved/permission-enabled apps.",
+     "l": "Distinguish app-facing gaze from eye-camera frames. Procurement and long-term platform support need separate checks.",
+     "r": "Record OS, plugin version, permission, actual sampling rate and calibration procedure.",
+     "u": [
+      "https://developers.meta.com/horizon/documentation/unity/move-eye-tracking/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Pico 4 Ultra",
@@ -498,8 +1077,39 @@
    "p": null,
    "w": null,
    "wb": "",
-   "px": null,
-   "s": []
+   "px": [
+    2160,
+    2160
+   ],
+   "s": [
+    "https://www.picoxr.com/global/products/pico4-ultra-enterprise"
+   ],
+   "ev": [
+    {
+     "id": "XR-029",
+     "pr": "P0",
+     "f": "display",
+     "s": "v",
+     "t": "2160 × 2160 per eye, panel",
+     "n": "Enterprise device confirmed from its own source. A quoted business price must be identified by region and SKU.",
+     "u": [
+      "https://www.picoxr.com/global/products/pico4-ultra-enterprise"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-030",
+     "pr": "P1",
+     "f": "price",
+     "s": "o",
+     "t": "Open: establish region and Enterprise SKU launch price",
+     "n": "Consumer PICO 4 Ultra or a current reseller listing cannot establish enterprise launch MSRP.",
+     "u": [
+      "https://www.picoxr.com/global/products/pico4-ultra-enterprise"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Pico Space Pro",
@@ -523,16 +1133,45 @@
    "m": "Play For Dream",
    "g": "video",
    "y": null,
-   "p": 1999,
-   "w": null,
-   "wb": "",
+   "p": null,
+   "w": 650,
+   "wb": "with rear battery; visor alone 288 g",
    "px": [
     3840,
     3552
    ],
    "s": [
-    "https://www.uploadvr.com/play-for-dream-mr-xr2-plus-gen-2-headset/"
-   ]
+    "https://www.uploadvr.com/play-for-dream-mr-xr2-plus-gen-2-headset/",
+    "https://www.pfdm.ai/"
+   ],
+   "ev": [
+    {
+     "id": "XR-032",
+     "pr": "P0",
+     "f": "price",
+     "s": "o",
+     "t": "Open: verify exact USD retail launch MSRP",
+     "n": "The cited announcement says below USD 2,000 equivalent. It does not substantiate exact USD 1,999 or a US retail launch.",
+     "u": [
+      "https://www.uploadvr.com/play-for-dream-mr-xr2-plus-gen-2-headset/",
+      "https://www.pfdm.ai/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-031",
+     "pr": "P1",
+     "f": "weight",
+     "s": "v",
+     "t": "650 g assembled with rear battery; 288 g bare visor",
+     "n": "Maker figures as reported by launch coverage. Keep the two bases separate.",
+     "u": [
+      "https://www.uploadvr.com/play-for-dream-mr-xr2-plus-gen-2-headset/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pn": "under $2,000 equivalent; exact US price not confirmed"
   },
   {
    "n": "Samsung Galaxy XR",
@@ -541,13 +1180,56 @@
    "y": 2025,
    "p": 1799.99,
    "w": 545,
-   "wb": "without battery",
+   "wb": "with forehead cushion; battery 302 g separate",
    "px": [
     3552,
     3840
    ],
    "s": [
-    "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds"
+    "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds",
+    "https://www.samsung.com/in/xr-headsets/galaxy-xr/"
+   ],
+   "ev": [
+    {
+     "id": "XR-033",
+     "pr": "P0",
+     "f": "weight",
+     "s": "v",
+     "t": "545 g with forehead cushion; 302 g separate battery",
+     "n": "Component split is material to fit and load. Samsung excludes additional attachments from the 545 g basis.",
+     "u": [
+      "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-077",
+     "pr": "P1",
+     "f": "market",
+     "s": "o",
+     "t": "Official Ireland and India purchase routes unverified",
+     "n": "Maker launch source identifies US and Korea. Tested local URLs did not show a purchase page. This limited check cannot rule out other channels.",
+     "u": [
+      "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds",
+      "https://www.samsung.com/in/xr-headsets/galaxy-xr/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "mk": "Official Ireland and India purchase routes unverified",
+   "ra": [
+    {
+     "w": "OpenXR and gaze",
+     "a": "Documented runtime and permissions",
+     "c": "Android XR OpenXR docs distinguish coarse and fine gaze permission and scene understanding scopes. Galaxy XR hardware uses Android XR.",
+     "l": "Enumerate extensions on the target runtime and request the relevant permissions. Platform docs do not certify every extension or exposed signal on each device build.",
+     "r": "Record OpenXR runtime, OS, permission, hardware model, returned sample format and measured sampling cadence.",
+     "u": [
+      "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds",
+      "https://developer.android.com/develop/xr/permissions"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -565,7 +1247,34 @@
    "s": [
     "https://www.roadtovr.com/sony-xyn-mr-headset-price-release/"
    ],
-   "st": "price not announced"
+   "st": "prototype; retail release not confirmed",
+   "ev": [
+    {
+     "id": "XR-034",
+     "pr": "P0",
+     "f": "life",
+     "s": "q",
+     "t": "Prototype announced; retail release unverified",
+     "n": "XYN is identified as a prototype in launch coverage. Keep distinct from Sony SRH-S1.",
+     "u": [
+      "https://www.roadtovr.com/sony-xyn-mr-headset-price-release/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-035",
+     "pr": "P1",
+     "f": "price",
+     "s": "o",
+     "t": "Open: no verified XYN retail price",
+     "n": "Announcement leaves release and price open.",
+     "u": [
+      "https://www.roadtovr.com/sony-xyn-mr-headset-price-release/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "proto": 1
   },
   {
    "n": "Varjo XR-3",
@@ -573,15 +1282,67 @@
    "g": "video",
    "y": 2020,
    "p": 5495,
-   "w": 594,
-   "wb": "without headband",
+   "w": 980,
+   "wb": "visor 594 g plus headband 386 g",
    "px": null,
    "s": [
     "https://varjo.com/products/varjo-xr-3",
     "https://www.tweaktown.com/news/76528/varjos-new-vr-3-xr-professional-headsets-have-extreme-resolution/index.html"
    ],
    "g1": 1,
-   "pxn": "1920 x 1920 focus area inside 2880 x 2720"
+   "pxn": "1920 x 1920 focus area and 2880 x 2720 around it, per eye",
+   "ev": [
+    {
+     "id": "XR-036",
+     "pr": "P0",
+     "f": "display",
+     "s": "q",
+     "t": "1920 × 1920 focus and 2880 × 2720 peripheral, per eye",
+     "n": "Keep both display zones and their basis. Do not combine to a single uniform megapixel figure.",
+     "u": [
+      "https://varjo.com/products/varjo-xr-3"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-037",
+     "pr": "P0",
+     "f": "weight",
+     "s": "v",
+     "t": "594 g visor + 386 g headband (980 g together)",
+     "n": "980 g is calculated from documented components. Compare the same assembly basis.",
+     "u": [
+      "https://varjo.com/products/varjo-xr-3"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Gaze and eye imaging",
+     "a": "Documented API",
+     "c": "Varjo Native SDK documents an app-facing gaze API and calibration state. DataStream documents infrared eye-camera frames on supported headsets.",
+     "l": "Separate gaze vectors, video frames and foveated rendering. Check DataStream variant support and Varjo Base privacy settings.",
+     "r": "Record Varjo Base and SDK, camera mode, configured versus achieved rate, calibration quality and timestamp alignment.",
+     "u": [
+      "https://developer.varjo.com/docs/native/eye-tracking",
+      "https://developer.varjo.com/docs/native/datastream-api"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "w": "Passthrough and sensor fusion",
+     "a": "Documented API",
+     "c": "Native SDK DataStream covers mixed-reality color streams and selected camera parameters.",
+     "l": "Verify supported device and channel resolution. Distinguish handoff of camera frames from composited MR view and vendor autofocus behavior.",
+     "r": "Record runtime, calibration/intrinsics, frame format, hardware-to-host clocks and capture mode.",
+     "u": [
+      "https://developer.varjo.com/docs/native/datastream-api",
+      "https://varjo.com/products/xr-4/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Varjo XR-4",
@@ -596,7 +1357,49 @@
     3744
    ],
    "s": [
-    "https://www.uploadvr.com/varjo-xr-4/"
+    "https://www.uploadvr.com/varjo-xr-4/",
+    "https://varjo.com/products/xr-4/"
+   ],
+   "ev": [
+    {
+     "id": "XR-038",
+     "pr": "P0",
+     "f": "weight",
+     "s": "o",
+     "t": "Open: identify XR-4 on-head mass with included headband",
+     "n": "Public sources reviewed do not supply a comparable assembled mass. Avoid carrying over XR-3 mass.",
+     "u": [
+      "https://varjo.com/products/xr-4/",
+      "https://www.uploadvr.com/varjo-xr-4/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Gaze and eye imaging",
+     "a": "Documented API",
+     "c": "Varjo Native SDK documents an app-facing gaze API and calibration state. DataStream documents infrared eye-camera frames on supported headsets.",
+     "l": "Separate gaze vectors, video frames and foveated rendering. Check DataStream variant support and Varjo Base privacy settings.",
+     "r": "Record Varjo Base and SDK, camera mode, configured versus achieved rate, calibration quality and timestamp alignment.",
+     "u": [
+      "https://developer.varjo.com/docs/native/eye-tracking",
+      "https://developer.varjo.com/docs/native/datastream-api"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "w": "Passthrough and sensor fusion",
+     "a": "Documented API",
+     "c": "Native SDK DataStream covers mixed-reality color streams and selected camera parameters.",
+     "l": "Verify supported device and channel resolution. Distinguish handoff of camera frames from composited MR view and vendor autofocus behavior.",
+     "r": "Record runtime, calibration/intrinsics, frame format, hardware-to-host clocks and capture mode.",
+     "u": [
+      "https://developer.varjo.com/docs/native/datastream-api",
+      "https://varjo.com/products/xr-4/"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -612,7 +1415,49 @@
     3744
    ],
    "s": [
-    "https://www.uploadvr.com/varjo-xr-4/"
+    "https://www.uploadvr.com/varjo-xr-4/",
+    "https://varjo.com/products/xr-4/"
+   ],
+   "ev": [
+    {
+     "id": "XR-039",
+     "pr": "P0",
+     "f": "weight",
+     "s": "o",
+     "t": "Open: identify Focal Edition assembled mass",
+     "n": "Verify Focal Edition specifically; camera and optics configuration differ from standard XR-4.",
+     "u": [
+      "https://varjo.com/products/xr-4/",
+      "https://www.uploadvr.com/varjo-xr-4/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Gaze and eye imaging",
+     "a": "Documented API",
+     "c": "Varjo Native SDK documents an app-facing gaze API and calibration state. DataStream documents infrared eye-camera frames on supported headsets.",
+     "l": "Separate gaze vectors, video frames and foveated rendering. Check DataStream variant support and Varjo Base privacy settings.",
+     "r": "Record Varjo Base and SDK, camera mode, configured versus achieved rate, calibration quality and timestamp alignment.",
+     "u": [
+      "https://developer.varjo.com/docs/native/eye-tracking",
+      "https://developer.varjo.com/docs/native/datastream-api"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "w": "Passthrough and sensor fusion",
+     "a": "Documented API",
+     "c": "Native SDK DataStream covers mixed-reality color streams and selected camera parameters.",
+     "l": "Verify supported device and channel resolution. Distinguish handoff of camera frames from composited MR view and vendor autofocus behavior.",
+     "r": "Record runtime, calibration/intrinsics, frame format, hardware-to-host clocks and capture mode.",
+     "u": [
+      "https://developer.varjo.com/docs/native/datastream-api",
+      "https://varjo.com/products/xr-4/"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -652,13 +1497,60 @@
    "n": "Brilliant Labs Frame",
    "m": "Brilliant Labs",
    "g": "optical",
-   "y": null,
+   "y": 2024,
    "p": null,
    "w": null,
    "wb": "",
-   "px": null,
-   "s": [],
-   "ai": 1
+   "px": [
+    640,
+    400
+   ],
+   "s": [
+    "https://www.roadtovr.com/brilliant-labs-halo-smart-glasses-price-release-date/",
+    "https://docs.brilliant.xyz/frame/hardware/"
+   ],
+   "ai": 1,
+   "ev": [
+    {
+     "id": "XR-040",
+     "pr": "P1",
+     "f": "ship",
+     "s": "v",
+     "t": "2024",
+     "n": "Road to VR identifies Frame as launched the year after its 2023 Monocle.",
+     "u": [
+      "https://www.roadtovr.com/brilliant-labs-halo-smart-glasses-price-release-date/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-041",
+     "pr": "P1",
+     "f": "display",
+     "s": "v",
+     "t": "640 × 400 monocular micro-OLED",
+     "n": "One display feeding one eye. Use a monocular marker and separate cohort.",
+     "u": [
+      "https://docs.brilliant.xyz/frame/hardware/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "mono": 1,
+   "ra": [
+    {
+     "w": "Wearable CV and open firmware",
+     "a": "Documented camera and SDK",
+     "c": "One-eye HUD and configurable camera pipeline; official SDK and firmware references.",
+     "l": "Docs describe 720 × 720 cropped camera output from 1280 × 720 capture with Bluetooth download. Measure transfer behavior for the protocol.",
+     "r": "Record firmware, transport, image format/size, sampling cadence and camera parameters.",
+     "u": [
+      "https://docs.brilliant.xyz/frame/hardware/",
+      "https://docs.brilliant.xyz/frame/frame-sdk/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Brilliant Labs Halo",
@@ -670,9 +1562,26 @@
    "wb": "",
    "px": null,
    "s": [
-    "https://www.roadtovr.com/brilliant-labs-halo-smart-glasses-price-release-date/"
+    "https://www.roadtovr.com/brilliant-labs-halo-smart-glasses-price-release-date/",
+    "https://brilliant.xyz/products/halo"
    ],
-   "ai": 1
+   "ai": 1,
+   "ev": [
+    {
+     "id": "XR-042",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "Just over 40 g, glasses",
+     "n": "",
+     "u": [
+      "https://brilliant.xyz/products/halo",
+      "https://www.roadtovr.com/brilliant-labs-halo-smart-glasses-price-release-date/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "wn": "just over 40 g, glasses"
   },
   {
    "n": "DigiLens ARGO",
@@ -777,11 +1686,26 @@
     360
    ],
    "s": [
-    "https://www.techtarget.com/enterprise-software/news/252463749/Google-Glass-Enterprise-Edition-2-resurrects-AR-for-Google"
+    "https://www.techtarget.com/enterprise-software/news/252463749/Google-Glass-Enterprise-Edition-2-resurrects-AR-for-Google",
+    "https://support.google.com/glass-enterprise/customer/answer/13417888"
    ],
    "g1": 1,
    "mono": 1,
-   "st": "sales ended 2023"
+   "st": "sales ended March 2023; support ended September 2023",
+   "ev": [
+    {
+     "id": "XR-079",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Google sales ended 15 Mar 2023; support ended 15 Sep 2023",
+     "n": "Google says existing software can still be used. Continuing use does not imply vendor updates, support or device availability.",
+     "u": [
+      "https://support.google.com/glass-enterprise/customer/answer/13417888"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Halliday Glasses",
@@ -896,7 +1820,20 @@
    "s": [
     "https://www.roadtovr.com/magic-leap-2-release-date-price-specs/"
    ],
-   "g1": 1
+   "g1": 1,
+   "ra": [
+    {
+     "w": "Gaze and eye imaging",
+     "a": "Documented API with permission",
+     "c": "Eye Tracking API exposes a combined ray at approximately 60 Hz. Eye Camera API exposes grayscale frames from four eye cameras.",
+     "l": "User consent, calibration and permissions are required. Off-device use is subject to vendor transparency-policy terms.",
+     "r": "Record OS, SDK, API path, actual sample rate, calibration quality and missing samples.",
+     "u": [
+      "https://developer-docs.magicleap.cloud/docs/guides/features/eye-tracking/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Meta Ray-Ban Display",
@@ -929,16 +1866,60 @@
    "px": null,
    "s": [
     "https://learn.microsoft.com/en-us/hololens/hololens2-hardware",
-    "https://www.roadtovr.com/magic-leap-2-release-date-price-specs/"
+    "https://www.roadtovr.com/magic-leap-2-release-date-price-specs/",
+    "https://learn.microsoft.com/en-us/hololens/hololens-release-notes",
+    "https://www.computerworld.com/article/3543804/its-a-wrap-for-the-hololens-2-headset.html"
    ],
    "g1": 1,
-   "st": "production ended 2024",
+   "st": "production ended 2024; security updates until December 2027",
    "ph": {
     "f": "microsoft-hololens-2.jpg",
     "by": "Microsoft Sweden",
     "lic": "CC BY 2.0",
     "u": "https://commons.wikimedia.org/wiki/File:HoloLens_2.jpeg"
-   }
+   },
+   "ev": [
+    {
+     "id": "XR-043",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Production ended 2024; security servicing through Dec 2027",
+     "n": "Existing devices can still be research assets. Production end and support end are distinct events; legacy production date retained.",
+     "u": [
+      "https://learn.microsoft.com/en-us/hololens/hololens-release-notes",
+      "https://www.computerworld.com/article/3543804/its-a-wrap-for-the-hololens-2-headset.html"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-044",
+     "pr": "P0",
+     "f": "display",
+     "s": "o",
+     "t": "Open: exact addressable pixel matrix not documented",
+     "n": "Microsoft specifies 2K 3:2 light engines and >2.5k radiants. Neither certifies a matrix for the pixels-per-eye chart.",
+     "u": [
+      "https://learn.microsoft.com/en-us/hololens/hololens2-hardware"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pxn": "2K light engines; exact pixels not published",
+   "ra": [
+    {
+     "w": "CV, SLAM and robotics",
+     "a": "Documented research mode",
+     "c": "Research Mode exposes depth, grayscale cameras and IMU. Microsoft StreamRecorder example saves these alongside head, hand and eye-tracking information.",
+     "l": "Research Mode feature/build and device provisioning matter. Security servicing goes through Dec 2027 according to Microsoft.",
+     "r": "Record Windows Holographic build, sensor calibration, data export and clock alignment.",
+     "u": [
+      "https://github.com/microsoft/HoloLens2ForCV",
+      "https://learn.microsoft.com/en-us/hololens/hololens-release-notes"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Nreal Air",
@@ -1027,8 +2008,38 @@
    "w": null,
    "wb": "",
    "px": null,
-   "s": [],
-   "g1": 1
+   "s": [
+    "https://www.rayneo.com/products/tcl-rayneo-x2"
+   ],
+   "g1": 1,
+   "ev": [
+    {
+     "id": "XR-045",
+     "pr": "P1",
+     "f": "life",
+     "s": "q",
+     "t": "US maker listing out of stock on 9 Dec 2026",
+     "n": "One storefront observation. Other channels and historical launch date require separate evidence.",
+     "u": [
+      "https://www.rayneo.com/products/tcl-rayneo-x2"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-046",
+     "pr": "P1",
+     "f": "price",
+     "s": "o",
+     "t": "Open: US store lists USD 499; historical launch MSRP unverified",
+     "n": "Current maker listing and launch price are distinct metrics.",
+     "u": [
+      "https://www.rayneo.com/products/tcl-rayneo-x2"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "st": "out of stock on the US maker store on 9 December 2026",
+   "pn": "US store lists $499 now; launch price not confirmed"
   },
   {
    "n": "RayNeo X2 Lite",
@@ -1082,11 +2093,40 @@
    "p": null,
    "w": 383,
    "wb": "",
-   "px": null,
+   "px": [
+    1280,
+    720
+   ],
    "s": [
     "https://shop.realwear.com/pages/realwear-navigator-z1-specifications"
    ],
-   "mono": 1
+   "mono": 1,
+   "ev": [
+    {
+     "id": "XR-047",
+     "pr": "P1",
+     "f": "display",
+     "s": "v",
+     "t": "1280 × 720, single repositionable boom display",
+     "n": "Manufacturer says opaque and either eye supported. Avoid stereoscopic or binocular comparison.",
+     "u": [
+      "https://shop.realwear.com/pages/realwear-navigator-z1-specifications"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-048",
+     "pr": "P1",
+     "f": "class",
+     "s": "v",
+     "t": "Opaque monocular assisted-reality display",
+     "n": "The wearer can see the scene around the display. Display optics themselves are opaque.",
+     "u": [
+      "https://shop.realwear.com/pages/realwear-navigator-z1-specifications"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Rokid Air Pro",
@@ -1173,7 +2213,48 @@
    "s": [
     "https://www.uploadvr.com/snap-specs-consumer-ar-glasses-coming-2026/"
    ],
-   "st": "developer rental only"
+   "st": "developer rental, from 2024",
+   "ev": [
+    {
+     "id": "XR-049",
+     "pr": "P0",
+     "f": "price",
+     "s": "q",
+     "t": "Developer rental, about USD 100/month",
+     "n": "Coverage gives USD 100 rounded, with the original story citing USD 99/month. Rental is a separate price type.",
+     "u": [
+      "https://www.uploadvr.com/snap-specs-consumer-ar-glasses-coming-2026/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-050",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Developer rental program; launch availability in 2024",
+     "n": "Developer access model. Verify local availability and terms before budgeting a study.",
+     "u": [
+      "https://www.uploadvr.com/snap-specs-consumer-ar-glasses-coming-2026/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pn": "developer rental, about $100 a month",
+   "ra": [
+    {
+     "w": "Optical AR and software access",
+     "a": "Documented developer ecosystem",
+     "c": "Snap OS uses Lens Studio. Gen 5 developer rental and consumer Specs pre-order represent different acquisition programs.",
+     "l": "Scope claims to the physical model and code/runtime version. Raw sensor access and any offline export need feature-specific verification.",
+     "r": "Record cohort/variant, Lens Studio version, permission and capture/export path.",
+     "u": [
+      "https://www.uploadvr.com/snap-specs-consumer-ar-glasses-coming-2026/",
+      "https://developers.specs.com/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Snap Specs",
@@ -1188,7 +2269,78 @@
    "wb": "by frame size",
    "px": null,
    "s": [
-    "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/"
+    "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/",
+    "https://www.specs.com/smart-glasses/specs-27"
+   ],
+   "ev": [
+    {
+     "id": "XR-051",
+     "pr": "P0",
+     "f": "ann",
+     "s": "v",
+     "t": "2026",
+     "n": "Consumer product announced June 2026. Preserve pre-order and release as separate events.",
+     "u": [
+      "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-052",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "US pre-order; new orders ship early 2027 per store",
+     "n": "Earlier coverage expected fall 2026. Current store wording applies to new orders and cannot establish the date of first customer shipment.",
+     "u": [
+      "https://www.specs.com/smart-glasses/specs-27",
+      "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-053",
+     "pr": "P0",
+     "f": "price",
+     "s": "q",
+     "t": "USD 2,195, current US pre-order list price",
+     "n": "Keep pre-order price separate from a recorded shipped launch price.",
+     "u": [
+      "https://www.specs.com/smart-glasses/specs-27",
+      "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-054",
+     "pr": "P1",
+     "f": "display",
+     "s": "o",
+     "t": "Open: manufacturer confirms binocular waveguide and 51° FoV",
+     "n": "The projected 115-inch equivalent image and field of view do not yield panel pixels.",
+     "u": [
+      "https://www.specs.com/smart-glasses/specs-27",
+      "https://www.macrumors.com/2026/06/16/snap-specs-ar-glasses/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "yn": "announced June 2026",
+   "st": "announced; US pre-order, new orders ship early 2027",
+   "pn": "pre-order price",
+   "ra": [
+    {
+     "w": "Optical AR and software access",
+     "a": "Documented developer ecosystem",
+     "c": "Snap OS uses Lens Studio. Gen 5 developer rental and consumer Specs pre-order represent different acquisition programs.",
+     "l": "Scope claims to the physical model and code/runtime version. Raw sensor access and any offline export need feature-specific verification.",
+     "r": "Record cohort/variant, Lens Studio version, permission and capture/export path.",
+     "u": [
+      "https://www.uploadvr.com/snap-specs-consumer-ar-glasses-coming-2026/",
+      "https://developers.specs.com/"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -1211,11 +2363,45 @@
    "g": "optical",
    "y": 2025,
    "p": 549,
-   "w": null,
-   "wb": "",
-   "px": null,
+   "w": [
+    88,
+    90
+   ],
+   "wb": "by frame size",
+   "px": [
+    1920,
+    1200
+   ],
    "s": [
-    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/",
+    "https://academy.viture.com/xr_glasses/introduction"
+   ],
+   "ev": [
+    {
+     "id": "XR-056",
+     "pr": "P0",
+     "f": "display",
+     "s": "q",
+     "t": "1920 × 1200 per eye in supported firmware; earlier operation 1080p",
+     "n": "Vendor describes 1200p unlock and firmware/production batch differences. Record input mode, firmware and batch in experiments.",
+     "u": [
+      "https://academy.viture.com/xr_glasses/introduction",
+      "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-055",
+     "pr": "P1",
+     "f": "weight",
+     "s": "v",
+     "t": "88 g regular; 90 g large (glasses)",
+     "n": "Current manufacturer table gives both frame sizes.",
+     "u": [
+      "https://academy.viture.com/xr_glasses/introduction"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -1405,14 +2591,43 @@
    "g": "optical",
    "y": 2026,
    "p": 449,
-   "w": null,
-   "wb": "",
+   "w": 82,
+   "wb": "without cable",
    "px": [
     1920,
     1200
    ],
    "s": [
-    "https://9to5google.com/2026/01/04/xreal-1s-delivers-big-display-upgrades-for-450-ahead-of-aura-android-xr/"
+    "https://9to5google.com/2026/01/04/xreal-1s-delivers-big-display-upgrades-for-450-ahead-of-aura-android-xr/",
+    "https://docs.xreal.com/XREALDevices/XREAL%20Glasses"
+   ],
+   "ev": [
+    {
+     "id": "XR-057",
+     "pr": "P1",
+     "f": "weight",
+     "s": "v",
+     "t": "82 g, excluding cable",
+     "n": "Vendor comparison table explicitly excludes cable.",
+     "u": [
+      "https://docs.xreal.com/XREALDevices/XREAL%20Glasses",
+      "https://9to5google.com/2026/01/04/xreal-1s-delivers-big-display-upgrades-for-450-ahead-of-aura-android-xr/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-058",
+     "pr": "P1",
+     "f": "class",
+     "s": "v",
+     "t": "Optical display glasses; built-in 3DoF anchoring",
+     "n": "Dependent on connected source for content. Keep built-in 3DoF distinct from external or accessory-dependent tracking.",
+     "u": [
+      "https://docs.xreal.com/XREALDevices/XREAL%20Glasses",
+      "https://9to5google.com/2026/01/04/xreal-1s-delivers-big-display-upgrades-for-450-ahead-of-aura-android-xr/"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -1460,7 +2675,37 @@
     1080
    ],
    "s": [
-    "https://docs.xreal.com/XREALDevices/XREAL%20Glasses"
+    "https://docs.xreal.com/XREALDevices/XREAL%20Glasses",
+    "https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK"
+   ],
+   "ev": [
+    {
+     "id": "XR-059",
+     "pr": "P0",
+     "f": "class",
+     "s": "v",
+     "t": "Optical spatial AR; integrated 6DoF via dual grayscale cameras",
+     "n": "The sensor and tracking capability are documented. Do not assume that raw tracking-camera frames are accessible.",
+     "u": [
+      "https://docs.xreal.com/XREALDevices/XREAL%20Glasses",
+      "https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Optical AR and pose",
+     "a": "Documented tracking; raw streams open",
+     "c": "XREAL documents integrated 6DoF using dual grayscale cameras and SDK paths.",
+     "l": "Record host and software compatibility. The reviewed material supports 6DoF capability but does not establish access to raw camera images.",
+     "r": "Record phone/compute model, firmware, SDK, pose rate, coordinate convention and relocalization behavior.",
+     "u": [
+      "https://docs.xreal.com/XREALDevices/XREAL%20Glasses",
+      "https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK"
+     ],
+     "d": "2026-12-09"
+    }
    ]
   },
   {
@@ -1468,18 +2713,73 @@
    "m": "XREAL",
    "g": "optical",
    "y": 2026,
-   "p": null,
-   "w": null,
-   "wb": "",
+   "p": 1279,
+   "w": 95,
+   "wb": "glasses; compute puck 265 g separate",
    "px": [
     1920,
     1200
    ],
    "s": [
-    "https://mixed-news.com/en/xreal-aura-spec-sheet-1920x1200-1050-nits-95g-48-tops-puck/"
+    "https://mixed-news.com/en/xreal-aura-spec-sheet-1920x1200-1050-nits-95g-48-tops-puck/",
+    "https://us.shop.xreal.com/products/xreal-aura",
+    "https://www.xreal.com/aura"
    ],
-   "wn": "under 95, puck separate",
-   "st": "price not final"
+   "st": "announced; on sale in the US, Canada, Japan and South Korea, shipments expected from November 2026",
+   "ev": [
+    {
+     "id": "XR-060",
+     "pr": "P0",
+     "f": "life",
+     "s": "q",
+     "t": "Regional purchase listing; maker expected rolling shipments from Nov 2026",
+     "n": "US/Canada/Japan/South Korea stated. Delivery and first shipped year stay unverified from these sources.",
+     "u": [
+      "https://us.shop.xreal.com/products/xreal-aura"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-061",
+     "pr": "P0",
+     "f": "price",
+     "s": "q",
+     "t": "USD 1,279 base published list; discounts/variants separate",
+     "n": "US maker lists both a regular price and a lower promotional starting price. Secondary coverage reports USD 1,499 for the higher configuration.",
+     "u": [
+      "https://us.shop.xreal.com/products/xreal-aura",
+      "https://mixed-news.com/en/xreal-aura-spec-sheet-1920x1200-1050-nits-95g-48-tops-puck/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-062",
+     "pr": "P0",
+     "f": "weight",
+     "s": "v",
+     "t": "95 g glasses; 265 g compute puck (360 g summed components)",
+     "n": "Manufacturer lists both components. The combined figure is their sum only; on-head and pocket load remain separate observations.",
+     "u": [
+      "https://www.xreal.com/aura",
+      "https://us.shop.xreal.com/products/xreal-aura"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-078",
+     "pr": "P1",
+     "f": "market",
+     "s": "q",
+     "t": "US, Canada, Japan, South Korea named in maker schedule",
+     "n": "Other regions pending in the store FAQ. Ireland and India remain unverified.",
+     "u": [
+      "https://us.shop.xreal.com/products/xreal-aura"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "pn": "base price",
+   "mk": "US, Canada, Japan, South Korea named in maker schedule"
   },
   {
    "n": "XREAL One",
@@ -1655,7 +2955,7 @@
    "m": "Sightful",
    "g": "optical",
    "y": 2024,
-   "p": 1900,
+   "p": null,
    "w": null,
    "wb": "",
    "px": null,
@@ -1663,9 +2963,36 @@
     "https://roadtovr.com/sightful-spacetop-g1-ar-headset-laptop-release/",
     "https://www.engadget.com/ar-vr/spacetop-ar-is-now-an-expensive-windows-app-instead-of-a-useless-screenless-laptop-140030911.html"
    ],
-   "pn": "with XREAL Air 2 Ultra glasses",
-   "st": "cancelled, became Windows software in 2025",
-   "proto": 1
+   "pn": "$1,900 planned with XREAL Air 2 Ultra glasses, never sold",
+   "st": "cancelled hardware; became Windows software in 2025",
+   "proto": 1,
+   "ev": [
+    {
+     "id": "XR-063",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Canceled hardware; successor is a separate Windows software bundle",
+     "n": "Historical hardware listing is separate from the replacement product.",
+     "u": [
+      "https://www.engadget.com/ar-vr/spacetop-ar-is-now-an-expensive-windows-app-instead-of-a-useless-screenless-laptop-140030911.html"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-064",
+     "pr": "P0",
+     "f": "price",
+     "s": "q",
+     "t": "USD 1,900 planned hardware bundle, never sold as G1",
+     "n": "Keep the legacy planned price as historical context. Exclude from retail launch comparisons and avoid merging with the USD 899 Windows bundle.",
+     "u": [
+      "https://roadtovr.com/sightful-spacetop-g1-ar-headset-laptop-release/",
+      "https://www.engadget.com/ar-vr/spacetop-ar-is-now-an-expensive-windows-app-instead-of-a-useless-screenless-laptop-140030911.html"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "StarVR One",
@@ -1720,6 +3047,90 @@
    "proto": 1
   },
   {
+   "n": "Pimax Crystal Pro",
+   "m": "Pimax",
+   "g": "vr",
+   "y": 2026,
+   "p": 1399,
+   "pn": "announced; $1,899 with the optional AirLink",
+   "w": null,
+   "wb": "",
+   "px": [
+    2880,
+    2880
+   ],
+   "s": [
+    "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/",
+    "https://eu.pimax.com/products/crystal-pro"
+   ],
+   "st": "announced; reservations open, shipping planned for 2027",
+   "ev": [
+    {
+     "id": "XR-071",
+     "pr": "P1",
+     "f": "ann",
+     "s": "v",
+     "t": "2026",
+     "n": "Announcement in October 2026.",
+     "u": [
+      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-072",
+     "pr": "P1",
+     "f": "life",
+     "s": "v",
+     "t": "Announced; reservation; shipment planned for 2027",
+     "n": "Track as candidate for a frame-streaming benchmark. Record optional kit and wait for evidence of shipments.",
+     "u": [
+      "https://eu.pimax.com/products/crystal-pro",
+      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-073",
+     "pr": "P1",
+     "f": "price",
+     "s": "q",
+     "t": "USD 1,399 announced; USD 1,899 with optional AirLink",
+     "n": "Forecast price, separate from eventual retail launch MSRP.",
+     "u": [
+      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-074",
+     "pr": "P1",
+     "f": "display",
+     "s": "q",
+     "t": "2880 × 2880 per eye QLED, announced",
+     "n": "Provisional specifications pending a production unit.",
+     "u": [
+      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Streaming and display systems",
+     "a": "Announced; benchmark pending",
+     "c": "Vendor advertises Wi-Fi streaming, external battery and up to 120 Hz wired. Launch coverage describes 120 Hz eye-tracking hardware for foveation.",
+     "l": "Do not infer app-level gaze access or guaranteed shipping performance. Verify hardware, optional AirLink and optical engine on production units.",
+     "r": "Record transport, codec, resolution, dropped frames, measured latency and battery placement.",
+     "u": [
+      "https://eu.pimax.com/products/crystal-pro",
+      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
+  },
+  {
    "n": "Meta Aria Gen 2",
    "m": "Meta",
    "g": "none",
@@ -1730,10 +3141,68 @@
    "px": null,
    "s": [
     "https://www.meta.com/blog/project-aria-gen-2-next-generation-egocentric-research-glasses-reality-labs-ai-robotics/",
-    "https://www.uploadvr.com/meta-aria-gen-2-upgraded-research-glasses/"
+    "https://www.uploadvr.com/meta-aria-gen-2-upgraded-research-glasses/",
+    "https://www.projectaria.com/",
+    "https://facebookresearch.github.io/projectaria_tools/gen2/",
+    "https://www.projectaria.com/ariagen2devicepaper/"
    ],
-   "st": "research partners only, not for sale",
-   "proto": 1
+   "st": "research kit by application; public datasets available",
+   "proto": 1,
+   "ev": [
+    {
+     "id": "XR-065",
+     "pr": "P0",
+     "f": "life",
+     "s": "v",
+     "t": "Research Kit via rolling application; public datasets available",
+     "n": "Research access is a distinct lifecycle state. Public dataset access and device eligibility are separate.",
+     "u": [
+      "https://www.projectaria.com/",
+      "https://facebookresearch.github.io/projectaria_tools/gen2/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-067",
+     "pr": "P0",
+     "f": "class",
+     "s": "v",
+     "t": "Display-free egocentric research sensor platform",
+     "n": "Keep outside the consumer AI assistant cohort used for purchasing or capability filters.",
+     "u": [
+      "https://www.projectaria.com/",
+      "https://www.projectaria.com/ariagen2devicepaper/"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-066",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "≈75 g, glasses",
+     "n": "Manufacturer-authored technical paper confirms an approximate figure.",
+     "u": [
+      "https://www.projectaria.com/ariagen2devicepaper/",
+      "https://www.uploadvr.com/meta-aria-gen-2-upgraded-research-glasses/"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "ra": [
+    {
+     "w": "Egocentric sensing / datasets",
+     "a": "Restricted research hardware; public data",
+     "c": "Aria Research Kit applications are open on a rolling basis. Maker paper describes RGB/CV cameras, IMU, eye cameras, PPG and recordable or streamable perception outputs.",
+     "l": "Research hardware access and dataset access are separate. Check dataset-specific license, sensor and subject coverage.",
+     "r": "Document dataset/version, sensor profile, time sync, calibration, privacy treatment and raw versus derived channels.",
+     "u": [
+      "https://www.projectaria.com/",
+      "https://www.projectaria.com/ariagen2devicepaper/"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   },
   {
    "n": "Looking Glass Go",
@@ -1995,6 +3464,104 @@
     "https://prnewswire.com/news-releases/ultraleap-launches-second-generation-of-iconic-hand-tracking-camera--leap-motion-controller-2-301838782.html",
     "https://www.ultraleap.com/product/leap-2/"
    ]
+  },
+  {
+   "n": "PICO Motion Tracker",
+   "m": "Pico",
+   "g": "senses",
+   "y": null,
+   "p": null,
+   "pn": "£79 or €89 at the 2024 European launch",
+   "w": 27,
+   "wb": "about, per tracker with its socket; strap and pad not included",
+   "px": null,
+   "s": [
+    "https://www.picoxr.com/global/products/pico-motion-tracker",
+    "https://www.picoxr.com/uk/products/pico-motion-tracker",
+    "https://roadtovr.com/pico-4-ultra-quest-3s-release-europe-asia/"
+   ],
+   "st": "sold as an accessory where PICO sells headsets",
+   "ev": [
+    {
+     "id": "XR-068",
+     "pr": "P1",
+     "f": "display",
+     "s": "na",
+     "t": "No display",
+     "n": "Accessory, compared in the motion-tracking cohort.",
+     "u": [
+      "https://www.picoxr.com/global/products/pico-motion-tracker"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-069",
+     "pr": "P1",
+     "f": "weight",
+     "s": "q",
+     "t": "≈27 g per tracker with socket; strap and pad excluded",
+     "n": "Manufacturer figure is per component; capture ankle versus waist configuration separately.",
+     "u": [
+      "https://www.picoxr.com/global/products/pico-motion-tracker"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-070",
+     "pr": "P1",
+     "f": "life",
+     "s": "v",
+     "t": "Retail accessory in PICO-supported markets; UK buy route listed",
+     "n": "Region-specific listing. Verify host and store inventory at the point of purchase.",
+     "u": [
+      "https://www.picoxr.com/uk/products/pico-motion-tracker",
+      "https://www.picoxr.com/global/products/pico-motion-tracker"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-080",
+     "pr": "P1",
+     "f": "price",
+     "s": "q",
+     "t": "GBP 79 / EUR 89, 2024 launch coverage",
+     "n": "Native European prices for the accessory set. Promotional bundles and US launch MSRP are separate.",
+     "u": [
+      "https://roadtovr.com/pico-4-ultra-quest-3s-release-europe-asia/",
+      "https://www.picoxr.com/uk/products/pico-motion-tracker"
+     ],
+     "d": "2026-12-09"
+    },
+    {
+     "id": "XR-081",
+     "pr": "P1",
+     "f": "market",
+     "s": "q",
+     "t": "2024 European launch offer; current UK product route listed",
+     "n": "The 2024 offer tied a free tracker set to PICO 4 Ultra pre-orders. Check current country-level stock and compatible host before purchase.",
+     "u": [
+      "https://roadtovr.com/pico-4-ultra-quest-3s-release-europe-asia/",
+      "https://www.picoxr.com/uk/products/pico-motion-tracker"
+     ],
+     "d": "2026-12-09"
+    }
+   ],
+   "mk": "2024 European launch offer; current UK product route listed",
+   "ra": [
+    {
+     "w": "Body tracking",
+     "a": "Manufacturer-documented hardware",
+     "c": "PICO documents ankle trackers and inferred skeleton tracking. Manufacturer lists system and host requirements.",
+     "l": "Use joint outputs as inferred kinematics and validate them against a reference for the planned motion, clothing and occlusion conditions.",
+     "r": "Record tracker placement, firmware, headset/runtime, joint definitions, synchronization and independent error.",
+     "u": [
+      "https://www.picoxr.com/global/products/pico-motion-tracker",
+      "https://www.picoxr.com/uk/products/pico-motion-tracker"
+     ],
+     "d": "2026-12-09"
+    }
+   ]
   }
- ]
+ ],
+ "reviewed": "2026-12-09"
 }
