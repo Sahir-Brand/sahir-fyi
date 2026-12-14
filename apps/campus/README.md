@@ -78,6 +78,7 @@ src/
   inside-fit.js        what stands in the rooms
   overlay.js           pins and furniture from a page that embeds the map
   route.js, walk.js    the walk through the campus
+  jump.js              jumping, on the walk and inside
 scripts/
   build-data.mjs       Mappedin map to campus.json
   build-context.mjs    OpenStreetMap extract to context.json
@@ -114,7 +115,7 @@ The checks and the screenshot tool use Google Chrome through `playwright-core`.
 - Room layouts, room names, doors and the positions of stairs and lifts are from the campus map.
 - Ground levels are from a 2011 survey. The Mary Ward Centre and the finished Arena were built after it, so the levels round them are estimates.
 - The shape of each staircase is assumed. The map gives a point for each stair, not its layout.
-- The Arena's hall follows photographs and published descriptions of the track. The furniture and finishes in the Main Building are generic.
+- The Arena's hall follows photographs and published descriptions of the track. In the Main Building, the canteen and the Douglas Hyde Theatre follow photographs. The furniture and finishes elsewhere in it are generic.
 - Items on the ground that could not be seen in aerial photographs are marked `assumed` in `src/campus-ground-data.js`.
 
 ## Data and credits
