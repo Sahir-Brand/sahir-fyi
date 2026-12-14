@@ -22,6 +22,16 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.5.0, 14 December 2026
+Asked for by Sahir: items 1 to 6 of Manav's HackAthlone branch, for the everyday campus, without the event. Sent upstream first as Manav's PR 4 (branch campus-life), and brought in here before he merges it.
+- **Upstream: the campus in use** (`src/life`, with Manav's own hooks in `src/main.js`, `src/ui.js`, `src/inside.js` and `src/inside-fit.js`):
+  - Night: `N`, or the moon beside the compass, gives a dark sky with stars and the windows lit. No drones, logo or event lights.
+  - People walk the route and stand about the corridors, the canteen and the hall round the timber kiosk, in everyday clothes.
+  - The Douglas Hyde Theatre and the practice halls have a slide up, a lecturer and an audience.
+  - The Engineering labs, workshops and makerspace are open and furnished, as named on the HackAthlone 2026 venue map. Rooms it only numbered are set out as classrooms (assumed), and the Earl of Ross is open.
+  - A places panel and a tour from the gate round the three buildings. Four Creative Commons photos (credited), the rest views of the map. Links: `?place=theatre`, `?tour=3`, `?night=1`.
+  - Rooms coloured by use on the floor plans, with a key in the panel.
+
 ### v0.4.1, 14 December 2026
 Manav's own fixes from his main, 10 and 11 December, brought in unchanged (his commits 151f170, acbe733, 6cd6524, 54bb8c8 and 6701300).
 - **From upstream: going in and out of buildings** (`src/main.js`, `src/walk.js`, `src/inside.js`, `src/jump.js`): a glide in or out only from a step or two in front of a door, and anywhere else a cut, so the view is never stuck or taken through a wall. The inside stays drawn while gliding out until the camera is through the doorway.
