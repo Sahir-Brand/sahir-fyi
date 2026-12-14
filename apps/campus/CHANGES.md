@@ -22,6 +22,14 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.4.1, 14 December 2026
+Manav's own fixes from his main, 10 and 11 December, brought in unchanged (his commits 151f170, acbe733, 6cd6524, 54bb8c8 and 6701300).
+- **From upstream: going in and out of buildings** (`src/main.js`, `src/walk.js`, `src/inside.js`, `src/jump.js`): a glide in or out only from a step or two in front of a door, and anywhere else a cut, so the view is never stuck or taken through a wall. The inside stays drawn while gliding out until the camera is through the doorway.
+- **From upstream: indoor floors** (`src/main.js`): they now sit just above the paving outside, so there are no rims or flicker along the walls.
+- **From upstream: stairs** (`src/inside.js`): the open edges of a room are found once, not for every place a stair could go.
+- **From upstream: the theatre and the canteen** (`src/inside-fit.js`, `src/inside.js`, `src/ground.js`): tidier theatre steps, walls and panels, doors and signs kept to their walls, and no ledge indoors.
+- **From upstream: upper floors** (`src/inside.js`): no thin lines on them, and links that start in the theatre or the stand.
+
 ### v0.4.0, 10 December 2026
 From Sahir's review of 10 December (33 notes with photos, the Main Building and its garden), and six of the Engineering notes from 6 December.
 - **Upstream: openings, stairs and doors in the floor data** (`src/inside.js`):

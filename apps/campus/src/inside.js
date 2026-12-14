@@ -387,7 +387,21 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
       const on = alone ? [near[0]] : near.filter((d) => off(d[1], d[2]) < 0.2 && off(d[3], d[4]) < 0.2);
       let t0 = Infinity, t1 = -Infinity;
       for (const d of on) { const a = tOf(d[1], d[2]), b = tOf(d[3], d[4]); t0 = Math.min(t0, a, b); t1 = Math.max(t1, a, b); }
-      if (w && t1 - t0 < w) { const m = (t0 + t1) / 2; t0 = m - w / 2; t1 = m + w / 2; }
+      if (w && t1 - t0 < w) {
+        // wider, but clear of the ends of the wall it is in, with room for doors to stand open
+        let lo = t0, hi = t1;
+        for (let more = true; more;) {
+          more = false;
+          for (const s of walls) {
+            if (off(s[1], s[2]) > 0.2 || off(s[3], s[4]) > 0.2) continue;
+            const a = tOf(s[1], s[2]), b = tOf(s[3], s[4]), p = Math.min(a, b), q = Math.max(a, b);
+            if (p < lo - 0.01 && q > lo - 0.05) { lo = p; more = true; }
+            if (q > hi + 0.01 && p < hi + 0.05) { hi = q; more = true; }
+          }
+        }
+        const END = 0.2, half = Math.min(w, Math.max(t1 - t0, hi - lo - END * 2)) / 2, m = Math.max(lo + END + half, Math.min(hi - END - half, (t0 + t1) / 2));
+        t0 = m - half; t1 = m + half;
+      }
       const at2 = (t) => [x1 + dx * t, z1 + dz * t];
       doors = doors.filter((d) => !on.includes(d)).concat([[ext, ...at2(t0), ...at2(t1)]]);
       // the wall between the doors goes, and any wall the wider opening runs into is cut back
@@ -652,6 +666,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     } else {
       // inside every floor's own space: its shape, not just its bounding box (stair halls are often L-shaped)
       const inAll = (x, z) => js.every((j) => { const S = core.sp[j]; return stairRoom(S) ? contains(S, x, z) : walkAt(j, x, z) === S; });
+      const open = js.map((j) => (!onlyRooms && stairRoom(core.sp[j]) ? openEdge(j, core.sp[j]) : [])); // the same wherever in the room the stair is tried
       for (const axis of [0, 1]) for (const dir of [1, -1]) {
         const a0 = axis ? v0 : u0, a1 = axis ? v1 : u1, c0 = axis ? u0 : v0, c1 = axis ? u1 : v1;
         const wid = c1 - c0;
@@ -712,7 +727,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
                 count++;
                 if (t > -0.6) reach = Math.max(reach, t + d.w / 2);
               }
-              if (!onlyRooms) for (const [x, z] of openEdge(j, S)) { const t = tOf(x, z); if (t < len / 2) { ways[i].push([x, z]); count += 0.25; if (t > -0.6 && t < 2.4) reach = Math.max(reach, t + 0.3); } }
+              for (const [x, z] of open[i]) { const t = tOf(x, z); if (t < len / 2) { ways[i].push([x, z]); count += 0.25; if (t > -0.6 && t < 2.4) reach = Math.max(reach, t + 0.3); } }
             });
             // ways in at the far end as well: the stair stops short of them and keeps to one side, or it would wall them off
             // (a way in further along the room than the stair reaches only needs the stair to keep to one side)
@@ -979,8 +994,11 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
       const nx = (-dz * t) / 2, nz = (dx * t) / 2;
       const u0 = (x1 * dx + z1 * dz - extend) / WALL_TILE, u1 = u0 + (len + extend * 2) / WALL_TILE;
       const v0 = (y0 - Fj.y) / CEIL, v1 = (y1 - Fj.y) / CEIL;
+      // on the side of a floor that steps down, the wall goes on below and its skirting would hang over the steps: plain there
+      const low = y0 < Fj.y - 0.1, yp = Math.min(y1, Fj.y + 0.95), vp = 0.95 / CEIL;
       for (const s of [1, -1]) {
-        wallM.quad([ax + nx * s, y0, az + nz * s], [bx + nx * s, y0, bz + nz * s], [bx + nx * s, y1, bz + nz * s], [ax + nx * s, y1, az + nz * s], PAL.wall, { uv: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]] });
+        const face = (ya, yb, va, vb) => wallM.quad([ax + nx * s, ya, az + nz * s], [bx + nx * s, ya, bz + nz * s], [bx + nx * s, yb, bz + nz * s], [ax + nx * s, yb, az + nz * s], PAL.wall, { uv: [[u0, va], [u1, va], [u1, vb], [u0, vb]] });
+        if (low && contains(rake.sp, (x1 + x2) / 2 + (nx / t) * s * 0.8, (z1 + z2) / 2 + (nz / t) * s * 0.8)) { face(y0, yp, vp, vp); if (y1 > yp) face(yp, y1, vp, v1); } else face(y0, y1, v0, v1);
       }
       const cap = [[0.02, v0], [0.02 + t / WALL_TILE, v0], [0.02 + t / WALL_TILE, v1], [0.02, v1]];
       wallM.quad([ax + nx, y0, az + nz], [ax - nx, y0, az - nz], [ax - nx, y1, az - nz], [ax + nx, y1, az + nz], PAL.wall, { uv: cap });
@@ -1170,8 +1188,8 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
           else if (r.kind === 'glass') glazing(Fj, ax, az, bx, bz, r.rise ? { bay: 2.4 } : undefined);
           else if (r.kind === 'glassAt') glazing(Fj, ax, az, bx, bz, { frame: cfg.frame || PAL.frame, bay: 1.2 });
           if (r.rise) toRoof(ax, az, bx, bz, y + CEIL, r.kind === 'glass');
-          // through the thickness of the floor above, so a stairwell shows no slot at each floor
-          if (j < top && r.kind && r.kind !== 'rail') plain.bar(ax - dx * (t / 2), az - dz * (t / 2), bx + dx * (t / 2), bz + dz * (t / 2), r.kind === 'glass' ? 0.1 : t, y + CEIL, y + H, r.kind === 'glass' ? PAL.frame : PAL.wall, { top: false });
+          // through the thickness of the floor above, so a stairwell shows no slot at each floor, but not quite to the top of it, where it would show as a thin line
+          if (j < top && r.kind && r.kind !== 'rail') plain.bar(ax - dx * (t / 2), az - dz * (t / 2), bx + dx * (t / 2), bz + dz * (t / 2), r.kind === 'glass' ? 0.1 : t, y + CEIL, y + H - 0.015, r.kind === 'glass' ? PAL.frame : PAL.wall, { top: false });
           else if (r.kind === 'rail') {
             // leave the head of an atrium stair open
             const l = r.t1 - r.t0, cuts = [];
@@ -1257,7 +1275,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
             for (const [px, pz, e] of [[d.x2, d.z2, 1], [d.x1, d.z1, -1]]) {
               const cx = px + d.dx * 0.5 * e, cz = pz + d.dz * 0.5 * e;
               const sx = d.nx * s, sz = d.nz * s;
-              if (find(Fj.solid, cx + sx * 0.4, cz + sz * 0.4) !== here.sp) continue;
+              if (find(Fj.solid, cx + sx * 0.4, cz + sz * 0.4) !== here.sp || find(Fj.solid, cx - sx * 0.4, cz - sz * 0.4) === here.sp) continue; // no wall there
               plate(text, cx + sx * 0.07, cz + sz * 0.07, sx, sz, y + 1.65, 0.56);
               break;
             }
@@ -1735,8 +1753,10 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     st.active = true;
     lastHop = 0; jumper.reset();
     st.pitch = 0;
-    if (x != null && z != null && floor != null && standAt(x, z, F[floor].y) != null) {
-      st.x = x; st.z = z; st.y = standAt(x, z, F[floor].y); st.yaw = yaw ?? 0;
+    // (a raked floor or a terrace may be more than a step away from the floor itself)
+    const at = x != null && z != null && floor != null ? standAt(x, z, F[floor].y) ?? (floor === 0 ? standAt(x, z, F[0].y + relief(x, z)) : null) : null;
+    if (at != null) {
+      st.x = x; st.z = z; st.y = at; st.yaw = yaw ?? 0;
     } else if (floor != null && floor !== exitDoor?.j && liftSpot(floor, exitDoor.mx, exitDoor.mz)) {
       const spot = liftSpot(floor, exitDoor.mx, exitDoor.mz);
       Object.assign(st, { x: spot.x, z: spot.z, y: F[floor].y, yaw: spot.yaw });
@@ -1755,12 +1775,13 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     st.glide = glide ? 0.7 : 0;
     notify(true);
   }
-  function exit() {
+  /** Stop walking inside. With `keep` it stays drawn, until preview() hides it or shows it through the doors. */
+  function exit({ keep = false } = {}) {
     st.active = false;
     lastHop = 0; jumper.reset();
     keys.clear();
     held.clear();
-    if (group) group.visible = false;
+    if (group) group.visible = keep;
     notify(true);
   }
   /** The lift: stand in front of its doors on another floor. */
