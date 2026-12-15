@@ -132,6 +132,7 @@
 .xrd__n{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:500}
 .xrd__blurb{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
 .xrd__list{list-style:none;margin:0;padding:0}
+.xrd__kind{margin:14px 18px 6px;font-size:14px;color:var(--text)}.xrd__kind small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .xrd__list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
 .xrd__name{color:var(--text);font-weight:500}
 .xrd__maker{color:var(--muted);font-size:13px}

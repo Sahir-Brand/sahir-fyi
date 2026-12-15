@@ -20,6 +20,19 @@
     { id: "screen", label: "Glasses free 3D screen", plain: "3D screen, no headset", band: "3D screen", short: "3D", off: true },
     { id: "senses", label: "Beyond sight", plain: "Touch, smell, motion and body signals", band: "Other senses", short: "Senses", off: true }
   ];
+  /* see through glasses do three different jobs. Colour and place on the chart stay shared. */
+  var KINDS = {
+    h: ["Heads up display", "Heads up glasses (AR)", "shows small pieces of information in view, to one eye or both."],
+    w: ["Wearable screen", "Wearable screen (AR)", "shows a large virtual screen, like a monitor you wear."],
+    s: ["Spatial AR", "Spatial AR glasses", "tracks where you are, so 3D content can stay in place in the room."]
+  };
+  function kindOf(d) { return d.g !== "optical" ? "" : d.k ? KINDS[d.k][0].replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }) : "kind not confirmed yet"; }
+  var typeOf = function (d) { return d.g === "optical" ? "optical-" + (d.k || "u") : d.g; };
+  var TYPES = []; GROUPS.forEach(function (g) {
+    if (g.id !== "optical") { TYPES.push([g.id, g.id, g.plain]); return; }
+    ["h", "w", "s"].forEach(function (k) { TYPES.push(["optical-" + k, g.id, KINDS[k][1]]); });
+    TYPES.push(["optical-u", g.id, "See through, kind not confirmed yet"]);
+  });
   var GI = {}; GROUPS.forEach(function (g, i) { GI[g.id] = i; });
 
   var VIEWS = {
@@ -100,7 +113,7 @@
 
   /* ---- Companies: "Meta and Ray-Ban" counts for Meta and for Ray-Ban; "(then Nreal)" is an old name ---- */
   function families(m) {
-    return m.split(/\s+and\s+|\s*\(\s*|\s*\)\s*/).map(function (s) { return s.trim(); })
+    return m.split(/,\s*|\s+and\s+|\s*\(\s*|\s*\)\s*/).map(function (s) { return s.trim(); })
       .filter(function (s) { return s && !/^then\s/i.test(s); });
   }
 
@@ -130,7 +143,7 @@
   /* skip leaves one filter out, so its own menu can count what each choice would give */
   function matches(d, skip) {
     if (skip !== "makers" && F.makers.length && !families(d.m).some(function (f) { return F.makers.indexOf(f) >= 0; })) return false;
-    if (skip !== "types" && F.types.length && F.types.indexOf(d.g) < 0) return false;
+    if (skip !== "types" && F.types.length && F.types.indexOf(typeOf(d)) < 0) return false;
     for (var k in BANDS) if (skip !== k && !fits(d, k, F[k])) return false;
     for (var i = 0; i < TOGGLES.length; i++) if (skip !== TOGGLES[i][0] && F[TOGGLES[i][0]] && !TOGGLES[i][2](d)) return false;
     return true;
@@ -272,6 +285,7 @@
     } else {
       A += '<path class="o" d="M8 22h104M16 22c0 18 4 26 18 26s18-8 20-18h12c2 10 6 18 20 18s18-8 18-26"/><path class="o" d="M8 22l-4-6M112 22l4-6"/>';
       if (d.g === "none") A += '<circle class="f" cx="12" cy="27" r="2.5"/>';
+      else if (d.k === "s") A += '<path class="a" d="M52 12l8-5 8 5-8 5z"/><path class="a" d="M52 12v9l8 5 8-5v-9M60 17v9"/>';
       else if (d.mono) A += '<path class="a" d="M78 30h18"/>';
       else A += '<path class="a" d="M24 30h18M78 30h18"/>';
     }
@@ -351,7 +365,7 @@
     h += '<div class="xrv-card__top' + (d.ph ? " xrv-card__top--photo" : "") + '">' +
       (d.ph ? "" : '<div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + "</div>") + "<div>" +
       '<b class="xrv-card__name">' + esc(d.n) + '</b><span class="xrv-card__sub"><span class="xrx__key xrx__key--' + d.g + '"></span>' +
-      esc(d.m) + ", " + esc(GROUPS[GI[d.g]].label.toLowerCase()) + "</span>" +
+      esc(d.m) + ", " + esc(GROUPS[GI[d.g]].label.toLowerCase()) + (d.g === "optical" ? ": " + esc(kindOf(d)) : "") + "</span>" +
       (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
       '</div><button type="button" class="xrv-card__x" aria-label="Close">&times;</button></div><dl class="xrv-card__stats">';
     rows.forEach(function (r) {
@@ -362,6 +376,7 @@
     h += "</dl>";
     h += '<div class="xrv-card__acc"><b>Who can get it</b>' + accTags(d) +
       (d.acc ? (d.acc.n ? "<p>" + esc(d.acc.n) + "</p>" : "") + "<p>" + links(d.acc.u) + "</p>" : "<p>No source settles this yet.</p>") + "</div>";
+    if (d.k) h += '<p class="xrv-card__src">' + KINDS[d.k][0] + ": " + KINDS[d.k][2] + (d.ku ? " " + links(d.ku) : "") + "</p>";
     h += evNotes(d);
     var ins = insights(d);
     if (ins.length) h += '<ul class="xrv-card__ins">' + ins.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
@@ -372,9 +387,11 @@
     card.innerHTML = h;
     card.querySelector(".xrv-card__x").addEventListener("click", function () { pinned = false; hide(); });
     card.querySelector(".xrv-card__hl").addEventListener("click", function (e) { e.stopPropagation(); toggleSel(d.n); fill(d); });
+    if (window.__xrv && window.__xrv.onCard) window.__xrv.onCard(d); // test site: the review tool adds its edit button
   }
+  function held() { return !!(window.__xrv && window.__xrv.hold); } // an edit is open in the card: keep it
   function show(e, d, pin) {
-    if (pinned && !pin) return;
+    if (held() || (pinned && !pin)) return;
     fill(d); card.hidden = false;
     pinned = !!pin; card.classList.toggle("is-pinned", pinned);
     place(e);
@@ -424,7 +441,7 @@
       if (d.st) { var st = document.createElement("small"); st.textContent = d.st; c0.appendChild(st); }
       c0.insertAdjacentHTML("beforeend", accTags(d));
       tr.appendChild(c0);
-      [d.m, GROUPS[GI[d.g]].label, d.y ? String(d.y) : "", money(d), weight(d), pixels(d)].forEach(function (t) {
+      [d.m, GROUPS[GI[d.g]].label + (d.g === "optical" ? ": " + kindOf(d) : ""), d.y ? String(d.y) : "", money(d), weight(d), pixels(d)].forEach(function (t) {
         var td = document.createElement("td"); td.textContent = t; if (!t) td.className = "xrv__nc"; tr.appendChild(td);
       });
       var sc = document.createElement("td");
@@ -469,6 +486,7 @@
           var nm = li.querySelector(".xrd__name"), d = byName[nm.textContent] || { n: nm.textContent, m: "" };
           var ok = hits(q, d); li.hidden = !ok; if (ok) any++;
         });
+        g.querySelectorAll(".xrd__kind").forEach(function (hd) { hd.hidden = !hd.nextElementSibling.querySelector("li:not([hidden])"); });
         if (q) { if (!("was" in g.dataset)) g.dataset.was = g.open ? "1" : ""; g.open = any > 0; g.hidden = !any; }
         else restore(g);
         shown += any;
@@ -508,13 +526,13 @@
   var countEl = panel.querySelector(".xrv__count"), sumEl = panel.querySelector(".xrv__sum");
 
   var typesBox = panel.querySelector(".xrv__types");
-  GROUPS.forEach(function (g) {
+  TYPES.forEach(function (t) {
     var b = document.createElement("button");
-    b.type = "button"; b.setAttribute("aria-pressed", "false"); b.dataset.type = g.id;
-    b.innerHTML = '<span class="xrx__key xrx__key--' + g.id + '"></span>' + esc(g.plain) + ' <span class="xrv__n"></span>';
+    b.type = "button"; b.setAttribute("aria-pressed", "false"); b.dataset.type = t[0];
+    b.innerHTML = '<span class="xrx__key xrx__key--' + t[1] + '"></span>' + esc(t[2]) + ' <span class="xrv__n"></span>';
     b.addEventListener("click", function () {
-      var i = F.types.indexOf(g.id);
-      if (i >= 0) F.types.splice(i, 1); else F.types.push(g.id);
+      var i = F.types.indexOf(t[0]);
+      if (i >= 0) F.types.splice(i, 1); else F.types.push(t[0]);
       refresh();
     });
     typesBox.appendChild(b);
@@ -561,7 +579,7 @@
   function syncPanel() {
     var pool = data.filter(function (d) { return matches(d, "types"); });
     typesBox.querySelectorAll("button").forEach(function (b) {
-      var on = F.types.indexOf(b.dataset.type) >= 0, n = pool.filter(function (d) { return d.g === b.dataset.type; }).length;
+      var on = F.types.indexOf(b.dataset.type) >= 0, n = pool.filter(function (d) { return typeOf(d) === b.dataset.type; }).length;
       b.setAttribute("aria-pressed", String(on));
       b.querySelector(".xrv__n").textContent = "(" + n + ")";
       b.disabled = !n && !on;
@@ -611,11 +629,12 @@
     b.addEventListener("click", function () {
       view = b.getAttribute("data-view");
       root.querySelectorAll("[data-view]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      pinned = false; hide(); draw();
+      if (!held()) { pinned = false; hide(); }
+      draw();
     });
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { pinned = false; hide(); } });
-  document.addEventListener("click", function (e) { if (pinned && !card.contains(e.target)) { pinned = false; hide(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !held()) { pinned = false; hide(); } });
+  document.addEventListener("click", function (e) { if (pinned && !held() && !card.contains(e.target)) { pinned = false; hide(); } });
   window.addEventListener("scroll", function () { if (!pinned) hide(); }, { passive: true });
 
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
@@ -631,8 +650,9 @@
         var r = root.getBoundingClientRect();
         show({ clientX: Math.max(20, r.left + 40), clientY: Math.min(window.innerHeight / 2, Math.max(160, r.top + 200)) }, d, true);
       },
-      mark: function (n) { if (sel.indexOf(n) < 0) toggleSel(n); },
-      clear: function () { panel.querySelector(".xrv__clear").click(); if (tFind) { tFind.input.value = ""; tq = ""; filterTable(); } }
+      card: card,
+      place: function () { var q = card.getBoundingClientRect(); place({ clientX: q.left - 16, clientY: q.top + q.height / 2 }); },
+      mark: function (n) { if (sel.indexOf(n) < 0) toggleSel(n); }
     };
     var s = document.createElement("script");
     s.src = "assets/js/xr-review.js?v=" + ((document.querySelector('script[src*="xr-gen2.js"]') || {}).src || "").split("v=")[1];
