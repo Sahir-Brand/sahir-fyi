@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css?v=20261206f">
-<link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261209b">
+<link rel="stylesheet" href="assets/css/xr-explorer.css?v=20261215a">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -65,9 +65,9 @@
     <p style="max-width:66ch;color:var(--text-2);font-size:17px;line-height:1.6;margin-top:12px">
       Generation 2 of the XR Device Explorer is out, nearly four years after the first
       snapshot. It covers 127 devices, against 29 in
-      <a class="inline" href="news-xr-device-explorer.html">Generation 1</a>: 101 headsets and glasses,
-      and 26 that point to where XR may go next. Here is what changed in between, and every device
-      it covers.
+      <a class="inline" href="news-xr-device-explorer.html">Generation 1</a>: 102 headsets and
+      glasses with a display, 7 pairs of AI glasses without one, and 18 devices beyond the headset. Here
+      is what changed in between, and every device it covers.
     </p>
   </div>
 </section>
@@ -136,14 +136,14 @@
 
     <h2>Beyond the headset</h2>
     <p>
-      XR is growing sideways as well as forwards, so Generation 2 also carries 26 devices that stretch
+      XR is growing sideways as well as forwards, so Generation 2 also carries devices that stretch
       the field. Some change how we see: Meta&rsquo;s Orion glasses and its research headsets Boba 3
       and Tiramisu, a light field display from CREAL, a contact lens from Mojo Vision, and screens
       that show depth with no headset at all. Others leave sight behind, with gloves and suits for
       touch, a scent display, wristbands and sensors that read the body, and a treadmill for walking.
       Several are prototypes with no price, and a filter lets you show or hide them. On the charts
-      they sit to the right of the continuum rather than on it, because the continuum describes
-      displays, and most of these are not one.
+      the 3D screens and the gear for the other senses sit to the right of the continuum rather than on
+      it, because the continuum describes what a wearer sees through a headset or glasses.
     </p>
 
     <h2>The hype, and what lasts</h2>
@@ -187,7 +187,13 @@
       spread inside a band only keeps the dots apart. The last view sets launch price against the
       year each device was released, or announced if it has not shipped.
     </p>
-    <div class="xrv" id="xrv" data-src="assets/data/xr-explorer-gen2-specs.json?v=20261209b">
+    <p class="xrd__intro">
+      Every device also says who can get it: consumers, enterprise, research, government, developers or
+      makers who build it into their own product. Some headsets sit on a shop shelf, while others go only
+      to companies or public bodies through a sales team. The tags appear wherever a device is named or
+      highlighted, and I will keep adding to them.
+    </p>
+    <div class="xrv" id="xrv" data-src="assets/data/xr-explorer-gen2-specs.json?v=20261215a">
       <div class="xrv__bar" role="group" aria-label="Choose a view">
         <button type="button" data-view="price" aria-pressed="true">Continuum and price</button>
         <button type="button" data-view="weight" aria-pressed="false">Continuum and weight</button>
@@ -224,6 +230,13 @@
       sources and added two devices. On a device card, a dot after a figure gives its state from
       that review: green where the source confirms it, orange where it holds with a caveat you can
       read in the card&rsquo;s review notes, red where it is still open, and grey where it does not apply.
+      On 15 December 2026 a second review filled gaps and corrected facts or links for 34 devices.
+    </p>
+    <p class="xrd__intro" style="font-size:14.5px">
+      The who can get it tags name only the buyers a source names, when the device is or was on sale.
+      Consumers means anyone can buy it in at least one country, not in every country. Research means
+      the maker names researchers or schools, or documents the sensor access a study needs. A missing
+      tag means I found no source for it, not that a group is shut out.
       You can
       <a class="inline" href="assets/data/xr-explorer-gen2-specs.json" download>download the data</a>.
     </p>
@@ -242,11 +255,11 @@
   <div class="wrap-wide">
     <h2>The 127 devices in Generation 2</h2>
     <p class="xrd__intro">
-      Every head worn device with a display that I could confirm from its maker or its launch
+      The head worn devices with a display that I could confirm from its maker or its launch
       coverage, from 2023 to the end of 2026, plus all 29 from Generation 1, marked Gen 1, and the
       main AI glasses without a display. Glasses sold as AI glasses that do have a display are
-      marked AI. Then 26 devices beyond the usual headset, from new kinds of display to gear for the
-      other senses, with prototypes marked. Some are announced and not yet shipping. Whether each one
+      marked AI. Then 18 devices beyond the headset, from 3D screens to gear for the other senses.
+      Prototypes are marked. Some are announced and not yet shipping. Whether each one
       is on sale is part of the data.
     </p>
     <div class="xrd">
@@ -470,7 +483,7 @@
 
 <script src="assets/js/main.js?v=20261130f" defer></script>
 <script src="/assets/js/sitenav.js?v=20261207a" defer></script>
-<script src="assets/js/xr-gen2.js?v=20261209c" defer></script>
+<script src="assets/js/xr-gen2.js?v=20261215a" defer></script>
 
 </body>
 </html>

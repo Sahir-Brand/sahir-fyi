@@ -29,6 +29,9 @@
     { k: "x", name: "Pixels per eye", ev: ["display"], col: 6, has: function (d) { return !!d.px; }, now: function (d) { return d.px ? d.px.join(" x ") + (d.mono ? " (one eye)" : "") : d.pxn || ""; },
       na: function (d) { return d.g === "none" || d.g === "senses"; } },
     { k: "st", name: "Status", ev: ["life", "class"], has: function () { return true; }, now: function (d) { return d.st || ""; } },
+    { k: "acc", name: "Who can get it", has: function (d) { return !!d.acc; }, now: function (d) {
+      var W = { c: "consumers", e: "enterprise", r: "research and education", g: "government and defence", d: "developers", m: "makers who build it in", x: "not for sale" };
+      return d.acc ? d.acc.to.map(function (k) { return W[k]; }).join(", ") + (d.acc.n ? ". " + d.acc.n : "") : ""; } },
     { k: "mk", name: "Where to buy (Ireland, India)", ev: ["market"], low: true, has: function (d) { return !!d.mk; }, now: function (d) { return d.mk || ""; },
       na: function (d) { return !!d.proto; } },
     { k: "s", name: "Sources", col: 7, has: function (d) { return d.s.length > 0; }, now: function (d) { return d.s.length + " linked"; } },
@@ -312,6 +315,7 @@
   }
   function hint(f) {
     return { y: "Like: 2025, or announced 2025, shipped 2026", p: "Like: 499 US dollars", w: "Like: 515 g", x: "Like: 2064 x 2208", st: "Like: on sale, cancelled, prototype",
+      acc: "Like: consumers, enterprise, research, government",
       mk: "Like: Ireland, sold on the maker store", s: "Paste the source below", ph: "Who took it, and its licence" }[f.k] || "";
   }
   function read() {

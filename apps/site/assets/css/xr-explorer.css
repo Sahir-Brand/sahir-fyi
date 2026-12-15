@@ -251,6 +251,21 @@
 .xrv__fbody{display:grid;gap:10px}
 @media (max-width:600px){.xrv__types button,.xrv__tog{font-size:12.5px;padding:4px 9px}}
 
+/* Who can get it: tags on the card, the chart label, the highlight chips, the table and the list */
+.xrv-acc{display:inline-flex;flex-wrap:wrap;gap:4px}
+.xrv-acc__t{font-style:normal;font-family:var(--font-mono);font-size:10.5px;font-weight:500;line-height:1.5;color:var(--text);background:var(--bg-deep);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+.xrv-acc__t--x,.xrv-acc__t--no{color:var(--muted);background:transparent;border-style:dashed}
+.xrv-card__acc{margin:8px 0 0;padding:7px;border-radius:6px;background:var(--bg-deep);font-size:12.5px;color:var(--text-2)}
+.xrv-card__acc b{display:block;font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--muted);margin-bottom:3px}
+.xrv-card__acc .xrv-acc__t{background:var(--surface)}
+.xrv-card__acc p{margin:4px 0 0}
+.xrv-card__acc a{color:var(--accent)}
+.xrv__selacc{font-size:11px;font-weight:500;fill:var(--text-2)}
+.xrv__chip--sel{flex-wrap:wrap;border-radius:12px;padding:5px 8px 6px 10px}
+.xrv__chip--sel .xrv-acc{flex-basis:100%}
+.xrv-t td .xrv-acc{display:flex;margin-top:4px}
+.xrd__list .xrv-acc{flex-basis:100%}
+
 /* December: glasses free 3D screens and devices for other senses, placed after the continuum */
 .xrx__key--screen{background:var(--a-screen)}.xrx__key--senses{background:var(--a-senses)}
 .xrv__pt--screen .xrv__dot{fill:var(--a-screen)}.xrv__pt--senses .xrv__dot{fill:var(--a-senses)}

@@ -3,7 +3,9 @@
    Every device appears on every chart. A device with no confirmed value for a view sits in the
    "not confirmed yet" strip at the bottom (or the "no year" column), never at a guessed spot.
    Filters are fixed choices only. Devices that do not match fade on the chart and leave the table.
-   Up to three devices can be highlighted; the highlight follows them across every view. */
+   Up to three devices can be highlighted; the highlight follows them across every view.
+   Who can get it (acc in the data) is shown as tags wherever a device is named: card, chart label,
+   highlight chips, table and list. It is never a filter, and a gap says "not confirmed yet". */
 (function () {
   "use strict";
   var root = document.getElementById("xrv");
@@ -45,12 +47,25 @@
     year: { label: "Released", opts: [
       ["", "Any year"], ["2025-", "2025 or later"], ["2023-2024", "2023 to 2024"], ["-2022", "2022 or earlier"]] },
     buy: { label: "Can you buy it?", opts: [
-      ["", "Any"], ["sale", "On sale, or was sold"], ["soon", "Announced, not shipping yet"], ["proto", "Prototype, or never sold"]] }
+      ["", "Any"], ["sale", "On sale, or was sold"], ["soon", "Announced, not shipping yet"], ["proto", "Prototype, or never sold"], ["unk", "Not confirmed yet"]] }
   };
   function avail(d) {
     if (d.proto || /will not launch|cancelled/.test(d.st || "")) return "proto";
     if (/^announced/.test(d.st || "")) return "soon";
-    return "sale";
+    return d.acc ? "sale" : "unk"; // sold needs a source that names a buyer
+  }
+  /* who can get it: the buyers a source names for each device */
+  var ACC = {
+    c: ["Consumers", "On open sale to anyone, in at least one country"], e: ["Enterprise", "Sold to companies"],
+    r: ["Research", "Researchers or schools are named as users, or the sensor access a study needs is documented"],
+    g: ["Government", "Government or defence buyers are named"], d: ["Developers", "Sold or rented as a developer device"],
+    m: ["Makers", "For companies that build it into their own product"], x: ["Not for sale", "Nobody can buy it"]
+  };
+  function accWords(d) { return d.acc ? d.acc.to.map(function (k) { return ACC[k][0]; }) : ["Not confirmed yet"]; }
+  function accTags(d) {
+    return '<span class="xrv-acc">' + (d.acc ? d.acc.to.map(function (k) {
+      return '<i class="xrv-acc__t xrv-acc__t--' + k + '" title="' + esc(ACC[k][1]) + '">' + ACC[k][0] + "</i>";
+    }).join("") : '<i class="xrv-acc__t xrv-acc__t--no" title="No source settles who can get it">Not confirmed yet</i>') + "</span>";
   }
   var TOGGLES = [
     ["ai", "Has an AI assistant", function (d) { return !!d.ai || (d.g === "none" && !d.proto); }],
@@ -79,7 +94,7 @@
     return v + (d.wb ? " (" + d.wb + ")" : "");
   }
   function pixels(d) {
-    if (!d.px) return d.pxn || "";
+    if (!d.px) return d.pxn || (d.g === "none" || d.g === "senses" ? "no display" : "");
     return d.px[0] + " x " + d.px[1] + (d.mono ? " (one eye)" : "");
   }
 
@@ -202,12 +217,26 @@
       else svg.appendChild(g);
       bind(g, d);
     });
-    /* highlighted devices last, so they sit on top, with a name label */
+    /* highlighted devices last, so they sit on top, with a name label and who can get it. Labels stay
+       inside the chart, and one that would cover another moves below it. */
+    var placed = [];
     top.forEach(function (t) {
       svg.appendChild(t.g);
-      var right = t.x < m.l + iw * 0.7;
-      var lab = el("text", { x: t.x + (right ? 14 : -14), y: t.y + 4, class: "xrv__sellab", "text-anchor": right ? "start" : "end" }, svg);
-      lab.textContent = t.d.n;
+      var right = t.x < m.l + iw * 0.7, lx = t.x + (right ? 14 : -14), words = accWords(t.d), per = narrow ? 2 : words.length;
+      var lab = el("text", { x: lx, y: t.y - 1, class: "xrv__sellab", "text-anchor": right ? "start" : "end" }, svg);
+      el("tspan", { x: lx }, lab).textContent = t.d.n;
+      for (var w = 0; w < words.length; w += per)
+        el("tspan", { x: lx, dy: 13, class: "xrv__selacc" }, lab).textContent = words.slice(w, w + per).join(", ") + (w + per < words.length ? "," : "");
+      var q = lab.getBBox(), dx = Math.max(4 - q.x, 0) || Math.min(W - 4 - q.x - q.width, 0), dy = Math.min(H - 4 - q.y - q.height, 0);
+      var box = { x: q.x + dx, y: q.y + dy, w: q.width, h: q.height };
+      placed.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (o) {
+        if (box.x < o.x + o.w && o.x < box.x + box.w && box.y < o.y + o.h && o.y < box.y + box.h) box.y = o.y + o.h + 2;
+      });
+      if (box.y + box.h > H - 4) { // no room below: go above everything already placed
+        box.y = Math.max(2, Math.min.apply(null, placed.map(function (o) { return o.y; })) - box.h - 2);
+      }
+      placed.push(box);
+      if (box.x !== q.x || box.y !== q.y) lab.setAttribute("transform", "translate(" + (box.x - q.x) + " " + (box.y - q.y) + ")");
     });
 
     var total = data.length;
@@ -293,7 +322,7 @@
       h += '<details class="xrv-card__more"><summary>Review notes (' + d.ev.length + ")</summary><ul>" + d.ev.map(function (e) {
         return '<li><b class="xrv-ev xrv-ev--' + e.s + '">' + esc(EV_NAME[e.f]) + ", " + esc(EV_WORD[e.s].split(":")[0].toLowerCase()) + "</b> " +
           esc(e.t) + (e.n ? ". " + esc(e.n) : "") + (e.u.length ? " <span>" + links(e.u) + "</span>" : "") + "</li>";
-      }).join("") + "</ul><p>Checked " + esc(d.ev[0].d) + ".</p></details>";
+      }).join("") + "</ul><p>Last checked " + esc(d.ev.map(function (e) { return e.d; }).sort().pop()) + ".</p></details>";
     }
     if (d.ra && d.ra.length) {
       h += '<details class="xrv-card__more"><summary>Research access (' + d.ra.length + ")</summary><ul>" + d.ra.map(function (a) {
@@ -331,6 +360,8 @@
         (st ? ' title="' + EV_WORD[st] + '"' : "") + ">" + esc(r[2]) + "</dd></div>";
     });
     h += "</dl>";
+    h += '<div class="xrv-card__acc"><b>Who can get it</b>' + accTags(d) +
+      (d.acc ? (d.acc.n ? "<p>" + esc(d.acc.n) + "</p>" : "") + "<p>" + links(d.acc.u) + "</p>" : "<p>No source settles this yet.</p>") + "</div>";
     h += evNotes(d);
     var ins = insights(d);
     if (ins.length) h += '<ul class="xrv-card__ins">' + ins.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
@@ -368,7 +399,7 @@
     document.querySelectorAll(".xrd__list li").forEach(function (li) {
       var nm = li.querySelector(".xrd__name"); var d = nm && byName[nm.textContent];
       if (!d) return;
-      li.classList.add("has-card"); bind(li, d);
+      li.classList.add("has-card"); li.insertAdjacentHTML("beforeend", accTags(d)); bind(li, d);
     });
   }
 
@@ -391,6 +422,7 @@
       var key = document.createElement("span"); key.className = "xrx__key xrx__key--" + d.g; key.setAttribute("aria-hidden", "true");
       c0.appendChild(key); c0.appendChild(document.createTextNode(" " + d.n));
       if (d.st) { var st = document.createElement("small"); st.textContent = d.st; c0.appendChild(st); }
+      c0.insertAdjacentHTML("beforeend", accTags(d));
       tr.appendChild(c0);
       [d.m, GROUPS[GI[d.g]].label, d.y ? String(d.y) : "", money(d), weight(d), pixels(d)].forEach(function (t) {
         var td = document.createElement("td"); td.textContent = t; if (!t) td.className = "xrv__nc"; tr.appendChild(td);
@@ -540,7 +572,11 @@
     fillMakers(); fillBands();
     var selRow = panel.querySelector(".xrv__frow--sel"), selBox = panel.querySelector(".xrv__selchips");
     selRow.hidden = !sel.length; selBox.textContent = "";
-    sel.forEach(function (n) { selBox.appendChild(chip(n, function () { toggleSel(n); }, "xrv__chip--sel")); });
+    sel.forEach(function (n) {
+      var c = chip(n, function () { toggleSel(n); }, "xrv__chip--sel"), d = data.filter(function (o) { return o.n === n; })[0];
+      if (d) c.insertAdjacentHTML("beforeend", accTags(d));
+      selBox.appendChild(c);
+    });
     panel.querySelector(".xrv__clear").disabled = !anyFilter() && !sel.length;
   }
   /* The menus follow the other filters: each choice shows how many devices it would leave, companies
