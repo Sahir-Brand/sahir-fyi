@@ -12,6 +12,7 @@ It was built for HackAthlone, the NASA Space Apps Challenge event hosted at TUS 
 - **Find a room.** Search 1,400 rooms and places by name or number. The map flies to the room and shows its floor.
 - **Look at any floor.** Pick a building, then a floor, to see its plan with every room labelled.
 - **Walk through the campus.** Follow the footpath from the Dublin Road gate past each venue, or switch on Free mode and go anywhere.
+- **Compare with the real thing.** Where Google has a view close by, a Street View button in the walk opens it beside the map, from the nearest spot and facing the same way. It needs a key, see below.
 - **Walk inside three buildings.** Corridors, stairs, lifts and the main rooms of the Engineering Building, the Main Building and the International Arena.
 - **See the campus in use.** People about the paths and corridors, a lecture on in the Douglas Hyde Theatre and the practice halls, and the labs, workshops and classrooms of the Engineering Building open and furnished.
 - **Take the tour.** Start the tour goes from the Dublin Road gate round the three buildings, with a photo or a view of each place. Every place in the panel goes straight there.
@@ -84,6 +85,7 @@ src/
   overlay.js           pins and furniture from a page that embeds the map
   route.js, walk.js    the walk through the campus
   jump.js              jumping, on the walk and inside
+  street.js            Google Street View beside the walk
   life/                the campus in use: people, rooms in use, night, places and the tour
 scripts/
   build-data.mjs       Mappedin map to campus.json
@@ -95,6 +97,17 @@ scripts/
 source/                the raw map, OpenStreetMap extract and LiDAR tiles
 public/data/           the data the page loads
 ```
+
+## Street View
+
+The Street View button stays hidden, and Google is never asked anything, until the map has a Google Maps key. Give it one in either of two ways:
+
+- `VITE_MAPS_KEY=<key> pnpm dev`, or the same in front of `pnpm build`.
+- The page that serves the map sets `window.campusMapsKey` to the key, or to a promise of it, before the map's script runs.
+
+The key needs the Maps Embed API (the view) and the Street View Static API (asking whether there is a view, and when it was taken). Google charges for neither of those two uses, but the project needs a billing account. A key in a web page can be read by anyone, so restrict it to your own addresses and to those two APIs, and set the Street View Static API's daily quota for images as low as it goes: the questions do not count towards it. Never commit a key.
+
+With a key, the map asks Google about the spot every few metres of the walk. `V` opens and closes the view. It follows once the walker stands still.
 
 ## Inside another page
 

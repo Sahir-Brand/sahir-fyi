@@ -113,7 +113,10 @@
     ".cr-photos button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:22px;height:22px;background:#0D1526;color:#fff;font:700 13px/22px system-ui,sans-serif;cursor:pointer;padding:0}" +
     ".cr-list{margin:0 0 10px;padding-left:20px}.cr-list li{margin-bottom:8px}.cr-list small{color:#5B6578;display:block}" +
     ".cr-list button{border:0;background:none;color:#1F4FD8;font:600 12px system-ui,sans-serif;cursor:pointer;padding:0;margin-left:6px}.cr-list .cr-del{color:#B3261E}" +
-    ".cr-out{width:100%;min-height:100px;margin-top:8px}";
+    ".cr-out{width:100%;min-height:100px;margin-top:8px}" +
+    // with Street View open, the buttons stay over the map's part of the window (apps/campus/src/street.js)
+    ".is-street .cr-bar,.is-street .cr-hint,.is-street .cr-card{left:calc((100% - var(--street-right))/2)}" +
+    ".is-street .cr-bar{top:calc(var(--street-top) + 12px)}.is-street .cr-hint{top:calc(var(--street-top) + 60px)}";
   document.head.appendChild(css);
 
   var bar = document.createElement("div"); bar.className = "cr-bar";
@@ -144,7 +147,8 @@
   // of the screen, or failing that the point the view is taken from.
   var shotSpot = null;
   function spotNow() {
-    var a = api(), c = a.where(), hit = a.probe(window.innerWidth / 2, window.innerHeight / 2);
+    var a = api(), c = a.where(), m = document.getElementById("scene").getBoundingClientRect();
+    var hit = a.probe(m.left + m.width / 2, m.top + m.height / 2);
     return { point: hit || { x: c.camera.x, y: c.camera.y, z: c.camera.z, building: c.building || null, part: "view" }, where: c };
   }
   function addPhotos(files, onto) {

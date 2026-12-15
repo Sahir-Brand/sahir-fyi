@@ -22,6 +22,15 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.6.0, 15 December 2026
+Asked for by Sahir: compare the walk with the real place. Sent upstream first as Manav's PR 5 (branch street-view), and brought in here before he merges it.
+- **Upstream: Street View beside the walk** (`src/street.js`, `src/street.css`, with small hooks in `src/main.js`, `src/ui.js` and `src/walk.js`):
+  - A Street View button in the walk, shown only where Google has an outdoor view within 15 m and no building is in between. `V` does the same.
+  - It opens beside the map, or above it on an upright phone, from the nearest view and facing the same way. It follows once the walker stands still.
+  - Without a Google Maps key the button never shows and Google is never asked.
+- **Site only: the key.** `apps/site/api/maps-key.mjs` hands the map the key from the `MAPS_KEY` environment variable on Vercel, so no key is in the repo. `site-build.mjs` adds the line that asks for it.
+- **Site only: the review tool** keeps its buttons over the map's part of the window while Street View is open.
+
 ### v0.5.0, 14 December 2026
 Asked for by Sahir: items 1 to 6 of Manav's HackAthlone branch, for the everyday campus, without the event. Sent upstream first as Manav's PR 4 (branch campus-life), and brought in here before he merges it.
 - **Upstream: the campus in use** (`src/life`, with Manav's own hooks in `src/main.js`, `src/ui.js`, `src/inside.js` and `src/inside-fit.js`):

@@ -25,5 +25,8 @@ if (!html.includes('name="robots"')) {
 // On the test site, Vercel previews and a local server, load the map review tool (never on sahir.fyi itself).
 const review = String.raw`<script>if (/^test\.sahir\.fyi$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) { var s = document.createElement("script"); s.src = "/assets/js/campus-review.js"; s.defer = true; document.head.appendChild(s); }</script>`;
 if (!html.includes('campus-review.js')) html = html.replace('</body>', `  ${review}\n  </body>`);
+// The Street View button's Google Maps key comes from apps/site/api/maps-key.mjs, never from the repo.
+const key = `<script>window.campusMapsKey = fetch("/api/maps-key").then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { return d.key || null; }).catch(function () { return null; });</script>`;
+if (!html.includes('campusMapsKey')) html = html.replace('</head>', `  ${key}\n  </head>`);
 writeFileSync(page, html);
 console.log('Built the campus map into apps/site/campus');
