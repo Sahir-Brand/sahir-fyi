@@ -16,6 +16,7 @@ import { loadTerrain } from './terrain.js';
 import { createOverlay } from './overlay.js';
 import { trackFrame, TRACK } from './decor.js';
 import './styles.css';
+import { createLife } from './life/index.js';
 
 const params = new URLSearchParams(location.search);
 // embed=1: the map sits inside another page, which has its own list of places, so the search and the building list go
@@ -160,8 +161,10 @@ const EXPLODE_GAP = 13;
 let campus, ui, terrain;
 const labels = new Labels(labelLayer, camera);
 let walk = null;
+let life = null; // the campus as it is used: people, rooms in use, night, places and the tour (src/life)
 const insides = new Map(); // building id -> the walk through its inside
 let insideNow = null; // the one being walked, or walked last
+let leaving = null; // { it, door } while gliding out through a doorway: its inside stays drawn until the camera is through
 const FOV_MAP = 38, FOV_WALK = 64, FOV_INSIDE = 72;
 // buildings drawn in 3D: the three venues always, the others when switched on in the settings
 const STORE = 'campus3d.buildings';
@@ -169,6 +172,8 @@ const shown = new Set();
 const flats = new Map(); // building id -> its flat footprint, drawn while the building is switched off
 const shells = new Map(); // building id -> { group, model, building }
 const plans = new Map(); // building id -> [{ group, spacesMesh, spaceAt, labels, floor, y }]
+// Floors lie above every layer of the ground (Y in ground.js, up to 0.17), some of which run in under the walls.
+const FLOOR_LIFT = 0.18;
 let highlight = null, hoverMark = null, hoverSpace = null;
 // pins, tags, furniture and figures handed over by a page that embeds the map
 const overlay = createOverlay({ plans, changed: () => { sun.shadow.needsUpdate = true; if (ui) setLabels(); } });
@@ -178,11 +183,12 @@ function plansFor(id) {
     const { building, model } = shells.get(id);
     const list = building.floors.map((_, i) => {
       const plan = buildFloor(building, i);
-      plan.baseY = terrain.level(id) + (model.floorY?.[i] ?? i * (model.floorH || 4)) + 0.05;
+      plan.baseY = terrain.level(id) + (model.floorY?.[i] ?? i * (model.floorH || 4)) + FLOOR_LIFT;
       plan.group.position.y = plan.baseY;
       plan.group.visible = false;
       const decor = decorFor(building, i);
       if (decor) plan.group.add(decor);
+      life?.plan(building, plan);
       scene.add(plan.group);
       return plan;
     });
@@ -210,7 +216,7 @@ function apply({ fly = true } = {}) {
   if (pinned && (state.building !== pinned.building || state.floor !== pinned.floor || state.explode)) { overlay.active = null; overlay.onSelect?.(null); }
   for (const [id, shell] of shells) {
     const on = shown.has(id);
-    shell.group.visible = on && !(inside && id === state.building) && !(walkingInside() && id === insideNow.id);
+    shell.group.visible = on && !(inside && id === state.building) && !(walkingInside() && id === insideNow.id) && id !== leaving?.it.id;
     if (shell.site) shell.site.visible = on;
     if (flats.has(id)) flats.get(id).visible = !on;
     shell.solid.off = !on;
@@ -280,12 +286,13 @@ function setLabels() {
       x: model.labelAt?.[0] ?? (x0 + x1) / 2,
       z: model.labelAt?.[1] ?? (z0 + z1) / 2,
       y: top + 4,
-      lift: EMBED ? 120 : 0, // up clear of any pins standing over the roof
+      lift: EMBED ? 120 : 48, // up clear of any pins standing over the roof, and of the way in
       weight: building.featured ? 1e7 : 1e6,
       maxDist: walk?.active ? 200 : undefined, // on foot, name only the buildings nearby
       onClick: () => selectBuilding(building.id),
     });
   }
+  if (!walk?.active && !inside && life) items.push(...life.pins());
   if (!walk?.active) for (const poi of campus.outdoor.pois) items.push({ kind: 'poi', text: poi.n, x: poi.at[0], y: terrain.heightAt(poi.at[0], poi.at[1]) + 1, z: poi.at[1], weight: 5e5, maxDist: 900 });
   if (inside) {
     const list = plansFor(state.building);
@@ -435,6 +442,7 @@ function writeUrl() {
   if (state.explode) q.set('f', 'all');
   else if (state.floor != null) q.set('f', String(state.floor));
   if (state.room) q.set('room', state.room.id);
+  life?.link(q);
   const s = q.toString();
   history.replaceState(null, '', s ? `?${s}` : location.pathname);
 }
@@ -579,6 +587,37 @@ function stopWalk() {
 
 // ------------------------------------------------------------------ inside a building
 const walkingInside = () => !!insideNow?.active;
+/** The walk through the inside of a building, set up as the event has it now. */
+function makeInside(id) {
+  const { building, model, base } = shells.get(id);
+  const it = createInside({
+    scene,
+    camera,
+    canvas,
+    building,
+    floorY: model.floorY,
+    baseY: base + FLOOR_LIFT,
+    extra: life.inside(building),
+    onChange: () => ui?.renderInside(it),
+    onExit: (i) => stopInside({ door: it.entrances[i] }),
+    onCut: () => { canvas.classList.remove('is-cut'); void canvas.offsetWidth; canvas.classList.add('is-cut'); },
+  });
+  return it;
+}
+/** Put one in the place of the one a building has: the same walls and doors, set up another way. Anyone in there stays. */
+function setInside(id, it) {
+  const old = insides.get(id);
+  const here = old.active && old.pose();
+  if (here) old.exit(); else old.preview(old.previewing = false);
+  if (leaving?.it === old) leaving = null;
+  it.entrances = old.entrances; // what the sliding doors go by
+  insides.set(id, it);
+  if (insideNow === old) insideNow = it;
+  if (here) { it.enter(here); it.debug.st.pitch = here.pitch; }
+  // its floor plans are drawn afresh
+  for (const plan of plans.get(id) || []) { scene.remove(plan.group); plan.group.traverse((o) => o.geometry?.dispose()); }
+  plans.delete(id);
+}
 const COARSE = window.matchMedia?.('(pointer: coarse)').matches; // a touch screen: no E key
 const ENTER_REACH = 45, LEAVE_REACH = 16; // metres from the building (outside) or the door (inside) within which E works on foot
 /** The door the E key goes in by: on the walk the nearest open door among the buildings close by, on the map the main entrance of the open building or of the one nearest the middle of the view. Gives { it, door }. */
@@ -610,6 +649,8 @@ function clearOfUi(always) {
   if (always) {
     const hud = rect('.walk-hud');
     if (hud && hud.height) m.bottom = Math.max(m.bottom, h - hud.top + 22);
+    const card = rect('.life-card'); // the tour
+    if (card && card.height && w > 720) m.left = card.right + 12;
     return m;
   }
   const panel = rect('.panel');
@@ -625,6 +666,16 @@ const nearDoor = (reach) => {
   return best;
 };
 let backTo = null; // how the building was entered from the walk through, to go back to it on leaving
+/** Where the camera is from a door: metres out in front of it (indoors is negative), and metres to the side of its middle. */
+const fromDoor = (door) => {
+  const dx = camera.position.x - door.x, dz = camera.position.z - door.z;
+  return { out: -(dx * door.nx + dz * door.nz), off: Math.abs(dx * door.nz - dz * door.nx) };
+};
+/** Whether the camera is at a door, a step or two from going through it. From there it is a glide in or out; from anywhere else, a cut. */
+const atDoor = (door) => {
+  const { out, off } = fromDoor(door);
+  return Math.abs(out) < 3 && off < door.w / 2 + 0.6 && Math.abs(camera.position.y - door.y) < 4.5;
+};
 function startInside(spot, id, doorIndex) {
   const target = id ? { it: insides.get(id), door: insides.get(id)?.entrances[doorIndex || 0] } : enterTarget();
   const it = target?.it;
@@ -636,19 +687,21 @@ function startInside(spot, id, doorIndex) {
   flight = null;
   controls.enabled = false;
   camera.near = 0.08;
-  it.enter({ ...spot, door: target.door?.i || 0, glide: !!backTo });
+  it.enter({ ...spot, door: target.door?.i || 0, glide: !!backTo && !!target.door && atDoor(target.door) });
   apply({ fly: false });
 }
 function stopInside({ fly = true, door = null } = {}) {
   if (!walkingInside()) return;
   door ||= nearDoor(Infinity) || insideNow.entrances[0];
-  insideNow.exit();
+  const glide = fly && !!backTo && !!door && atDoor(door);
+  insideNow.exit({ keep: glide });
+  leaving = glide ? { it: insideNow, door } : null;
   if (fly && backTo && door) {
     // back on the walk, just outside the doors
     const x = door.x - door.nx * 3.2, z = door.z - door.nz * 3.2;
     camera.near = 0.3;
-    if (backTo.free) walk.startFree(x, terrain.heightAt(x, z) + 1.7, z, Math.atan2(door.nx, door.nz), backTo.stroll, true);
-    else walk.start([x, z], true);
+    if (backTo.free) walk.startFree(x, terrain.heightAt(x, z) + 1.7, z, Math.atan2(door.nx, door.nz), backTo.stroll, glide);
+    else walk.start([x, z], glide);
     walkedIn = false;
     apply({ fly: false });
     resize();
@@ -673,8 +726,7 @@ function slideDoors(dt) {
     const { door } = d;
     let want = 0;
     if (walk?.active || (walkingInside() && insideNow.entrances.includes(door))) {
-      const dx = camera.position.x - door.x, dz = camera.position.z - door.z;
-      const off = Math.abs(dx * door.nz - dz * door.nx), out = -(dx * door.nx + dz * door.nz);
+      const { out, off } = fromDoor(door);
       if (Math.abs(camera.position.y - door.y) < 4.5 && off < door.w / 2 + 1.5 && out > -6 && out < 6) want = 1;
     }
     if (d.open === want) continue;
@@ -686,12 +738,18 @@ function slideDoors(dt) {
 /** On the walk, build and show the inside of a building once the walker is close in front of one of its doors. */
 const PREVIEW_REACH = 28; // metres out from a door
 function previewInsides() {
+  if (leaving && !(walk.active && fromDoor(leaving.door).out < 0.2)) { // out through the doorway: back to the outside of the building
+    const { it } = leaving;
+    leaving = null;
+    it.preview(it.previewing = false);
+    apply({ fly: false });
+  }
   for (const it of insides.values()) {
+    if (it === leaving?.it) continue;
     let near = false;
     if (walk?.active && shown.has(it.id)) {
       for (const door of it.entrances) {
-        const dx = camera.position.x - door.x, dz = camera.position.z - door.z;
-        const out = -(dx * door.nx + dz * door.nz), off = Math.abs(dx * door.nz - dz * door.nx);
+        const { out, off } = fromDoor(door);
         if (out > -0.5 && out < PREVIEW_REACH && off < PREVIEW_REACH && Math.abs(camera.position.y - door.y) < 8) { near = true; break; }
       }
     }
@@ -743,7 +801,7 @@ function openDoors(door, base) {
     stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc, stencilZPass: THREE.KeepStencilOp,
   });
   hall.toneMapped = false;
-  const frame = new THREE.MeshLambertMaterial({ color: '#20262e', side: THREE.DoubleSide });
+  const frame = new THREE.MeshLambertMaterial({ color: door.frame || '#20262e', side: THREE.DoubleSide });
   const glass = new THREE.MeshLambertMaterial({ color: '#9cc3dd', transparent: true, opacity: 0.45, side: THREE.DoubleSide });
   quad(P(-half, 0.12, 0.02), P(half, 0.12, 0.02), P(half, 0.12, H), P(-half, 0.12, H), mask);
   g.children.at(-1).renderOrder = 10;
@@ -870,13 +928,12 @@ function reviewApi() {
 // In free mode, walking up to the main doors goes straight in once they have slid open.
 let walkedIn = false; // not again until the walker has stepped away from the doors
 function walkIn() {
-  if (!walk.active || !walk.free) return;
+  if (!walk.active || !walk.free || walk.gliding) return; // gliding out of a building is not walking up to it
   let near = false;
   for (const it of insides.values()) {
     if (!shown.has(it.id)) continue;
     for (const door of it.entrances) {
-      const dx = camera.position.x - door.x, dz = camera.position.z - door.z;
-      const off = Math.abs(dx * door.nz - dz * door.nx), out = -(dx * door.nx + dz * door.nz);
+      const { out, off } = fromDoor(door);
       if (camera.position.y - door.y > 4.5 || off > door.w / 2 + 0.6 || out < -1 || out > 4.5) continue;
       near = true;
       if (out < 2.2 && walkedIn && doorOpen(door) > 0.9) { startInside(undefined, it.id, door.i); return; }
@@ -1023,19 +1080,9 @@ async function boot() {
   api.walk = walk;
   api.camera = camera;
   api.review = reviewApi();
-  for (const [id, { building, model, base, group }] of shells) {
-    if (!hasInside(id)) continue;
-    const it = createInside({
-      scene,
-      camera,
-      canvas,
-      building,
-      floorY: model.floorY,
-      baseY: base + 0.05,
-      onChange: () => ui?.renderInside(it),
-      onExit: (i) => stopInside({ door: it.entrances[i] }),
-      onCut: () => { canvas.classList.remove('is-cut'); void canvas.offsetWidth; canvas.classList.add('is-cut'); },
-    });
+  life = await createLife({ scene, camera, renderer, sun, terrain, campus, shells, controls, api });
+  for (const [id, { base, group }] of shells) {
+    const it = hasInside(id) && makeInside(id);
     if (!it) continue;
     insides.set(id, it);
     for (const door of it.entrances) group.add(openDoors(door, base));
@@ -1059,11 +1106,15 @@ async function boot() {
     stopInside,
     insideFloor: (i) => insideNow.goFloor(i),
     canWalkInside: (id) => insides.has(id),
+    extra: () => life.panel(),
+    roomName: life.roomName,
+    roomExtra: life.roomButton,
     isShown: (id) => shown.has(id),
     setShown,
     walkJump: (i) => walk.jump(i),
     tilt: () => flyTo({ el: THREE.MathUtils.degToRad(readView().el > THREE.MathUtils.degToRad(75) ? 40 : 89), ms: 600 }),
   });
+  life.start({ uiRoot, offFoot, startInside, startWalk, flyTo, makeInside, setInside, refresh: () => apply({ fly: false }), embed: EMBED });
   if (params.get('ui') === '0') ui.hide();
 
   // start-up state from the URL
@@ -1101,6 +1152,8 @@ async function boot() {
     startInside({ floor: num('if', 0), x: params.has('ix') ? num('ix', 0) : null, z: params.has('iz') ? num('iz', 0) : null, yaw: THREE.MathUtils.degToRad(num('iyaw', 0)) }, id);
     if (params.has('ipitch') && insideNow) insideNow.debug.st.pitch = THREE.MathUtils.degToRad(num('ipitch', 0));
   }
+
+  life.open();
 
   window.addEventListener('resize', resize);
   renderer.setAnimationLoop(tick);
@@ -1153,6 +1206,7 @@ function tick(now) {
   }
   slideDoors(dt);
   previewInsides();
+  life.update(dt);
   // wider lens on foot, map lens from above
   const fov = walkingInside() ? FOV_INSIDE : walk.active ? FOV_WALK : FOV_MAP;
   if (Math.abs(camera.fov - fov) > 0.05) {

@@ -22,6 +22,45 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.5.0, 14 December 2026
+Asked for by Sahir: items 1 to 6 of Manav's HackAthlone branch, for the everyday campus, without the event. Sent upstream first as Manav's PR 4 (branch campus-life), and brought in here before he merges it.
+- **Upstream: the campus in use** (`src/life`, with Manav's own hooks in `src/main.js`, `src/ui.js`, `src/inside.js` and `src/inside-fit.js`):
+  - Night: `N`, or the moon beside the compass, gives a dark sky with stars and the windows lit. No drones, logo or event lights.
+  - People walk the route and stand about the corridors, the canteen and the hall round the timber kiosk, in everyday clothes.
+  - The Douglas Hyde Theatre and the practice halls have a slide up, a lecturer and an audience.
+  - The Engineering labs, workshops and makerspace are open and furnished, as named on the HackAthlone 2026 venue map. Rooms it only numbered are set out as classrooms (assumed), and the Earl of Ross is open.
+  - A places panel and a tour from the gate round the three buildings. Four Creative Commons photos (credited), the rest views of the map. Links: `?place=theatre`, `?tour=3`, `?night=1`.
+  - Rooms coloured by use on the floor plans, with a key in the panel.
+
+### v0.4.1, 14 December 2026
+Manav's own fixes from his main, 10 and 11 December, brought in unchanged (his commits 151f170, acbe733, 6cd6524, 54bb8c8 and 6701300).
+- **From upstream: going in and out of buildings** (`src/main.js`, `src/walk.js`, `src/inside.js`, `src/jump.js`): a glide in or out only from a step or two in front of a door, and anywhere else a cut, so the view is never stuck or taken through a wall. The inside stays drawn while gliding out until the camera is through the doorway.
+- **From upstream: indoor floors** (`src/main.js`): they now sit just above the paving outside, so there are no rims or flicker along the walls.
+- **From upstream: stairs** (`src/inside.js`): the open edges of a room are found once, not for every place a stair could go.
+- **From upstream: the theatre and the canteen** (`src/inside-fit.js`, `src/inside.js`, `src/ground.js`): tidier theatre steps, walls and panels, doors and signs kept to their walls, and no ledge indoors.
+- **From upstream: upper floors** (`src/inside.js`): no thin lines on them, and links that start in the theatre or the stand.
+
+### v0.4.0, 10 December 2026
+From Sahir's review of 10 December (33 notes with photos, the Main Building and its garden), and six of the Engineering notes from 6 December.
+- **Upstream: openings, stairs and doors in the floor data** (`src/inside.js`):
+  - `cuts` opens part of a floor the map draws as solid, with a rail on its edges, and `flight` places one straight open stair by hand.
+  - `glassAt` glazes walls near a point, `leafDoors` gives open doorways a pair of timber doors held open, and `alcoves` turns a door into an open alcove.
+  - `closed` shuts off spaces that are not open to people, `rake` steps a theatre down in curved rows, and `doorFrame` colours the outside doors.
+  - The ground is cut away under a sunk room (`SUNK` in `src/campus-ground-data.js`), so the rake shows.
+- **Site only: the Main Building, from the photos** (`src/inside.js`, `src/inside-fit.js`):
+  - The canteen is open to the glazed roof over its west half, with a gallery round it and a white straight stair up to it.
+  - Inside the canteen are the bar corner with high tables, stools and rope barriers, white dining tables with grey and black chairs, and the teal Zone 2 columns.
+  - Also added: the lockers, the wooden kiosk, two vending machines, the recycling station, the tray trolley, the sculpture and the Centrepoint Restaurant sign.
+  - The library has a teal framed glass front on the canteen, and the doors to the theatre and the east corridor are open timber pairs.
+  - The toilets off the foyer are an open alcove, and the Douglas Hyde Theatre has raked curved rows with timber desks and blue seats.
+- **Site only: the garden and the front door** (`src/campus-ground-data.js`, `src/ground.js`, `src/main.js`):
+  - The path from the Dublin Road gate to the front door is dark brick with hedges on both sides.
+  - The garden on the path has a square fountain, two cypresses, a stone bench and the crescent sculpture.
+  - The front doors have teal frames, with a yellow cross box on the brick in front.
+- **Site only: Engineering notes 5, 8, 9, 11, 14 and 15** (`src/buildings/main.js`, `src/campus-ground-data.js`, `src/inside.js`):
+  - Part of the Main Building's west wall is now glass (the 8 m width is a guess), and there is a railing on the path down to the Arena.
+  - There are steps on the pitch path, the wall by X102 is glass, and the Level 1 hall by X204 is closed.
+
 ### v0.3.4, 8 December 2026
 Asked for by Sahir: a 1 m jump on a tap and a double on a hold, for game mechanics.
 - **Upstream: higher, exact jumps** (`src/jump.js`, `src/walk.js`, `src/inside.js`):
