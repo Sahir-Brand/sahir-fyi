@@ -22,6 +22,10 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.5.1, 17 December 2026
+Asked for by Sahir: credit for everyone involved.
+- **Site only: the team** (`src/ui.js`, `src/styles.css`): the credit line names Jim Carney, the volunteer reviewer, and links to `/campus-team.html`, as does a link under the building list. The page is `apps/site/campus-team.html`, outside `apps/site/campus`, which every build empties.
+
 ### v0.5.0, 14 December 2026
 Asked for by Sahir: items 1 to 6 of Manav's HackAthlone branch, for the everyday campus, without the event. Sent upstream first as Manav's PR 4 (branch campus-life), and brought in here before he merges it.
 - **Upstream: the campus in use** (`src/life`, with Manav's own hooks in `src/main.js`, `src/ui.js`, `src/inside.js` and `src/inside-fit.js`):
