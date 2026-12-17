@@ -13,7 +13,7 @@ const FLOORS = { computers: '#5f7193', benches: '#c6ccd1', makers: '#c6ccd1', ma
 export const ROOMS = {
   engineering: {
     floors: FLOORS,
-    open: { ...all(COMPUTERS, 'computers'), U105: 'computers', ...all(BENCHES, 'benches'), ...all(TEACHING, 'classroom'), U104: 'makers', W106: 'machines', W108: 'machines', V300: true },
+    open: { ...all(COMPUTERS, 'computers'), U105: 'computers', ...all(BENCHES, 'benches'), ...all(TEACHING, 'classroom'), U104: 'makers', W106: 'machines', W108: 'machines', V300: true, V204: true },
     // the way to Y305 and Y306, unnamed on the map
     tags: [{ j: 2, uv: [84, 15], n: 'Lobby', open: true }],
     names: {
