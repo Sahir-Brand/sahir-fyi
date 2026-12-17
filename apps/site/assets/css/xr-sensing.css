@@ -94,3 +94,34 @@
 .xs-after{margin-top:26px}
 .post.xs-after p:first-of-type{font-size:16.5px;line-height:1.7;color:var(--text-2)}
 .post .xs-m{margin-bottom:24px}
+
+/* How the 360 camera was used: room drawings, photos and the capture to replay steps */
+.xs-cap{margin-top:22px;max-width:1080px}
+.xs-cap+.xs-cap{margin-top:14px}
+.xs-cap svg{display:block;width:100%;height:auto}
+.xs-cap svg text{font-size:12px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.xs-room{fill:none;stroke:var(--line);stroke-width:1.5}
+.xs-all{fill:var(--p1);fill-opacity:.1;stroke:var(--p1);stroke-width:1.5;stroke-dasharray:4 5}
+.xs-cone{fill:var(--muted);fill-opacity:.13}
+.xs-table{fill:var(--bg-deep);stroke:var(--muted);stroke-width:1.5}
+.xs-who{fill:var(--text-2)}
+.xs-who--mod{fill:var(--p3)}
+.xs-who--maybe{fill:var(--surface);stroke:var(--p3);stroke-width:2;stroke-dasharray:4 3}
+.xs-hmd{fill:var(--surface);stroke:var(--text);stroke-width:1.5}
+.xs-lap{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xs-tri{fill:var(--muted)}
+.xs-cam{fill:var(--p1)}.xs-lens{fill:var(--surface)}
+.xs-flow{list-style:none;counter-reset:f;margin:24px 0 0;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.xs-flow li{position:relative;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.xs-flow li+li::before{content:"";position:absolute;left:-12px;top:36px;width:8px;height:8px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.xs-flow svg{display:block;width:64px;height:44px;fill:none;stroke:var(--p1);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xs-flow h3{font-size:16px;line-height:1.25;margin:10px 0 6px}
+.xs-flow p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--text-2)}
+@media (max-width:860px){
+  .xs-flow{grid-template-columns:1fr}
+  .xs-flow li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-content:start}
+  .xs-flow svg{grid-row:1/span 4}
+  .xs-flow h3{margin-top:0}
+  .xs-flow li>:not(svg){grid-column:2}
+  .xs-flow li+li::before{left:43px;top:-13px;transform:rotate(135deg)}
+}

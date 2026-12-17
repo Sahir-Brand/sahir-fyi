@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css?v=20261206f">
-<link rel="stylesheet" href="assets/css/xr-sensing.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/xr-sensing.css?v=20261217a">
 <script>/* Apply the saved palette before first paint so there is no flash. */
 (function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -73,19 +73,126 @@
 </section>
 
 <section class="section">
-  <div class="wrap-wide post">
-    <h2>Why I needed this</h2>
-    <p>
-      In my second experiment I filmed the sessions with an Insta360 X3 and two normal cameras. The
-      normal cameras saw what I pointed them at. The 360 camera saw everything else, and it was the
-      360 footage I went through frame by frame to find the moments that mattered. The
-      <a class="inline" href="portfolio.html">portfolio</a> has that study.
-    </p>
-    <p>
-      Choosing that camera meant comparing it with other 360 cameras. But a 360 camera is only one way
-      to bring a real place into Unity. A laser scanner does it too, and so does a microphone that
-      hears in every direction. I wanted one simple map of all of them, so I made one.
-    </p>
+  <div class="wrap-wide xs">
+    <div class="post">
+      <h2>Why I needed this</h2>
+      <p>
+        In my <a class="inline" href="portfolio.html#case-03">second experiment</a> I filmed the sessions
+        with an Insta360 X3 and two normal cameras. The normal cameras saw what I pointed them at. The
+        360 camera sat on the table and saw everything else.
+      </p>
+      <h2 id="one-camera-two-kinds-of-session">One camera, two kinds of session</h2>
+      <p>
+        The first kind was a group talking: a moderator and a table of employees. The second was one
+        mechanical engineer building a mixed reality experience, first with a supervisor in the room and
+        then alone, with only the written steps.
+      </p>
+    </div>
+
+    <div class="media-grid media-grid--2 xs-cap">
+      <figure class="fig fig--plain">
+        <svg viewBox="0 0 360 226" role="img" aria-label="Drawing of a meeting room from above. Six employees and a moderator sit around a table with a 360 camera in the middle. The camera sees the whole room, while two normal cameras in the corners each see a slice of it.">
+          <rect class="xs-room" x="8" y="8" width="344" height="210" rx="10"/>
+          <ellipse class="xs-all" cx="180" cy="113" rx="160" ry="100"/>
+          <path class="xs-cone" d="M30 37L190 62L104 178Z"/><path class="xs-cone" d="M330 196L170 164L256 48Z"/>
+          <rect class="xs-table" x="106" y="84" width="148" height="58" rx="12"/>
+          <circle class="xs-who" cx="136" cy="64" r="12"/><circle class="xs-who" cx="180" cy="64" r="12"/><circle class="xs-who" cx="224" cy="64" r="12"/>
+          <circle class="xs-who" cx="136" cy="162" r="12"/><circle class="xs-who" cx="180" cy="162" r="12"/><circle class="xs-who" cx="224" cy="162" r="12"/>
+          <circle class="xs-who xs-who--mod" cx="86" cy="113" r="12"/>
+          <rect class="xs-tri" x="22" y="31" width="16" height="11" rx="2"/><rect class="xs-tri" x="322" y="191" width="16" height="11" rx="2"/>
+          <circle class="xs-cam" cx="180" cy="113" r="9"/><circle class="xs-lens" cx="180" cy="113" r="3.5"/>
+          <text x="180" y="136" text-anchor="middle">360 camera</text><text x="72" y="117" text-anchor="end">Moderator</text>
+          <text x="20" y="25">Normal camera</text><text x="338" y="213" text-anchor="end">Normal camera</text>
+        </svg>
+        <figcaption>A group discussion, seen from above</figcaption>
+      </figure>
+      <figure class="fig fig--plain">
+        <svg viewBox="0 0 360 226" role="img" aria-label="Drawing of a meeting room from above. One engineer sits at a table with a laptop and a headset, facing a 360 camera. A dashed circle marks the supervisor, who is only there the first time. Two normal cameras stand in the corners.">
+          <rect class="xs-room" x="8" y="8" width="344" height="210" rx="10"/>
+          <ellipse class="xs-all" cx="180" cy="113" rx="160" ry="100"/>
+          <path class="xs-cone" d="M30 37L196 52L112 162Z"/><path class="xs-cone" d="M330 196L164 164L246 48Z"/>
+          <rect class="xs-table" x="106" y="84" width="148" height="64" rx="12"/>
+          <circle class="xs-who" cx="180" cy="62" r="13"/><rect class="xs-hmd" x="169" y="66" width="22" height="9" rx="4"/>
+          <path class="xs-lap" d="M166 92h28v12h-28zM162 106h36"/>
+          <circle class="xs-who xs-who--maybe" cx="292" cy="126" r="12"/>
+          <rect class="xs-tri" x="22" y="31" width="16" height="11" rx="2"/><rect class="xs-tri" x="322" y="191" width="16" height="11" rx="2"/>
+          <circle class="xs-cam" cx="180" cy="121" r="9"/><circle class="xs-lens" cx="180" cy="121" r="3.5"/>
+          <text x="180" y="143" text-anchor="middle">360 camera</text><text x="199" y="60">Engineer</text>
+          <text x="344" y="92" text-anchor="end">Supervisor,</text><text x="344" y="107" text-anchor="end">first time only</text>
+          <text x="20" y="25">Normal camera</text><text x="338" y="213" text-anchor="end">Normal camera</text>
+        </svg>
+        <figcaption>One engineer building, seen from above</figcaption>
+      </figure>
+    </div>
+
+    <div class="media-grid media-grid--3 xs-cap">
+      <figure class="fig">
+        <img src="assets/img/experiment-two-focus-group.jpg" alt="Engineers around a meeting table with questionnaires and laptops during a group discussion, faces blurred." loading="lazy" width="1280" height="800">
+        <figcaption>The group: everyone at the table in one view. Courtesy of Boston Scientific</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/experiment-two-supervised.jpg" alt="An engineer holding up a mixed reality headset beside a laptop, with a camera on a tripod behind, face blurred." loading="lazy" width="1140" height="713">
+        <figcaption>With a supervisor in the room: picking up the headset. Courtesy of Boston Scientific</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/experiment-two-unsupervised.jpg" alt="An engineer wearing a mixed reality headset while working on a laptop, with the task sheet on the table, face and clothing blurred." loading="lazy" width="1180" height="738">
+        <figcaption>Alone: headset on, laptop open, steps on the table. Courtesy of Boston Scientific</figcaption>
+      </figure>
+    </div>
+
+    <div class="post xs-after">
+      <p>
+        In a group, one view holds whoever is speaking and everyone listening. With one engineer, it holds the
+        laptop, the headset, the instructions and the person moving between them. I went through the 360 footage of the supervised sessions frame by
+        frame to find the moments that mattered. I used the camera for the same reason in my
+        <a class="inline" href="portfolio.html#case-04">third experiment</a>. If you want to know why I was
+        watching people build and not only use XR,
+        <a class="inline" href="news-transfer-viva.html">this post</a> has the story.
+      </p>
+      <h2>From a room to a memory</h2>
+      <p>
+        A 360 recording is more than a wide video. It keeps the room, so you can go back and look somewhere
+        else.
+      </p>
+    </div>
+
+    <ol class="xs-flow">
+      <li>
+        <svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="32" cy="22" r="18" stroke-dasharray="3 4"/><rect x="27" y="10" width="10" height="24" rx="4"/><circle cx="32" cy="17" r="2.5"/></svg>
+        <h3>Capture</h3><p>Two lenses film the whole room at once.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 44" aria-hidden="true"><rect x="6" y="8" width="52" height="28" rx="3"/><path d="M6 22h52M32 8v28M19 8q-7 14 0 28M45 8q7 14 0 28"/></svg>
+        <h3>Flatten</h3><p>The room becomes one stretched picture, the way a globe becomes a map.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 44" aria-hidden="true"><rect x="6" y="12" width="20" height="20" rx="3"/><circle cx="16" cy="22" r="4"/><circle cx="46" cy="22" r="2.5"/><path d="M40 15q-5 7 0 14M52 15q5 7 0 14"/></svg>
+        <h3>Keep it or send it</h3><p><b>What I did:</b> record it.</p><p><b>Also possible:</b> stream it live.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="10" width="26" height="18" rx="2"/><path d="M12 34h10M17 28v6"/><rect x="37" y="15" width="23" height="13" rx="5"/><path d="M39 15q9-9 19 0"/></svg>
+        <h3>Step back in</h3><p><b>What I did:</b> look around on a PC.</p><p><b>Also possible:</b> put on a headset and turn your head.</p>
+      </li>
+    </ol>
+
+    <div class="post xs-after">
+      <p>
+        Live, the same picture could reach a headset or a screen in another building. Bringing live video into
+        a shared virtual room is something I worked on in
+        <a class="inline" href="news-transmixr.html">a virtual newsroom</a>. Saved, it is closer to a memory:
+        a meeting you could sit in again years later.
+      </p>
+      <p>
+        So does a better camera and a better headset mean better immersion? For sharpness, yes, but only up to
+        the weaker of the two, and <a class="inline" href="#why-8k">the numbers are further down</a>. Sound and
+        being able to move matter too, and a 360 video won&rsquo;t let you walk.
+      </p>
+      <p>
+        That is the thing to remember about a 360 camera: it is only one way to bring a real place into
+        Unity. A laser scanner does it too, and so does a microphone that hears in every direction. I wanted
+        one simple map of all of them, so I made one.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -199,7 +306,7 @@
 
 <section class="section">
   <div class="wrap-wide post xs">
-      <h2>Why 8K still looks soft</h2>
+      <h2 id="why-8k">Why 8K still looks soft</h2>
       <p>
         A 360 video spreads its pixels over the whole circle, and a headset shows you a slice of it. Divide
         the width of the video by 360 and you get pixels per degree. My X3 films 5.7K, which gives 16. An
@@ -237,16 +344,16 @@
       <ul>
         <li><strong>A picture:</strong> a 360 photo or <a class="inline" href="https://docs.unity3d.com/Manual/VideoPanoramic.html" target="_blank" rel="noopener" data-ext>video</a> wrapped around the viewer. You can look around but not walk.</li>
         <li><strong>A sound:</strong> an <a class="inline" href="https://docs.unity3d.com/Manual/AmbisonicAudio.html" target="_blank" rel="noopener" data-ext>ambisonic clip</a> that turns with your head.</li>
-        <li><strong>A 3D shape:</strong> a mesh, a point cloud or a splat. You can walk through it, and it usually needs cleaning first.</li>
-        <li><strong>A movement:</strong> joints, hands or a face, live or recorded. <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.hands@1.5/manual/index.html" target="_blank" rel="noopener" data-ext>XR Hands</a> reads hands and <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.arkit@6.0/manual/arkit-face-tracking.html" target="_blank" rel="noopener" data-ext>ARKit</a> reads an iPhone&rsquo;s face camera.</li>
+        <li><strong>A 3D shape:</strong> a mesh, a point cloud or a splat. You can walk through it, and it usually needs cleaning first. I tried a version of this with people, <a class="inline" href="projects.html#volumetric">captured as live geometry</a>.</li>
+        <li><strong>A movement:</strong> joints, hands or a face, live or recorded. <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.hands@1.5/manual/index.html" target="_blank" rel="noopener" data-ext>XR Hands</a> reads hands and <a class="inline" href="https://docs.unity3d.com/Packages/com.unity.xr.arkit@6.0/manual/arkit-face-tracking.html" target="_blank" rel="noopener" data-ext>ARKit</a> reads an iPhone&rsquo;s face camera. My <a class="inline" href="news-design-review-study.html">first experiment</a> logged heads and hands this way.</li>
         <li><strong>A signal:</strong> a number that changes over time, such as a heart rate. Your own script decides what it means.</li>
       </ul>
 
       <h2>Where I would start</h2>
       <ul>
-        <li><strong>To show a place:</strong> a pocket 360 camera. If people need to walk around in it, a phone with LiDAR before anything bigger.</li>
-        <li><strong>To record a study:</strong> a 360 camera in the middle of the room as well as your normal cameras. It catches what you didn&rsquo;t know to point at.</li>
-        <li><strong>To bring in an object:</strong> the CAD file if there is one. A scanner is for things that were never drawn.</li>
+        <li><strong>To show a place:</strong> a pocket 360 camera. If people need to walk around in it, a phone with LiDAR before anything bigger. For a factory floor, I saw <a class="inline" href="news-dmi-digital-twins.html">walk through scanning</a> do it well.</li>
+        <li><strong>To record a study:</strong> a 360 camera in the middle of the room as well as your normal cameras. It catches what you didn&rsquo;t know to point at, as it did in <a class="inline" href="#one-camera-two-kinds-of-session">my sessions</a>.</li>
+        <li><strong>To bring in an object:</strong> the CAD file if there is one. It can be <a class="inline" href="news-factory-in-vr.html">a whole factory</a>. A scanner is for things that were never drawn.</li>
         <li><strong>To use hands:</strong> the headset you already have. Add gloves only if the task needs touch.</li>
         <li><strong>To read the body&rsquo;s signals:</strong> start from the question and the ethics form, not from the device.</li>
       </ul>
