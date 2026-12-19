@@ -77,7 +77,10 @@
       A teacher spends weeks making a good lesson. Then it goes on a platform, and the platform decides who sees it, what it costs and how much the teacher gets. The certificate belongs to the platform too. And while a research paper goes through peer review, a lesson usually doesn&rsquo;t. Nobody checks it except the person who made it.
     </p>
     <p>
-      So we asked: could a teacher own a lesson the way an author owns a book, and could other teachers review it?
+      Our notes from the research with teachers say the same thing in more words. Their work gets copied and sold without them. They rarely get the credit. Abstract ideas are hard to show, and practical work is hard to do online. Making one good video takes far longer than people think.
+    </p>
+    <p>
+      We had a name for this: ceedu, centralised education. deedu was meant to be the opposite. So we asked: could a teacher own a lesson the way an author owns a book, and could other teachers review it?
     </p>
     <h2>Step one: take the course apart</h2>
     <p>
@@ -93,11 +96,21 @@
       <figcaption>One course, taken apart. Redrawn from our notes for Nanotech101</figcaption>
     </figure>
     <p>
+      Not every course is a tree. On our boards we also drew a list, where one lesson follows the next, and a cycle, where the last lesson takes you back to the first. Several courses together were, of course, a forest.
+    </p>
+    <p>
       Our test case was Nanotech101, a course Dr A D Verma was planning for Class XI and XII students. On paper it came to 26 tokens: the 12 to 16 week course itself, nine diagrams, ten 3D objects, five audiobooks, and one sandbox in the browser that mixed 3D with a podcast. Dr Anjali Peter was doing the same with inorganic chemistry, and for months we had a weekly call to go through it piece by piece.
     </p>
     <h2>Step two: describe each piece</h2>
     <p>
-      A file on its own doesn&rsquo;t say what it teaches or who it&rsquo;s for. So every object got two small files next to it. The first holds the plan: the objective, the learner, what they need to know first, and how it can be used. The second describes what&rsquo;s actually inside. Simplified, it looks something like this:
+      A file on its own doesn&rsquo;t say what it teaches or who it&rsquo;s for. A diagram is only a diagram until someone adds the objective, the learner, the references and a review. This is from one of our boards:
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-board-learning-object.png" alt="A crop of the original Figma board. Six file types, diagram, GIF, 3D model, video, audio and XML or CSV, join a list called Learning Object Theory with eight points, including learning objective, learner spectrum, peer review and originality score. The result reads: digital asset plus learning object theory equals learning object." loading="lazy" width="1440" height="1118">
+      <figcaption>The original board, as we left it. A file plus the theory makes a learning object</figcaption>
+    </figure>
+    <p>
+      In practice, every object got two small files next to it. The first holds the plan: the objective, the learner, what they need to know first, and how it can be used. The second describes what&rsquo;s actually inside. Simplified, it looks something like this:
     </p>
     <pre style="margin:24px 0;padding:18px 20px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font:13.5px/1.65 var(--font-mono);color:var(--text)" tabindex="0">{
   &quot;object&quot;: &quot;RLO1, What is the meaning of nano?&quot;,
@@ -115,6 +128,9 @@
   &quot;files&quot;: &quot;ipfs://...&quot;
 }</pre>
     <p>
+      Each type of file needed a few fields of its own too. A video has a resolution, a length and captions. A simulation has inputs, outputs and the assumptions behind it. We also wanted a usability report for each object: try it with a small group of students, see where they get stuck, fix it, and write down what changed.
+    </p>
+    <p>
       The lesson itself would sit on storage such as <a class="inline" href="https://docs.ipfs.tech/concepts/content-addressing/" target="_blank" rel="noopener" data-ext>IPFS</a>, where a file&rsquo;s address is made from its content. Change the file and the address changes, so nobody can quietly swap it. Only the description and the address would go on the chain.
     </p>
     <h2>Step three: tokens</h2>
@@ -130,9 +146,19 @@
       <img src="assets/img/deedu-lesson-to-token.png" alt="A flow diagram. A teacher&rsquo;s lesson gets two meta files, one for the plan and one for the content. Both feed an ownership token, which leads to a royalty that pays the teacher, access that opens the lesson, and a badge that proves the result." loading="lazy" width="1440" height="1260">
       <figcaption>From a lesson to a token, and what the token was for</figcaption>
     </figure>
+    <p>
+      Access and proof were meant to work together. Manav&rsquo;s board follows one student through a course. Your token opens the first section. You take the test at the end of it, and passing gives you a badge. The badge opens the next section, and so on, until there are no sections left and you get the certificate. The teacher decides what each test asks and what it opens. Nobody in the middle has to approve anything.
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-student-path.png" alt="A flow diagram. A student profile holds an access token, which opens one section of the course. The assessment, set up by the teacher, gives a badge. The badge loops back to open the next section, or leads to the certificate when no sections are left." loading="lazy" width="1440" height="1440">
+      <figcaption>One student, one section at a time. Redrawn from Manav&rsquo;s board</figcaption>
+    </figure>
     <h2>Step four: let teachers decide</h2>
     <p>
       Tokens don&rsquo;t tell you if a lesson is any good. For that we designed the Teacher IP DAO, an organisation run by its members and not by a company. It had three layers. Students say if the class taught what it promised. Teachers of the same subject check that it&rsquo;s original and correct. Validators record the result. Shubham and I were writing this up as peer review for learning objects.
+    </p>
+    <p>
+      Your seat depended on your profile, and your profile filled up with badges you had earned. Some could come from outside: if you already teach thousands of people on YouTube, a small service called an oracle would check that number and give you a badge for it. After that you would join the group for your own subject. We had drawn three: chemistry, physics and nanotechnology.
     </p>
     <figure class="fig" style="max-width:720px">
       <img src="assets/img/deedu-teacher-dao.png" alt="Three stacked layers. Students answer: did the class teach what it promised? Teachers answer: is it original, and is it right? Validators record the result on the chain. Below: a badge you earn, and can&rsquo;t sell, gives you your seat." loading="lazy" width="1440" height="998">
@@ -163,7 +189,7 @@
       <li><b>A permanent record isn&rsquo;t always kind:</b> a badge for passing is nice. A public history of everything you ever studied, that you can&rsquo;t delete, is something else</li>
     </ul>
     <p>
-      And some of it was us. We kept adding to the design when we should have finished one small thing and put it in front of a class. We spent too long on calls. It was always on top of something else as well: for me that was teaching, and then a PhD.
+      And some of it was us. We kept adding to the design when we should have finished one small thing and put it in front of a class. At one point the same board had a marketplace, a set of creator tools, an open journal and a conference of our own called DeeduCon. We spent too long on calls. It was always on top of something else as well: for me that was teaching, and then a PhD.
     </p>
     <p>
       So we&rsquo;re parking the blockchain side until the technology catches up with what we wanted from it. The learning objects don&rsquo;t need a chain to be useful, and neither does teachers reviewing each other&rsquo;s work.
@@ -178,6 +204,9 @@
     <h2>What XR4U is</h2>
     <p>
       XR4U is the same group with a simpler scope: a community of volunteers, free to join, around extended reality. We want to plan hackathons, run small labs where people build and test things, and explain XR in plain language to whoever needs it, from students to business owners.
+    </p>
+    <p>
+      Our board for it already looks different. A lot of it is questions about people: what a student, a teacher or a researcher needs, and what a business does all day before anyone mentions a headset.
     </p>
     <p>
       What comes along from deedu is the part I cared about most. Break a hard subject into small pieces, let people touch it, and share it so someone else can build on it. It&rsquo;s also not far from my PhD, where I&rsquo;m trying to make XR easier for people who don&rsquo;t write code.<button type="button" class="info-i" data-peek data-kicker="Looking back, 2026" data-text="XR4U is still running, and it hosted HackAthlone 2026 together with TUS. Breaking things into reusable pieces stayed with me as well: the templates in my PhD work in a similar way." data-link="news-hackathlone-2026.html" data-link-text="HackAthlone 2026" aria-label="Looking back">i</button>
