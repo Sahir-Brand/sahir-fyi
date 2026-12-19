@@ -103,11 +103,11 @@
     </p>
     <h2>Step two: describe each piece</h2>
     <p>
-      A file on its own doesn&rsquo;t say what it teaches or who it&rsquo;s for. A diagram is only a diagram until someone adds the objective, the learner, the references and a review. This is from one of our boards:
+      A file on its own doesn&rsquo;t say what it teaches or who it&rsquo;s for. A diagram is only a diagram until someone adds the objective, the learner, the references and a review:
     </p>
     <figure class="fig" style="max-width:720px">
-      <img src="assets/img/deedu-board-learning-object.png" alt="A crop of the original Figma board. Six file types, diagram, GIF, 3D model, video, audio and XML or CSV, join a list called Learning Object Theory with eight points, including learning objective, learner spectrum, peer review and originality score. The result reads: digital asset plus learning object theory equals learning object." loading="lazy" width="1440" height="1118">
-      <figcaption>The original board, as we left it. A file plus the theory makes a learning object</figcaption>
+      <img src="assets/img/deedu-learning-object.png" alt="A diagram. Six kinds of file, diagram, GIF, 3D model, video, audio and XML or CSV, plus learning object theory, which covers the learning objective, the learner, complexity, a usability report, peer review, an originality score, a referencing standard and references. Together they make a learning object." loading="lazy" width="1440" height="1332">
+      <figcaption>A file plus the theory makes a learning object. Redrawn from our board</figcaption>
     </figure>
     <p>
       In practice, every object got two small files next to it. The first holds the plan: the objective, the learner, what they need to know first, and how it can be used. The second describes what&rsquo;s actually inside. Simplified, it looks something like this:
@@ -128,7 +128,14 @@
   &quot;files&quot;: &quot;ipfs://...&quot;
 }</pre>
     <p>
-      Each type of file needed a few fields of its own too. A video has a resolution, a length and captions. A simulation has inputs, outputs and the assumptions behind it. We also wanted a usability report for each object: try it with a small group of students, see where they get stuck, fix it, and write down what changed.
+      Each type of file needed a few fields of its own too. A simulation has inputs, outputs and the assumptions behind it. For video alone we listed 18 kinds, from a plain lecture to AR, and then the format, the resolution and the shape of the frame:
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-video-details.png" alt="A table of what describes a video. Type: 18 kinds, such as lecture, tutorial, screencast, explainer, 360, VR and AR. Format: MP4, MOV, WMV, AVI and others. Resolution: 144p to 4320p. Aspect ratio: 3:2 to 2.35:1." loading="lazy" width="1440" height="1140">
+      <figcaption>What we wanted to record for every video</figcaption>
+    </figure>
+    <p>
+      We also wanted a usability report for each object: try it with a small group of students, see where they get stuck, fix it, and write down what changed.
     </p>
     <p>
       The lesson itself would sit on storage such as <a class="inline" href="https://docs.ipfs.tech/concepts/content-addressing/" target="_blank" rel="noopener" data-ext>IPFS</a>, where a file&rsquo;s address is made from its content. Change the file and the address changes, so nobody can quietly swap it. Only the description and the address would go on the chain.
@@ -145,6 +152,13 @@
     <figure class="fig" style="max-width:720px">
       <img src="assets/img/deedu-lesson-to-token.png" alt="A flow diagram. A teacher&rsquo;s lesson gets two meta files, one for the plan and one for the content. Both feed an ownership token, which leads to a royalty that pays the teacher, access that opens the lesson, and a badge that proves the result." loading="lazy" width="1440" height="1260">
       <figcaption>From a lesson to a token, and what the token was for</figcaption>
+    </figure>
+    <p>
+      Even one video as a token pulls in a lot. You need to understand teaching, some finance and the technology underneath, and no teacher has time for all three. That&rsquo;s why we also wanted simple creator tools on top.
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-video-token.png" alt="A diagram. Teaching covers pedagogy, learning objects and multimedia. Money covers basic finance, royalties and tokens. Technology covers cryptography, blockchain and Web1 to Web3. All three lead to a video lesson as a token, and then to creator tools." loading="lazy" width="1440" height="1209">
+      <figcaption>The topics behind one video token. Redrawn from our map</figcaption>
     </figure>
     <p>
       Access and proof were meant to work together. Manav&rsquo;s board follows one student through a course. Your token opens the first section. You take the test at the end of it, and passing gives you a badge. The badge opens the next section, and so on, until there are no sections left and you get the certificate. The teacher decides what each test asks and what it opens. Nobody in the middle has to approve anything.
@@ -206,7 +220,7 @@
       XR4U is the same group with a simpler scope: a community of volunteers, free to join, around extended reality. We want to plan hackathons, run small labs where people build and test things, and explain XR in plain language to whoever needs it, from students to business owners.
     </p>
     <p>
-      Our board for it already looks different. A lot of it is questions about people: what a student, a teacher or a researcher needs, and what a business does all day before anyone mentions a headset.
+      Our board for it already looks different. A lot of it is about people: how XR looks to a student, a teacher or a researcher, and what a business does all day before anyone mentions a headset.
     </p>
     <p>
       What comes along from deedu is the part I cared about most. Break a hard subject into small pieces, let people touch it, and share it so someone else can build on it. It&rsquo;s also not far from my PhD, where I&rsquo;m trying to make XR easier for people who don&rsquo;t write code.<button type="button" class="info-i" data-peek data-kicker="Looking back, 2026" data-text="XR4U is still running, and it hosted HackAthlone 2026 together with TUS. Breaking things into reusable pieces stayed with me as well: the templates in my PhD work in a similar way." data-link="news-hackathlone-2026.html" data-link-text="HackAthlone 2026" aria-label="Looking back">i</button>
