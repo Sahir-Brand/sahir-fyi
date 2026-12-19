@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What deedu Was, and Why We&rsquo;re Moving to XR4U | Sahir Sharma</title>
+<meta name="description" content="Two years of deedu: reusable learning objects, lesson tokens and teachers as reviewers. What we designed, what we built, and why we&rsquo;re moving to XR4U.">
+<meta name="author" content="Sahir Sharma">
+<meta property="og:title" content="What deedu Was, and Why We&rsquo;re Moving to XR4U | Sahir Sharma">
+<meta property="og:description" content="Two years of deedu: reusable learning objects, lesson tokens and teachers as reviewers. What we designed, what we built, and why we&rsquo;re moving to XR4U.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://sahir.fyi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206f">
+<script>/* Apply the saved palette before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem("ss-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap-wide nav__in">
+    <a class="brand" href="index.html" aria-label="Sahir Sharma, home">
+      <img class="brand__logo" src="assets/img/brand/sahir-fyi-inline-blue.svg" alt="sahir.fyi" width="94" height="30">
+      <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch colour theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="page-head__deco" aria-hidden="true"></div>
+  <div class="wrap-wide">
+    <div class="post-meta">
+      <a class="link" href="news.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        All news</a>
+      <span class="news-item__cat">Research</span>
+      <span class="news-item__date">20th December, 2023</span>
+    </div>
+    <h1>What deedu Was, and Why We&rsquo;re Moving to XR4U</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-wide post">
+    <p>
+      For almost two years, a group of us worked on deedu, short for decentralised education. This month we&rsquo;re closing its first phase and putting our time into something new called XR4U. Before the details fade, I want to write down what the idea was, how it was meant to work, and how far we got.
+    </p>
+    <h2>The problem</h2>
+    <p>
+      It started in January 2022 as STEM Edutech, with Shubham Saraff, Kunal Vasavada and me. I was teaching at the University of Limerick at the time, so the problem was close to home.
+    </p>
+    <p>
+      A teacher spends weeks making a good lesson. Then it goes on a platform, and the platform decides who sees it, what it costs and how much the teacher gets. The certificate belongs to the platform too. And while a research paper goes through peer review, a lesson usually doesn&rsquo;t. Nobody checks it except the person who made it.
+    </p>
+    <p>
+      So we asked: could a teacher own a lesson the way an author owns a book, and could other teachers review it?
+    </p>
+    <h2>Step one: take the course apart</h2>
+    <p>
+      You can&rsquo;t own, reuse or review a whole course in one piece. It has to come apart first. The structure we used wasn&rsquo;t new. <a class="inline" href="https://catalogimages.wiley.com/images/db/pdf/0787964956.c01.pdf" target="_blank" rel="noopener" data-ext>Cisco had worked it out</a> for its own training, years before us:
+    </p>
+    <ul>
+      <li><b>Reusable information object (RIO):</b> the smallest piece. It has one objective, and holds three kinds of item: content, practice and assessment</li>
+      <li><b>Reusable learning object (RLO):</b> a few RIOs together, with an introduction and a summary</li>
+      <li><b>A tree of RLOs:</b> a full course</li>
+    </ul>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-course-tree.png" alt="A tree diagram. The course Nanotech101 splits into three learning objects: What is nano, Nanoscience and Nanotechnology. The first splits into information objects with one objective each, and each of those holds content, practice and assessment." loading="lazy" width="1440" height="1275">
+      <figcaption>One course, taken apart. Redrawn from our notes for Nanotech101</figcaption>
+    </figure>
+    <p>
+      Our test case was Nanotech101, a course Dr A D Verma was planning for Class XI and XII students. On paper it came to 26 tokens: the 12 to 16 week course itself, nine diagrams, ten 3D objects, five audiobooks, and one sandbox in the browser that mixed 3D with a podcast. Dr Anjali Peter was doing the same with inorganic chemistry, and for months we had a weekly call to go through it piece by piece.
+    </p>
+    <h2>Step two: describe each piece</h2>
+    <p>
+      A file on its own doesn&rsquo;t say what it teaches or who it&rsquo;s for. So every object got two small files next to it. The first holds the plan: the objective, the learner, what they need to know first, and how it can be used. The second describes what&rsquo;s actually inside. Simplified, it looks something like this:
+    </p>
+    <pre style="margin:24px 0;padding:18px 20px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font:13.5px/1.65 var(--font-mono);color:var(--text)" tabindex="0">{
+  &quot;object&quot;: &quot;RLO1, What is the meaning of nano?&quot;,
+  &quot;planFile&quot;: {
+    &quot;objective&quot;: &quot;Explain what makes something nano&quot;,
+    &quot;learner&quot;: &quot;Class XI or XII, science&quot;,
+    &quot;needsFirst&quot;: [&quot;Class X physics&quot;, &quot;Class X chemistry&quot;],
+    &quot;usage&quot;: &quot;Opens in any browser, no install&quot;
+  },
+  &quot;contentFile&quot;: {
+    &quot;overview&quot;: &quot;Scale, size and everyday examples&quot;,
+    &quot;items&quot;: [&quot;content&quot;, &quot;practice&quot;, &quot;assessment&quot;],
+    &quot;references&quot;: [&quot;...&quot;]
+  },
+  &quot;files&quot;: &quot;ipfs://...&quot;
+}</pre>
+    <p>
+      The lesson itself would sit on storage such as <a class="inline" href="https://docs.ipfs.tech/concepts/content-addressing/" target="_blank" rel="noopener" data-ext>IPFS</a>, where a file&rsquo;s address is made from its content. Change the file and the address changes, so nobody can quietly swap it. Only the description and the address would go on the chain.
+    </p>
+    <h2>Step three: tokens</h2>
+    <p>
+      This is the part people remember, because it was 2022 and everything was an NFT. We needed three different things from a token:
+    </p>
+    <ul>
+      <li><b>Ownership:</b> a standard non fungible token (<a class="inline" href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener" data-ext>ERC-721</a>) that says who made the lesson, with a royalty each time it&rsquo;s resold</li>
+      <li><b>Access:</b> a membership token for students. If it&rsquo;s in your wallet, the lesson opens. It could also expire, or come from a scholarship. This was Manav Shah&rsquo;s topic</li>
+      <li><b>Proof:</b> a badge you can earn but never sell, based on the <a class="inline" href="https://vitalik.eth.limo/general/2022/01/26/soulbound.html" target="_blank" rel="noopener" data-ext>soulbound token</a> idea Vitalik Buterin wrote about in January 2022. A certificate is worthless if you can buy one</li>
+    </ul>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-lesson-to-token.png" alt="A flow diagram. A teacher&rsquo;s lesson gets two meta files, one for the plan and one for the content. Both feed an ownership token, which leads to a royalty that pays the teacher, access that opens the lesson, and a badge that proves the result." loading="lazy" width="1440" height="1260">
+      <figcaption>From a lesson to a token, and what the token was for</figcaption>
+    </figure>
+    <h2>Step four: let teachers decide</h2>
+    <p>
+      Tokens don&rsquo;t tell you if a lesson is any good. For that we designed the Teacher IP DAO, an organisation run by its members and not by a company. It had three layers. Students say if the class taught what it promised. Teachers of the same subject check that it&rsquo;s original and correct. Validators record the result. Shubham and I were writing this up as peer review for learning objects.
+    </p>
+    <figure class="fig" style="max-width:720px">
+      <img src="assets/img/deedu-teacher-dao.png" alt="Three stacked layers. Students answer: did the class teach what it promised? Teachers answer: is it original, and is it right? Validators record the result on the chain. Below: a badge you earn, and can&rsquo;t sell, gives you your seat." loading="lazy" width="1440" height="998">
+      <figcaption>The three layers of the Teacher IP DAO</figcaption>
+    </figure>
+    <h2>What we built</h2>
+    <p>
+      Most of this stayed on paper, and I&rsquo;d rather say that plainly. There was no public marketplace. What we did have was a few working pieces, and a plan for a pilot:
+    </p>
+    <ul>
+      <li><b>Decentralised profiles:</b> in a two day hack in June 2022, Manav worked on a small network of its own for teacher profiles and badges</li>
+      <li><b>An AR app for teachers:</b> Akshil Thumar built it and wrote the documentation to go with it, so teachers could bring their own 3D models to class</li>
+      <li><b>Lessons:</b> first drafts with our teachers, starting with nanotechnology and chemistry</li>
+      <li><b>The pilot:</b> Nanotech101, planned down to each token, but never launched</li>
+      <li><b>Papers:</b> several drafts, none finished</li>
+    </ul>
+    <p>
+      Siddhaarth Saxena, Sid Saxy to all of us, worked on the blockchain content. Nitish Malik looked at the question engineers skip: how does a teacher find an audience at all? And there were many more people who gave this their time.
+    </p>
+    <h2>Where it didn&rsquo;t hold</h2>
+    <p>
+      The more we looked at teaching platforms built on the same ideas, the more we rethought our own. A few problems didn&rsquo;t go away:
+    </p>
+    <ul>
+      <li><b>A token proves who came first, not who made it:</b> if someone registers your lesson before you do, the chain will remember the wrong person. You still need people to check</li>
+      <li><b>Royalties depend on the marketplace:</b> the token can ask for one, but it can&rsquo;t force it. In August, OpenSea, one of the largest marketplaces, <a class="inline" href="https://decrypt.co/152878" target="_blank" rel="noopener" data-ext>said it would stop enforcing them</a></li>
+      <li><b>Wallets are a lot to ask:</b> a student in Class XI shouldn&rsquo;t need a wallet and a transaction fee to open a diagram</li>
+      <li><b>A permanent record isn&rsquo;t always kind:</b> a badge for passing is nice. A public history of everything you ever studied, that you can&rsquo;t delete, is something else</li>
+    </ul>
+    <p>
+      And some of it was us. We kept adding to the design when we should have finished one small thing and put it in front of a class. We spent too long on calls. It was always on top of something else as well: for me that was teaching, and then a PhD.
+    </p>
+    <p>
+      So we&rsquo;re parking the blockchain side until the technology catches up with what we wanted from it. The learning objects don&rsquo;t need a chain to be useful, and neither does teachers reviewing each other&rsquo;s work.
+    </p>
+    <h2>Then a hackathon showed us something</h2>
+    <p>
+      This year, a lot of the same people started spending their evenings on something else: <a class="inline" href="news-hackathlone-2023.html">HackAthlone</a>, the NASA Space Apps Challenge in Athlone. It had a date, a room and people turning up, so it had to get finished. In October, 22 teams came and built things in a weekend.
+    </p>
+    <p>
+      We had spent two years designing a community. Here was one, and it didn&rsquo;t need a token to join.
+    </p>
+    <h2>What XR4U is</h2>
+    <p>
+      XR4U is the same group with a simpler scope: a community of volunteers, free to join, around extended reality. We want to plan hackathons, run small labs where people build and test things, and explain XR in plain language to whoever needs it, from students to business owners.
+    </p>
+    <p>
+      What comes along from deedu is the part I cared about most. Break a hard subject into small pieces, let people touch it, and share it so someone else can build on it. It&rsquo;s also not far from my PhD, where I&rsquo;m trying to make XR easier for people who don&rsquo;t write code.<button type="button" class="info-i" data-peek data-kicker="Looking back, 2026" data-text="XR4U is still running, and it hosted HackAthlone 2026 together with TUS. Breaking things into reusable pieces stayed with me as well: the templates in my PhD work in a similar way." data-link="news-hackathlone-2026.html" data-link-text="HackAthlone 2026" aria-label="Looking back">i</button>
+    </p>
+    <p>
+      To everyone who gave time to deedu: thank you.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap-wide">
+    <div class="post-nav">
+      <a class="btn btn--ghost" href="news.html">All news</a>
+      <a class="btn" href="news-hackathlone-2023.html">Read about HackAthlone 2023</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <img class="brand__logo brand__logo--light" src="assets/img/brand/sahir-fyi-inline-light.svg" alt="sahir.fyi" width="94" height="30"><img class="brand__logo brand__logo--dark" src="assets/img/brand/sahir-fyi-inline-dark.svg" alt="" width="94" height="30">
+          <span class="brand__text"><span class="brand__name">Sahir Sharma</span><span class="brand__role">XR &middot; Manufacturing</span></span>
+        </a>
+        <p class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><a class="inline" href="https://www.tus.ie/" target="_blank" rel="noopener" data-ext>Technological University of the Shannon</a><br>Midlands Midwest, Athlone Campus<br>Co. Westmeath, Ireland</span>
+        </p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About and bio</a></li>
+          <li><a href="portfolio.html">Research portfolio</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="cv.html">Curriculum vitae</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="brand/index.html">Brand guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sahir-sharma/" target="_blank" rel="me noopener" data-ext>LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=19aOPosAAAAJ" target="_blank" rel="me noopener" data-ext>Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-3322-6733" target="_blank" rel="me noopener" data-ext>ORCID</a></li>
+          <li><a href="https://athlone.academia.edu/SahirSharma" target="_blank" rel="me noopener" data-ext>Academia.edu</a></li>
+          <li><a href="mailto:sharma.sahir@gmail.com">sharma.sahir@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <span data-year>2026</span> Sahir Sharma</p>
+      <p>Static site &middot; no cookies &middot; anonymous visit counts only</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/peek.js?v=20261206c" defer></script>
+<script src="assets/js/main.js?v=20261130f" defer></script>
+<script src="/assets/js/sitenav.js?v=20261207a" defer></script>
+
+</body>
+</html>
