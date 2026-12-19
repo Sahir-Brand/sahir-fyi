@@ -41,11 +41,14 @@
       ["2024", [["HackAthlone 2024", "news-hackathlone-2024.html"], ["Experiment One", "news-design-review-study.html"],
         ["Comics and medicine at TUS", "news-graphic-medicine-2024.html"], ["A cleanroom in mixed reality", "news-cleanroom-mr.html"],
         ["Three kinds of digital twin", "news-dmi-digital-twins.html"]]],
-      ["2023", [["An industry award", "news-itag-award.html"], ["See through or passthrough", "news-see-through-vs-passthrough.html"],
+      ["2023", [["What deedu was", "news-deedu.html"], ["An industry award", "news-itag-award.html"], ["See through or passthrough", "news-see-through-vs-passthrough.html"],
         ["HackAthlone 2023", "news-hackathlone-2023.html"], ["A factory in seven and a half minutes", "news-factory-in-vr.html"],
         ["The thirty minute rule", "news-thirty-minute-rule.html"], ["XR Device Explorer Gen 1", "news-xr-device-explorer.html"]]],
       ["2022", [["My first conference", "news-confirm-2022.html"], ["A year before day one", "news-starting-the-phd.html"]]],
-      ["2021", [["Space Apps comes to Ireland", "news-spaceapps-limerick-2021.html"]]]
+      ["2021", [["Space Apps comes to Ireland", "news-spaceapps-limerick-2021.html"]]],
+      ["2020", [["The dream job I didn’t get", "news-dream-job.html"], ["Live at the 3D Printing Expo", "news-3d-printing-expo-2020.html"]]],
+      ["2019", [["A year at Trinity", "news-year-at-trinity.html"]]],
+      ["2018", [["From IT to data science", "news-it-to-data-science.html"]]]
     ] }
   ];
 
@@ -143,6 +146,11 @@
     "template-stylus-xr": ["news-mmsys-stellenbosch.html", "news-eduxr-2025.html", C5],
     "template-mumr": ["template-muvr.html", "template-sumr.html", "contact.html"],
     "template-muvr": ["template-suvr.html", "template-sumr.html", "projects.html#broadcast-studio"],
+    "news-dream-job": ["news-starting-the-phd.html", "cv.html", "about.html"],
+    "news-3d-printing-expo-2020": ["news-tus-engineering-expo.html", "news-spaceapps-limerick-2021.html", "about.html"],
+    "news-year-at-trinity": ["cv.html", "news-spaceapps-limerick-2021.html", "news-starting-the-phd.html"],
+    "news-it-to-data-science": ["about.html", "cv.html", "news-starting-the-phd.html"],
+    "news-deedu": ["news-hackathlone-2023.html", "news-starting-the-phd.html", "about.html"],
     "news-starting-the-phd": ["news-confirm-2022.html", "news-thirty-minute-rule.html", "about.html"],
     "news-confirm-2022": ["news-starting-the-phd.html", "news-thirty-minute-rule.html", "news-xr-device-explorer.html"],
     "news-thirty-minute-rule": ["news-factory-in-vr.html", "template-suvr.html", C1],
