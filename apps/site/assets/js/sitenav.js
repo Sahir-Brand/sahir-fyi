@@ -45,7 +45,8 @@
         ["HackAthlone 2023", "news-hackathlone-2023.html"], ["A factory in seven and a half minutes", "news-factory-in-vr.html"],
         ["The thirty minute rule", "news-thirty-minute-rule.html"], ["XR Device Explorer Gen 1", "news-xr-device-explorer.html"]]],
       ["2022", [["My first conference", "news-confirm-2022.html"], ["A year before day one", "news-starting-the-phd.html"]]],
-      ["2021", [["Space Apps comes to Ireland", "news-spaceapps-limerick-2021.html"]]]
+      ["2021", [["Space Apps comes to Ireland", "news-spaceapps-limerick-2021.html"]]],
+      ["2018", [["From IT to data science", "news-it-to-data-science.html"]]]
     ] }
   ];
 
@@ -143,6 +144,7 @@
     "template-stylus-xr": ["news-mmsys-stellenbosch.html", "news-eduxr-2025.html", C5],
     "template-mumr": ["template-muvr.html", "template-sumr.html", "contact.html"],
     "template-muvr": ["template-suvr.html", "template-sumr.html", "projects.html#broadcast-studio"],
+    "news-it-to-data-science": ["about.html", "cv.html", "news-starting-the-phd.html"],
     "news-starting-the-phd": ["news-confirm-2022.html", "news-thirty-minute-rule.html", "about.html"],
     "news-confirm-2022": ["news-starting-the-phd.html", "news-thirty-minute-rule.html", "news-xr-device-explorer.html"],
     "news-thirty-minute-rule": ["news-factory-in-vr.html", "template-suvr.html", C1],
