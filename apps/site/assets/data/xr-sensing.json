@@ -1,0 +1,1721 @@
+{
+ "checked": "16 December 2026",
+ "note": "Launch prices in US dollars where the maker gave one; other currencies stay as text. A missing value means no source page settled it.",
+ "devices": [
+  {
+   "n": "Ladybug3",
+   "m": "Point Grey",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2009,
+   "lv": "er",
+   "k": "12 megapixels at 15 frames a second",
+   "why": "One rode on NASA's lunar rover in the 2009 inaugural parade, years before anyone sold a 360 camera in a shop.",
+   "lim": "An industrial camera that streams to a computer over a cable.",
+   "yn": "in use by 2009",
+   "u": [
+    "https://www.vision-systems.com/cameras-accessories/article/16747973/spherical-camera-system-includes-full-hardware-and-software-package",
+    "https://qualitymag.com/articles/89717-inaugural-parade-features-nasa-lunar-rover-and-ladybug3-panoramic-images"
+   ]
+  },
+  {
+   "n": "Theta",
+   "m": "Ricoh",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2013,
+   "p": 399,
+   "lv": "c",
+   "k": "Two lenses, one button, one 360 photo",
+   "why": "Ricoh called it the first mass produced device of its kind: a full sphere in one shot, from a pocket.",
+   "era": 1,
+   "u": [
+    "https://theta-archive.ricoh360.com/topics.theta360.com/en/news/2013-09-05/",
+    "https://www.engadget.com/2013-09-05-ricoh-theta-360-degree-camera.html"
+   ]
+  },
+  {
+   "n": "Odyssey",
+   "m": "GoPro",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2015,
+   "p": 15000,
+   "lv": "p",
+   "k": "16 HERO4 Black cameras in a ring",
+   "why": "The rig built for Google's Jump, when filming VR meant bolting 16 cameras together.",
+   "era": 1,
+   "u": [
+    "https://techcrunch.com/2015/09/08/gopros-16-camera-rig-is-called-odyssey-and-costs-15000"
+   ]
+  },
+  {
+   "n": "OZO",
+   "m": "Nokia",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2015,
+   "p": 60000,
+   "pn": "Cut to $45,000 in August 2016",
+   "lv": "p",
+   "k": "Eight cameras and eight microphones",
+   "why": "The first big name camera designed for VR film from the start, with picture and spatial sound in one body.",
+   "lim": "Nokia halted it in October 2017.",
+   "st": "Ended",
+   "era": 1,
+   "u": [
+    "https://fortune.com/2016/08/18/nokia-ozo-price/",
+    "https://www.engadget.com/2017/10/10/nokia-halts-ozo-vr-camera-development",
+    "https://www.gearbrain.com/amp/nokia-vr-ozo-camera-scrapped-2495097563"
+   ]
+  },
+  {
+   "n": "Gear 360",
+   "m": "Samsung",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2016,
+   "p": 349.99,
+   "w": 153,
+   "wn": "with battery",
+   "lv": "c",
+   "k": "3840 x 1920 video, 30 megapixel photos, IP53",
+   "why": "Made 360 video a phone accessory, at the height of the Gear VR years.",
+   "lim": "Built around Samsung phones.",
+   "v": 3840,
+   "vt": "4K",
+   "era": 1,
+   "u": [
+    "https://www.roadtovr.com/samsungs-gear-360-specs-in-full-launching-q2-2016/",
+    "https://news.samsung.com/us/samsung-gear-360-launches-expanding-vr-content-creation/"
+   ]
+  },
+  {
+   "n": "Surround 360",
+   "m": "Facebook",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2016,
+   "p": 30000,
+   "pn": "Price of the parts: the design was given away",
+   "lv": "pr",
+   "k": "17 lenses, up to 8K in 3D",
+   "why": "Facebook published the plans and the stitching code instead of selling it, so anyone could build one.",
+   "pk": "parts",
+   "u": [
+    "https://techcrunch.com/2016/04/12/facebook-surround-360/",
+    "https://techcrunch.com/2016/04/12/facebook-surround-360/"
+   ]
+  },
+  {
+   "n": "ONE",
+   "m": "Jaunt",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2016,
+   "pn": "Rented out, not only sold",
+   "lv": "p",
+   "k": "24 cameras with global shutters",
+   "why": "A cinema camera for VR that small crews could rent by the day or the week.",
+   "yn": "on rental from June 2016",
+   "u": [
+    "https://gizmodo.com/you-can-now-rent-jaunts-crazy-expensive-camera-for-your-1782734604",
+    "https://www.tvtechnology.com/equipment/jaunt-one-now-available-through-radiant-images"
+   ]
+  },
+  {
+   "n": "Pro 2",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2018,
+   "p": 4999.95,
+   "lv": "p",
+   "k": "8K in 3D from six lenses, 30 frames a second",
+   "why": "Brought 8K in 3D down from a film budget to a small studio's.",
+   "v": 7680,
+   "vt": "8K 3D",
+   "era": 1,
+   "u": [
+    "https://www.newsshooter.com/2018/08/21/insta360-pro-2-announced/",
+    "https://www.engadget.com/2018/08/21/insta360-pro-2-8k-3d-vr-flowstate-stabilization/"
+   ]
+  },
+  {
+   "n": "ONE X",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2018,
+   "p": 399.95,
+   "w": 115,
+   "lv": "c",
+   "k": "5.7K video with strong stabilisation",
+   "why": "The stick that disappears and the smooth footage: the recipe every pocket 360 camera has followed since.",
+   "lim": "Not waterproof.",
+   "v": 5760,
+   "vt": "5.7K",
+   "era": 1,
+   "u": [
+    "https://www.techradar.com/reviews/insta360-one-x"
+   ]
+  },
+  {
+   "n": "Titan",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2019,
+   "p": 14999,
+   "lv": "p",
+   "k": "11K at 10560 x 5280, or 10K in 3D, 10 bit, eight Micro Four Thirds sensors",
+   "why": "The extreme case: eight large sensors in one ball, for film, events and archives where sharpness is worth the money.",
+   "v": 10560,
+   "vt": "11K",
+   "ex": 1,
+   "u": [
+    "https://www.newsshooter.com/?p=76334",
+    "https://nofilmschool.com/insta360s-11k-titan-camera-now-available-purchase"
+   ]
+  },
+  {
+   "n": "Theta Z1",
+   "m": "Ricoh",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2019,
+   "p": 999.95,
+   "w": 182,
+   "lv": "cp",
+   "k": "Two 1 inch sensors, 23 megapixel RAW photos, 4K video",
+   "why": "A stills camera first. The large sensors are for photos, which makes it a good source for a still 360 scene in Unity.",
+   "lim": "Video stays at 4K.",
+   "v": 3840,
+   "vt": "4K",
+   "u": [
+    "https://newatlas.com/ricoh-theta-z1/58626",
+    "https://www.digitalcameraworld.com/news/ricoh-theta-z1-360-camera-is-announced"
+   ]
+  },
+  {
+   "n": "MAX",
+   "m": "GoPro",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2019,
+   "p": 499.99,
+   "lv": "c",
+   "k": "360 video and a normal action camera in one",
+   "why": "GoPro's return to 360 after the Fusion, and $200 cheaper.",
+   "u": [
+    "https://www.notebookcheck.net/GoPro-Max-A-360-action-camera-that-costs-US-499-99.436557.0.html",
+    "https://www.tomsguide.com/reviews/gopro-max",
+    "https://digitaltrends.com/photography/gopro-max-review"
+   ]
+  },
+  {
+   "n": "Obsidian Pro",
+   "m": "Kandao",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2021,
+   "p": 24500,
+   "pn": "Without the storage drives",
+   "lv": "p",
+   "k": "12K in 3D at 11520 x 11520, eight APS-C sensors",
+   "why": "The sharpest 360 video camera on this page.",
+   "v": 11520,
+   "vt": "12K",
+   "ex": 1,
+   "u": [
+    "https://360rumors.com/kandao-obisidan-pro-12k-3d-360-camera-launched-surprises/?amp=1",
+    "https://store-static.kandaovr.com/Obsidian-Pro/tech-spec/"
+   ]
+  },
+  {
+   "n": "X3",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2022,
+   "p": 449.99,
+   "w": 180,
+   "lv": "c",
+   "k": "5.7K video, 72 megapixel photos",
+   "why": "The one I used to film Experiment Two.",
+   "v": 5760,
+   "vt": "5.7K",
+   "era": 1,
+   "me": 1,
+   "u": [
+    "https://dronedj.com/2022/09/08/insta360-releases-new-x3-camera/",
+    "https://av.watch.impress.co.jp/docs/news/1437822.html"
+   ]
+  },
+  {
+   "n": "Ladybug6",
+   "m": "Teledyne FLIR",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2022,
+   "pn": "On request",
+   "lv": "er",
+   "k": "72 megapixels, positions to within 2 mm at 10 m, IP65",
+   "why": "A 360 camera you can measure from, made for mapping vehicles.",
+   "ex": 1,
+   "u": [
+    "https://www.teledynevisionsolutions.com/company/news/iis/teledyne-announces-new-ladybug6-cameras-for-high-accuracy-360-degree-spherical-image-capture/"
+   ]
+  },
+  {
+   "n": "QooCam 3 Ultra",
+   "m": "Kandao",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2024,
+   "p": 599,
+   "w": 336,
+   "wn": "with battery",
+   "lv": "c",
+   "k": "8K video, 96 megapixel photos",
+   "why": "8K in a pocket camera from the maker of the Obsidian Pro.",
+   "lim": "Larger and heavier than its rivals.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://www.techradar.com/cameras/360-cameras/kandao-qoocam-3-ultra-review"
+   ]
+  },
+  {
+   "n": "X4",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2024,
+   "p": 499.99,
+   "w": 203,
+   "lv": "c",
+   "k": "8K video at 30 frames a second",
+   "why": "The jump from 5.7K to 8K, which matters more in a headset than on a phone.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://www.techradar.com/cameras/360-cameras/insta360-x5-vs-insta360-x4-which-8k-360-degree-action-camera-is-best-for-you"
+   ]
+  },
+  {
+   "n": "URSA Cine Immersive",
+   "m": "Blackmagic Design",
+   "pt": 1,
+   "fam": "180 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2024,
+   "p": 29995,
+   "lv": "p",
+   "k": "8160 x 7200 for each eye at 90 frames a second, 180 degrees",
+   "why": "The camera for Apple Immersive Video. It films half the world, so each degree gets more pixels than any full 360 camera here.",
+   "lim": "Films 180 degrees, not 360.",
+   "v": 8160,
+   "vt": "8K per eye",
+   "half": 1,
+   "ex": 1,
+   "yn": "announced 2024",
+   "u": [
+    "https://nofilmschool.com/blackmagic-ursa-cine-immersive-price-and-availability",
+    "https://www.blackmagicdesign.com/products/blackmagicursacineimmersive"
+   ]
+  },
+  {
+   "n": "X5",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2025,
+   "p": 549.99,
+   "w": 200,
+   "lv": "c",
+   "k": "8K video, waterproof to 15 m, lenses you can replace",
+   "why": "A scratched lens used to end a 360 camera. Here you change it.",
+   "lim": "8K drains the battery fast and runs warm.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://www.techradar.com/cameras/360-cameras/insta360-x5-review"
+   ]
+  },
+  {
+   "n": "Osmo 360",
+   "m": "DJI",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2025,
+   "pn": "£409.99",
+   "w": 183,
+   "lv": "c",
+   "k": "8K video, waterproof to 10 m",
+   "why": "The drone maker's first 360 camera.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://techradar.com/cameras/360-cameras/dji-osmo-360-ii-vs-dji-osmo-360-djis-pricier-second-gen-360-camera-fixes-one-major-downside"
+   ]
+  },
+  {
+   "n": "MAX2",
+   "m": "GoPro",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2025,
+   "p": 499.99,
+   "w": 195,
+   "lv": "c",
+   "k": "8K video, lenses that twist off without tools",
+   "why": "GoPro's answer after six years: less to learn, easier to repair.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://www.techradar.com/cameras/360-cameras/gopro-max-2-review",
+    "https://www.redsharknews.com/best-360-cameras-2026-insta360-x6-osmo-360-ii-gopro-max-2"
+   ]
+  },
+  {
+   "n": "A1",
+   "m": "Antigravity",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2025,
+   "p": 1599,
+   "pn": "Standard bundle",
+   "w": 249,
+   "lv": "c",
+   "k": "A drone that films 8K in every direction",
+   "why": "Fly first and choose the shot afterwards: the 360 idea applied to flying.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://dronexl.co/2025/12/04/antigravity-a1-launches-8k-360-drone",
+    "https://www.antigravity.tech/drone/antigravity-a1"
+   ]
+  },
+  {
+   "n": "Osmo 360 II",
+   "m": "DJI",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2026,
+   "pn": "£509",
+   "w": 183,
+   "lv": "c",
+   "k": "8K video at 60 frames a second",
+   "why": "8K at 60 frames a second in a pocket camera, which is what a headset wants for movement.",
+   "lim": "No official US sale.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://techradar.com/cameras/360-cameras/dji-osmo-360-ii-review",
+    "https://www.redsharknews.com/best-360-cameras-2026-insta360-x6-osmo-360-ii-gopro-max-2"
+   ]
+  },
+  {
+   "n": "X6",
+   "m": "Insta360",
+   "pt": 1,
+   "fam": "360 camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2026,
+   "p": 699,
+   "w": 196,
+   "lv": "c",
+   "k": "8K at 50 frames a second, waterproof to 20 m",
+   "why": "The current flagship pocket camera, four years and three models after the X3 I used.",
+   "v": 7680,
+   "vt": "8K",
+   "u": [
+    "https://www.redsharknews.com/best-360-cameras-2026-insta360-x6-osmo-360-ii-gopro-max-2",
+    "https://onlinemanual.insta360.com/x6/en-us/specs/hardware"
+   ]
+  },
+  {
+   "n": "HDL-64E",
+   "m": "Velodyne",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "y": 2007,
+   "p": 80000,
+   "pn": "About",
+   "lv": "er",
+   "k": "64 spinning lasers",
+   "why": "The spinning sensor of the first self driving cars, and the ancestor of every cheap LiDAR since.",
+   "era": 1,
+   "u": [
+    "https://www.mobilityengineeringtech.com/component/content/article/41911-sae-ma-01100",
+    "https://www.mobilityengineeringtech.com/component/content/article/41911-sae-ma-01100"
+   ]
+  },
+  {
+   "n": "PHAB 2 Pro (Tango)",
+   "m": "Lenovo and Google",
+   "pt": 1,
+   "fam": "Phone depth",
+   "se": "sight",
+   "out": "shape",
+   "y": 2016,
+   "p": 499,
+   "lv": "c",
+   "k": "The first phone on Google's Project Tango",
+   "why": "A phone that understood the room it was in, before ARKit and ARCore did it with the ordinary camera.",
+   "st": "Ended",
+   "era": 1,
+   "u": [
+    "https://9to5google.com/2016/06/09/lenovo-phab2-pro-goes-official-as-the-first-project-tango-smartphone-coming-soon-for-499/"
+   ]
+  },
+  {
+   "n": "BLK360",
+   "m": "Leica Geosystems",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "y": 2016,
+   "p": 15990,
+   "pn": "With a year of Autodesk ReCap 360",
+   "w": 1000,
+   "wn": "about 2.2 lb",
+   "lv": "pe",
+   "k": "360,000 points a second",
+   "why": "Took laser scanning from a surveyor's case to one button and a tablet.",
+   "era": 1,
+   "yn": "announced 2016",
+   "u": [
+    "https://www.geoweeknews.com/articles/meet-leicas-16k-scanner-blk360/"
+   ]
+  },
+  {
+   "n": "RTC360",
+   "m": "Leica Geosystems",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "y": 2018,
+   "pn": "On request",
+   "w": 5350,
+   "wn": "without batteries",
+   "lv": "pe",
+   "k": "2 million points a second, to 130 m",
+   "why": "Scans a room and lines itself up with the last position while you walk to the next.",
+   "ex": 1,
+   "u": [
+    "https://atgusa.com/?p=16308",
+    "https://leica-geosystems.com/about-us/news-room/news-overview/2018/06/2018_06_13_leica_rtc360"
+   ]
+  },
+  {
+   "n": "iPad Pro with LiDAR",
+   "m": "Apple",
+   "pt": 1,
+   "fam": "Phone depth",
+   "se": "sight",
+   "out": "shape",
+   "y": 2020,
+   "p": 799,
+   "pn": "The whole tablet",
+   "lv": "c",
+   "k": "Depth up to 5 m",
+   "why": "Put a depth scanner in something people already carry. Phone apps that scan a room start here.",
+   "era": 1,
+   "u": [
+    "https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados"
+   ]
+  },
+  {
+   "n": "BLK2GO",
+   "m": "Leica Geosystems",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "pn": "On request",
+   "w": 775,
+   "wn": "with battery",
+   "lv": "pe",
+   "k": "420,000 points a second, to 25 m",
+   "why": "Scan by walking: no tripod and no stops.",
+   "u": [
+    "https://atgusa.com/product_specs/leica-blk2go-product-specifications/"
+   ]
+  },
+  {
+   "n": "Pro3",
+   "m": "Matterport",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "y": 2022,
+   "pn": "Now from $1,995 plus a subscription",
+   "w": 2200,
+   "lv": "pe",
+   "k": "100,000 points a second, to 100 m, within 20 mm at 10 m",
+   "why": "The easy route to a walkable copy of a building.",
+   "lim": "The copy lives on Matterport's service.",
+   "u": [
+    "https://matterport.com/pro3",
+    "https://matterport.com/en-gb/news/matterport-reinvents-digital-twin-revolutionary-pro3-camera-and-new-cloud-platform"
+   ]
+  },
+  {
+   "n": "VLX 3",
+   "m": "NavVis",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "y": 2023,
+   "pn": "On request",
+   "w": 8500,
+   "lv": "e",
+   "k": "Worn on the shoulders, 5 mm local accuracy",
+   "why": "Made to scan large sites on foot. I looked at NavVis scanning myself for a digital twin.",
+   "ex": 1,
+   "u": [
+    "https://knowledge.navvis.com/docs/navvis-vlx-3-specifications",
+    "https://www.geoweeknews.com/?p=42684"
+   ]
+  },
+  {
+   "n": "Orbis",
+   "m": "FARO",
+   "pt": 1,
+   "fam": "LiDAR",
+   "se": "sight",
+   "out": "shape",
+   "y": 2023,
+   "pn": "On request",
+   "w": 3600,
+   "lv": "pe",
+   "k": "5 mm on the move, 2 mm standing still",
+   "why": "One scanner for both habits: walk the corridor, stop for the detail.",
+   "u": [
+    "https://www.geoweeknews.com/articles/faro-releases-new-mobile-scanner/"
+   ]
+  },
+  {
+   "n": "PortalCam",
+   "m": "XGRIDS",
+   "pt": 1,
+   "fam": "Splat camera",
+   "se": "sight",
+   "out": "shape",
+   "y": 2025,
+   "p": 5000,
+   "pn": "At launch",
+   "w": 870,
+   "lv": "cp",
+   "k": "LiDAR and cameras together, 856,000 points a second",
+   "why": "Built for Gaussian splats, so the copy looks like a photo from every angle, not a cloud of dots.",
+   "era": 1,
+   "u": [
+    "https://radiancefields.com/xgrids-announces-spatial-camera-portalcam",
+    "https://radiancefields.com/xgrids/portalcam"
+   ]
+  },
+  {
+   "n": "SoundField",
+   "m": "Calrec",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "y": 1978,
+   "lv": "pr",
+   "k": "Four capsules close together, the whole sphere of sound",
+   "why": "The first ambisonic microphone. The format it started is the one Unity and YouTube still take.",
+   "era": 1,
+   "u": [
+    "https://en.wikipedia.org/wiki/Soundfield_microphone",
+    "https://intothesoundfield.music.ox.ac.uk/ambisonics",
+    "https://www.muzines.co.uk/articles/calrec-soundfield-mark-4/1335"
+   ]
+  },
+  {
+   "n": "KU 100",
+   "m": "Neumann",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "lv": "pr",
+   "k": "A model head with a microphone in each ear",
+   "why": "Records what a listener in that seat would hear. Its line goes back to the KU 80 of 1973.",
+   "lim": "The sound is fixed to one head position, so it doesn't turn with a headset.",
+   "u": [
+    "https://magneticmag.com/2023/08/the-evolution-of-neumanns-iconic-dummy-head-microphone/",
+    "https://www.neumann.com/en/products/microphones/ku-100/"
+   ]
+  },
+  {
+   "n": "Eigenmike em32",
+   "m": "mh acoustics",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "pn": "On request",
+   "lv": "pr",
+   "k": "32 capsules on a ball",
+   "why": "The maker's first commercial sphere microphone with far more detail than four capsules.",
+   "st": "Replaced by the em64",
+   "u": [
+    "https://eigenmike.com/eigenmike-em32"
+   ]
+  },
+  {
+   "n": "AMBEO VR Mic",
+   "m": "Sennheiser",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "y": 2017,
+   "lv": "p",
+   "k": "Four matched capsules",
+   "why": "The microphone that came with the VR film boom.",
+   "lim": "Needs a recorder with four matched channels.",
+   "u": [
+    "https://sennheiser.com/en-be/catalog/products/microphones/ambeo-vr-mic",
+    "https://www.thomann.de/be/sennheiser_ambeo_vr_mic.htm"
+   ]
+  },
+  {
+   "n": "ZM-1",
+   "m": "Zylia",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "y": 2017,
+   "p": 999,
+   "lv": "pr",
+   "k": "19 capsules, third order ambisonics",
+   "why": "One ball records a whole band, and software pulls the players apart afterwards.",
+   "u": [
+    "https://www.soundonsound.com/reviews/zylia-zm-1"
+   ]
+  },
+  {
+   "n": "H3-VR",
+   "m": "Zoom",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "y": 2018,
+   "p": 350,
+   "pn": "About",
+   "lv": "c",
+   "k": "Four capsules and the recorder in one",
+   "why": "Spatial sound for someone who has never heard the word ambisonics.",
+   "era": 1,
+   "u": [
+    "https://www.synthtopia.com/content/2018/09/18/zoom-intros-h3-vr-ambisonic-audio-recorder/"
+   ]
+  },
+  {
+   "n": "NT-SF1",
+   "m": "RØDE",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "y": 2018,
+   "p": 999,
+   "lv": "p",
+   "k": "Four capsules, made with SoundField",
+   "why": "The 1978 idea at a fraction of a studio price.",
+   "u": [
+    "https://www.soundonsound.com/reviews/rode-nt-sf1"
+   ]
+  },
+  {
+   "n": "Eigenmike em64",
+   "m": "mh acoustics",
+   "pt": 1,
+   "fam": "Spatial microphone",
+   "se": "sound",
+   "out": "sound",
+   "pn": "On request",
+   "w": 750,
+   "lv": "pr",
+   "k": "64 capsules, sixth order ambisonics",
+   "why": "The extreme case for sound: 64 ears where most have four.",
+   "ex": 1,
+   "u": [
+    "https://eigenmike.com/sites/default/files/documentation-2023-12/em64%20Eigenmike%20Datasheet.pdf",
+    "https://mhacoustics.com/products"
+   ]
+  },
+  {
+   "n": "ONE",
+   "m": "FLIR",
+   "pt": 2,
+   "fam": "Thermal camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2014,
+   "p": 350,
+   "lv": "c",
+   "k": "80 x 60 heat image on an iPhone",
+   "why": "Let a phone see heat.",
+   "era": 1,
+   "u": [
+    "https://vision-systems.com/cameras-accessories/article/16746343/flir-one-infrared-camera-for-the-iphone-officially-launches",
+    "https://optics.org/news/flir-launches-one-thermal-imager-for-iphone"
+   ]
+  },
+  {
+   "n": "ONE Edge Pro",
+   "m": "FLIR",
+   "pt": 2,
+   "fam": "Thermal camera",
+   "se": "sight",
+   "out": "picture",
+   "y": 2022,
+   "p": 549,
+   "lv": "p",
+   "k": "160 x 120 heat image, wireless",
+   "why": "Heat is data a twin of a machine can use and a normal camera can't give.",
+   "u": [
+    "https://www.digitalcameraworld.com/uk/news/flir-one-edge-pro-is-the-first-truly-wireless-mobile-infrared-camera"
+   ]
+  },
+  {
+   "n": "NeOse Pro",
+   "m": "Aryballe",
+   "pt": 2,
+   "fam": "Digital nose",
+   "se": "smell",
+   "out": "signal",
+   "y": 2017,
+   "pn": "On request",
+   "lv": "er",
+   "k": "90 biosensors, over 500 odours",
+   "why": "The closest thing here to a microphone for smell. It names a smell; it doesn't record one for playback.",
+   "ex": 1,
+   "u": [
+    "https://www.yankodesign.com/2023/09/13/innovative-eye-tracking-spectacles-may-hold-the-key-to-building-affordable-spatial-computing-headsets/amp/",
+    "https://www.cosmeticsbusiness.com/new-digital-nose-capable-of-recognising-over-500-scents--136921"
+   ]
+  },
+  {
+   "n": "EVK4",
+   "m": "Prophesee",
+   "pt": 2,
+   "fam": "Event camera",
+   "se": "sight",
+   "out": "signal",
+   "y": 2022,
+   "pn": "On request",
+   "w": 40,
+   "lv": "r",
+   "k": "1280 x 720, each pixel reports only change",
+   "why": "Sees movement, not pictures, so fast things don't blur. A research route to quicker tracking.",
+   "u": [
+    "https://docs.prophesee.ai/stable/hw/evk/evk4.html",
+    "https://www.nasdaq.com/press-release/prophesee-launches-event-based-vision-evaluation-kit-based-on-new-sony-imx636es-hd"
+   ]
+  },
+  {
+   "n": "HandySCAN 3D",
+   "m": "Creaform",
+   "pt": 2,
+   "fam": "3D scanner",
+   "se": "sight",
+   "out": "shape",
+   "y": 2005,
+   "lv": "pe",
+   "k": "A laser scanner that works out its own position",
+   "why": "Freed metrology scanning from arms and tripods.",
+   "era": 1,
+   "u": [
+    "https://www.creaform3d.com/en/resources/blog/the-handyscan-3d-by-creaform-two-decades-of-3d-scanning-leadership"
+   ]
+  },
+  {
+   "n": "Eva",
+   "m": "Artec 3D",
+   "pt": 2,
+   "fam": "3D scanner",
+   "se": "sight",
+   "out": "shape",
+   "y": 2012,
+   "pn": "$9,900 today",
+   "w": 850,
+   "lv": "pr",
+   "k": "Within 0.1 mm, in colour",
+   "why": "A handheld colour scanner that Artec still sells 14 years on.",
+   "era": 1,
+   "u": [
+    "https://en.wikipedia.org/wiki/Artec_3D",
+    "https://www.artec3d.com/portable-3d-scanners/artec-eva"
+   ]
+  },
+  {
+   "n": "Structure Sensor",
+   "m": "Occipital",
+   "pt": 2,
+   "fam": "Depth camera",
+   "se": "sight",
+   "out": "shape",
+   "y": 2013,
+   "p": 349,
+   "pn": "As a Kickstarter pledge",
+   "lv": "c",
+   "k": "Clips to an iPad",
+   "why": "Turned an iPad into a 3D scanner seven years before Apple did.",
+   "era": 1,
+   "u": [
+    "https://www.engadget.com/2013-09-17-occipital-structure-sensor.html"
+   ]
+  },
+  {
+   "n": "ZED",
+   "m": "Stereolabs",
+   "pt": 2,
+   "fam": "Depth camera",
+   "se": "sight",
+   "out": "shape",
+   "y": 2015,
+   "p": 449,
+   "w": 159,
+   "lv": "r",
+   "k": "Depth from two ordinary cameras, 1.5 to 20 m",
+   "why": "Sees further than the infrared depth cameras of its time.",
+   "u": [
+    "https://newatlas.com/stereolabs-zed-camera-long-range-3d-vision-sensor/37774"
+   ]
+  },
+  {
+   "n": "Leo",
+   "m": "Artec 3D",
+   "pt": 2,
+   "fam": "3D scanner",
+   "se": "sight",
+   "out": "shape",
+   "y": 2018,
+   "pn": "$38,300 today",
+   "lv": "pe",
+   "k": "Up to 35 million points a second, its own screen",
+   "why": "No laptop: the scanner shows the model as you go.",
+   "ex": 1,
+   "u": [
+    "https://en.wikipedia.org/wiki/Artec_3D",
+    "https://www.artec3d.com/portable-3d-scanners/artec-leo"
+   ]
+  },
+  {
+   "n": "RealSense D435",
+   "m": "Intel",
+   "pt": 2,
+   "fam": "Depth camera",
+   "se": "sight",
+   "out": "shape",
+   "y": 2018,
+   "p": 179,
+   "lv": "r",
+   "k": "1280 x 720 depth at up to 90 frames a second",
+   "why": "A small depth camera made for developers, and still sold today.",
+   "st": "RealSense became its own company in 2025",
+   "era": 1,
+   "u": [
+    "https://www.windowscentral.com/intel-launches-two-new-realsense-depth-cameras",
+    "https://realsenseai.com/stereo-depth-cameras/stereo-depth-camera-d435/"
+   ]
+  },
+  {
+   "n": "HandySCAN BLACK",
+   "m": "Creaform",
+   "pt": 2,
+   "fam": "3D scanner",
+   "se": "sight",
+   "out": "shape",
+   "y": 2019,
+   "pn": "On request",
+   "w": 940,
+   "wn": "Elite model",
+   "lv": "pe",
+   "k": "Within 0.025 mm",
+   "why": "The extreme case for shape: handheld, and accurate enough to inspect a part with.",
+   "ex": 1,
+   "u": [
+    "https://www.creaform3d.com/en/about-us/press-releases/creaform-launches-handyscan-black-ultimate-reference-portable-metrology",
+    "https://www.creaform3d.com/en/portable-3d-scanner-handyscan-3d/technical-specifications"
+   ]
+  },
+  {
+   "n": "Azure Kinect DK",
+   "m": "Microsoft",
+   "pt": 2,
+   "fam": "Depth camera",
+   "se": "sight",
+   "out": "shape",
+   "y": 2019,
+   "w": 440,
+   "lv": "er",
+   "k": "1 megapixel depth, 4K colour, seven microphones",
+   "why": "Kinect grown up: sold to developers, not to living rooms.",
+   "lim": "Ended in 2023.",
+   "st": "Ended",
+   "u": [
+    "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification",
+    "https://techcrunch.com/?p=2586067",
+    "https://en.wikipedia.org/wiki/Azure_Kinect"
+   ]
+  },
+  {
+   "n": "Femto Bolt",
+   "m": "Orbbec",
+   "pt": 2,
+   "fam": "Depth camera",
+   "se": "sight",
+   "out": "shape",
+   "y": 2023,
+   "w": 335,
+   "lv": "er",
+   "k": "1 megapixel depth, the same sensing as Azure Kinect",
+   "why": "The one Microsoft's own technology moved to.",
+   "u": [
+    "https://www.cnx-software.com/2023/08/18/orbbec-femto-bolt-3d-depth-and-rgb-usb-c-camera-supports-microsoft-tof-technology/"
+   ]
+  },
+  {
+   "n": "MetroX",
+   "m": "Revopoint",
+   "pt": 2,
+   "fam": "3D scanner",
+   "se": "sight",
+   "out": "shape",
+   "y": 2024,
+   "p": 999,
+   "lv": "cp",
+   "k": "Blue laser, within 0.03 mm",
+   "why": "Metrology style scanning for the price of a phone.",
+   "u": [
+    "https://www.cnx-software.com/2024/11/04/revopoint-metrox-3d-scanner-blue-laser-scanning-breakthrough-at-an-appealing-price/"
+   ]
+  },
+  {
+   "n": "POP 4",
+   "m": "Revopoint",
+   "pt": 2,
+   "fam": "3D scanner",
+   "se": "sight",
+   "out": "shape",
+   "y": 2026,
+   "p": 919,
+   "pn": "$579 for early backers",
+   "w": 286,
+   "lv": "c",
+   "k": "A 3D scanner for a desk",
+   "why": "What a hobby scanner costs in 2026.",
+   "u": [
+    "https://3dprintingindustry.com/news/the-new-all-rounder-revopoint-pop-4-3d-scanner-now-on-kickstarter-technical-specifications-and-pricing-251281/"
+   ]
+  },
+  {
+   "n": "BioTac",
+   "m": "SynTouch",
+   "pt": 2,
+   "fam": "Touch sensor",
+   "se": "touch",
+   "out": "signal",
+   "pn": "On request",
+   "lv": "r",
+   "k": "Force, vibration and temperature in one fingertip",
+   "why": "A robot fingertip that feels the way skin does: press, slip and warmth.",
+   "u": [
+    "https://spectrum.ieee.org/startup-spotlight-syntouch"
+   ]
+  },
+  {
+   "n": "Mini",
+   "m": "GelSight",
+   "pt": 2,
+   "fam": "Touch sensor",
+   "se": "touch",
+   "out": "shape",
+   "y": 2022,
+   "p": 499,
+   "lv": "r",
+   "k": "A camera behind soft gel",
+   "why": "Presses on a surface and reads its texture as a 3D shape.",
+   "era": 1,
+   "u": [
+    "https://roboticstomorrow.com/news/2022/09/21/introducing-the-gelsight-mini-a-human-resolution-tactile-sensor-for-engineers-and-scientists/19524"
+   ]
+  },
+  {
+   "n": "Digit 360",
+   "m": "Meta and GelSight",
+   "pt": 2,
+   "fam": "Touch sensor",
+   "se": "touch",
+   "out": "signal",
+   "y": 2024,
+   "lv": "r",
+   "k": "A fingertip with about 8.3 million sensing points",
+   "why": "The extreme case for touch. It senses vibration, heat and even smell.",
+   "ex": 1,
+   "yn": "announced 2024",
+   "u": [
+    "https://techcrunch.com/?p=2908967",
+    "https://arxiv.org/abs/2411.02479",
+    "https://raw.githubusercontent.com/facebookresearch/digit360/main/README.md"
+   ]
+  },
+  {
+   "n": "Magnetic tracking",
+   "m": "Polhemus",
+   "pt": 3,
+   "fam": "Motion tracking",
+   "se": "movement",
+   "out": "movement",
+   "y": 1969,
+   "lv": "r",
+   "k": "Position and direction from a magnetic field",
+   "why": "The oldest entry here, and the tracker inside much of early VR.",
+   "lim": "Metal nearby bends the field.",
+   "era": 1,
+   "yn": "since 1969",
+   "u": [
+    "https://polhemus.com/company/history"
+   ]
+  },
+  {
+   "n": "Wii Remote",
+   "m": "Nintendo",
+   "pt": 3,
+   "fam": "Motion controller",
+   "se": "movement",
+   "out": "movement",
+   "y": 2006,
+   "pn": "Came with the console",
+   "lv": "c",
+   "k": "A motion chip and an infrared camera",
+   "why": "Taught a whole generation that moving your arm could be the input.",
+   "st": "Ended",
+   "era": 1,
+   "u": [
+    "https://spectrum.ieee.org/consumer-electronics/gaming/benedetto-vigna-the-man-behind-the-chip-behind-the-wii",
+    "https://en.wikipedia.org/wiki/Wii_Remote"
+   ]
+  },
+  {
+   "n": "Kinect",
+   "m": "Microsoft",
+   "pt": 3,
+   "fam": "Depth camera",
+   "se": "movement",
+   "out": "movement",
+   "y": 2010,
+   "p": 150,
+   "lv": "cr",
+   "k": "Tracks the whole body with no markers",
+   "why": "Sold in the tens of millions, and Microsoft took the same idea on into HoloLens and Azure Kinect.",
+   "lim": "Ended in 2017.",
+   "st": "Ended",
+   "era": 1,
+   "u": [
+    "https://finance.yahoo.com/news/downfall-kinect-why-microsoft-gave-183900710.html",
+    "https://en.wikipedia.org/wiki/Kinect"
+   ]
+  },
+  {
+   "n": "Perception Neuron",
+   "m": "Noitom",
+   "pt": 3,
+   "fam": "Motion suit",
+   "se": "movement",
+   "out": "movement",
+   "y": 2014,
+   "p": 200,
+   "pn": "For 10 sensors, $1,500 for the later kit of 32",
+   "lv": "pr",
+   "k": "Up to 32 small motion sensors on straps",
+   "why": "Crowdfunded motion capture, when a studio was the only other way.",
+   "lim": "One reviewer had trouble with it over Wi-Fi.",
+   "era": 1,
+   "u": [
+    "https://www.cgchannel.com/2014/08/build-a-full-body-inertial-mocap-suit-for-under-400",
+    "https://uploadvr.com/perception-neuron-review/"
+   ]
+  },
+  {
+   "n": "Vive Tracker",
+   "m": "HTC",
+   "pt": 3,
+   "fam": "Motion tracker",
+   "se": "movement",
+   "out": "movement",
+   "y": 2017,
+   "lv": "cr",
+   "k": "A puck that makes any object trackable",
+   "why": "Strap it to a bat, a chair or a foot. Labs still do.",
+   "lim": "Needs base stations in the room.",
+   "era": 1,
+   "u": [
+    "https://www.tomshardware.com/reviews/htc-vive-tracker-vr-accessories,5386.html"
+   ]
+  },
+  {
+   "n": "Smartsuit Pro",
+   "m": "Rokoko",
+   "pt": 3,
+   "fam": "Motion suit",
+   "se": "movement",
+   "out": "movement",
+   "y": 2017,
+   "p": 2495,
+   "lv": "p",
+   "k": "19 sensors in one suit",
+   "why": "Motion capture a small animation team could own.",
+   "u": [
+    "https://www.tomshardware.com/news/rokoko-launches-smartsuit-pro-mocap-suit,34374.html"
+   ]
+  },
+  {
+   "n": "Smartsuit Pro II",
+   "m": "Rokoko",
+   "pt": 3,
+   "fam": "Motion suit",
+   "se": "movement",
+   "out": "movement",
+   "y": 2022,
+   "p": 2745,
+   "lv": "p",
+   "k": "A suit with its sensors built in",
+   "why": "The indie default five years on, for about the same money.",
+   "u": [
+    "https://rokoko.com/insights/rokoko-launches-smartsuit-pro-ii-an-even-better-indie-mocap-suit"
+   ]
+  },
+  {
+   "n": "Valkyrie VK26",
+   "m": "Vicon",
+   "pt": 3,
+   "fam": "Optical motion capture",
+   "se": "movement",
+   "out": "movement",
+   "y": 2022,
+   "pn": "On request",
+   "lv": "per",
+   "k": "26 megapixels at 150 frames a second",
+   "why": "The extreme case for bodies: rooms of these cameras follow markers for film and biomechanics.",
+   "lim": "Needs a prepared room and markers.",
+   "ex": 1,
+   "u": [
+    "https://vicon.com/resources/press/valkyrie"
+   ]
+  },
+  {
+   "n": "PrimeX 41",
+   "m": "OptiTrack",
+   "pt": 3,
+   "fam": "Optical motion capture",
+   "se": "movement",
+   "out": "movement",
+   "lv": "pr",
+   "k": "4.1 megapixels at 180 frames a second, within 0.1 mm",
+   "why": "The other well known name in marker tracking, for labs and large VR spaces.",
+   "lim": "Needs a prepared room and markers.",
+   "u": [
+    "https://www.scan.co.uk/products/optitrack-primex-41-motion-capture-camera-41mp-180fps-native-frame-rate-plus-010mm-3d-accuracy"
+   ]
+  },
+  {
+   "n": "mocopi",
+   "m": "Sony",
+   "pt": 3,
+   "fam": "Motion tracker",
+   "se": "movement",
+   "out": "movement",
+   "y": 2023,
+   "pn": "49,500 yen",
+   "w": 48,
+   "wn": "six sensors of 8 g",
+   "lv": "c",
+   "k": "Six coin sized sensors and a phone",
+   "why": "Whole body tracking that fits in a pocket, aimed at people with avatars, not studios.",
+   "era": 1,
+   "u": [
+    "https://www.sony.jp/CorporateCruise/Press/202211/22-1129/",
+    "https://www.gamedeveloper.com/extended-reality/sony-launces-motion-tracking-bands-for-vr-and-mocap-use",
+    "https://techradar.com/news/sony-is-ready-to-motion-capture-its-way-into-the-metaverse-but-only-in-japan"
+   ]
+  },
+  {
+   "n": "Vive Ultimate Tracker",
+   "m": "HTC",
+   "pt": 3,
+   "fam": "Motion tracker",
+   "se": "movement",
+   "out": "movement",
+   "y": 2023,
+   "p": 199,
+   "w": 94,
+   "lv": "cpe",
+   "k": "Two cameras on the tracker itself",
+   "why": "Drops the base stations: each tracker finds its own place in the room.",
+   "u": [
+    "https://techpowerup.com/316190/htc-vive-announces-vive-ultimate-tracker-for-all-in-one-xr-headsets-and-pc-vr-streaming",
+    "https://uploadvr.com/vive-ultimate-tracker/"
+   ]
+  },
+  {
+   "n": "Link",
+   "m": "Xsens",
+   "pt": 3,
+   "fam": "Motion suit",
+   "se": "movement",
+   "out": "movement",
+   "y": 2025,
+   "pn": "On request",
+   "lv": "per",
+   "k": "17 sensors at 240 Hz, 150 m range",
+   "why": "Motion capture that goes outside, and now trains humanoid robots too.",
+   "ex": 1,
+   "u": [
+    "https://digitalproduction.com/2025/11/13/xsens-rebuilds-its-link-mocap-suit-with-4d-stretch/",
+    "https://www.xsens.com/company/press-room/xsens-announces-new-xsens-link-for-motion-capture-across-humanoid-robotics-health-sports-and-entertainment"
+   ]
+  },
+  {
+   "n": "Insole3",
+   "m": "Moticon",
+   "pt": 3,
+   "fam": "Pressure insole",
+   "se": "touch",
+   "out": "signal",
+   "lv": "r",
+   "k": "16 pressure sensors in a shoe",
+   "why": "Knows how weight moves through the foot, which no camera can see.",
+   "u": [
+    "https://www.moticon.de/insole3-specs/"
+   ]
+  },
+  {
+   "n": "DataGlove",
+   "m": "VPL Research",
+   "pt": 4,
+   "fam": "Glove",
+   "se": "movement",
+   "out": "movement",
+   "y": 1987,
+   "p": 10000,
+   "pn": "About, as Jaron Lanier remembers it",
+   "lv": "er",
+   "k": "Fibre optics along each finger",
+   "why": "Where hands entered virtual reality.",
+   "st": "Ended",
+   "era": 1,
+   "yn": "1987",
+   "u": [
+    "https://www.mentalfloss.com/fun/video-games/losing-their-grip-oral-history-nintendos-power-glove",
+    "https://en.wikipedia.org/wiki/VPL_Research",
+    "https://www.inverse.com/gaming/nintendo-power-glove-second-life"
+   ]
+  },
+  {
+   "n": "Power Glove",
+   "m": "Mattel for Nintendo",
+   "pt": 4,
+   "fam": "Glove",
+   "se": "movement",
+   "out": "movement",
+   "y": 1989,
+   "p": 100,
+   "pn": "About",
+   "lv": "c",
+   "k": "A toy built from the DataGlove idea",
+   "why": "Poor as a controller and loved anyway. It put a data glove in ordinary homes.",
+   "st": "Ended",
+   "era": 1,
+   "u": [
+    "https://www.acmi.net.au/stories-and-ideas/nintendo-nes-power-glove/",
+    "https://www.inverse.com/gaming/nintendo-power-glove-second-life"
+   ]
+  },
+  {
+   "n": "Leap Motion Controller",
+   "m": "Leap Motion",
+   "pt": 4,
+   "fam": "Hand tracking",
+   "se": "movement",
+   "out": "movement",
+   "y": 2013,
+   "p": 79.99,
+   "lv": "cr",
+   "k": "Both hands, no gloves",
+   "why": "Sold as a way to control a desktop computer, then mounted on the front of VR headsets.",
+   "era": 1,
+   "u": [
+    "https://techcrunch.com/2013/02/27/leap-motion-controller-pre-orders-to-ship-may-13-hits-best-buy-store-shelves-may-19-for-79-99/",
+    "https://www.technologyreview.com/2013/07/22/177267/"
+   ]
+  },
+  {
+   "n": "Pixel 4 with Soli",
+   "m": "Google",
+   "pt": 4,
+   "fam": "Radar",
+   "se": "movement",
+   "out": "movement",
+   "y": 2019,
+   "lv": "c",
+   "k": "60 GHz radar in the phone's frame",
+   "why": "Feels a wave of the hand without a camera. The first radar of its kind in a phone.",
+   "st": "Ended",
+   "u": [
+    "https://research.google/blog/soli-radar-based-perception-and-interaction-in-pixel-4/",
+    "https://en.wikipedia.org/wiki/Pixel_4"
+   ]
+  },
+  {
+   "n": "iPhone X TrueDepth",
+   "m": "Apple",
+   "pt": 4,
+   "fam": "Face tracking",
+   "se": "sight",
+   "out": "movement",
+   "y": 2017,
+   "p": 999,
+   "pn": "The whole phone",
+   "lv": "c",
+   "k": "More than 30,000 invisible dots on the face",
+   "why": "A face capture rig in a pocket. Unity reads its expressions through ARKit.",
+   "era": 1,
+   "u": [
+    "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/",
+    "https://docs.unity3d.com/Packages/com.unity.xr.arkit@6.0/manual/arkit-face-tracking.html"
+   ]
+  },
+  {
+   "n": "Pro Glasses 3",
+   "m": "Tobii",
+   "pt": 4,
+   "fam": "Eye tracking",
+   "se": "sight",
+   "out": "movement",
+   "pn": "On request",
+   "w": 76.5,
+   "lv": "er",
+   "k": "Eye position 50 or 100 times a second",
+   "why": "Shows what a person looked at while doing a real job.",
+   "u": [
+    "https://www.tobii.com/products/eye-trackers/wearables/tobii-pro-glasses-3"
+   ]
+  },
+  {
+   "n": "Vive Facial Tracker",
+   "m": "HTC",
+   "pt": 4,
+   "fam": "Face tracking",
+   "se": "sight",
+   "out": "movement",
+   "y": 2021,
+   "p": 129.99,
+   "lv": "cr",
+   "k": "38 mouth shapes, 60 times a second",
+   "why": "Gave an avatar its wearer's smile.",
+   "u": [
+    "https://www.laptopmag.com/news/htc-reveals-strange-vive-pro-face-trackers-the-future-of-vr-is-about-tracking-your-lips"
+   ]
+  },
+  {
+   "n": "Reverb G2 Omnicept",
+   "m": "HP",
+   "pt": 5,
+   "fam": "Headset with sensors",
+   "se": "body signals",
+   "out": "signal",
+   "y": 2021,
+   "p": 1249,
+   "lv": "er",
+   "k": "Eyes, mouth, heart rate and an estimate of mental load",
+   "why": "A headset that measured the person wearing it, for training and research.",
+   "era": 1,
+   "u": [
+    "https://uploadvr.com/hp-reverb-g2-omnicept-release-date/",
+    "https://roadtovr.com/hp-reverb-g2-omnicept-edition-release-date-price/"
+   ]
+  },
+  {
+   "n": "Quantum Metagloves",
+   "m": "Manus",
+   "pt": 4,
+   "fam": "Glove",
+   "se": "movement",
+   "out": "movement",
+   "y": 2022,
+   "lv": "pr",
+   "k": "Magnetic tracking of each fingertip",
+   "why": "Finger capture accurate enough for film and robot hands.",
+   "st": "No longer made",
+   "u": [
+    "https://roadtovr.com/?p=170967",
+    "https://www.manus-meta.com/products/quantum-metagloves"
+   ]
+  },
+  {
+   "n": "Gloves G1",
+   "m": "HaptX",
+   "pt": 4,
+   "fam": "Haptic glove",
+   "se": "touch",
+   "out": "movement",
+   "y": 2022,
+   "p": 5495,
+   "pn": "A pair",
+   "lv": "er",
+   "k": "135 tiny air pockets in each glove",
+   "why": "The extreme case for hands: it tracks them and pushes back on the skin.",
+   "lim": "Runs from an air pack.",
+   "ex": 1,
+   "u": [
+    "https://uploadvr.com/haptx-gloves-g1-price-shipping/",
+    "https://newatlas.com/vr/haptx-gloves-g1-haptic-enterprise"
+   ]
+  },
+  {
+   "n": "Leap Motion Controller 2",
+   "m": "Ultraleap",
+   "pt": 4,
+   "fam": "Hand tracking",
+   "se": "movement",
+   "out": "movement",
+   "y": 2023,
+   "p": 139,
+   "lv": "cr",
+   "k": "Both hands, smaller than the first",
+   "why": "Ten years after the first. Ultraleap joined the music company ROLI in 2025, and its UK company has been in administration since October 2026.",
+   "lim": "Check stock and support before you plan around it.",
+   "u": [
+    "https://www.prnewswire.com/news-releases/ultraleap-launches-second-generation-of-iconic-hand-tracking-camera--leap-motion-controller-2-301838782.html",
+    "https://www.auganix.org/?p=17841",
+    "https://www.ultraleap.com/"
+   ]
+  },
+  {
+   "n": "Neon",
+   "m": "Pupil Labs",
+   "pt": 4,
+   "fam": "Eye tracking",
+   "se": "sight",
+   "out": "movement",
+   "y": 2023,
+   "pn": "From €6,250",
+   "w": 7,
+   "wn": "the module alone",
+   "lv": "r",
+   "k": "Eyes tracked 200 times a second",
+   "why": "A seven gram module that clips into different frames, VR headsets included.",
+   "u": [
+    "https://pupil-labs.com/products/neon",
+    "https://pupil-labs.com/products/neon/specs",
+    "https://yankodesign.com/2023/09/13/innovative-eye-tracking-spectacles-may-hold-the-key-to-building-affordable-spatial-computing-headsets/"
+   ]
+  },
+  {
+   "n": "Nova 2",
+   "m": "SenseGlove",
+   "pt": 4,
+   "fam": "Haptic glove",
+   "se": "touch",
+   "out": "movement",
+   "y": 2024,
+   "p": 5999,
+   "lv": "er",
+   "k": "Holds the fingers back with up to 20 N",
+   "why": "Lets a trainee feel that a virtual handle has a size.",
+   "u": [
+    "https://mixed-news.com/en/senseglove-nova-2-wireless-vr-glove-with-palm-feedback-soon-available-worldwide/"
+   ]
+  },
+  {
+   "n": "EPOC",
+   "m": "Emotiv",
+   "pt": 5,
+   "fam": "Brain signals",
+   "se": "body signals",
+   "out": "signal",
+   "y": 2009,
+   "p": 299,
+   "lv": "cr",
+   "k": "16 damp sensors on the scalp",
+   "why": "The first EEG headset many people could buy, sold as a game controller.",
+   "lim": "Slow to fit, and hard to control with.",
+   "era": 1,
+   "u": [
+    "https://gizmodo.com/mind-reading-video-games-are-ready-to-hit-the-shelves-5418167",
+    "https://www.engadget.com/2010-01-27-review-emotiv-epoc-tough-thoughts-on-the-new-mind-reading-cont.html"
+   ]
+  },
+  {
+   "n": "Myo",
+   "m": "Thalmic Labs",
+   "pt": 5,
+   "fam": "Muscle signals",
+   "se": "body signals",
+   "out": "signal",
+   "y": 2014,
+   "p": 149,
+   "pn": "Early order price",
+   "lv": "cr",
+   "k": "Eight muscle sensors around the forearm",
+   "why": "Read a gesture from the muscle, not the hand. Ten years early.",
+   "lim": "Sales ended in 2018.",
+   "st": "Ended",
+   "era": 1,
+   "u": [
+    "https://thenextweb.com/news/thalmic-labs-unveils-final-design-myo-armband-minority-report-style-tech-control",
+    "https://spectrum.ieee.org/automaton/robotics/robotics-hardware/thalmic-myo-armband-provides-effortless-gesture-control-of-robots",
+    "https://www.engadget.com/2018/10/13/thalmic-stops-myo-gesture-armband-sales/"
+   ]
+  },
+  {
+   "n": "E4",
+   "m": "Empatica",
+   "pt": 5,
+   "fam": "Heart and skin",
+   "se": "body signals",
+   "out": "signal",
+   "lv": "r",
+   "k": "Pulse and skin response at the wrist",
+   "why": "A research wristband used to study stress and emotion.",
+   "lim": "Retired in February 2025.",
+   "st": "Ended",
+   "u": [
+    "https://www.empatica.com/research/e4-sunset/",
+    "https://uantwerpen.be/nl/onderzoeksgroep/antwerp-social-lab/research-tools/empatica-wristbands"
+   ]
+  },
+  {
+   "n": "H10",
+   "m": "Polar",
+   "pt": 5,
+   "fam": "Heart and skin",
+   "se": "body signals",
+   "out": "signal",
+   "w": 60,
+   "wn": "with strap",
+   "lv": "cr",
+   "k": "Heart rate from a chest strap, over Bluetooth",
+   "why": "A sports strap that also works as a simple way to bring a heartbeat into an app.",
+   "u": [
+    "https://www.polar.com/en/sensors/h10-heart-rate-sensor"
+   ]
+  },
+  {
+   "n": "Galea",
+   "m": "OpenBCI",
+   "pt": 5,
+   "fam": "Headset with sensors",
+   "se": "body signals",
+   "out": "signal",
+   "y": 2022,
+   "p": 22500,
+   "pn": "With a Varjo Aero headset",
+   "lv": "r",
+   "k": "Brain, eyes, muscle, skin and heart in one headset",
+   "why": "The extreme case for inside the body. It works with Unity.",
+   "ex": 1,
+   "u": [
+    "https://roadtovr.com/varjos-aero-open-brain-computer-bci/",
+    "https://skarredghost.com/2022/05/31/galea-openbci-varjo-aero/"
+   ]
+  },
+  {
+   "n": "Mudra Link",
+   "m": "Wearable Devices",
+   "pt": 5,
+   "fam": "Muscle signals",
+   "se": "body signals",
+   "out": "signal",
+   "y": 2025,
+   "p": 199,
+   "lv": "c",
+   "k": "A wristband that reads finger movement",
+   "why": "The Myo idea again, on the wrist and for any device.",
+   "u": [
+    "https://uploadvr.com/mudra-link-is-a-200-meta-neural-wristband-alternative-for-any-device"
+   ]
+  },
+  {
+   "n": "Neural Band",
+   "m": "Meta",
+   "pt": 5,
+   "fam": "Muscle signals",
+   "se": "body signals",
+   "out": "signal",
+   "y": 2025,
+   "p": 799,
+   "pn": "Sold with Ray-Ban Display",
+   "lv": "c",
+   "k": "Muscle signals at the wrist, up to 18 hours",
+   "why": "It comes in the box with a pair of display glasses, as their main control.",
+   "era": 1,
+   "u": [
+    "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+   ]
+  }
+ ]
+}

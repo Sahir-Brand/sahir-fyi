@@ -72,6 +72,9 @@ button.label-room:hover { color: var(--blue); }
 .building-name { font-size: 14.5px; font-weight: 600; }
 .buildings-rest .building-name { font-weight: 500; }
 .building-floors { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+.team-link { display: block; margin-top: 6px; padding: 9px 0 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none; }
+.team-link:hover { text-decoration: underline; }
+.credit a { color: inherit; font-weight: 700; pointer-events: auto; }
 .back { display: inline-flex; align-items: center; gap: 2px; margin: -4px 0 8px -8px; padding: 4px 10px 4px 4px; border: 0; background: none; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--blue); }
 .back:hover { background: var(--blue-soft); }
 .back svg { width: 18px; height: 18px; display: block; }
@@ -208,6 +211,7 @@ button.label-room:hover { color: var(--blue); }
   .building { white-space: nowrap; padding: 7px 12px; background: #f3f6fa; border-radius: 999px; }
   .building-name { font-size: 13px; font-weight: 600; }
   .building-floors { display: none; }
+  .team-link { flex: none; margin: 0; padding: 7px 12px; border: 0; background: #f3f6fa; border-radius: 999px; white-space: nowrap; }
   .panel.has-building { top: auto; bottom: 8px; max-height: 42%; }
   .panel.has-building .panel-head { display: none; }
   .panel h2.building-title { font-size: 17px; margin-bottom: 8px; }

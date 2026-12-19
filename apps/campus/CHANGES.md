@@ -22,6 +22,21 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.6.0, 17 December 2026
+From Jim Carney's review of the Engineering Building (43 notes, 36 of them with photos). The settings are in `src/inside-engineering.js`, the furniture and signs in `src/life/engineering.js`, and the code that reads them in `src/inside.js`.
+- **Upstream: corridors.** Timber and glass doors across the long corridor on Level 1 and Level 2, held open or opening as you come up to them. The Level 1 corridor past X204 is open. The walkways round the two courts are outdoors, behind glass.
+- **Upstream: stairs.** Solid coloured walls with one narrow window (orange in U, yellow in V, lime in W, green in X), handrails against the wall, no stray rails or flicker. U300 and V300 are open from the stairs.
+- **Upstream: courts and atria.** Grey blockwork with narrow windows in place of a view into the rooms. Windows and timber panels on the atrium walls, and a glazed timber screen on Level 2.
+- **Upstream: entrance hall.** Glass doors, the glass front of the cafe with its red band, timber slats, tables and the drinks machine. No desk.
+- **Upstream: doors.** X103 is a pair, V201 is full width, W208 and U212 are there, X101 and X102 are glazed. Signs keep clear of the next door along.
+- **Upstream: fittings.** Research on Walls, the research board, the COMAND board, screens, copiers, the water dispenser, bins, lamps and handrails.
+- **Upstream: no fence** along the east front (`src/campus-ground-data.js`). It had been assumed.
+- Assumed: the corridor doors with no photo follow the ones in the photos, the Y and Z stairs have the same end walls, left white, and the small print on boards and posters is only lines.
+
+### v0.5.1, 17 December 2026
+Asked for by Sahir: credit for everyone involved.
+- **Site only: the team** (`src/ui.js`, `src/styles.css`): the credit line names Jim Carney, the volunteer reviewer, and links to `/campus-team.html`, as does a link under the building list. The page is `apps/site/campus-team.html`, outside `apps/site/campus`, which every build empties.
+
 ### v0.5.0, 14 December 2026
 Asked for by Sahir: items 1 to 6 of Manav's HackAthlone branch, for the everyday campus, without the event. Sent upstream first as Manav's PR 4 (branch campus-life), and brought in here before he merges it.
 - **Upstream: the campus in use** (`src/life`, with Manav's own hooks in `src/main.js`, `src/ui.js`, `src/inside.js` and `src/inside-fit.js`):
