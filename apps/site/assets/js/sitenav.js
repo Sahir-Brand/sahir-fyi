@@ -48,7 +48,8 @@
       ["2021", [["Space Apps comes to Ireland", "news-spaceapps-limerick-2021.html"]]],
       ["2020", [["The dream job I didn’t get", "news-dream-job.html"], ["Live at the 3D Printing Expo", "news-3d-printing-expo-2020.html"]]],
       ["2019", [["A year at Trinity", "news-year-at-trinity.html"]]],
-      ["2018", [["From IT to data science", "news-it-to-data-science.html"]]]
+      ["2018", [["From IT to data science", "news-it-to-data-science.html"]]],
+      ["2016", [["A winter at Lattice", "news-lattice-internship.html"]]]
     ] }
   ];
 
@@ -151,6 +152,7 @@
     "news-year-at-trinity": ["cv.html", "news-spaceapps-limerick-2021.html", "news-starting-the-phd.html"],
     "news-it-to-data-science": ["about.html", "cv.html", "news-starting-the-phd.html"],
     "news-deedu": ["news-hackathlone-2023.html", "news-starting-the-phd.html", "about.html"],
+    "news-lattice-internship": ["cv.html", "portfolio.html", "news-it-to-data-science.html"],
     "news-starting-the-phd": ["news-confirm-2022.html", "news-thirty-minute-rule.html", "about.html"],
     "news-confirm-2022": ["news-starting-the-phd.html", "news-thirty-minute-rule.html", "news-xr-device-explorer.html"],
     "news-thirty-minute-rule": ["news-factory-in-vr.html", "template-suvr.html", C1],
