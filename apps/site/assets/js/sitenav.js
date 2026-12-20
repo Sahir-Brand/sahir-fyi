@@ -49,7 +49,7 @@
       ["2020", [["The dream job I didn’t get", "news-dream-job.html"], ["Live at the 3D Printing Expo", "news-3d-printing-expo-2020.html"]]],
       ["2019", [["A year at Trinity", "news-year-at-trinity.html"]]],
       ["2018", [["From IT to data science", "news-it-to-data-science.html"]]],
-      ["2015", [["E-Stick at the diabetes hackathon", "news-e-stick.html"]]]
+      ["2015", [["E-Stick at the diabetes hackathon", "news-e-stick.html"], ["Sixteen models, free to print", "news-thingiverse-models.html"], ["Go Home Lenny", "news-go-home-lenny.html"]]]
     ] }
   ];
 
@@ -153,6 +153,8 @@
     "news-it-to-data-science": ["about.html", "cv.html", "news-starting-the-phd.html"],
     "news-deedu": ["news-hackathlone-2023.html", "news-starting-the-phd.html", "about.html"],
     "news-e-stick": ["news-spaceapps-limerick-2021.html", "news-it-to-data-science.html", "cv.html"],
+    "news-thingiverse-models": ["news-3d-printing-expo-2020.html", "news-it-to-data-science.html", "about.html"],
+    "news-go-home-lenny": ["news-dream-job.html", "news-it-to-data-science.html", "about.html"],
     "news-starting-the-phd": ["news-confirm-2022.html", "news-thirty-minute-rule.html", "about.html"],
     "news-confirm-2022": ["news-starting-the-phd.html", "news-thirty-minute-rule.html", "news-xr-device-explorer.html"],
     "news-thirty-minute-rule": ["news-factory-in-vr.html", "template-suvr.html", C1],
