@@ -8,12 +8,12 @@ const BENCHES = ['V206', 'V207', 'W207'];
 const TEACHING = ['U103', 'V103', 'V105', 'Z104', 'Z105', 'Y207', 'V305', 'V306', 'Y305', 'Y306', 'X203', 'W205', 'X207'];
 const all = (list, kind) => Object.fromEntries(list.map((n) => [n, kind]));
 
-const FLOORS = { computers: '#5f7193', benches: '#c6ccd1', makers: '#c6ccd1', machines: '#aeb5bd', classroom: '#cfc8bb' };
+const FLOORS = { lab: '#98a683', computers: '#5f7193', benches: '#c6ccd1', makers: '#c6ccd1', machines: '#aeb5bd', classroom: '#cfc8bb' };
 
 export const ROOMS = {
   engineering: {
     floors: FLOORS,
-    open: { ...all(COMPUTERS, 'computers'), U105: 'computers', ...all(BENCHES, 'benches'), ...all(TEACHING, 'classroom'), U104: 'makers', W106: 'machines', W108: 'machines', V300: true, V204: true },
+    open: { ...all(COMPUTERS, 'computers'), U105: 'computers', ...all(BENCHES, 'benches'), ...all(TEACHING, 'classroom'), U104: 'makers', W106: 'machines', W108: 'machines', V300: true, V204: 'lab' },
     // the way to Y305 and Y306, unnamed on the map
     tags: [{ j: 2, uv: [84, 15], n: 'Lobby', open: true }],
     names: {
@@ -34,7 +34,7 @@ export const roomsOf = (id) => ROOMS[id] || null;
 /** What a room is used for, for its colour on the plans: by the kind it is furnished as, or by its name. */
 const USES = {
   teaching: { label: 'Teaching', hex: '#f2c879', kinds: ['classroom', 'hall', 'theatre'], names: ['Douglas Hyde Theatre', 'Earl of Ross', 'X103', 'Y103', 'Y206', 'Collaborative Learning Hub', 'Yellow Room', 'Orange Room', 'Blue Room', 'Pink Room', 'Pod 1', 'Pod 2', 'Pod 3', 'Pod 4', 'Pod 5', 'Pod 6'] },
-  labs: { label: 'Labs and workshops', hex: '#8fb6ff', kinds: ['computers', 'benches', 'makers', 'machines'], names: ['Computer centre', 'Sports Science Lab', 'Bio Mechanics lab'] },
+  labs: { label: 'Labs and workshops', hex: '#8fb6ff', kinds: ['computers', 'benches', 'makers', 'machines', 'lab'], names: ['Computer centre', 'Sports Science Lab', 'Bio Mechanics lab'] },
   library: { label: 'Library', hex: '#b7a6e3', kinds: ['library'], names: ['Library', 'Library Lobby', 'Library Reception', 'Archive and Special Collections'] },
   food: { label: 'Food and drink', hex: '#f4a582', kinds: ['canteen', 'cafe', 'tables'], names: ['Student Canteen', 'Café Barista', 'Café West', 'Staff Canteen'] },
   sport: { label: 'Sport', hex: '#88cfa3', kinds: ['track', 'warmup', 'gym'], names: ['Indoor Athletics Track', 'Warm Up Track', 'GYM', 'Group Exercise Studio', 'Indoor Cycling Studio', 'High Performance Training Room'] },
