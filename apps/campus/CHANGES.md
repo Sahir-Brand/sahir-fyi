@@ -22,6 +22,12 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.6.1, 21 December 2026
+Asked for by Sahir, from his walk-through video of his lab.
+- **Upstream: V204, the XR lab and shared office** (`src/life/engineering.js`, `src/life/rooms.js`). A sage green floor, lilac piers between the windows, windows to the court as well as the front, white desks with drawers, two dark screens and black chairs (a row by the front windows, an island of two rows, a row along the poster wall), a red wall of research posters with a banner over it, a whiteboard, a glazed screen with frosted dots inside the door, a long white cupboard, a wire rack, boxes, steel poles and a projector.
+- Left out on purpose: people, anything on the screens or the boards, logos, the posters' content and the Christmas tree.
+- Assumed: the walls are placed from a phone video, so where each piece stands is approximate.
+
 ### v0.6.0, 17 December 2026
 From Jim Carney's review of the Engineering Building (43 notes, 36 of them with photos). The settings are in `src/inside-engineering.js`, the furniture and signs in `src/life/engineering.js`, and the code that reads them in `src/inside.js`.
 - **Upstream: corridors.** Timber and glass doors across the long corridor on Level 1 and Level 2, held open or opening as you come up to them. The Level 1 corridor past X204 is open. The walkways round the two courts are outdoors, behind glass.
