@@ -1,5 +1,5 @@
 // The campus in use: people about the place, more rooms open and furnished, the
-// theatre and the lecture halls with a slide up, night, the places and a tour,
+// theatre and the lecture halls with a slide up, night, live weather, the places and a tour,
 // and the rooms coloured by use on the floor plans. src/main.js makes it once
 // and calls it in a few places. Adapted from Manav Shah's HackAthlone set-up
 // (src/hackathlone on the HackAthlone branch), with the event taken out; the hooks
@@ -9,6 +9,7 @@ import { loadArt } from './art.js';
 import { insideOf } from './inside.js';
 import { createNight } from './night.js';
 import { createOutside } from './outside.js';
+import { createWeather } from './weather.js';
 import { createPanel, paintPlan, roomName } from './panel.js';
 import { setTime } from './people.js';
 import { PLACES, TOUR } from './places.js';
@@ -21,6 +22,7 @@ export async function createLife(ctx) {
   const outside = createOutside(ctx);
   const night = createNight(ctx);
   if (params.get('night') === '1') night.set(true, true);
+  const weather = createWeather(ctx, night);
   let clock = 0, panel = null;
 
   return {
@@ -36,10 +38,11 @@ export async function createLife(ctx) {
     /** Once the interface is up. `app`: what src/main.js can do (see panel.js). */
     start(app) {
       panel = createPanel(ctx, night, app);
-      api.life = { go: panel.go, tour: panel.tour, night: panel.setNight, outside: outside.group };
+      weather.start(app.uiRoot);
+      api.life = { go: panel.go, tour: panel.tour, night: panel.setNight, outside: outside.group, weather };
     },
     /** What the address of the page has to say: night stays night when the link is shared. */
-    link: (query) => { if (night.on) query.set('night', '1'); },
+    link: (query) => { if (night.on) query.set('night', '1'); if (weather.state.hand) query.set('weather', weather.state.hand); },
     /** A link straight to a place (?place=theatre) or to a stop of the tour (?tour=3). */
     open() {
       if (params.has('place') && params.get('place') in PLACES) panel.go(params.get('place'), { now: true });
@@ -50,6 +53,7 @@ export async function createLife(ctx) {
       setTime(clock);
       if (!api.inside?.active) outside.stroll(dt);
       night.update(dt);
+      weather.update(dt);
       panel?.update();
     },
   };

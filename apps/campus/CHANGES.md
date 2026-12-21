@@ -22,6 +22,13 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.7.0, 21 December 2026
+Asked for by Sahir: live weather on the map.
+- **Upstream: live weather** (`src/life/weather.js`, hooks in `src/life/index.js` and `src/life/night.js`, styles in `src/life/style.css`). The weather at the campus from Open-Meteo (free for non-commercial use, data CC BY 4.0, credited in the card), fetched when the page opens and every 15 minutes. Clouds grey the sky and dim the sun; drizzle, rain and snow fall at the rate the forecast gives, slanted by the wind; fog follows the visibility, though from above it never hides the place being looked at; a thunderstorm flashes now and then. Inside a building nothing falls indoors.
+- **Upstream: the weather badge**, beside the night switch on every view (map, walk and inside; icon and temperature only on a phone). It opens a card with feels like, humidity, wind, gusts, cloud, visibility, the next four hours and buttons to show any weather by hand. `?weather=rain` (clear, cloudy, drizzle, rain, snow, fog, thunder) does the same from the address.
+- If the weather cannot be fetched the map stays a clear day and the badge says so. With reduced motion asked for, nothing falls and nothing flashes.
+- Not done: trees do not sway in the wind, and the painted windows do not show the rain outside.
+
 ### v0.6.1, 21 December 2026
 Asked for by Sahir, from his walk-through video of his lab.
 - **Upstream: V204, the XR lab and shared office** (`src/life/engineering.js`, `src/life/rooms.js`). A sage green floor, lilac piers between the windows, windows to the court as well as the front, white desks with drawers, two dark screens and black chairs (a row by the front windows, an island of two rows, a row along the poster wall), a red wall of research posters with a banner over it, a whiteboard, a glazed screen with frosted dots inside the door, a long white cupboard, a wire rack, boxes, steel poles and a projector.
