@@ -19,6 +19,12 @@
       "has": [{ "type": "host", "value": "test.sahir.fyi" }],
       "destination": "https://claude.ai/artifact/Qf3ZjxriJu1inb9tbhYG9k",
       "permanent": false
+    },
+    {
+      "source": "/thesis",
+      "has": [{ "type": "host", "value": "test.sahir.fyi" }],
+      "destination": "https://claude.ai/artifact/WfZg93RXkhwZwaT4FeXLGg",
+      "permanent": false
     }
   ],
   "headers": [
