@@ -22,6 +22,28 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.7.2, 22 December 2026
+Asked for by Sahir: credit Sukrit Roy.
+- **Site only: the team** (`src/ui.js`, `apps/site/campus-team.html`). The credit line names Sukrit Roy as a reviewer beside Jim Carney, and the team page has a card for him: he works in the XR lab, reviews the map, and suggested the live weather.
+
+### v0.7.1, 22 December 2026
+Asked for by Sahir: day and night follow the real sun.
+- **Upstream: real day and night** (`src/life/sun.js`, `src/life/night.js`, `src/life/index.js`, `src/life/panel.js`). The sun's height over the campus is worked out in the browser, so it needs no data and works offline. Night comes in through dusk after sunset and goes out through dawn, checked every 20 seconds. The night switch (and N) still sets day or night by hand until the sun next rises or sets; the weather card says which, gives today's sunrise and sunset, and has "Follow the sun" to go back. `?night=1` or `?night=0` sets one by hand, and a shared link carries it only when it was set by hand.
+- Screenshots and checks run after dark now show night unless `night=0` is in the address.
+
+### v0.7.0, 21 December 2026
+Asked for by Sahir: live weather on the map.
+- **Upstream: live weather** (`src/life/weather.js`, hooks in `src/life/index.js` and `src/life/night.js`, styles in `src/life/style.css`). The weather at the campus from Open-Meteo (free for non-commercial use, data CC BY 4.0, credited in the card), fetched when the page opens and every 15 minutes. Clouds grey the sky and dim the sun; drizzle, rain and snow fall at the rate the forecast gives, slanted by the wind; fog follows the visibility, though from above it never hides the place being looked at; a thunderstorm flashes now and then. Inside a building nothing falls indoors.
+- **Upstream: the weather badge**, beside the night switch on every view (map, walk and inside; icon and temperature only on a phone). It opens a card with feels like, humidity, wind, gusts, cloud, visibility, the next four hours and buttons to show any weather by hand. `?weather=rain` (clear, cloudy, drizzle, rain, snow, fog, thunder) does the same from the address.
+- If the weather cannot be fetched the map stays a clear day and the badge says so. With reduced motion asked for, nothing falls and nothing flashes.
+- Not done: trees do not sway in the wind, and the painted windows do not show the rain outside.
+
+### v0.6.1, 21 December 2026
+Asked for by Sahir, from his walk-through video of his lab.
+- **Upstream: V204, the XR lab and shared office** (`src/life/engineering.js`, `src/life/rooms.js`). A sage green floor, lilac piers between the windows, windows to the court as well as the front, white desks with drawers, two dark screens and black chairs (a row by the front windows, an island of two rows, a row along the poster wall), a red wall of research posters with a banner over it, a whiteboard, a glazed screen with frosted dots inside the door, a long white cupboard, a wire rack, boxes, steel poles and a projector.
+- Left out on purpose: people, anything on the screens or the boards, logos, the posters' content and the Christmas tree.
+- Assumed: the walls are placed from a phone video, so where each piece stands is approximate.
+
 ### v0.6.0, 17 December 2026
 From Jim Carney's review of the Engineering Building (43 notes, 36 of them with photos). The settings are in `src/inside-engineering.js`, the furniture and signs in `src/life/engineering.js`, and the code that reads them in `src/inside.js`.
 - **Upstream: corridors.** Timber and glass doors across the long corridor on Level 1 and Level 2, held open or opening as you come up to them. The Level 1 corridor past X204 is open. The walkways round the two courts are outdoors, behind glass.

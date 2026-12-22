@@ -3,6 +3,7 @@
 // src/inside-engineering.js; this is the furniture. (u, v) are the building's own axes: u north, v west.
 
 import { C } from './props.js';
+import * as P from './props.js';
 
 const RED = '#c9252d', OAK = '#8f5f43', SEAT = '#4f7a34', TIMBER = '#c07a4a', RAIL = '#c58f5c', PINK = '#e4385a';
 
@@ -153,8 +154,101 @@ export function dressEngineering(S, ctx) {
   // the coloured strips on the wall of the V stairs
   S.put(L2, 28.6, 17.76, ...west); b.box(0, 1.1, 0.01, 2.0, 1.2, 0.02, '#f08a2a'); for (let i = 0; i < 15; i++) b.box(-0.9 + i * 0.128, 1.3 + ((i * 7) % 5) * 0.05, 0.025, 0.06, 0.35 + ((i * 5) % 7) * 0.07, 0.02, ['#2f8f6b', '#d9402f', '#f4d13d', '#7a4a9a', '#e9e2d0'][i % 5]);
 
+  labV204(S, ctx);
+
   // the lamps that hang in the atria
   for (const u of [14.2, 18.0, 52.9, 56.1, 91.0, 94.8]) for (const v of [4.5, 10.5, 16.5]) {
     S.put(L2, u, v, ...north, 2.4); b.beam([0, 0.62, 0], [0, 1.9, 0], 0.012, '#8d9196'); b.post(0, 0.34, 0, 0.09, 0.09, 0.28, '#8d9196', { n: 8 }); b.post(0, 0, 0, 0.25, 0.1, 0.34, '#e8dcae', { n: 10, cap: false });
   }
+}
+
+// ------------------------------------------------------------------ V204, the XR lab and shared office
+// Furnished from Sahir Sharma's walk-through video of 21 December 2026: a sage green floor, lilac
+// piers between the windows, white desks with drawers and two screens each, a red wall of research
+// posters with a banner over it, a whiteboard, a glazed screen with a band of frosted dots inside the
+// door, a wire rack and the odd box. No people, nothing on the screens or the boards, no logos.
+const LILAC = '#a98fc9', DESK = '#f2f2ef', FRAME = '#9aa1a9', BLACK = '#1c1e22', CARD = '#b98a55';
+
+/** A white desk, w wide, with a drawer unit, two dark screens and a black chair: the sitter on +z. */
+function workstation(b, w = 1.6) {
+  b.shadow(0, 0, w + 0.2, 1.0);
+  b.box(0, 0.7, 0, w, 0.03, 0.8, DESK, { bottom: true });
+  for (const s of [-1, 1]) { b.box(s * (w / 2 - 0.03), 0, 0, 0.05, 0.7, 0.7, FRAME); b.box(s * (w / 2 - 0.03), 0, 0, 0.06, 0.03, 0.76, FRAME); }
+  b.box(0, 0.3, -0.37, w - 0.1, 0.36, 0.02, FRAME); // the modesty panel
+  b.box(w / 2 - 0.32, 0, -0.08, 0.42, 0.62, 0.56, '#eceeee'); // the drawers
+  for (const y of [0.2, 0.36, 0.5]) b.box(w / 2 - 0.32, y, 0.2, 0.4, 0.008, 0.01, '#c9ccce');
+  for (const x of [-0.29, 0.29]) {
+    b.box(x, 0.73, -0.2, 0.22, 0.015, 0.16, BLACK); b.box(x, 0.73, -0.24, 0.05, 0.22, 0.04, BLACK);
+    b.box(x, 0.86, -0.22, 0.56, 0.34, 0.03, BLACK); b.box(x, 0.875, -0.205, 0.53, 0.31, 0.004, '#15191f');
+  }
+  b.box(0, 0.73, 0.1, 0.44, 0.02, 0.14, '#2a2d33'); b.box(0.36, 0.73, 0.12, 0.07, 0.02, 0.1, '#2a2d33');
+  b.box(-w / 2 + 0.25, 0, -0.12, 0.2, 0.46, 0.44, BLACK); // the tower under the desk
+  // the chair, black, on a five star base
+  b.post(0, 0.07, 0.62, 0.03, 0.03, 0.36, '#2b2e33', { n: 6, cap: false });
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * 2 * Math.PI; b.beam([0, 0.07, 0.62], [Math.sin(a) * 0.3, 0.04, 0.62 + Math.cos(a) * 0.3], 0.03, '#2b2e33'); }
+  b.box(0, 0.43, 0.62, 0.48, 0.07, 0.46, '#2f3237', { bottom: true });
+  b.box(0, 0.52, 0.86, 0.44, 0.5, 0.06, '#2f3237');
+}
+/** A chrome wire rack, its shelves 1.2 by 0.45, with boxes on some of them. */
+function wireRack(b) {
+  for (const x of [-0.58, 0.58]) for (const z of [-0.2, 0.2]) b.post(x, 0, z, 0.013, 0.013, 1.85, '#c7ccd1', { n: 6, cap: false });
+  [0.12, 0.55, 0.98, 1.41, 1.8].forEach((y, i) => {
+    b.box(0, y, 0, 1.2, 0.012, 0.45, '#b8bec5');
+    if (i % 2 === 0 && i < 4) b.box(-0.25 + i * 0.1, y + 0.012, 0, 0.5, 0.3, 0.36, CARD);
+  });
+}
+
+function labV204(S, ctx) {
+  const L1 = ctx.F[1], b = S.art;
+  if (!L1.solid.some((sp) => sp.n === 'V204')) return;
+  const north = [1, 0], south = [-1, 0], east = [0, -1], west = [0, 1];
+  const TOP = 2.95;
+  // lilac on the outside wall and on the wall to the court: the windows sit over it
+  S.put(L1, 25.75, 0.25, ...west); b.box(0, 0, 0, 12.1, TOP, 0.012, LILAC);
+  S.put(L1, 31.77, 5.45, ...south); b.box(0, 0, 0, 10.4, TOP, 0.012, LILAC);
+  // the windows to the court, which the map leaves blank, drawn the way the rest of the room's are
+  for (const x of [-3.4, 0, 3.4]) {
+    b.box(x, 0.9, 0.012, 1.87, 1.9, 0.04, '#e9edf2');
+    b.box(x, 0.95, 0.034, 1.75, 0.42, 0.004, '#b9cfa4'); b.box(x, 1.37, 0.034, 1.75, 1.38, 0.004, '#d3e8f8');
+    b.box(x, 0.95, 0.04, 0.05, 1.8, 0.03, '#39424f'); b.box(x, 0.88, 0.1, 1.95, 0.04, 0.2, '#f4f5f6');
+  }
+  // the glazed screen inside the door: steel posts and rails, a band of frosted dots
+  S.put(L1, 21.15, 3.75, ...west);
+  for (const x of [-1.4, 0, 1.4]) b.box(x, 0, 0, 0.05, TOP, 0.05, '#8c939b');
+  for (const y of [0, 1.0, TOP - 0.05]) b.box(0, y, 0, 2.85, 0.05, 0.05, '#8c939b');
+  for (let x = -1.2; x <= 1.25; x += 0.4) for (const z of [-0.03, 0.03]) {
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * 2 * Math.PI, c = ((i + 1) / 12) * 2 * Math.PI;
+      const p = [x + Math.sin(a) * 0.17, 1.5 + Math.cos(a) * 0.17, z], q = [x + Math.sin(c) * 0.17, 1.5 + Math.cos(c) * 0.17, z];
+      if (z > 0) b.tri([x, 1.5, z], q, p, '#dfe3e6'); else b.tri([x, 1.5, z], p, q, '#dfe3e6');
+    }
+  }
+  S.block(2.85, 0.08);
+  // desks: a row facing the east windows, an island of two rows back to back, a row along the poster wall
+  for (const u of [23.0, 24.7, 26.4, 28.1, 29.8]) { S.put(L1, u, 0.85, ...west); workstation(b); S.block(1.6, 0.8); }
+  for (const u of [24.2, 25.9, 27.6, 29.3]) {
+    S.put(L1, u, 5.15, ...east); workstation(b); S.block(1.6, 0.8);
+    S.put(L1, u, 5.95, ...west); workstation(b); S.block(1.6, 0.8);
+  }
+  for (const u of [24.6, 26.3, 28.0, 29.7]) { S.put(L1, u, 10.2, ...east); workstation(b); S.block(1.6, 0.8); }
+  // the poster wall: red behind framed posters, and a red banner over them
+  S.put(L1, 27.15, 10.62, ...east);
+  b.box(0, 0.95, 0, 6.4, 1.75, 0.02, '#c8202f');
+  for (let i = 0; i < 5; i++) {
+    const x = -2.5 + i * 1.25;
+    b.box(x, 1.05, 0.015, 0.84, 1.18, 0.012, '#fbfbf8');
+    b.box(x, 2.03, 0.025, 0.84, 0.14, 0.006, '#b3202c');
+    for (let r = 0; r < 4; r++) b.box(x + (r % 2 ? 0.18 : -0.18), 1.18 + r * 0.2, 0.025, 0.32, 0.12, 0.006, ['#d9dde2', '#9a9fa6', '#e2c7c9', '#c0c6cc'][r]);
+  }
+  b.box(0, 2.78, 0.02, 3.6, 0.36, 0.02, '#c8202f'); b.box(0, 2.95, 0.035, 3.6, 0.025, 0.006, '#f4f4f2');
+  // the whiteboard by the door, and the projector over the room
+  S.put(L1, 21.7, 10.7, ...east); P.whiteboard(b, 2.6);
+  S.put(L1, 23.2, 7.6, ...north); b.box(0, TOP - 0.3, 0, 0.36, 0.12, 0.3, '#eef0f1'); b.box(0, TOP - 0.18, 0, 0.04, 0.18, 0.04, '#9aa1a9');
+  // a long white cupboard near the door, the wire rack by the court windows, and boxes
+  S.put(L1, 21.5, 8.1, ...north); b.box(0, 0, 0, 2.4, 0.9, 0.6, '#eceeee'); b.box(0, 0.9, 0, 2.44, 0.03, 0.64, '#f6f6f4');
+  for (const x of [-0.6, 0.6]) b.box(x, 0.06, 0.305, 0.004, 0.8, 0.004, '#c4c7ca'); S.block(2.4, 0.6);
+  S.put(L1, 31.45, 2.6, ...south); wireRack(b); S.block(1.2, 0.45);
+  S.put(L1, 31.4, 8.2, ...south); b.box(0, 0, 0, 0.6, 0.45, 0.45, CARD); b.box(0.05, 0.45, 0, 0.5, 0.4, 0.42, '#c49763'); b.box(-0.6, 0, 0.05, 0.45, 0.35, 0.4, CARD); S.block(1.1, 0.5);
+  // the steel poles that stand in the room
+  for (const [u, v] of [[27.0, 3.05], [27.0, 8.25], [22.6, 7.1]]) { S.put(L1, u, v, ...north); b.post(0, 0, 0, 0.025, 0.025, TOP, '#a9b0b8', { n: 6, cap: false }); S.block(0.08, 0.08); }
 }
