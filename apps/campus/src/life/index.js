@@ -10,6 +10,7 @@ import { insideOf } from './inside.js';
 import { createNight } from './night.js';
 import { createOutside } from './outside.js';
 import { createWeather } from './weather.js';
+import { darkness, sunHeight } from './sun.js';
 import { createPanel, paintPlan, roomName } from './panel.js';
 import { setTime } from './people.js';
 import { PLACES, TOUR } from './places.js';
@@ -21,7 +22,10 @@ export async function createLife(ctx) {
 
   const outside = createOutside(ctx);
   const night = createNight(ctx);
-  if (params.get('night') === '1') night.set(true, true);
+  // day and night follow the sun at the campus; ?night=1 or ?night=0 sets one by hand
+  if (params.get('night') === '1' || params.get('night') === '0') night.set(params.get('night') === '1', true);
+  else night.follow(darkness(sunHeight()), true);
+  let sunCheck = 0;
   const weather = createWeather(ctx, night);
   let clock = 0, panel = null;
 
@@ -42,7 +46,7 @@ export async function createLife(ctx) {
       api.life = { go: panel.go, tour: panel.tour, night: panel.setNight, outside: outside.group, weather };
     },
     /** What the address of the page has to say: night stays night when the link is shared. */
-    link: (query) => { if (night.on) query.set('night', '1'); if (weather.state.hand) query.set('weather', weather.state.hand); },
+    link: (query) => { if (night.manual) query.set('night', night.on ? '1' : '0'); if (weather.state.hand) query.set('weather', weather.state.hand); },
     /** A link straight to a place (?place=theatre) or to a stop of the tour (?tour=3). */
     open() {
       if (params.has('place') && params.get('place') in PLACES) panel.go(params.get('place'), { now: true });
@@ -52,6 +56,7 @@ export async function createLife(ctx) {
       clock += dt;
       setTime(clock);
       if (!api.inside?.active) outside.stroll(dt);
+      if ((sunCheck -= dt) < 0) { sunCheck = 20; night.follow(darkness(sunHeight())); }
       night.update(dt);
       weather.update(dt);
       panel?.update();

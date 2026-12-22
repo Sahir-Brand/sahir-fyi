@@ -109,3 +109,4 @@
   .is-walking .weather, .is-walking .panel.has-building ~ .weather { top: 118px; border-radius: 999px; }
   .weather-card { left: 8px; right: 8px; top: 64px; width: auto; }
 }
+.weather-follow { padding: 0; border: 0; background: none; color: var(--blue); font-size: 12px; text-decoration: underline; }

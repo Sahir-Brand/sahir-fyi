@@ -7,8 +7,9 @@
 // drizzle, rain, snow, fog, thunder) shows a weather by hand, as do the buttons in the badge.
 
 import * as THREE from 'three';
+import { CAMPUS, darkness, sunHeight, sunTimes } from './sun.js';
 
-const AT = { lat: 53.4185, lon: -7.905 }; // the middle of the campus, as in public/data/campus.json
+const AT = CAMPUS;
 const EVERY = 15 * 60 * 1000;
 const SOURCE = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
   latitude: AT.lat, longitude: AT.lon, timezone: 'Europe/Dublin', forecast_hours: 7,
@@ -179,6 +180,7 @@ export function createWeather({ scene, camera, controls, campus, api }, night) {
   card.addEventListener('click', (e) => {
     const b = e.target.closest('[data-try]');
     if (b) show(b.dataset.try === 'live' ? null : b.dataset.try);
+    if (e.target.closest('[data-follow]')) { night.unpin(); night.follow(darkness(sunHeight())); }
     if (e.target.closest('.weather-close')) { card.classList.remove('is-on'); badge.setAttribute('aria-expanded', 'false'); }
   });
   function show(kind) {
@@ -214,9 +216,17 @@ export function createWeather({ scene, camera, controls, campus, api }, night) {
     } else rows.push(`<p class="weather-note">${failed ? 'The live weather could not be fetched. The map shows a clear day.' : 'Fetching the weather.'}</p>`);
     card.innerHTML = `<header><h2>Weather at TUS Athlone</h2><button type="button" class="weather-close" aria-label="Close">&times;</button></header>
       ${rows.join('')}
+      ${sunLine()}
       <div class="weather-try" role="group" aria-label="Show a weather">${['live', ...Object.keys(TRY)].map((k) => `<button type="button" data-try="${k}" class="${(k === 'live' && !hand) || k === hand ? 'is-on' : ''}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>
       <p class="weather-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>, CC BY 4.0</p>`;
   }
+
+  function sunLine() {
+    const { rise, set } = sunTimes();
+    if (night.manual) return `<p class="weather-note">${night.on ? 'Night' : 'Day'} is set by hand until ${sunHeight() < -0.833 ? `sunrise (${rise})` : `sunset (${set})`}. <button type="button" class="weather-follow" data-follow>Follow the sun</button></p>`;
+    return `<p class="weather-note">Day and night follow the sun at the campus: sunrise ${rise}, sunset ${set}.</p>`;
+  }
+  night.listen(() => paint());
 
   // ------------------------------------------------------------------ every frame
   const dir = new THREE.Vector3(), hole = new THREE.Vector4();
