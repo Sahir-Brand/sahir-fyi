@@ -22,6 +22,11 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.7.3, 22 December 2026
+Asked for by Sahir: V204 laid out as it really is.
+- **Upstream: V204** (`src/life/engineering.js`). Ten big tables where Sahir drew them on a plan from his 360 shots, each two rectangular tables pushed together, with chairs round them and a screen (or two, or a laptop), a computer, a keyboard and odds and ends at every place, all a little different. Lilac on three walls with roller blinds at different heights, windows either side of the door, the red poster boards and a plain banner by the door, the whiteboard, the projector (off), a bookcase, a grey cupboard, the wire rack, a roller cabinet, two small timber tables, a black board, a trolley of boxes and five steel poles. No people, nothing on the screens.
+- Gone: the glazed screen inside the door and the long cupboard, which were misreadings of the first video.
+
 ### v0.7.2, 22 December 2026
 Asked for by Sahir: credit Sukrit Roy.
 - **Site only: the team** (`src/ui.js`, `apps/site/campus-team.html`). The credit line names Sukrit Roy as a reviewer beside Jim Carney, and the team page has a card for him: he works in the XR lab, reviews the map, and suggested the live weather.
