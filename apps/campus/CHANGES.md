@@ -22,6 +22,10 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.7.2, 22 December 2026
+Asked for by Sahir: credit Sukrit Roy.
+- **Site only: the team** (`src/ui.js`, `apps/site/campus-team.html`). The credit line names Sukrit Roy as a reviewer beside Jim Carney, and the team page has a card for him: he works in the XR lab, reviews the map, and suggested the live weather.
+
 ### v0.7.1, 22 December 2026
 Asked for by Sahir: day and night follow the real sun.
 - **Upstream: real day and night** (`src/life/sun.js`, `src/life/night.js`, `src/life/index.js`, `src/life/panel.js`). The sun's height over the campus is worked out in the browser, so it needs no data and works offline. Night comes in through dusk after sunset and goes out through dawn, checked every 20 seconds. The night switch (and N) still sets day or night by hand until the sun next rises or sets; the weather card says which, gives today's sunrise and sunset, and has "Follow the sun" to go back. `?night=1` or `?night=0` sets one by hand, and a shared link carries it only when it was set by hand.
