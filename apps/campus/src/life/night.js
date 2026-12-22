@@ -1,4 +1,5 @@
-// Night: a dark sky with stars, and the windows lit. Day is the map as it is.
+// Night: a dark sky with stars, and the windows lit. Day is the map as it is. Which it is
+// follows the sun at the campus, with dusk and dawn in between, unless set by hand.
 // From Manav Shah's HackAthlone night (src/hackathlone/night.js), without the
 // event's lights, banners and drone show.
 
@@ -69,7 +70,19 @@ totalEmissiveRadiance += uNight * isGlass * (0.12 + lit * 0.88) * vec3(1.0, 0.74
   const ease = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
 
   // ------------------------------------------------------------------ the change itself
-  let want = false, night = 0;
+  // to: how dark it is heading for, 0 day to 1 night; in between at dusk and dawn.
+  // By default it follows the sun at the campus (src/life/sun.js, through follow()); the
+  // switch sets day or night by hand until the sun next rises or sets.
+  let to = 0, night = 0, manual = false, side = null;
+  const listeners = [];
+  function aim(k, now) {
+    const was = to > 0.5;
+    to = k;
+    document.body.classList.toggle('is-night', to > 0.5);
+    if (to > 0) prepare();
+    if (now) { night = to; apply(ease(night)); }
+    if (was !== to > 0.5 || now) listeners.forEach((f) => f());
+  }
   function apply(k) {
     uNight.value = k;
     paintSky(k);
@@ -86,20 +99,28 @@ totalEmissiveRadiance += uNight * isGlass * (0.12 + lit * 0.88) * vec3(1.0, 0.74
     windowGlass.color.setRGB(1 - 0.86 * k, 1 - 0.83 * k, 1 - 0.7 * k);
   }
   return {
-    get on() { return want; },
-    set(on, now = false) {
-      want = !!on;
-      document.body.classList.toggle('is-night', want);
-      if (want) prepare();
-      if (now) { night = want ? 1 : 0; apply(ease(night)); }
+    get on() { return to > 0.5; },
+    /** Whether day or night was set by hand rather than by the sun. */
+    get manual() { return manual; },
+    /** Day or night by hand. */
+    set(on, now = false) { manual = true; aim(on ? 1 : 0, now); listeners.forEach((f) => f()); },
+    /** How dark the sun says it is (0 to 1). A choice made by hand stands until the sun rises or sets. */
+    follow(k, now = false) {
+      const dark = k > 0.5;
+      if (manual && side !== null && dark !== side) manual = false;
+      side = dark;
+      if (!manual) aim(k, now);
     },
+    /** Back to following the sun. */
+    unpin() { manual = false; side = null; listeners.forEach((f) => f()); },
+    /** Call f whenever it turns day or night, or the choice is made by hand. */
+    listen(f) { listeners.push(f); },
     refresh: () => apply(ease(night)),
     /** How grey the weather makes the day (0 to 1), and a lightning flash (0 to 1). */
     weather(g, f) { gloom = g; flash = f; apply(ease(night)); },
     update(dt) {
       uTime.value += dt;
-      const to = want ? 1 : 0;
-      if (night !== to) { night = to > night ? Math.min(1, night + dt / TURN) : Math.max(0, night - dt / TURN); apply(ease(night)); }
+      if (night !== to) { night = to > night ? Math.min(to, night + dt / TURN) : Math.max(to, night - dt / TURN); apply(ease(night)); }
     },
   };
 }

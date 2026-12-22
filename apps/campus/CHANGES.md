@@ -22,6 +22,11 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.7.1, 22 December 2026
+Asked for by Sahir: day and night follow the real sun.
+- **Upstream: real day and night** (`src/life/sun.js`, `src/life/night.js`, `src/life/index.js`, `src/life/panel.js`). The sun's height over the campus is worked out in the browser, so it needs no data and works offline. Night comes in through dusk after sunset and goes out through dawn, checked every 20 seconds. The night switch (and N) still sets day or night by hand until the sun next rises or sets; the weather card says which, gives today's sunrise and sunset, and has "Follow the sun" to go back. `?night=1` or `?night=0` sets one by hand, and a shared link carries it only when it was set by hand.
+- Screenshots and checks run after dark now show night unless `night=0` is in the address.
+
 ### v0.7.0, 21 December 2026
 Asked for by Sahir: live weather on the map.
 - **Upstream: live weather** (`src/life/weather.js`, hooks in `src/life/index.js` and `src/life/night.js`, styles in `src/life/style.css`). The weather at the campus from Open-Meteo (free for non-commercial use, data CC BY 4.0, credited in the card), fetched when the page opens and every 15 minutes. Clouds grey the sky and dim the sun; drizzle, rain and snow fall at the rate the forecast gives, slanted by the wind; fog follows the visibility, though from above it never hides the place being looked at; a thunderstorm flashes now and then. Inside a building nothing falls indoors.
