@@ -257,3 +257,92 @@ Where: Main Building, Ground Floor, inside, Student Canteen
 Point: x 12.98, y 0.05, z 60.76 (floors)
 Seen from: x 6.87, y 1.67, z 67.22, facing -43 degrees, pitch -10
 ```
+
+## Batch 3, 22 December 2026
+
+From campus-review-2026-12-22-0946.docx (11 notes, 32 photos, map build gTWdSpq0), review by Sahir. The photos stay on the PC, not in the repo. A video from his Meta Ray-Ban glasses is to follow. His summary: the canteen is completely wrong, it is much more open than closed.
+
+```
+Campus map review
+11 notes, made 22 December 2026 at 09:46, map build gTWdSpq0.
+
+1) [Other]
+Missing building label in black
+Where: outside, on the walk (Main Building front entrance)
+Point: x -19.18, y 0.13, z 92.27 (brick)
+Seen from: x -17.42, y 1.7, z 100.08, facing 13 degrees, pitch -11
+Photos: 1 (in the Word report)
+
+2) [Missing]
+Dustbin
+Where: outside, on the walk (Main Building front entrance)
+Point: x -15.52, y 0.13, z 95.79 (brick)
+Seen from: x -17.42, y 1.7, z 100.08, facing -24 degrees, pitch -19
+Photos: 1 (in the Word report)
+
+3) [Other]
+(no text)
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -17.26, y 1.23, z 85.11 (walls)
+Seen from: x -16.12, y 1.8, z 87.45, facing 26 degrees, pitch -12
+Photos: 2 (in the Word report)
+
+4) [Other]
+This is actually not that far from the entrance doors, because entrance has double doors. And there is a fire house/extinguisher set on the other side of the door
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -14.09, y 0.22, z 87.36 (walls)
+Seen from: x -17.56, y 1.8, z 86.83, facing -99 degrees, pitch -24
+Photos: 5 (in the Word report)
+
+5) [Other]
+(no text)
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -11.67, y 0.18, z 78.23 (floors)
+Seen from: x -14.14, y 1.8, z 80.37, facing -49 degrees, pitch -26
+Photos: 2 (in the Word report)
+
+6) [Wrong shape or place]
+Open area not closed wall, leading to entrance of Douglas Hyde... Also the wooden panel is curved, will show in next photos
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -15.3, y 1.11, z 79.75 (walls)
+Seen from: x -14.14, y 1.8, z 80.37, facing 62 degrees, pitch -28
+Photos: 1 (in the Word report)
+
+7) [Wrong shape or place]
+This is wider than it is now... It is a wider corridor inside main building
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -8.97, y 0.18, z 76.81 (floors)
+Seen from: x -13.75, y 1.8, z 76.53, facing -93 degrees, pitch -19
+Photos: 1 (in the Word report)
+
+8) [Other]
+The wooden social science block is bigger and it sits between both gates of Douglas Hyde, it is curved on one side that faces outwards, and on the sides it is flat, entrance on side.
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -15.27, y 0.8, z 76.18 (fittings)
+Seen from: x -11.75, y 1.8, z 75.45, facing 102 degrees, pitch -15
+Photos: 5 (in the Word report)
+
+9) [Other]
+There is a TV on this wall and a wooden bench in front
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -8.66, y 0.7, z 72.88 (walls)
+Seen from: x -14.89, y 1.8, z 76.63, facing -59 degrees, pitch -9
+Photos: 1 (in the Word report)
+
+10) [Missing]
+The canteen area is enclosed by these red ribbon and steel pillars, with some areas left to enter the seating ... But mostly blocked
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -8.46, y 0.18, z 67.01 (floors)
+Seen from: x -9.67, y 1.8, z 68.81, facing -34 degrees, pitch -37
+Photos: 1 (in the Word report)
+
+11) [Other]
+Wooden seats missing
+Where: Main Building, Ground Floor, inside, Student Canteen
+Point: x -6.33, y 0.18, z 70.95 (floors)
+Seen from: x -9.67, y 1.8, z 68.81, facing -123 degrees, pitch -22
+Photos: 1 (in the Word report)
+
+12) [Wrong shape or place] Engineering Building, outside (screenshot from Discord, 22 December)
+The windows are not transparent, and that is weird. All the glass windows should be see through: from inside you see outside, and from outside you see in. Marked in red on the screenshot: the long front with rows of windows, the wall between the two glazed atria, and the windows and door by the entrance. An arrow on the tall glazed atrium front says "Transparent".
+```
