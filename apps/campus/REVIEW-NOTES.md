@@ -348,4 +348,7 @@ The windows are not transparent, and that is weird. All the glass windows should
 
 13) [Wrong shape or place] Engineering Building, Level 1, V204 (his lab), Discord 22 December
 A 360 shot from a camera hung from the ceiling is to follow, for the layout. The white tables stand in a particular arrangement that needs correcting, and so do the steel pillars, which are spread round the lab in different places and hold up the roof. Everyone has a different monitor; shelves and computers come in different shapes and sizes. There is a whiteboard, a projector that does not work, blinds that go up and down, and windows on other sides too. All desks should look as they do on a normal working day. No people (his answer, 22 December).
+
+13a) V204, from three 360 shots (Insta360, 22 December, kept on the PC), taken at desk height
+My reading, sent to Sahir as a plan sketch for correction: lilac walls with windows east (fields), north (court) and either side of the door on the south; the west wall is white with the red poster boards and a plain red banner by the door corner, the whiteboard, then a grey cabinet. By the door: a curved white desk, a grey roller cabinet, small timber topped tables, and a black board standing by the south wall. White desks with grey frames (some with curved fronts) along the windows, pedestals, mixed monitors and towers, everyday clutter. A wire trolley with stacked boxes. About five steel poles, floor to ceiling. Least sure: the desk rows along the north and east walls, and where the poles stand.
 ```
