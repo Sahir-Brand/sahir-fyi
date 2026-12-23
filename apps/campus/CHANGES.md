@@ -22,6 +22,14 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.8.0, 23 December 2026
+Asked for by Sahir: walk inside four more buildings, done one a night job at a time. First, Applied Polymer Technologies.
+- **Upstream: always on the map** (`src/main.js`). A building that can be walked through is shown by default and listed with the main buildings. This covers Applied Polymer Technologies, the John McCormack Building, the HTL Building and the Mary Ward Centre as each gets its inside.
+- **Upstream: Applied Polymer Technologies inside** (`src/inside.js`). In by the front door on the east side, which the map draws as one narrow door and is made a pair, 1.8 m wide. A small lobby leads to the corridors, which run along the front and west through the building to the toilets at the far end. Every room has its name on its door. Reception has a desk and chair; the labs, offices and the big hall stay closed, because nothing yet says what is in them.
+- **Upstream: one storey buildings** (`src/inside.js`). A building with a single floor takes its storey height from its own settings.
+- **Upstream: a short reception desk** (`src/inside-fit.js`). Where a reception room is too small for the full desk, a short one with one chair stands in its place. Rooms with space for the full desk are unchanged.
+- Not done: the building's real finishes and fittings. They can follow from photos or a review, as Jim's did for the Engineering Building.
+
 ### v0.7.3, 22 December 2026
 Asked for by Sahir: V204 laid out as it really is.
 - **Upstream: V204** (`src/life/engineering.js`). Ten big tables where Sahir drew them on a plan from his 360 shots, each two rectangular tables pushed together, with chairs round them and a screen (or two, or a laptop), a computer, a keyboard and odds and ends at every place, all a little different. Lilac on three walls with roller blinds at different heights, windows either side of the door, the red poster boards and a plain banner by the door, the whiteboard, the projector (off), a bookcase, a grey cupboard, the wire rack, a roller cabinet, two small timber tables, a black board, a trolley of boxes and five steel poles. No people, nothing on the screens.

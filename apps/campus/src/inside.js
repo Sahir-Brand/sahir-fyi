@@ -121,6 +121,21 @@ const CONFIG = {
     // the hall is glazed along the north side and round both ends as far as the ridge; the south is solid
     outer: (u, v) => (v < 0 ? 'glass' : 'wall'),
   },
+  // The four buildings below have no photos or reviews yet, so they are fitted from the plan alone: the corridors,
+  // doors and stairs the map draws, and plain furniture only in the rooms whose names say what they are for.
+  polymer: {
+    // u runs north along the east front, v runs west
+    origin: [-156.5, -49.4],
+    un: [-0.0349, -0.99939],
+    vn: [-0.99939, 0.0349],
+    open: { 'Reception APT': 'desk' },
+    names: { 'Reception APT': 'Reception' },
+    // the unnamed lobby inside the front door
+    tags: [{ j: 0, uv: [15.1, 0.9], n: 'Entrance', fit: 'entrance' }],
+    // the front door on the east side, drawn as a single narrow door: a pair, like the other buildings' ways in
+    doorways: [{ at: [13.6, 1.1], w: 1.8, alone: true }],
+    height: 4.2, // one storey only: how high it is from floor to floor
+  },
 };
 
 export const hasInside = (id) => !!CONFIG[id];
@@ -399,7 +414,7 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
   const toUV = (x, z) => [(x - ox) * unx + (z - oz) * unz, (x - ox) * vnx + (z - oz) * vnz];
   const toXZ = (u, v) => [ox + u * unx + v * vnx, oz + u * unz + v * vnz];
   const P = (u, v, y) => { const [x, z] = toXZ(u, v); return [x, y, z]; };
-  const H = floorY[1] - floorY[0];
+  const H = floorY.length > 1 ? floorY[1] - floorY[0] : cfg.height || 4.2;
   const CEIL = H - SLAB;
   const top = building.floors.length - 1;
 
