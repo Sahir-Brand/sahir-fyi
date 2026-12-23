@@ -163,6 +163,16 @@ const CONFIG = {
     flight: { j: 0, foot: [29.6, 31.0], dir: 1, along: 'v' },
     cuts: [{ j: 1, uv: [[28.55, 30.7], [30.65, 30.7], [30.65, 38.9], [28.55, 38.9]], c: [29.6, 35] }],
   },
+  maryward: {
+    // u runs south along the building, v runs east
+    origin: [-134.95, -26.95],
+    un: [-0.3665, 0.93042],
+    vn: [0.93042, 0.3665],
+    // the lecture theatre has raked rows down to the front, the meeting and collaboration rooms have tables
+    open: { 'S20 - Lecture Theatre': 'theatre', 'S21 - Meeting Room': 'tables', 'Collaboration Room': 'tables' },
+    names: { 'S20 - Lecture Theatre': 'Lecture Theatre S20', 'S21 - Meeting Room': 'Meeting Room S21' },
+    rake: { R0: 3.6, GO: 1.0, RISE: 0.12, ROWS: 8 },
+  },
 };
 
 export const hasInside = (id) => !!CONFIG[id];

@@ -22,6 +22,11 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.8.3, 23 December 2026
+The last of the four buildings: the Mary Ward Centre for Science.
+- **Upstream: Mary Ward Centre inside** (`src/inside.js`). In by the main door on the ground floor. The Collaboration Room is a wide open space with tables and chairs, and the meeting room S21 has tables too. Lecture theatre S20 has curved rows stepping down to the front, like the Douglas Hyde Theatre, and like it is shown in use, with a lecturer and students. One stair joins the ground floor to Level 1 and another joins Level 1 to Level 2, where the corridors run past the rooms, each with its number on the door. Rooms whose use the map does not give stay closed.
+- Not done: the map marks two more stairs, one on the ground floor only and one between Level 1 and Level 2 that could not be fitted where the map puts it, so they are left out. The lift only stops on the ground floor for now, so the stairs are the way up. The building's floor plan is drawn too small on Mappedin and scaled up by the data build, so its rooms are the right size but may sit a little off their real places.
+
 ### v0.8.2, 23 December 2026
 The third of the four buildings: the HTL Building.
 - **Upstream: HTL Building inside** (`src/inside.js`). In by the main door at the north end or by a pair of doors further south, by the lift. The corridors run the length of the ground floor, past the toilets and the lift, to the Training Restaurant, which has rows of tables and chairs and rises through Level 1. Upstairs, the corridors lead past the rooms, each with its number on the door. Rooms whose use the map does not give stay closed.
