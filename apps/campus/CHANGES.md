@@ -22,6 +22,12 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.8.1, 23 December 2026
+The second of the four buildings: the John McCormack Building.
+- **Upstream: John McCormack Building inside** (`src/inside.js`). In by the main door on the west side. The Multi Purpose Hall rises through both floors under a roof light, and the Students Union has rows of tables and chairs, as does the meeting room. The stair by the Stage joins the ground floor to Level 1, where the corridor runs past the offices, with their names on the doors, to the Stage, which is open and left clear. The lift joins both floors too. Offices and the rooms whose use the map does not give stay closed.
+- **Upstream: walls the map draws where none stands** (`src/inside.js`, setting `dropWalls`). The map draws the stair by the Stage as a wall across its room on Level 1, which blocked the way up. That wall is left out, and the stair is modelled in its place.
+- Not done: the second stair, at the south end, sits in a corridor 1.5 m wide on the map, too narrow for a stair to be fitted, so it is left out. The real finishes and fittings can follow from photos or a review.
+
 ### v0.8.0, 23 December 2026
 Asked for by Sahir: walk inside four more buildings, done one a night job at a time. First, Applied Polymer Technologies.
 - **Upstream: always on the map** (`src/main.js`). A building that can be walked through is shown by default and listed with the main buildings. This covers Applied Polymer Technologies, the John McCormack Building, the HTL Building and the Mary Ward Centre as each gets its inside.

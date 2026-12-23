@@ -42,6 +42,7 @@ const turned = (origin, angle) => ({ origin, un: [Math.cos(angle), Math.sin(angl
 //                   `at` (u, v) is corridor on the far side of the line v = `v` and walkway on the near side, with glazing
 //                   along the line and a glass door to the walkway from u = door[0] to door[1]
 //   doorAt          doors put where they stand: on floor j, from `a` to `b` (u, v). Any door already there goes.
+//   dropWalls       inside walls the map draws where none stands (a stair's own outline, say): on floor j, the wall through `at` (u, v)
 //   doorLooks       how the doors near a point (j, u, v) are made: see doorSet() and shutDoor()
 //   mainDoor        the main way in is the widest outside door at least this wide, where only one door is open
 //   kinds           what a wall is, whatever is on its sides: on floors j, in the box u, v
@@ -135,6 +136,18 @@ const CONFIG = {
     // the front door on the east side, drawn as a single narrow door: a pair, like the other buildings' ways in
     doorways: [{ at: [13.6, 1.1], w: 1.8, alone: true }],
     height: 4.2, // one storey only: how high it is from floor to floor
+  },
+  mccormack: {
+    // u runs south along the hall, v runs east
+    origin: [113.8, 22.34],
+    un: [-0.31730, 0.94832],
+    vn: [0.94832, 0.31730],
+    // the hall rises through both floors (the map leaves an opening over it upstairs, walled in and roofed);
+    // the Students Union has tables, the meeting room a table, the stage is left clear
+    open: { 'Multi Purpose hall': true, 'Students Union': 'tables', 'Meeting Room': 'tables', Stage: true },
+    names: { 'Multi Purpose hall': 'Multi Purpose Hall' },
+    // the map draws the stair by the Stage as a wall across its room upstairs; the stair is modelled in its place
+    dropWalls: [{ j: 1, at: [7.82, 42] }],
   },
 };
 
@@ -513,6 +526,11 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     });
     let plan = j === 0 && cfg.doorways ? oneOpening(floor, cfg.doorways) : floor;
     for (const d of cfg.doorAt || []) if (d.j === j) plan = doorAt(plan, d);
+    for (const w of cfg.dropWalls || []) {
+      if (w.j !== j) continue;
+      const [px, pz] = toXZ(...w.at);
+      plan = { ...plan, walls: plan.walls.filter((q) => q[0] || distToSeg(px, pz, q[1], q[2], q[3], q[4]) > 0.3) };
+    }
     return { floor: plan, j, y: baseY + floorY[j], solid: spaces.filter((s) => s.k !== 'void'), voids: spaces.filter((s) => s.k === 'void'), segs: [], doors: [], plates: [], seats: [], screens: [] };
   });
   for (const tag of cfg.tags || []) {
