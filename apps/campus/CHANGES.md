@@ -22,6 +22,32 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.8.3, 23 December 2026
+The last of the four buildings: the Mary Ward Centre for Science.
+- **Upstream: Mary Ward Centre inside** (`src/inside.js`). In by the main door on the ground floor. The Collaboration Room is a wide open space with tables and chairs, and the meeting room S21 has tables too. Lecture theatre S20 has curved rows stepping down to the front, like the Douglas Hyde Theatre, and like it is shown in use, with a lecturer and students. One stair joins the ground floor to Level 1 and another joins Level 1 to Level 2, where the corridors run past the rooms, each with its number on the door. Rooms whose use the map does not give stay closed.
+- Not done: the map marks two more stairs, one on the ground floor only and one between Level 1 and Level 2 that could not be fitted where the map puts it, so they are left out. The lift only stops on the ground floor for now, so the stairs are the way up. The building's floor plan is drawn too small on Mappedin and scaled up by the data build, so its rooms are the right size but may sit a little off their real places.
+
+### v0.8.2, 23 December 2026
+The third of the four buildings: the HTL Building.
+- **Upstream: HTL Building inside** (`src/inside.js`). In by the main door at the north end or by a pair of doors further south, by the lift. The corridors run the length of the ground floor, past the toilets and the lift, to the Training Restaurant, which has rows of tables and chairs and rises through Level 1. Upstairs, the corridors lead past the rooms, each with its number on the door. Rooms whose use the map does not give stay closed.
+- **Upstream: the stair by the lift.** The map draws it on the ground floor as a narrow strip walled off from the hall, too narrow for a stair to be fitted there. It is one straight open stair in its place, with a half landing, rising east, and an opening with a balustrade over it on Level 1. The lift joins both floors too.
+- **Upstream: an open stair along either direction** (`src/inside.js`, setting `flight`). A stair placed by hand can now rise along v as well as u (`along: 'v'`).
+- Not done: the two other stairs the map marks are on the ground floor only, with nothing above them on Level 1, so they are left out. Where the real stair by the lift stands and which way it rises is from the plan, not a photo.
+
+### v0.8.1, 23 December 2026
+The second of the four buildings: the John McCormack Building.
+- **Upstream: John McCormack Building inside** (`src/inside.js`). In by the main door on the west side. The Multi Purpose Hall rises through both floors under a roof light, and the Students Union has rows of tables and chairs, as does the meeting room. The stair by the Stage joins the ground floor to Level 1, where the corridor runs past the offices, with their names on the doors, to the Stage, which is open and left clear. The lift joins both floors too. Offices and the rooms whose use the map does not give stay closed.
+- **Upstream: walls the map draws where none stands** (`src/inside.js`, setting `dropWalls`). The map draws the stair by the Stage as a wall across its room on Level 1, which blocked the way up. That wall is left out, and the stair is modelled in its place.
+- Not done: the second stair, at the south end, sits in a corridor 1.5 m wide on the map, too narrow for a stair to be fitted, so it is left out. The real finishes and fittings can follow from photos or a review.
+
+### v0.8.0, 23 December 2026
+Asked for by Sahir: walk inside four more buildings, done one a night job at a time. First, Applied Polymer Technologies.
+- **Upstream: always on the map** (`src/main.js`). A building that can be walked through is shown by default and listed with the main buildings. This covers Applied Polymer Technologies, the John McCormack Building, the HTL Building and the Mary Ward Centre as each gets its inside.
+- **Upstream: Applied Polymer Technologies inside** (`src/inside.js`). In by the front door on the east side, which the map draws as one narrow door and is made a pair, 1.8 m wide. A small lobby leads to the corridors, which run along the front and west through the building to the toilets at the far end. Every room has its name on its door. Reception has a desk and chair; the labs, offices and the big hall stay closed, because nothing yet says what is in them.
+- **Upstream: one storey buildings** (`src/inside.js`). A building with a single floor takes its storey height from its own settings.
+- **Upstream: a short reception desk** (`src/inside-fit.js`). Where a reception room is too small for the full desk, a short one with one chair stands in its place. Rooms with space for the full desk are unchanged.
+- Not done: the building's real finishes and fittings. They can follow from photos or a review, as Jim's did for the Engineering Building.
+
 ### v0.7.3, 22 December 2026
 Asked for by Sahir: V204 laid out as it really is.
 - **Upstream: V204** (`src/life/engineering.js`). Ten big tables where Sahir drew them on a plan from his 360 shots, each two rectangular tables pushed together, with chairs round them and a screen (or two, or a laptop), a computer, a keyboard and odds and ends at every place, all a little different. Lilac on three walls with roller blinds at different heights, windows either side of the door, the red poster boards and a plain banner by the door, the whiteboard, the projector (off), a bookcase, a grey cupboard, the wire rack, a roller cabinet, two small timber tables, a black board, a trolley of boxes and five steel poles. No people, nothing on the screens.
