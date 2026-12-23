@@ -30,7 +30,7 @@ const turned = (origin, angle) => ({ origin, un: [Math.cos(angle), Math.sin(angl
 //   cuts            openings the map draws as floor: on floor j, a ring of (u, v) points round the opening and `c`, a
 //                   point inside it. The map's walls in it go, a rail stands on every edge bar those in `bare`.
 //   flight          one straight open stair placed by hand: on floor j, the middle of its foot (u, v), rising along
-//                   +u (dir 1) or -u (dir -1). The map's own stair there is left out.
+//                   +u (dir 1) or -u (dir -1), or along v with `along: 'v'`. The map's own stair there is left out.
 //   stairStyle      colours of the open stairs: steel, tread, handrail, soffit
 //   glassAt         walls within r of a point (u, v, r) are glazed, in frames of `frame`
 //   leafDoors       open doorways near these points (u, v) get a pair of timber doors standing open
@@ -148,6 +148,20 @@ const CONFIG = {
     names: { 'Multi Purpose hall': 'Multi Purpose Hall' },
     // the map draws the stair by the Stage as a wall across its room upstairs; the stair is modelled in its place
     dropWalls: [{ j: 1, at: [7.82, 42] }],
+  },
+  htl: {
+    // u runs south along the building, v runs east
+    origin: [143.51, 69.2],
+    un: [-0.34202, 0.93969],
+    vn: [0.93969, 0.34202],
+    // the training restaurant: rows of tables and chairs, open up through Level 1 under its own roof
+    open: { 'Training restaurant': 'tables' },
+    names: { 'Training restaurant': 'Training Restaurant' },
+    // the main stair, by the lift: the map draws it on the ground floor as a strip walled off from the hall, too narrow
+    // for its own stair to be fitted, so it is one straight open flight rising east, with an opening over it upstairs
+    dropWalls: [{ j: 0, at: [30.0, 33.5] }],
+    flight: { j: 0, foot: [29.6, 31.0], dir: 1, along: 'v' },
+    cuts: [{ j: 1, uv: [[28.55, 30.7], [30.65, 30.7], [30.65, 38.9], [28.55, 38.9]], c: [29.6, 35] }],
   },
 };
 
@@ -1048,10 +1062,11 @@ export function createInside({ scene, camera, canvas, building, floorY, baseY, o
     }
   }
   if (cfg.flight) {
-    const { j, foot, dir } = cfg.flight;
+    const { j, foot, dir, along } = cfg.flight;
     const r1 = FLIGHT.going * FLIGHT.steps, run = r1 * 2 + FLIGHT.land;
     const [fx, fz] = toXZ(...foot);
-    const ax = unx * dir, az = unz * dir, cx = vnx, cz = vnz;
+    const byV = along === 'v';
+    const ax = (byV ? vnx : unx) * dir, az = (byV ? vnz : unz) * dir, cx = byV ? unx : vnx, cz = byV ? unz : vnz;
     const rise = (s) => (s <= r1 ? ((s / r1) * H) / 2 : s <= r1 + FLIGHT.land ? H / 2 : H / 2 + (((s - r1 - FLIGHT.land) / r1) * H) / 2);
     flights.push({
       j, run, r1, half: FLIGHT.half, rise,

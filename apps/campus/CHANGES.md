@@ -22,6 +22,13 @@ This writes the built page into `apps/site/campus/`. Commit both the source chan
 
 ## Versions
 
+### v0.8.2, 23 December 2026
+The third of the four buildings: the HTL Building.
+- **Upstream: HTL Building inside** (`src/inside.js`). In by the main door at the north end or by a pair of doors further south, by the lift. The corridors run the length of the ground floor, past the toilets and the lift, to the Training Restaurant, which has rows of tables and chairs and rises through Level 1. Upstairs, the corridors lead past the rooms, each with its number on the door. Rooms whose use the map does not give stay closed.
+- **Upstream: the stair by the lift.** The map draws it on the ground floor as a narrow strip walled off from the hall, too narrow for a stair to be fitted there. It is one straight open stair in its place, with a half landing, rising east, and an opening with a balustrade over it on Level 1. The lift joins both floors too.
+- **Upstream: an open stair along either direction** (`src/inside.js`, setting `flight`). A stair placed by hand can now rise along v as well as u (`along: 'v'`).
+- Not done: the two other stairs the map marks are on the ground floor only, with nothing above them on Level 1, so they are left out. Where the real stair by the lift stands and which way it rises is from the plan, not a photo.
+
 ### v0.8.1, 23 December 2026
 The second of the four buildings: the John McCormack Building.
 - **Upstream: John McCormack Building inside** (`src/inside.js`). In by the main door on the west side. The Multi Purpose Hall rises through both floors under a roof light, and the Students Union has rows of tables and chairs, as does the meeting room. The stair by the Stage joins the ground floor to Level 1, where the corridor runs past the offices, with their names on the doors, to the Stage, which is open and left clear. The lift joins both floors too. Offices and the rooms whose use the map does not give stay closed.
