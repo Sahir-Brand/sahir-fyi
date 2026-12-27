@@ -427,6 +427,10 @@
      "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pimax-crystal-super.png",
+    "u": "https://pimax.com/pages/pimax-crystal-super"
    }
   },
   {
@@ -473,7 +477,11 @@
     ],
     "d": "2026-12-15"
    },
-   "yn": "announced December 2024, shipped February 2026"
+   "yn": "announced December 2024, shipped February 2026",
+   "th": {
+    "f": "pimax-dream-air.png",
+    "u": "https://jp.pimax.com/en/products/pimax-dream-air"
+   }
   },
   {
    "n": "Pimax Dream Air SE",
@@ -516,7 +524,11 @@
     ],
     "d": "2026-12-15"
    },
-   "yn": "shipped May 2026"
+   "yn": "shipped May 2026",
+   "th": {
+    "f": "pimax-dream-air-se.jpg",
+    "u": "https://jp.pimax.com/collections/dream-air-collection"
+   }
   },
   {
    "n": "Shiftall MeganeX Business Edition",
@@ -601,6 +613,10 @@
      "https://en.shiftall.net/products/meganex8k"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "shiftall-meganex-superlight-8k.png",
+    "u": "https://shop.shiftall.net/en-us/collections/meganex"
    }
   },
   {
@@ -1098,6 +1114,10 @@
      "https://www.businesswire.com/news/home/20230530005121/en/5461811/Lenovo-ThinkReality-VRX-is-Now-Available-in-Select-Markets-Worldwide"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "lenovo-thinkreality-vrx.png",
+    "u": "https://psref.lenovo.com/Detail/ThinkReality/ThinkReality_VRX?M=12DE0000GE"
    }
   },
   {
@@ -1193,6 +1213,10 @@
      "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "lynx-r2.png",
+    "u": "https://lynx-r.com/shop/"
    }
   },
   {
@@ -1784,6 +1808,10 @@
      "https://developer.varjo.com/docs/native/eye-tracking"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "varjo-xr-3.png",
+    "u": "https://varjo.com/blog/the-ultimate-remote-work-experience-i-wore-the-varjo-xr-3-headset-for-an-entire-workday"
    }
   },
   {
@@ -1928,6 +1956,10 @@
      "https://developer.varjo.com/docs/native/eye-tracking"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "varjo-xr-4-focal-edition.png",
+    "u": "https://varjo.com/case-studies/beyond-the-headset-how-varjo-alpha-helped-entrol-maximize-their-xr-simulators-performance"
    }
   },
   {
@@ -2155,7 +2187,11 @@
     "d": "2026-12-15"
    },
    "st": "discontinued, says Epson Ireland",
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "epson-moverio-bt-35e.png",
+    "u": "https://www.epson.be/fr_BE/produits/casque-de-r%C3%A9alit%C3%A9-augment%C3%A9e/lunettes-vid%C3%A9o-transparentes/moverio-bt-35e-solution-pack/p/34454"
+   }
   },
   {
    "n": "Epson Moverio BT-40S",
@@ -2246,7 +2282,11 @@
    "k": "w",
    "ku": [
     "https://www.epson.eu/p/36980"
-   ]
+   ],
+   "th": {
+    "f": "epson-moverio-bt-45cs.png",
+    "u": "https://news.epson.com/multimedia/augmented-reality-smart-glasses/moverio-bt-45cs"
+   }
   },
   {
    "n": "Even Realities G1",
@@ -2372,7 +2412,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "halliday-glasses.png",
+    "u": "https://hallidayglobal.com/products/halliday-glasses"
+   }
   },
   {
    "n": "INMO Air 3",
@@ -2808,7 +2852,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "rayneo-air-3s-pro.png",
+    "u": "https://uk.rayneo.com/products/cinema-unleashed-air-3s-pro-pocket-tv"
+   }
   },
   {
    "n": "RayNeo X2",
@@ -2990,7 +3038,11 @@
     "d": "2026-12-15"
    },
    "yn": "announced August 2023, with pre orders",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "realwear-navigator-z1.png",
+    "u": "https://www.realwear.com/press-releases/realwear-receives-industry-support-for-intrinsically-safe-realwear-navigator-z1"
+   }
   },
   {
    "n": "Rokid Air Pro",
@@ -3425,7 +3477,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "viture-luma.png",
+    "u": "https://www.viture.com/product/viture-luma-xr-glasses"
+   }
   },
   {
    "n": "VITURE Luma Pro",
@@ -3483,7 +3539,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "viture-luma-ultra.png",
+    "u": "https://shop.viture.com/products/viture-luma-ultra-xr-glasses"
+   }
   },
   {
    "n": "VITURE One",
@@ -3612,7 +3672,11 @@
     "d": "2026-12-15"
    },
    "yn": "announced August 2025, shipped February 2026",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-lx1.png",
+    "u": "https://www.vuzix.com/products/vuzix-lx1-smart-glasses"
+   }
   },
   {
    "n": "Vuzix M400",
@@ -3702,7 +3766,11 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-m4000.png",
+    "u": "https://www.vuzix.com/products/m4000-smart-glasses"
+   }
   },
   {
    "n": "Vuzix Shield",
@@ -3750,7 +3818,11 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-shield.jpg",
+    "u": "https://www.vuzix.com/products/vuzix-shield-smart-glasses"
+   }
   },
   {
    "n": "Vuzix Ultralite",
@@ -3836,7 +3908,11 @@
    },
    "pn": "at general availability, November 2024",
    "yn": "introduced January 2024, general sale November 2024",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-z100.png",
+    "u": "https://support.vuzix.com/"
+   }
   },
   {
    "n": "XREAL 1S",
@@ -4120,7 +4196,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-one.png",
+    "u": "https://jp.shop.xreal.com/collections/ar-glassess"
+   }
   },
   {
    "n": "XREAL One Pro",
@@ -4147,7 +4227,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-one-pro.png",
+    "u": "https://jp.shop.xreal.com/products/xreal-one-pro"
+   }
   },
   {
    "n": "Oakley Meta HSTN",
@@ -4350,6 +4434,11 @@
      "https://mixed-news.com/en/creal-clarity/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "creal-clarity.png",
+    "u": "https://creal.com/2025/01/21/one-major-step-towards-ar-glasses/",
+    "n": "the 2021 and 2025 prototypes side by side"
    }
   },
   {
@@ -4612,6 +4701,10 @@
      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pimax-crystal-pro.png",
+    "u": "https://eu.pimax.com/products/crystal-pro"
    }
   },
   {
@@ -4724,6 +4817,10 @@
      "https://techcrunch.com/2024/08/08/looking-glass-new-lineup-includes-a-300-phone-sized-holographic-display/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "looking-glass-go.jpg",
+    "u": "https://checkout.lookingglassfactory.com/products/looking-glass-go"
    }
   },
   {
@@ -4777,6 +4874,10 @@
      "https://news.acer.com/new-acer-spatiallabs-view-pro-27-display-elevates-glasses-free-stereoscopic-3d-experiences"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "acer-spatiallabs-view-pro-27.png",
+    "u": "https://news.acer.com/new-acer-spatiallabs-view-pro-27-display-elevates-glasses-free-stereoscopic-3d-experiences"
    }
   },
   {
@@ -4877,6 +4978,10 @@
      "https://www.uploadvr.com/bhaptics-tactsuit-pro-tactsuit-air-tactsleeve/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "bhaptics-tactsuit-pro.jpg",
+    "u": "https://www.bhaptics.com/tactsuit/fps-bundle/"
    }
   },
   {
@@ -4983,6 +5088,10 @@
      "https://www.freethink.com/ar-vr/galea-beta"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "openbci-galea.png",
+    "u": "https://openbci.com/index.php/downloads"
    }
   },
   {
@@ -5091,6 +5200,10 @@
      "https://www.sportsvideo.org/2023/07/06/sony-electronics-announces-mobile-motion-capture-system-mocopi-in-the-u-s-market/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-mocopi.png",
+    "u": "https://store.sony.com.sg/products/mocopi"
    }
   },
   {
@@ -5277,6 +5390,10 @@
      "https://news.siemens.com/en-us/siemens-sony-ces-2025/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-srh-s1.png",
+    "u": "https://www.sony.com/ja/SonyInfo/design/gallery/SRH-S1/"
    }
   },
   {
@@ -5427,7 +5544,11 @@
     ],
     "d": "2026-12-15"
    },
-   "mk": "US"
+   "mk": "US",
+   "th": {
+    "f": "warby-parker-intelligent-eyewear.png",
+    "u": "https://www.warbyparker.com/intelligent-eyewear"
+   }
   }
  ],
  "reviewed": "2026-12-15"

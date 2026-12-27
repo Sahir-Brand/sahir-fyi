@@ -159,9 +159,10 @@
   function fill(d) {
     var rows = [["Year", year(d)], ["Launch price", price(d)], ["Weight", weight(d)], ["Into Unity", OUT[d.out]]];
     if (d.v) rows.splice(3, 0, ["In a headset", Math.round(ppd(d)) + " pixels per degree" + (d.half ? ", over half the view" : "")]);
-    card.innerHTML = '<button type="button" class="xs-card__x" aria-label="Close">&times;</button><h4>' + esc(full(d)) + '</h4><span class="xs-card__sub xs-c' + d.pt + '"><span class="xs-key"></span>' + esc(PT[d.pt] + ": " + d.fam.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })) + "</span>" + tags(d) +
+    card.innerHTML = '<button type="button" class="xs-card__x" aria-label="Close">&times;</button>' + (d.th ? '<figure class="xs-card__pic"><img src="assets/img/xr-thumbs/' + esc(d.th.f) + '" alt="' + esc(full(d)) + '" loading="lazy"></figure>' : "") + '<h4>' + esc(full(d)) + '</h4><span class="xs-card__sub xs-c' + d.pt + '"><span class="xs-key"></span>' + esc(PT[d.pt] + ": " + d.fam.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })) + "</span>" + tags(d) +
       "<p>" + esc(d.k) + ".</p><dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd" + (r[1] ? ">" + esc(r[1]) : ' class="xs-none">not confirmed') + "</dd>"; }).join("") + "</dl><p>" + esc(d.why) + "</p>" +
-      (d.lim ? "<p><b>Watch out:</b> " + esc(d.lim.charAt(0).toLowerCase() + d.lim.slice(1)) + "</p>" : "") + "<p>Source: " + links(d) + "</p>";
+      (d.lim ? "<p><b>Watch out:</b> " + esc(d.lim.charAt(0).toLowerCase() + d.lim.slice(1)) + "</p>" : "") + "<p>Source: " + links(d) + "</p>" +
+      (d.th ? "<p>Picture" + (d.th.n ? " (" + esc(d.th.n) + ")" : "") + ': <a href="' + esc(d.th.u) + '" target="_blank" rel="noopener">' + esc(host(d.th.u)) + "</a></p>" : "");
     card.querySelector(".xs-card__x").addEventListener("click", function () { hide(true); });
   }
   function place(x, y) {

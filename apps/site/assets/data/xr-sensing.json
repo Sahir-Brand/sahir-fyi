@@ -155,7 +155,11 @@
    "u": [
     "https://www.newsshooter.com/2018/08/21/insta360-pro-2-announced/",
     "https://www.engadget.com/2018/08/21/insta360-pro-2-8k-3d-vr-flowstate-stabilization/"
-   ]
+   ],
+   "th": {
+    "f": "insta360-pro-2.png",
+    "u": "https://store.insta360.com/product/Pro_2"
+   }
   },
   {
    "n": "ONE X",
@@ -256,7 +260,11 @@
    "u": [
     "https://360rumors.com/kandao-obisidan-pro-12k-3d-360-camera-launched-surprises/?amp=1",
     "https://store-static.kandaovr.com/Obsidian-Pro/tech-spec/"
-   ]
+   ],
+   "th": {
+    "f": "kandao-obsidian-pro.jpg",
+    "u": "https://www.kandaovr.com/Obsidian-Pro/tech-spec"
+   }
   },
   {
    "n": "X3",
@@ -592,7 +600,11 @@
    "why": "Scan by walking: no tripod and no stops.",
    "u": [
     "https://atgusa.com/product_specs/leica-blk2go-product-specifications/"
-   ]
+   ],
+   "th": {
+    "f": "leica-geosystems-blk2go.png",
+    "u": "https://shop.leica-geosystems.com/reality-capture/must-have-resources-become-reality-capture-pro"
+   }
   },
   {
    "n": "Pro3",
@@ -820,7 +832,11 @@
    "u": [
     "https://vision-systems.com/cameras-accessories/article/16746343/flir-one-infrared-camera-for-the-iphone-officially-launches",
     "https://optics.org/news/flir-launches-one-thermal-imager-for-iphone"
-   ]
+   ],
+   "th": {
+    "f": "flir-one.png",
+    "u": "https://www.flir.com/de-de/products/flir-one-gen-1/"
+   }
   },
   {
    "n": "ONE Edge Pro",
@@ -888,7 +904,11 @@
    "era": 1,
    "u": [
     "https://www.creaform3d.com/en/resources/blog/the-handyscan-3d-by-creaform-two-decades-of-3d-scanning-leadership"
-   ]
+   ],
+   "th": {
+    "f": "creaform-handyscan-3d.png",
+    "u": "https://www.creaform3d.com/fr/resources/blog/the-handyscan-3d-by-creaform-two-decades-of-3d-scanning-leadership"
+   }
   },
   {
    "n": "Eva",
@@ -907,7 +927,11 @@
    "u": [
     "https://en.wikipedia.org/wiki/Artec_3D",
     "https://www.artec3d.com/portable-3d-scanners/artec-eva"
-   ]
+   ],
+   "th": {
+    "f": "artec-3d-eva.png",
+    "u": "https://www.artec3d.com/3d-scanning-solutions/medical-device-manufacturing"
+   }
   },
   {
    "n": "Structure Sensor",
@@ -942,7 +966,11 @@
    "why": "Sees further than the infrared depth cameras of its time.",
    "u": [
     "https://newatlas.com/stereolabs-zed-camera-long-range-3d-vision-sensor/37774"
-   ]
+   ],
+   "th": {
+    "f": "stereolabs-zed.png",
+    "u": "https://docs.stereolabs.com/docs/products"
+   }
   },
   {
    "n": "Leo",
@@ -1300,7 +1328,11 @@
     "https://www.sony.jp/CorporateCruise/Press/202211/22-1129/",
     "https://www.gamedeveloper.com/extended-reality/sony-launces-motion-tracking-bands-for-vr-and-mocap-use",
     "https://techradar.com/news/sony-is-ready-to-motion-capture-its-way-into-the-metaverse-but-only-in-japan"
-   ]
+   ],
+   "th": {
+    "f": "sony-mocopi.png",
+    "u": "https://store.sony.com.sg/products/mocopi"
+   }
   },
   {
    "n": "Vive Ultimate Tracker",
@@ -1496,7 +1528,11 @@
    "u": [
     "https://uploadvr.com/hp-reverb-g2-omnicept-release-date/",
     "https://roadtovr.com/hp-reverb-g2-omnicept-edition-release-date-price/"
-   ]
+   ],
+   "th": {
+    "f": "hp-reverb-g2-omnicept.png",
+    "u": "https://jp.ext.hp.com/immersive/reverb_g2_omnicept/"
+   }
   },
   {
    "n": "Quantum Metagloves",
@@ -1572,7 +1608,11 @@
     "https://pupil-labs.com/products/neon",
     "https://pupil-labs.com/products/neon/specs",
     "https://yankodesign.com/2023/09/13/innovative-eye-tracking-spectacles-may-hold-the-key-to-building-affordable-spatial-computing-headsets/"
-   ]
+   ],
+   "th": {
+    "f": "pupil-labs-neon.png",
+    "u": "https://pupil-labs.com/products/neon/shop"
+   }
   },
   {
    "n": "Nova 2",
@@ -1646,7 +1686,11 @@
    "u": [
     "https://www.empatica.com/research/e4-sunset/",
     "https://uantwerpen.be/nl/onderzoeksgroep/antwerp-social-lab/research-tools/empatica-wristbands"
-   ]
+   ],
+   "th": {
+    "f": "empatica-e4.png",
+    "u": "https://www.empatica.com/research/e4/"
+   }
   },
   {
    "n": "H10",
@@ -1681,7 +1725,11 @@
    "u": [
     "https://roadtovr.com/varjos-aero-open-brain-computer-bci/",
     "https://skarredghost.com/2022/05/31/galea-openbci-varjo-aero/"
-   ]
+   ],
+   "th": {
+    "f": "openbci-galea.png",
+    "u": "https://openbci.com/index.php/downloads"
+   }
   },
   {
    "n": "Mudra Link",
