@@ -29,6 +29,8 @@
 .xs-bar span{font-size:13px;color:var(--muted);min-width:64px}
 .xs-bar button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--text-2);cursor:pointer}
 .xs-bar button[aria-pressed="true"]{background:var(--accent-wash);border-color:var(--accent);color:var(--text)}
+.xs-count{margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--text)}
+.xs-count[hidden]{display:none}
 .xs-say{margin:4px 0 10px;font-size:15px;line-height:1.5;color:var(--text);max-width:70ch}
 .xs-legend{display:flex;flex-wrap:wrap;gap:5px 16px;margin:0 0 6px;padding:0;list-style:none;font-size:13px;color:var(--text-2)}
 .xs-legend li{display:flex;align-items:center;gap:6px;margin:0}
