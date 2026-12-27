@@ -247,7 +247,7 @@
 .xrv-card__top--photo{grid-template-columns:1fr auto}
 .xrv-card__hl{margin-top:10px;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:100px;border:1px solid #c9971c;background:rgba(242,193,78,.14);color:var(--text);cursor:pointer;pointer-events:auto}
 .xrv-card:not(.is-pinned) .xrv-card__hl{display:none}
-@media (max-width:600px){.xrv__flab{min-width:0;width:100%}.xrv__band{margin-right:0}}
+@media (max-width:600px){.xrv__flab{min-width:0;width:100%}.xrv__band{margin-right:0;max-width:100%}.xrv__band .xrv__flab{width:auto;flex:none}.xrv__band .xrv__sel{min-width:0;flex:0 1 auto}}
 .xrv__fd>summary{cursor:pointer;font-size:14px;color:var(--text);list-style:revert}
 .xrv__sum{font-size:13px;color:var(--muted);font-weight:400}
 .xrv__fd[open]>summary{margin-bottom:10px}
