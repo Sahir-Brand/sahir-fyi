@@ -24,6 +24,10 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function host(u) { return new URL(u).hostname.replace(/^www\d?\./, ""); }
+  function credit(t) {
+    return "Picture" + (t.n ? " (" + esc(t.n) + ")" : "") + ": " + (t.by ? esc(t.by) + ", " : "from ") + '<a href="' + esc(t.u) + '" target="_blank" rel="noopener">' + esc(host(t.u)) + "</a>. Licence: " +
+      (t.lic ? '<a href="' + esc(t.lu) + '" target="_blank" rel="noopener">' + esc(t.lic) + "</a>." : "not confirmed, rights stay with the owner.");
+  }
   function full(d) { return d.m + " " + d.n; }
   function usd(n) { return "$" + (n % 1 ? n.toFixed(2) : String(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function price(d) { return d.p ? (d.pn && /^About/.test(d.pn) ? "About " : "") + usd(d.p) + (d.pn && d.pn !== "About" ? " (" + d.pn.replace(/^About, /, "").replace(/^([A-Z])(?=[a-z ])/, function (c) { return c.toLowerCase(); }) + ")" : "") : d.pn || ""; }
@@ -162,7 +166,7 @@
     card.innerHTML = '<button type="button" class="xs-card__x" aria-label="Close">&times;</button>' + (d.th ? '<figure class="xs-card__pic"><img src="assets/img/xr-thumbs/' + esc(d.th.f) + '" alt="' + esc(full(d)) + '" loading="lazy"></figure>' : "") + '<h4>' + esc(full(d)) + '</h4><span class="xs-card__sub xs-c' + d.pt + '"><span class="xs-key"></span>' + esc(PT[d.pt] + ": " + d.fam.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })) + "</span>" + tags(d) +
       "<p>" + esc(d.k) + ".</p><dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd" + (r[1] ? ">" + esc(r[1]) : ' class="xs-none">not confirmed') + "</dd>"; }).join("") + "</dl><p>" + esc(d.why) + "</p>" +
       (d.lim ? "<p><b>Watch out:</b> " + esc(d.lim.charAt(0).toLowerCase() + d.lim.slice(1)) + "</p>" : "") + "<p>Source: " + links(d) + "</p>" +
-      (d.th ? "<p>Picture" + (d.th.n ? " (" + esc(d.th.n) + ")" : "") + ': <a href="' + esc(d.th.u) + '" target="_blank" rel="noopener">' + esc(host(d.th.u)) + "</a></p>" : "");
+      (d.th ? "<p>" + credit(d.th) + "</p>" : "");
     card.querySelector(".xs-card__x").addEventListener("click", function () { hide(true); });
   }
   function place(x, y) {
