@@ -361,9 +361,10 @@
     ];
     var isSel = sel.indexOf(d.n) >= 0;
     var h = "";
+    if (d.th && !d.ph) h += '<figure class="xrv-card__photo xrv-card__photo--th"><img src="assets/img/xr-thumbs/' + esc(d.th.f) + '" alt="' + esc(d.n) + '" loading="lazy"></figure>';
     if (d.ph) h += '<figure class="xrv-card__photo"><img src="assets/img/xr-devices/' + esc(d.ph.f) + '" alt="' + esc(d.n) + '" loading="lazy"></figure>';
-    h += '<div class="xrv-card__top' + (d.ph ? " xrv-card__top--photo" : "") + '">' +
-      (d.ph ? "" : '<div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + "</div>") + "<div>" +
+    h += '<div class="xrv-card__top' + (d.ph || d.th ? " xrv-card__top--photo" : "") + '">' +
+      (d.ph || d.th ? "" : '<div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + "</div>") + "<div>" +
       '<b class="xrv-card__name">' + esc(d.n) + '</b><span class="xrv-card__sub"><span class="xrx__key xrx__key--' + d.g + '"></span>' +
       esc(d.m) + ", " + esc(GROUPS[GI[d.g]].label.toLowerCase()) + (d.g === "optical" ? ": " + esc(kindOf(d)) : "") + "</span>" +
       (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
@@ -384,6 +385,7 @@
     if (d.s.length) h += '<p class="xrv-card__src">Source: ' + d.s.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(new URL(u).hostname.replace(/^www\d?\./, "")) + "</a>"; }).join(", ") + "</p>";
     else h += '<p class="xrv-card__src">No maker or launch source confirmed yet.</p>';
     if (d.ph) h += '<p class="xrv-card__src">Photo: <a href="' + esc(d.ph.u) + '" target="_blank" rel="noopener">' + esc(d.ph.by) + "</a>, " + esc(d.ph.lic) + "</p>";
+    if (d.th && !d.ph) h += '<p class="xrv-card__src">Picture' + (d.th.n ? " (" + esc(d.th.n) + ")" : "") + ": " + links([d.th.u]) + "</p>";
     card.innerHTML = h;
     card.querySelector(".xrv-card__x").addEventListener("click", function () { pinned = false; hide(); });
     card.querySelector(".xrv-card__hl").addEventListener("click", function (e) { e.stopPropagation(); toggleSel(d.n); fill(d); });

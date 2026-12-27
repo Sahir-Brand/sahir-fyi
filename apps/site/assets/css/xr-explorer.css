@@ -242,6 +242,8 @@
 .xrv-t tr.is-sel td{background:rgba(242,193,78,.14)}
 .xrv-card__photo{margin:-12px -14px 10px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;aspect-ratio:16/10}
 .xrv-card__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.xrv-card__photo--th{padding:10px;box-sizing:border-box}
+.xrv-card__photo--th img{object-fit:contain}
 .xrv-card__top--photo{grid-template-columns:1fr auto}
 .xrv-card__hl{margin-top:10px;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:100px;border:1px solid #c9971c;background:rgba(242,193,78,.14);color:var(--text);cursor:pointer;pointer-events:auto}
 .xrv-card:not(.is-pinned) .xrv-card__hl{display:none}
