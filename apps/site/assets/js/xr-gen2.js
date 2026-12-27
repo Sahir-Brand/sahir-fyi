@@ -330,6 +330,10 @@
   }
   function host(u) { try { return new URL(u).hostname.replace(/^www\d?\./, ""); } catch (e) { return u; } }
   function links(us) { return us.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host(u)) + "</a>"; }).join(", "); }
+  function credit(t) {
+    return "Picture" + (t.n ? " (" + esc(t.n) + ")" : "") + ": " + (t.by ? esc(t.by) + ", " : "from ") + '<a href="' + esc(t.u) + '" target="_blank" rel="noopener">' + esc(host(t.u)) + "</a>. Licence: " +
+      (t.lic ? '<a href="' + esc(t.lu) + '" target="_blank" rel="noopener">' + esc(t.lic) + "</a>." : "not confirmed, rights stay with the owner.");
+  }
   function evNotes(d) {
     var h = "";
     if (d.ev && d.ev.length) {
@@ -385,7 +389,7 @@
     if (d.s.length) h += '<p class="xrv-card__src">Source: ' + d.s.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(new URL(u).hostname.replace(/^www\d?\./, "")) + "</a>"; }).join(", ") + "</p>";
     else h += '<p class="xrv-card__src">No maker or launch source confirmed yet.</p>';
     if (d.ph) h += '<p class="xrv-card__src">Photo: <a href="' + esc(d.ph.u) + '" target="_blank" rel="noopener">' + esc(d.ph.by) + "</a>, " + esc(d.ph.lic) + "</p>";
-    if (d.th && !d.ph) h += '<p class="xrv-card__src">Picture' + (d.th.n ? " (" + esc(d.th.n) + ")" : "") + ": " + links([d.th.u]) + "</p>";
+    if (d.th && !d.ph) h += '<p class="xrv-card__src">' + credit(d.th) + "</p>";
     card.innerHTML = h;
     card.querySelector(".xrv-card__x").addEventListener("click", function () { pinned = false; hide(); });
     card.querySelector(".xrv-card__hl").addEventListener("click", function (e) { e.stopPropagation(); toggleSel(d.n); fill(d); });

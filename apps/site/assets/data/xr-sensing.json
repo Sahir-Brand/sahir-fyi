@@ -1,6 +1,6 @@
 {
  "checked": "16 December 2026",
- "note": "Launch prices in US dollars where the maker gave one; other currencies stay as text. A missing value means no source page settled it.",
+ "note": "Launch prices in US dollars where the maker gave one; other currencies stay as text. A missing value means no source page settled it. th is the picture on a device card: f file, u where it was found, by who made it when known, lic its licence. No lic means the licence is not confirmed, so do not reuse the picture.",
  "devices": [
   {
    "n": "Ladybug3",
@@ -18,7 +18,11 @@
    "u": [
     "https://www.vision-systems.com/cameras-accessories/article/16747973/spherical-camera-system-includes-full-hardware-and-software-package",
     "https://qualitymag.com/articles/89717-inaugural-parade-features-nasa-lunar-rover-and-ladybug3-panoramic-images"
-   ]
+   ],
+   "th": {
+    "f": "point-grey-ladybug3.png",
+    "u": "https://www.ntc-tech.com/products/flir"
+   }
   },
   {
    "n": "Theta",
@@ -36,7 +40,11 @@
    "u": [
     "https://theta-archive.ricoh360.com/topics.theta360.com/en/news/2013-09-05/",
     "https://www.engadget.com/2013-09-05-ricoh-theta-360-degree-camera.html"
-   ]
+   ],
+   "th": {
+    "f": "ricoh-theta.png",
+    "u": "https://www.ephotozine.com/article/ricoh-theta-review-23706"
+   }
   },
   {
    "n": "Odyssey",
@@ -53,7 +61,11 @@
    "era": 1,
    "u": [
     "https://techcrunch.com/2015/09/08/gopros-16-camera-rig-is-called-odyssey-and-costs-15000"
-   ]
+   ],
+   "th": {
+    "f": "gopro-odyssey.jpg",
+    "u": "https://uncrate.com/gopro-odyssey-vr-camera-rig/"
+   }
   },
   {
    "n": "OZO",
@@ -75,7 +87,11 @@
     "https://fortune.com/2016/08/18/nokia-ozo-price/",
     "https://www.engadget.com/2017/10/10/nokia-halts-ozo-vr-camera-development",
     "https://www.gearbrain.com/amp/nokia-vr-ozo-camera-scrapped-2495097563"
-   ]
+   ],
+   "th": {
+    "f": "nokia-ozo.png",
+    "u": "https://www.ljud-bildmedia.se/page/product/nokia-ozo"
+   }
   },
   {
    "n": "Gear 360",
@@ -98,7 +114,11 @@
    "u": [
     "https://www.roadtovr.com/samsungs-gear-360-specs-in-full-launching-q2-2016/",
     "https://news.samsung.com/us/samsung-gear-360-launches-expanding-vr-content-creation/"
-   ]
+   ],
+   "th": {
+    "f": "samsung-gear-360.png",
+    "u": "https://loja.ctmd.eng.br/cameras-profissionais-/4704-camera-samsung-360-259mp-nfc-c-uhd-1gb-mini-tripe-sd.html"
+   }
   },
   {
    "n": "Surround 360",
@@ -117,7 +137,11 @@
    "u": [
     "https://techcrunch.com/2016/04/12/facebook-surround-360/",
     "https://techcrunch.com/2016/04/12/facebook-surround-360/"
-   ]
+   ],
+   "th": {
+    "f": "facebook-surround-360.png",
+    "u": "https://www.dpreview.com/news/7579710738/facebooks-open-source-surround-360-captures-3d-360-video-at-up-to-8k"
+   }
   },
   {
    "n": "ONE",
@@ -135,7 +159,11 @@
    "u": [
     "https://gizmodo.com/you-can-now-rent-jaunts-crazy-expensive-camera-for-your-1782734604",
     "https://www.tvtechnology.com/equipment/jaunt-one-now-available-through-radiant-images"
-   ]
+   ],
+   "th": {
+    "f": "jaunt-one.jpg",
+    "u": "https://www.usine-digitale.fr/article/les-cameras-pour-la-realite-virtuelle-theatre-d-une-course-a-l-innovation.N398242"
+   }
   },
   {
    "n": "Pro 2",
@@ -158,7 +186,8 @@
    ],
    "th": {
     "f": "insta360-pro-2.png",
-    "u": "https://store.insta360.com/product/Pro_2"
+    "u": "https://store.insta360.com/product/Pro_2",
+    "by": "Insta360"
    }
   },
   {
@@ -180,7 +209,11 @@
    "era": 1,
    "u": [
     "https://www.techradar.com/reviews/insta360-one-x"
-   ]
+   ],
+   "th": {
+    "f": "insta360-one-x.png",
+    "u": "https://www.ldlc.com/fiche/PB00273802.html"
+   }
   },
   {
    "n": "Titan",
@@ -200,7 +233,11 @@
    "u": [
     "https://www.newsshooter.com/?p=76334",
     "https://nofilmschool.com/insta360s-11k-titan-camera-now-available-purchase"
-   ]
+   ],
+   "th": {
+    "f": "insta360-titan.jpg",
+    "u": "https://fotoplus.pl/insta360-titan?srsltid=AfmBOoqcbzqBIfuKjO8xIEUGcJjiMN9wNW7fleXbtodeXHxhMtyuCGtp"
+   }
   },
   {
    "n": "Theta Z1",
@@ -221,7 +258,11 @@
    "u": [
     "https://newatlas.com/ricoh-theta-z1/58626",
     "https://www.digitalcameraworld.com/news/ricoh-theta-z1-360-camera-is-announced"
-   ]
+   ],
+   "th": {
+    "f": "ricoh-theta-z1.png",
+    "u": "https://www.sotel.de/en/Photo/Camcorders/360-Cameras/Ricoh-Theta-Z1-360-Camera.html"
+   }
   },
   {
    "n": "MAX",
@@ -239,7 +280,11 @@
     "https://www.notebookcheck.net/GoPro-Max-A-360-action-camera-that-costs-US-499-99.436557.0.html",
     "https://www.tomsguide.com/reviews/gopro-max",
     "https://digitaltrends.com/photography/gopro-max-review"
-   ]
+   ],
+   "th": {
+    "f": "gopro-max.png",
+    "u": "https://www.photopoint.ee/kaamerad/1482531-gopro-max"
+   }
   },
   {
    "n": "Obsidian Pro",
@@ -263,7 +308,8 @@
    ],
    "th": {
     "f": "kandao-obsidian-pro.jpg",
-    "u": "https://www.kandaovr.com/Obsidian-Pro/tech-spec"
+    "u": "https://www.kandaovr.com/Obsidian-Pro/tech-spec",
+    "by": "Kandao"
    }
   },
   {
@@ -286,7 +332,11 @@
    "u": [
     "https://dronedj.com/2022/09/08/insta360-releases-new-x3-camera/",
     "https://av.watch.impress.co.jp/docs/news/1437822.html"
-   ]
+   ],
+   "th": {
+    "f": "insta360-x3.png",
+    "u": "https://gcc.luluhypermarket.com/en-ae/insta360-x3-action-camera-black/p/2099733"
+   }
   },
   {
    "n": "Ladybug6",
@@ -303,7 +353,11 @@
    "ex": 1,
    "u": [
     "https://www.teledynevisionsolutions.com/company/news/iis/teledyne-announces-new-ladybug6-cameras-for-high-accuracy-360-degree-spherical-image-capture/"
-   ]
+   ],
+   "th": {
+    "f": "teledyne-flir-ladybug6.jpg",
+    "u": "https://survey.crkennedy.com.au/_brands/flir"
+   }
   },
   {
    "n": "QooCam 3 Ultra",
@@ -324,7 +378,11 @@
    "vt": "8K",
    "u": [
     "https://www.techradar.com/cameras/360-cameras/kandao-qoocam-3-ultra-review"
-   ]
+   ],
+   "th": {
+    "f": "kandao-qoocam-3-ultra.jpg",
+    "u": "https://www.ebay.com/itm/126672139769"
+   }
   },
   {
    "n": "X4",
@@ -343,7 +401,11 @@
    "vt": "8K",
    "u": [
     "https://www.techradar.com/cameras/360-cameras/insta360-x5-vs-insta360-x4-which-8k-360-degree-action-camera-is-best-for-you"
-   ]
+   ],
+   "th": {
+    "f": "insta360-x4.png",
+    "u": "https://thecamerastore.com/products/insta360-x4"
+   }
   },
   {
    "n": "URSA Cine Immersive",
@@ -366,7 +428,11 @@
    "u": [
     "https://nofilmschool.com/blackmagic-ursa-cine-immersive-price-and-availability",
     "https://www.blackmagicdesign.com/products/blackmagicursacineimmersive"
-   ]
+   ],
+   "th": {
+    "f": "blackmagic-design-ursa-cine-immersive.jpg",
+    "u": "https://www.adorama.com/blackmagic-design-ursa-cine-immersive-100g-8k-camera/p/bmdcineimm"
+   }
   },
   {
    "n": "X5",
@@ -386,7 +452,11 @@
    "vt": "8K",
    "u": [
     "https://www.techradar.com/cameras/360-cameras/insta360-x5-review"
-   ]
+   ],
+   "th": {
+    "f": "insta360-x5.png",
+    "u": "https://flytechsa.co.za/products/insta360-x5-360-8k-camera"
+   }
   },
   {
    "n": "Osmo 360",
@@ -405,7 +475,11 @@
    "vt": "8K",
    "u": [
     "https://techradar.com/cameras/360-cameras/dji-osmo-360-ii-vs-dji-osmo-360-djis-pricier-second-gen-360-camera-fixes-one-major-downside"
-   ]
+   ],
+   "th": {
+    "f": "dji-osmo-360.png",
+    "u": "https://djistore-us.com/products/osmo-360"
+   }
   },
   {
    "n": "MAX2",
@@ -425,7 +499,11 @@
    "u": [
     "https://www.techradar.com/cameras/360-cameras/gopro-max-2-review",
     "https://www.redsharknews.com/best-360-cameras-2026-insta360-x6-osmo-360-ii-gopro-max-2"
-   ]
+   ],
+   "th": {
+    "f": "gopro-max2.png",
+    "u": "https://newatlas.com/photography/gopro-360-action-cam-max2-8k-lenses/"
+   }
   },
   {
    "n": "A1",
@@ -446,7 +524,11 @@
    "u": [
     "https://dronexl.co/2025/12/04/antigravity-a1-launches-8k-360-drone",
     "https://www.antigravity.tech/drone/antigravity-a1"
-   ]
+   ],
+   "th": {
+    "f": "antigravity-a1.png",
+    "u": "https://fstoppers.com/drone/antigravity-announces-a1-249-g-8k-360-drone-immersive-goggles-and-gesture-709146"
+   }
   },
   {
    "n": "Osmo 360 II",
@@ -467,7 +549,11 @@
    "u": [
     "https://techradar.com/cameras/360-cameras/dji-osmo-360-ii-review",
     "https://www.redsharknews.com/best-360-cameras-2026-insta360-x6-osmo-360-ii-gopro-max-2"
-   ]
+   ],
+   "th": {
+    "f": "dji-osmo-360-ii.jpg",
+    "u": "https://www.smarty.cz/DJI-Osmo-360-II-Standard-Combo-4p283947"
+   }
   },
   {
    "n": "X6",
@@ -487,7 +573,11 @@
    "u": [
     "https://www.redsharknews.com/best-360-cameras-2026-insta360-x6-osmo-360-ii-gopro-max-2",
     "https://onlinemanual.insta360.com/x6/en-us/specs/hardware"
-   ]
+   ],
+   "th": {
+    "f": "insta360-x6.png",
+    "u": "https://racerxonline.com/2026/08/12/next-gen-360-camera"
+   }
   },
   {
    "n": "HDL-64E",
@@ -506,7 +596,11 @@
    "u": [
     "https://www.mobilityengineeringtech.com/component/content/article/41911-sae-ma-01100",
     "https://www.mobilityengineeringtech.com/component/content/article/41911-sae-ma-01100"
-   ]
+   ],
+   "th": {
+    "f": "velodyne-hdl-64e.jpg",
+    "u": "https://www.directindustry.com/ja/prod/velodynelidar/product-182407-1802675.html"
+   }
   },
   {
    "n": "PHAB 2 Pro (Tango)",
@@ -524,7 +618,11 @@
    "era": 1,
    "u": [
     "https://9to5google.com/2016/06/09/lenovo-phab2-pro-goes-official-as-the-first-project-tango-smartphone-coming-soon-for-499/"
-   ]
+   ],
+   "th": {
+    "f": "lenovo-and-google-phab-2-pro-tango.png",
+    "u": "https://www.uploadvr.com/lenovo-phab-2-pro-tango-arrives/"
+   }
   },
   {
    "n": "BLK360",
@@ -545,7 +643,11 @@
    "yn": "announced 2016",
    "u": [
     "https://www.geoweeknews.com/articles/meet-leicas-16k-scanner-blk360/"
-   ]
+   ],
+   "th": {
+    "f": "leica-geosystems-blk360.png",
+    "u": "https://survey-tech.co.uk/products/blk360-g1-laser-scanner"
+   }
   },
   {
    "n": "RTC360",
@@ -565,7 +667,11 @@
    "u": [
     "https://atgusa.com/?p=16308",
     "https://leica-geosystems.com/about-us/news-room/news-overview/2018/06/2018_06_13_leica_rtc360"
-   ]
+   ],
+   "th": {
+    "f": "leica-geosystems-rtc360.png",
+    "u": "https://www.sistemmarket.com.tr/tr/detay/6012673/leica-rtc360-lazer-tarayici/"
+   }
   },
   {
    "n": "iPad Pro with LiDAR",
@@ -583,7 +689,11 @@
    "era": 1,
    "u": [
     "https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados"
-   ]
+   ],
+   "th": {
+    "f": "apple-ipad-pro-with-lidar.jpg",
+    "u": "https://gadgetsin.com/apple-new-ipad-pro-with-lidar-scanner.htm"
+   }
   },
   {
    "n": "BLK2GO",
@@ -603,7 +713,8 @@
    ],
    "th": {
     "f": "leica-geosystems-blk2go.png",
-    "u": "https://shop.leica-geosystems.com/reality-capture/must-have-resources-become-reality-capture-pro"
+    "u": "https://shop.leica-geosystems.com/reality-capture/must-have-resources-become-reality-capture-pro",
+    "by": "Leica Geosystems"
    }
   },
   {
@@ -623,7 +734,11 @@
    "u": [
     "https://matterport.com/pro3",
     "https://matterport.com/en-gb/news/matterport-reinvents-digital-twin-revolutionary-pro3-camera-and-new-cloud-platform"
-   ]
+   ],
+   "th": {
+    "f": "matterport-pro3.png",
+    "u": "https://shop.scanner2go.de/products/matterport-pro3"
+   }
   },
   {
    "n": "VLX 3",
@@ -642,7 +757,11 @@
    "u": [
     "https://knowledge.navvis.com/docs/navvis-vlx-3-specifications",
     "https://www.geoweeknews.com/?p=42684"
-   ]
+   ],
+   "th": {
+    "f": "navvis-vlx-3.png",
+    "u": "https://www.geomesure.fr/nos-offres/solutions/scanners-3d/navvis/845-navvis-vlx-3.html"
+   }
   },
   {
    "n": "Orbis",
@@ -659,7 +778,11 @@
    "why": "One scanner for both habits: walk the corridor, stop for the detail.",
    "u": [
     "https://www.geoweeknews.com/articles/faro-releases-new-mobile-scanner/"
-   ]
+   ],
+   "th": {
+    "f": "faro-orbis.png",
+    "u": "https://forensity.com/products/faro-orbis"
+   }
   },
   {
    "n": "PortalCam",
@@ -679,7 +802,11 @@
    "u": [
     "https://radiancefields.com/xgrids-announces-spatial-camera-portalcam",
     "https://radiancefields.com/xgrids/portalcam"
-   ]
+   ],
+   "th": {
+    "f": "xgrids-portalcam.png",
+    "u": "https://www.geomex.co/product-page/portalcam-xgrids"
+   }
   },
   {
    "n": "SoundField",
@@ -697,7 +824,12 @@
     "https://en.wikipedia.org/wiki/Soundfield_microphone",
     "https://intothesoundfield.music.ox.ac.uk/ambisonics",
     "https://www.muzines.co.uk/articles/calrec-soundfield-mark-4/1335"
-   ]
+   ],
+   "th": {
+    "f": "calrec-soundfield.png",
+    "u": "https://analogr.com/l/calrec-soundfield-microphone-from-smart-studios/66463264-d6b2-43c5-8c1e-b67ac3d9fb69",
+    "n": "a vintage SoundField, exact model not confirmed"
+   }
   },
   {
    "n": "KU 100",
@@ -713,7 +845,11 @@
    "u": [
     "https://magneticmag.com/2023/08/the-evolution-of-neumanns-iconic-dummy-head-microphone/",
     "https://www.neumann.com/en/products/microphones/ku-100/"
-   ]
+   ],
+   "th": {
+    "f": "neumann-ku-100.png",
+    "u": "https://www.gear4music.se/sv/Inspelning-and-datorer/Neumann-KU-100-Dummy-Head-med-Binaural-Stereomikrofon/1BGY"
+   }
   },
   {
    "n": "Eigenmike em32",
@@ -729,7 +865,11 @@
    "st": "Replaced by the em64",
    "u": [
     "https://eigenmike.com/eigenmike-em32"
-   ]
+   ],
+   "th": {
+    "f": "mh-acoustics-eigenmike-em32.png",
+    "u": "https://www.manualslib.com/manual/2819402/Mh-Acoustics-Eigenmike-Em32.html"
+   }
   },
   {
    "n": "AMBEO VR Mic",
@@ -746,7 +886,11 @@
    "u": [
     "https://sennheiser.com/en-be/catalog/products/microphones/ambeo-vr-mic",
     "https://www.thomann.de/be/sennheiser_ambeo_vr_mic.htm"
-   ]
+   ],
+   "th": {
+    "f": "sennheiser-ambeo-vr-mic.png",
+    "u": "https://www.system5.jp/products/n_1115567"
+   }
   },
   {
    "n": "ZM-1",
@@ -762,7 +906,11 @@
    "why": "One ball records a whole band, and software pulls the players apart afterwards.",
    "u": [
     "https://www.soundonsound.com/reviews/zylia-zm-1"
-   ]
+   ],
+   "th": {
+    "f": "zylia-zm-1.jpg",
+    "u": "https://www.gear4music.fr/fr/Sono-DJ-and-eclairage/DISC-Zylia-ZM-1-Standard-Set/2P8E"
+   }
   },
   {
    "n": "H3-VR",
@@ -780,7 +928,11 @@
    "era": 1,
    "u": [
     "https://www.synthtopia.com/content/2018/09/18/zoom-intros-h3-vr-ambisonic-audio-recorder/"
-   ]
+   ],
+   "th": {
+    "f": "zoom-h3-vr.png",
+    "u": "https://www.ldlc.com/en/product/PB00467933.html"
+   }
   },
   {
    "n": "NT-SF1",
@@ -796,7 +948,11 @@
    "why": "The 1978 idea at a fraction of a studio price.",
    "u": [
     "https://www.soundonsound.com/reviews/rode-nt-sf1"
-   ]
+   ],
+   "th": {
+    "f": "rode-nt-sf1.png",
+    "u": "https://vmt.in/products/nt-sf1"
+   }
   },
   {
    "n": "Eigenmike em64",
@@ -814,7 +970,11 @@
    "u": [
     "https://eigenmike.com/sites/default/files/documentation-2023-12/em64%20Eigenmike%20Datasheet.pdf",
     "https://mhacoustics.com/products"
-   ]
+   ],
+   "th": {
+    "f": "mh-acoustics-eigenmike-em64.png",
+    "u": "https://www.ipros.com/product/detail/2001487045/"
+   }
   },
   {
    "n": "ONE",
@@ -835,7 +995,8 @@
    ],
    "th": {
     "f": "flir-one.png",
-    "u": "https://www.flir.com/de-de/products/flir-one-gen-1/"
+    "u": "https://www.flir.com/de-de/products/flir-one-gen-1/",
+    "by": "FLIR"
    }
   },
   {
@@ -852,7 +1013,11 @@
    "why": "Heat is data a twin of a machine can use and a normal camera can't give.",
    "u": [
     "https://www.digitalcameraworld.com/uk/news/flir-one-edge-pro-is-the-first-truly-wireless-mobile-infrared-camera"
-   ]
+   ],
+   "th": {
+    "f": "flir-one-edge-pro.jpg",
+    "u": "https://certifiedmtp.com/flir-one-edge-pro-wireless-thermal-camera/"
+   }
   },
   {
    "n": "NeOse Pro",
@@ -870,7 +1035,11 @@
    "u": [
     "https://www.yankodesign.com/2023/09/13/innovative-eye-tracking-spectacles-may-hold-the-key-to-building-affordable-spatial-computing-headsets/amp/",
     "https://www.cosmeticsbusiness.com/new-digital-nose-capable-of-recognising-over-500-scents--136921"
-   ]
+   ],
+   "th": {
+    "f": "aryballe-neose-pro.png",
+    "u": "https://wired.jp/2021/04/10/so-long-expiry-dates-4/"
+   }
   },
   {
    "n": "EVK4",
@@ -888,7 +1057,11 @@
    "u": [
     "https://docs.prophesee.ai/stable/hw/evk/evk4.html",
     "https://www.nasdaq.com/press-release/prophesee-launches-event-based-vision-evaluation-kit-based-on-new-sony-imx636es-hd"
-   ]
+   ],
+   "th": {
+    "f": "prophesee-evk4.png",
+    "u": "https://hanyu-tech.cn/index.php?id=46"
+   }
   },
   {
    "n": "HandySCAN 3D",
@@ -907,7 +1080,8 @@
    ],
    "th": {
     "f": "creaform-handyscan-3d.png",
-    "u": "https://www.creaform3d.com/fr/resources/blog/the-handyscan-3d-by-creaform-two-decades-of-3d-scanning-leadership"
+    "u": "https://www.creaform3d.com/fr/resources/blog/the-handyscan-3d-by-creaform-two-decades-of-3d-scanning-leadership",
+    "by": "Creaform"
    }
   },
   {
@@ -930,7 +1104,8 @@
    ],
    "th": {
     "f": "artec-3d-eva.png",
-    "u": "https://www.artec3d.com/3d-scanning-solutions/medical-device-manufacturing"
+    "u": "https://www.artec3d.com/3d-scanning-solutions/medical-device-manufacturing",
+    "by": "Artec 3D"
    }
   },
   {
@@ -949,7 +1124,11 @@
    "era": 1,
    "u": [
     "https://www.engadget.com/2013-09-17-occipital-structure-sensor.html"
-   ]
+   ],
+   "th": {
+    "f": "occipital-structure-sensor.png",
+    "u": "https://www.stimulant.com/news/occipital-structure-sensor"
+   }
   },
   {
    "n": "ZED",
@@ -969,7 +1148,8 @@
    ],
    "th": {
     "f": "stereolabs-zed.png",
-    "u": "https://docs.stereolabs.com/docs/products"
+    "u": "https://docs.stereolabs.com/docs/products",
+    "by": "Stereolabs"
    }
   },
   {
@@ -988,7 +1168,11 @@
    "u": [
     "https://en.wikipedia.org/wiki/Artec_3D",
     "https://www.artec3d.com/portable-3d-scanners/artec-leo"
-   ]
+   ],
+   "th": {
+    "f": "artec-3d-leo.png",
+    "u": "https://center3dprint.com/en/shop/3d-scanners/3d-scanner-artec-leo"
+   }
   },
   {
    "n": "RealSense D435",
@@ -1007,7 +1191,11 @@
    "u": [
     "https://www.windowscentral.com/intel-launches-two-new-realsense-depth-cameras",
     "https://realsenseai.com/stereo-depth-cameras/stereo-depth-camera-d435/"
-   ]
+   ],
+   "th": {
+    "f": "intel-realsense-d435.png",
+    "u": "https://openelab.io/blogs/learn/intel-realsense-d435-depth-camera-guide-fast-wide-fov-3d-scanning-and-tracking"
+   }
   },
   {
    "n": "HandySCAN BLACK",
@@ -1027,7 +1215,11 @@
    "u": [
     "https://www.creaform3d.com/en/about-us/press-releases/creaform-launches-handyscan-black-ultimate-reference-portable-metrology",
     "https://www.creaform3d.com/en/portable-3d-scanner-handyscan-3d/technical-specifications"
-   ]
+   ],
+   "th": {
+    "f": "creaform-handyscan-black.png",
+    "u": "https://echosurveying.com/3d-laser-scanner/creaform-handyscan-black-3d-scanner"
+   }
   },
   {
    "n": "Azure Kinect DK",
@@ -1047,7 +1239,11 @@
     "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification",
     "https://techcrunch.com/?p=2586067",
     "https://en.wikipedia.org/wiki/Azure_Kinect"
-   ]
+   ],
+   "th": {
+    "f": "microsoft-azure-kinect-dk.jpg",
+    "u": "https://www.marketify.mx/products/azure-kinect-dk-kit-para-desarrolladores-nln-00001?srsltid=AfmBOoopE3SwACd2eL1oho8h0FBw2p8GfgkVMSyyK64bglRU3GGDvDLn"
+   }
   },
   {
    "n": "Femto Bolt",
@@ -1063,7 +1259,11 @@
    "why": "The one Microsoft's own technology moved to.",
    "u": [
     "https://www.cnx-software.com/2023/08/18/orbbec-femto-bolt-3d-depth-and-rgb-usb-c-camera-supports-microsoft-tof-technology/"
-   ]
+   ],
+   "th": {
+    "f": "orbbec-femto-bolt.png",
+    "u": "https://www.switch-science.com/products/9996"
+   }
   },
   {
    "n": "MetroX",
@@ -1079,7 +1279,11 @@
    "why": "Metrology style scanning for the price of a phone.",
    "u": [
     "https://www.cnx-software.com/2024/11/04/revopoint-metrox-3d-scanner-blue-laser-scanning-breakthrough-at-an-appealing-price/"
-   ]
+   ],
+   "th": {
+    "f": "revopoint-metrox.png",
+    "u": "https://cubictech.com.au/products/revopoint-metrox-blue-laser-line-and-full-field-structured-light-3d-scanner"
+   }
   },
   {
    "n": "POP 4",
@@ -1097,7 +1301,11 @@
    "why": "What a hobby scanner costs in 2026.",
    "u": [
     "https://3dprintingindustry.com/news/the-new-all-rounder-revopoint-pop-4-3d-scanner-now-on-kickstarter-technical-specifications-and-pricing-251281/"
-   ]
+   ],
+   "th": {
+    "f": "revopoint-pop-4.jpg",
+    "u": "https://chsoin.com.tw/products/revopoint-pop4"
+   }
   },
   {
    "n": "BioTac",
@@ -1112,7 +1320,14 @@
    "why": "A robot fingertip that feels the way skin does: press, slip and warmth.",
    "u": [
     "https://spectrum.ieee.org/startup-spotlight-syntouch"
-   ]
+   ],
+   "th": {
+    "f": "syntouch-biotac.png",
+    "u": "https://en.wikipedia.org/wiki/File:SynTouch_BioTac.jpg",
+    "by": "Jfishel",
+    "lic": "CC BY 3.0",
+    "lu": "https://creativecommons.org/licenses/by/3.0/"
+   }
   },
   {
    "n": "Mini",
@@ -1129,7 +1344,11 @@
    "era": 1,
    "u": [
     "https://roboticstomorrow.com/news/2022/09/21/introducing-the-gelsight-mini-a-human-resolution-tactile-sensor-for-engineers-and-scientists/19524"
-   ]
+   ],
+   "th": {
+    "f": "gelsight-mini.png",
+    "u": "https://www.hackster.io/news/plug-and-play-gelsight-mini-brings-superhuman-ai-powered-tactile-sensing-capabilities-to-all-37c702c42774"
+   }
   },
   {
    "n": "Digit 360",
@@ -1148,7 +1367,11 @@
     "https://techcrunch.com/?p=2908967",
     "https://arxiv.org/abs/2411.02479",
     "https://raw.githubusercontent.com/facebookresearch/digit360/main/README.md"
-   ]
+   ],
+   "th": {
+    "f": "meta-and-gelsight-digit-360.png",
+    "u": "https://fusionchat.ai/news/enhancing-ai-research-with-metas-digit-360-tactile-sensor"
+   }
   },
   {
    "n": "Magnetic tracking",
@@ -1166,7 +1389,12 @@
    "yn": "since 1969",
    "u": [
     "https://polhemus.com/company/history"
-   ]
+   ],
+   "th": {
+    "f": "polhemus-magnetic-tracking.png",
+    "u": "https://shop.neurospec.com/fastrak",
+    "n": "a later FASTRAK system, not the 1969 original"
+   }
   },
   {
    "n": "Wii Remote",
@@ -1185,7 +1413,11 @@
    "u": [
     "https://spectrum.ieee.org/consumer-electronics/gaming/benedetto-vigna-the-man-behind-the-chip-behind-the-wii",
     "https://en.wikipedia.org/wiki/Wii_Remote"
-   ]
+   ],
+   "th": {
+    "f": "nintendo-wii-remote.png",
+    "u": "https://fr.shopping.rakuten.com/offer/buy/50698169/Wii-Remote-Telecommande-Accessoire.html"
+   }
   },
   {
    "n": "Kinect",
@@ -1205,7 +1437,11 @@
    "u": [
     "https://finance.yahoo.com/news/downfall-kinect-why-microsoft-gave-183900710.html",
     "https://en.wikipedia.org/wiki/Kinect"
-   ]
+   ],
+   "th": {
+    "f": "microsoft-kinect.png",
+    "u": "https://www.gamestop.com/gaming-accessories/controllers/xbox-360/products/microsoft-xbox-360-kinect-sensor-without-ac-adapter/10115293.html"
+   }
   },
   {
    "n": "Perception Neuron",
@@ -1225,7 +1461,11 @@
    "u": [
     "https://www.cgchannel.com/2014/08/build-a-full-body-inertial-mocap-suit-for-under-400",
     "https://uploadvr.com/perception-neuron-review/"
-   ]
+   ],
+   "th": {
+    "f": "noitom-perception-neuron.png",
+    "u": "https://cgicoffee.com/blog/2017/04/first-production-motion-capture-session-report"
+   }
   },
   {
    "n": "Vive Tracker",
@@ -1242,7 +1482,11 @@
    "era": 1,
    "u": [
     "https://www.tomshardware.com/reviews/htc-vive-tracker-vr-accessories,5386.html"
-   ]
+   ],
+   "th": {
+    "f": "htc-vive-tracker.png",
+    "u": "https://www.tomshardware.com/news/htc-vive-accessories-q2-2017%2C33333.html"
+   }
   },
   {
    "n": "Smartsuit Pro",
@@ -1258,7 +1502,11 @@
    "why": "Motion capture a small animation team could own.",
    "u": [
     "https://www.tomshardware.com/news/rokoko-launches-smartsuit-pro-mocap-suit,34374.html"
-   ]
+   ],
+   "th": {
+    "f": "rokoko-smartsuit-pro.png",
+    "u": "https://www.wired.com/2017/05/rokoko-smartsuit-brings-motion-capture-masses/"
+   }
   },
   {
    "n": "Smartsuit Pro II",
@@ -1274,7 +1522,11 @@
    "why": "The indie default five years on, for about the same money.",
    "u": [
     "https://rokoko.com/insights/rokoko-launches-smartsuit-pro-ii-an-even-better-indie-mocap-suit"
-   ]
+   ],
+   "th": {
+    "f": "rokoko-smartsuit-pro-ii.jpg",
+    "u": "https://www.shoptridot.io/Rokoko/?idx=2523"
+   }
   },
   {
    "n": "Valkyrie VK26",
@@ -1292,7 +1544,11 @@
    "ex": 1,
    "u": [
     "https://vicon.com/resources/press/valkyrie"
-   ]
+   ],
+   "th": {
+    "f": "vicon-valkyrie-vk26.png",
+    "u": "https://logemas.com/motion-capture-products/vicon-motion-capture-systems/"
+   }
   },
   {
    "n": "PrimeX 41",
@@ -1307,7 +1563,11 @@
    "lim": "Needs a prepared room and markers.",
    "u": [
     "https://www.scan.co.uk/products/optitrack-primex-41-motion-capture-camera-41mp-180fps-native-frame-rate-plus-010mm-3d-accuracy"
-   ]
+   ],
+   "th": {
+    "f": "optitrack-primex-41.jpg",
+    "u": "https://www.scan.co.uk/products/optitrack-primex-41-motion-capture-camera-41mp-180fps-native-frame-rate-plus-010mm-3d-accuracy"
+   }
   },
   {
    "n": "mocopi",
@@ -1331,7 +1591,8 @@
    ],
    "th": {
     "f": "sony-mocopi.png",
-    "u": "https://store.sony.com.sg/products/mocopi"
+    "u": "https://store.sony.com.sg/products/mocopi",
+    "by": "Sony"
    }
   },
   {
@@ -1350,7 +1611,11 @@
    "u": [
     "https://techpowerup.com/316190/htc-vive-announces-vive-ultimate-tracker-for-all-in-one-xr-headsets-and-pc-vr-streaming",
     "https://uploadvr.com/vive-ultimate-tracker/"
-   ]
+   ],
+   "th": {
+    "f": "htc-vive-ultimate-tracker.png",
+    "u": "https://prtimes.jp/main/html/rd/p/000000211.000033579.html"
+   }
   },
   {
    "n": "Link",
@@ -1368,7 +1633,11 @@
    "u": [
     "https://digitalproduction.com/2025/11/13/xsens-rebuilds-its-link-mocap-suit-with-4d-stretch/",
     "https://www.xsens.com/company/press-room/xsens-announces-new-xsens-link-for-motion-capture-across-humanoid-robotics-health-sports-and-entertainment"
-   ]
+   ],
+   "th": {
+    "f": "xsens-link.png",
+    "u": "https://www.knoxlabs.com/products/xsens-link-next-generation-full-system"
+   }
   },
   {
    "n": "Insole3",
@@ -1382,7 +1651,11 @@
    "why": "Knows how weight moves through the foot, which no camera can see.",
    "u": [
     "https://www.moticon.de/insole3-specs/"
-   ]
+   ],
+   "th": {
+    "f": "moticon-insole3.png",
+    "u": "https://www.manualslib.com/manual/2312839/Moticon-Insole3.html"
+   }
   },
   {
    "n": "DataGlove",
@@ -1404,7 +1677,11 @@
     "https://www.mentalfloss.com/fun/video-games/losing-their-grip-oral-history-nintendos-power-glove",
     "https://en.wikipedia.org/wiki/VPL_Research",
     "https://www.inverse.com/gaming/nintendo-power-glove-second-life"
-   ]
+   ],
+   "th": {
+    "f": "vpl-research-dataglove.jpg",
+    "u": "https://time.graphics/event/1982077"
+   }
   },
   {
    "n": "Power Glove",
@@ -1424,7 +1701,11 @@
    "u": [
     "https://www.acmi.net.au/stories-and-ideas/nintendo-nes-power-glove/",
     "https://www.inverse.com/gaming/nintendo-power-glove-second-life"
-   ]
+   ],
+   "th": {
+    "f": "mattel-for-nintendo-power-glove.png",
+    "u": "https://www.historyofinformation.com/detail.php?id=3626"
+   }
   },
   {
    "n": "Leap Motion Controller",
@@ -1442,7 +1723,11 @@
    "u": [
     "https://techcrunch.com/2013/02/27/leap-motion-controller-pre-orders-to-ship-may-13-hits-best-buy-store-shelves-may-19-for-79-99/",
     "https://www.technologyreview.com/2013/07/22/177267/"
-   ]
+   ],
+   "th": {
+    "f": "leap-motion-leap-motion-controller.png",
+    "u": "https://openelab.io/products/leap-motion-vr-3d-gesture"
+   }
   },
   {
    "n": "Pixel 4 with Soli",
@@ -1459,7 +1744,11 @@
    "u": [
     "https://research.google/blog/soli-radar-based-perception-and-interaction-in-pixel-4/",
     "https://en.wikipedia.org/wiki/Pixel_4"
-   ]
+   ],
+   "th": {
+    "f": "google-pixel-4-with-soli.png",
+    "u": "https://www.notebookcheck.net/The-Google-Pixel-4-and-Pixel-4-XL-are-now-official-with-90-Hz-OLED-screens-dual-cameras-built-in-Soli-radar-and-enhanced-on-device-AI-capabilities.439025.0.html"
+   }
   },
   {
    "n": "iPhone X TrueDepth",
@@ -1478,7 +1767,11 @@
    "u": [
     "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/",
     "https://docs.unity3d.com/Packages/com.unity.xr.arkit@6.0/manual/arkit-face-tracking.html"
-   ]
+   ],
+   "th": {
+    "f": "apple-iphone-x-truedepth.png",
+    "u": "https://medium.com/%40thenilinvestor/face-id-is-one-of-the-most-important-features-for-iphone-x-release-da829f7553cb"
+   }
   },
   {
    "n": "Pro Glasses 3",
@@ -1494,7 +1787,11 @@
    "why": "Shows what a person looked at while doing a real job.",
    "u": [
     "https://www.tobii.com/products/eye-trackers/wearables/tobii-pro-glasses-3"
-   ]
+   ],
+   "th": {
+    "f": "tobii-pro-glasses-3.png",
+    "u": "https://www.noldus.com.cn/eye-tracking/tobii/tobii-pro-glasses-3/"
+   }
   },
   {
    "n": "Vive Facial Tracker",
@@ -1510,7 +1807,11 @@
    "why": "Gave an avatar its wearer's smile.",
    "u": [
     "https://www.laptopmag.com/news/htc-reveals-strange-vive-pro-face-trackers-the-future-of-vr-is-about-tracking-your-lips"
-   ]
+   ],
+   "th": {
+    "f": "htc-vive-facial-tracker.png",
+    "u": "https://developer.vive.com/us/hardware/facial-tracker/"
+   }
   },
   {
    "n": "Reverb G2 Omnicept",
@@ -1531,7 +1832,8 @@
    ],
    "th": {
     "f": "hp-reverb-g2-omnicept.png",
-    "u": "https://jp.ext.hp.com/immersive/reverb_g2_omnicept/"
+    "u": "https://jp.ext.hp.com/immersive/reverb_g2_omnicept/",
+    "by": "HP"
    }
   },
   {
@@ -1549,7 +1851,11 @@
    "u": [
     "https://roadtovr.com/?p=170967",
     "https://www.manus-meta.com/products/quantum-metagloves"
-   ]
+   ],
+   "th": {
+    "f": "manus-quantum-metagloves.jpg",
+    "u": "https://www.knoxlabs.com/products/quantum-gloves-by-manus"
+   }
   },
   {
    "n": "Gloves G1",
@@ -1569,7 +1875,11 @@
    "u": [
     "https://uploadvr.com/haptx-gloves-g1-price-shipping/",
     "https://newatlas.com/vr/haptx-gloves-g1-haptic-enterprise"
-   ]
+   ],
+   "th": {
+    "f": "haptx-gloves-g1.png",
+    "u": "https://virtualnyeochki.ru/aksessuary/perchatki-haptic-g1"
+   }
   },
   {
    "n": "Leap Motion Controller 2",
@@ -1588,7 +1898,11 @@
     "https://www.prnewswire.com/news-releases/ultraleap-launches-second-generation-of-iconic-hand-tracking-camera--leap-motion-controller-2-301838782.html",
     "https://www.auganix.org/?p=17841",
     "https://www.ultraleap.com/"
-   ]
+   ],
+   "th": {
+    "f": "ultraleap-leap-motion-controller-2.png",
+    "u": "https://botland.com.pl/produkty-wycofane/23818-leap-motion-controller-2-precyzyjny-czujnik-gestow-ultraleap-5060925710021.html"
+   }
   },
   {
    "n": "Neon",
@@ -1611,7 +1925,8 @@
    ],
    "th": {
     "f": "pupil-labs-neon.png",
-    "u": "https://pupil-labs.com/products/neon/shop"
+    "u": "https://pupil-labs.com/products/neon/shop",
+    "by": "Pupil Labs"
    }
   },
   {
@@ -1628,7 +1943,11 @@
    "why": "Lets a trainee feel that a virtual handle has a size.",
    "u": [
     "https://mixed-news.com/en/senseglove-nova-2-wireless-vr-glove-with-palm-feedback-soon-available-worldwide/"
-   ]
+   ],
+   "th": {
+    "f": "senseglove-nova-2.png",
+    "u": "https://xrshop.store/collections/tecnologia-haptica"
+   }
   },
   {
    "n": "EPOC",
@@ -1647,7 +1966,11 @@
    "u": [
     "https://gizmodo.com/mind-reading-video-games-are-ready-to-hit-the-shelves-5418167",
     "https://www.engadget.com/2010-01-27-review-emotiv-epoc-tough-thoughts-on-the-new-mind-reading-cont.html"
-   ]
+   ],
+   "th": {
+    "f": "emotiv-epoc.png",
+    "u": "https://www.mdpi.com/2227-7080/6/1/28"
+   }
   },
   {
    "n": "Myo",
@@ -1669,7 +1992,11 @@
     "https://thenextweb.com/news/thalmic-labs-unveils-final-design-myo-armband-minority-report-style-tech-control",
     "https://spectrum.ieee.org/automaton/robotics/robotics-hardware/thalmic-myo-armband-provides-effortless-gesture-control-of-robots",
     "https://www.engadget.com/2018/10/13/thalmic-stops-myo-gesture-armband-sales/"
-   ]
+   ],
+   "th": {
+    "f": "thalmic-labs-myo.png",
+    "u": "https://store.foxinc.jp/blogs/news/5064"
+   }
   },
   {
    "n": "E4",
@@ -1689,7 +2016,8 @@
    ],
    "th": {
     "f": "empatica-e4.png",
-    "u": "https://www.empatica.com/research/e4/"
+    "u": "https://www.empatica.com/research/e4/",
+    "by": "Empatica"
    }
   },
   {
@@ -1706,7 +2034,11 @@
    "why": "A sports strap that also works as a simple way to bring a heartbeat into an app.",
    "u": [
     "https://www.polar.com/en/sensors/h10-heart-rate-sensor"
-   ]
+   ],
+   "th": {
+    "f": "polar-h10.png",
+    "u": "https://shop.theoutsidestore.ca/polar-h10-sensor-m-2xl.html"
+   }
   },
   {
    "n": "Galea",
@@ -1728,7 +2060,8 @@
    ],
    "th": {
     "f": "openbci-galea.png",
-    "u": "https://openbci.com/index.php/downloads"
+    "u": "https://openbci.com/index.php/downloads",
+    "by": "OpenBCI"
    }
   },
   {
@@ -1745,7 +2078,11 @@
    "why": "The Myo idea again, on the wrist and for any device.",
    "u": [
     "https://uploadvr.com/mudra-link-is-a-200-meta-neural-wristband-alternative-for-any-device"
-   ]
+   ],
+   "th": {
+    "f": "wearable-devices-mudra-link.png",
+    "u": "https://mudra-band.com/pages/mudra-link-main"
+   }
   },
   {
    "n": "Neural Band",
@@ -1763,7 +2100,11 @@
    "era": 1,
    "u": [
     "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
-   ]
+   ],
+   "th": {
+    "f": "meta-neural-band.png",
+    "u": "https://www.cronica.com.mx/tecnologia/2025/09/18/meta-ray-ban-asi-son-los-lentes-con-ia-que-buscan-reemplazar-a-los-celulares/"
+   }
   }
  ]
 }
