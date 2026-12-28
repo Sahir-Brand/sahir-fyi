@@ -20,10 +20,14 @@
     sharp: "Pixels per degree: the width of the video divided by the degrees it covers, so it is the best case. The Quest 3 figure is Meta's own."
   };
   var plot = root.querySelector(".xs-plot"), say = root.querySelector(".xs-say"), foot = root.querySelector(".xs-foot"), leg = root.querySelector(".xs-legend");
-  var data = [], view = "year", lv = "", card, pinned = null, NS = "http://www.w3.org/2000/svg";
+  var data = [], view = "year", lv = "", pic = "", rerun = function () {}, card, pinned = null, NS = "http://www.w3.org/2000/svg";
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function host(u) { return new URL(u).hostname.replace(/^www\d?\./, ""); }
+  function credit(t) {
+    return "Picture" + (t.n ? " (" + esc(t.n) + ")" : "") + ": " + (t.by ? esc(t.by) + ", " : "from ") + '<a href="' + esc(t.u) + '" target="_blank" rel="noopener">' + esc(host(t.u)) + "</a>. Licence: " +
+      (t.lic ? '<a href="' + esc(t.lu) + '" target="_blank" rel="noopener">' + esc(t.lic) + "</a>." : "not confirmed, rights stay with the owner.");
+  }
   function full(d) { return d.m + " " + d.n; }
   function usd(n) { return "$" + (n % 1 ? n.toFixed(2) : String(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function price(d) { return d.p ? (d.pn && /^About/.test(d.pn) ? "About " : "") + usd(d.p) + (d.pn && d.pn !== "About" ? " (" + d.pn.replace(/^About, /, "").replace(/^([A-Z])(?=[a-z ])/, function (c) { return c.toLowerCase(); }) + ")" : "") : d.pn || ""; }
@@ -55,7 +59,7 @@
     return list;
   }
   function mark(svg, d, x, y, hollow) {
-    var on = !lv || d.lv.indexOf(lv) >= 0;
+    var on = fits(d);
     var g = el(svg, "g", { "class": "xs-pt xs-c" + d.pt + (on ? "" : " is-dim"), role: "button", "aria-label": full(d) + (hollow ? ", not confirmed" : "") });
     if (on) g.setAttribute("tabindex", "0");
     var c = "xs-dot" + (hollow ? " xs-dot--nc" : "");
@@ -78,6 +82,13 @@
         el(svg, "text", { "class": "xs-name", x: i === 1 ? p.x - 9 : i > 1 ? p.x : p.x + 9, y: tries[i][1], "text-anchor": tries[i][2] }, t); boxes.push(b); n++; return;
       }
     });
+  }
+  function hasPic(d, v) { return !v || (v === "has" ? !!d.th : v === "open" ? !!(d.th && d.th.lic) : !!d.th && !d.th.lic); }
+  function fits(d) { return (!lv || d.lv.indexOf(lv) >= 0) && hasPic(d, pic); }
+  function status() { // say what the filters did, also when a match has no place on this chart
+    var out = root.querySelector(".xs-count"), all = data.filter(fits), on = plot.querySelectorAll(".xs-pt:not(.is-dim)").length;
+    out.hidden = !lv && !pic; if (out.hidden) return;
+    out.textContent = all.length + " of " + data.length + " devices fit" + (on < all.length ? ", and " + (on || "none") + " of them can be placed on this chart. The table below lists them all." : all.length < data.length ? ". The others are faded." : ".");
   }
   function rank(d) { return (d.me ? 4 : 0) + (d.ex ? 2 : 0) + (d.era ? 1 : 0); }
 
@@ -150,6 +161,7 @@
     if (view === "price") drawLog(svg, W, small, "p", 1.5, 5, function (v) { return "$" + (v >= 1000 ? v / 1000 + "k" : v); });
     if (view === "weight") drawLog(svg, W, small, "w", 0.5, 4, function (v) { return v >= 1000 ? v / 1000 + " kg" : v + " g"; });
     if (view === "sharp") drawSharp(svg, W, small);
+    status(); rerun();
     say.textContent = SAY[view]; foot.textContent = FOOT[view];
     leg.innerHTML = (view === "sharp" ? "" : [1, 2, 3, 4, 5].map(function (p) { return '<li class="xs-c' + p + '"><span class="xs-key"></span>' + PT[p] + "</li>"; }).join("")) +
       '<li><span class="xs-key dia"></span>Extreme case</li>' + (view === "price" || view === "weight" ? '<li><span class="xs-key nc"></span>Not confirmed</li>' : "");
@@ -159,9 +171,10 @@
   function fill(d) {
     var rows = [["Year", year(d)], ["Launch price", price(d)], ["Weight", weight(d)], ["Into Unity", OUT[d.out]]];
     if (d.v) rows.splice(3, 0, ["In a headset", Math.round(ppd(d)) + " pixels per degree" + (d.half ? ", over half the view" : "")]);
-    card.innerHTML = '<button type="button" class="xs-card__x" aria-label="Close">&times;</button><h4>' + esc(full(d)) + '</h4><span class="xs-card__sub xs-c' + d.pt + '"><span class="xs-key"></span>' + esc(PT[d.pt] + ": " + d.fam.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })) + "</span>" + tags(d) +
+    card.innerHTML = '<button type="button" class="xs-card__x" aria-label="Close">&times;</button>' + (d.th ? '<figure class="xs-card__pic"><img src="assets/img/xr-thumbs/' + esc(d.th.f) + '" alt="' + esc(full(d)) + '" loading="lazy"></figure>' : "") + '<h4>' + esc(full(d)) + '</h4><span class="xs-card__sub xs-c' + d.pt + '"><span class="xs-key"></span>' + esc(PT[d.pt] + ": " + d.fam.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })) + "</span>" + tags(d) +
       "<p>" + esc(d.k) + ".</p><dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd" + (r[1] ? ">" + esc(r[1]) : ' class="xs-none">not confirmed') + "</dd>"; }).join("") + "</dl><p>" + esc(d.why) + "</p>" +
-      (d.lim ? "<p><b>Watch out:</b> " + esc(d.lim.charAt(0).toLowerCase() + d.lim.slice(1)) + "</p>" : "") + "<p>Source: " + links(d) + "</p>";
+      (d.lim ? "<p><b>Watch out:</b> " + esc(d.lim.charAt(0).toLowerCase() + d.lim.slice(1)) + "</p>" : "") + "<p>Source: " + links(d) + "</p>" +
+      (d.th ? "<p>" + credit(d.th) + "</p>" : "");
     card.querySelector(".xs-card__x").addEventListener("click", function () { hide(true); });
   }
   function place(x, y) {
@@ -202,23 +215,26 @@
         cell(year(d)) + cell(price(d)) + cell(weight(d)) + "<td>" + esc(d.k) + (d.lim ? "<small>" + esc(d.lim) + "</small>" : "") + "</td><td>" + tags(d) + "</td><td>" + links(d) + "</td></tr>";
     }).join("");
     var rows = [].slice.call(body.rows);
+    var order = data.slice().sort(function (a, b) { return a.pt - b.pt || (a.y || 9999) - (b.y || 9999); });
     var run = function () {
       var q = find.value.trim().toLowerCase(), n = 0;
-      rows.forEach(function (r) { var ok = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) n++; });
+      rows.forEach(function (r, i) { var ok = fits(order[i]) && (!q || r.textContent.toLowerCase().indexOf(q) >= 0); r.hidden = !ok; if (ok) n++; });
       found.textContent = n + " of " + rows.length + " devices";
     };
-    find.addEventListener("input", run); run();
+    find.addEventListener("input", run); rerun = run; run();
   }
 
   function press(sel, b) { root.querySelectorAll(sel).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }
   root.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { view = b.getAttribute("data-view"); press("[data-view]", b); draw(); }); });
   root.querySelectorAll("[data-lv]").forEach(function (b) { b.addEventListener("click", function () { lv = b.getAttribute("data-lv"); press("[data-lv]", b); draw(); }); });
+  root.querySelectorAll("[data-pic]").forEach(function (b) { b.addEventListener("click", function () { pic = b.getAttribute("data-pic"); press("[data-pic]", b); draw(); }); });
   document.addEventListener("click", function (e) { if (card && !card.contains(e.target)) hide(true); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(true); });
   var lastW = 0, timer; window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { if (plot.clientWidth !== lastW) { lastW = plot.clientWidth; draw(); } }, 150); });
 
   fetch(root.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
     data = j.devices; card = document.createElement("div"); card.className = "xs-card xs"; card.hidden = true; document.body.appendChild(card);
+    root.querySelectorAll("[data-pic]").forEach(function (b) { b.textContent += " (" + data.filter(function (d) { return hasPic(d, b.getAttribute("data-pic")); }).length + ")"; });
     lastW = plot.clientWidth; draw(); grid(); table();
   }).catch(function () { plot.textContent = "The chart could not load. Please refresh the page."; });
 })();

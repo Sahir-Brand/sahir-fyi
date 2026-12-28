@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-05",
- "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source. New in December: glasses free 3D screens (g screen) and devices for other senses (g senses). proto marks a prototype or a device never sold. wn notes why a weight is missing (not worn means the device is not worn on the body). ev lists the 9 and 15 December 2026 evidence reviews per field (f: ann, ship, life, price, weight, display, market, class; s: v validated, q qualified, o open, na does not apply; t the reviewed entry, n the note, u sources). yn notes announced and shipped years, mk the markets, ra research access (w workflow, a access, c capability, l limits, r what to record). acc (15 December 2026) is who can get it: to lists the buyers a source names (c consumers, e enterprise, r research and education, g government and defence, d developers, m makers who build it into their own product, x not for sale), n the route or the limit, u sources, d the date checked. No acc means no source settles it yet, and a missing tag is not a claim that a group is shut out. k (15 December 2026) splits see through glasses by what they do: h heads up display (small information in view), w wearable screen (a large virtual screen), s spatial AR (a source documents that the glasses track position in the room, or keep content fixed there); ku is its source when it is not in s. No k means no source settles it yet.",
+ "note": "Launch list prices in US dollars unless pn gives another currency. Weight in grams, maker figure, basis in wb. px is pixels per eye (mono: one eye only). null means not confirmed from a maker or launch source. New in December: glasses free 3D screens (g screen) and devices for other senses (g senses). proto marks a prototype or a device never sold. wn notes why a weight is missing (not worn means the device is not worn on the body). ev lists the 9 and 15 December 2026 evidence reviews per field (f: ann, ship, life, price, weight, display, market, class; s: v validated, q qualified, o open, na does not apply; t the reviewed entry, n the note, u sources). yn notes announced and shipped years, mk the markets, ra research access (w workflow, a access, c capability, l limits, r what to record). acc (15 December 2026) is who can get it: to lists the buyers a source names (c consumers, e enterprise, r research and education, g government and defence, d developers, m makers who build it into their own product, x not for sale), n the route or the limit, u sources, d the date checked. No acc means no source settles it yet, and a missing tag is not a claim that a group is shut out. k (15 December 2026) splits see through glasses by what they do: h heads up display (small information in view), w wearable screen (a large virtual screen), s spatial AR (a source documents that the glasses track position in the room, or keep content fixed there); ku is its source when it is not in s. No k means no source settles it yet. th is the picture on a device card: f file, u where it was found, by who made it when known, lic its licence. No lic means the licence is not confirmed, so do not reuse the picture.",
  "devices": [
   {
    "n": "Bigscreen Beyond",
@@ -29,6 +29,10 @@
      "https://www.uploadvr.com/bigscreen-beyond-weight-specs/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "bigscreen-beyond.png",
+    "u": "https://www.yankodesign.com/2023/02/15/lightweight-and-compact-beyond-vr-headset-makes-metaverse-exploration-ultra-comfortable/"
    }
   },
   {
@@ -55,6 +59,10 @@
      "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "bigscreen-beyond-2.png",
+    "u": "https://www.vrtuoluo.cn/542332.html"
    }
   },
   {
@@ -109,6 +117,10 @@
      "https://www.uploadvr.com/bigscreen-beyond-2-and-beyond-2e-announced/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "bigscreen-beyond-2e.png",
+    "u": "https://indiefilming.com/gear/bigscreen-beyond-2e"
    }
   },
   {
@@ -147,6 +159,10 @@
      "https://www.dpvr.com/en/e4/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "dpvr-e4.png",
+    "u": "https://gtrsimulator.com/products/dpvr-e4-e4-series-vr-headset-pcvr-headset"
    }
   },
   {
@@ -301,6 +317,10 @@
      "https://about.fb.com/news/2026/09/introducing-meta-vr-glasses/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "meta-vr-glasses.png",
+    "u": "https://news.livedoor.com/article/detail/32397530/"
    }
   },
   {
@@ -327,6 +347,10 @@
      "https://pimax.com/pages/the-evolution-of-pimax-crystal-series"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pimax-crystal.png",
+    "u": "https://unboundxr.nl/pimax-crystal"
    }
   },
   {
@@ -383,6 +407,10 @@
      "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pimax-crystal-light.png",
+    "u": "https://www.powerplanetonline.com/fr/pimax-crystal-light-lunettes-realite-virtuelle?srsltid=AfmBOoo2zMX9mzf4nGPb5tEVp55yh5u2BYBpHc14y5MsQhS92lCDQIiq"
    }
   },
   {
@@ -427,6 +455,11 @@
      "https://www.roadtovr.com/pimax-crystal-light-super-announcement-release-date-price/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pimax-crystal-super.png",
+    "u": "https://pimax.com/pages/pimax-crystal-super",
+    "by": "Pimax"
    }
   },
   {
@@ -473,7 +506,12 @@
     ],
     "d": "2026-12-15"
    },
-   "yn": "announced December 2024, shipped February 2026"
+   "yn": "announced December 2024, shipped February 2026",
+   "th": {
+    "f": "pimax-dream-air.png",
+    "u": "https://jp.pimax.com/en/products/pimax-dream-air",
+    "by": "Pimax"
+   }
   },
   {
    "n": "Pimax Dream Air SE",
@@ -516,7 +554,12 @@
     ],
     "d": "2026-12-15"
    },
-   "yn": "shipped May 2026"
+   "yn": "shipped May 2026",
+   "th": {
+    "f": "pimax-dream-air-se.jpg",
+    "u": "https://jp.pimax.com/collections/dream-air-collection",
+    "by": "Pimax"
+   }
   },
   {
    "n": "Shiftall MeganeX Business Edition",
@@ -561,7 +604,12 @@
      ],
      "d": "2026-12-15"
     }
-   ]
+   ],
+   "th": {
+    "f": "shiftall-meganex-business-edition.png",
+    "u": "https://www.techno-edge.net/article/2023/01/04/675.html",
+    "n": "the Business Edition is on the right"
+   }
   },
   {
    "n": "Shiftall MeganeX superlight 8K",
@@ -601,6 +649,11 @@
      "https://en.shiftall.net/products/meganex8k"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "shiftall-meganex-superlight-8k.png",
+    "u": "https://shop.shiftall.net/en-us/collections/meganex",
+    "by": "Shiftall"
    }
   },
   {
@@ -629,6 +682,10 @@
      "https://mixed-news.com/en/somnium-vr1-launch-date-price-specifications/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "somnium-vr1.png",
+    "u": "https://xtal.pro/products/headsets/somnium-vr1/"
    }
   },
   {
@@ -686,6 +743,10 @@
      "https://blog.playstation.com/2023/02/06/playstation-vr2-the-ultimate-faq/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-playstation-vr2.png",
+    "u": "https://www.elcorteingles.es/videojuegos/A45911168-0711719454298-pr-gafas-realidad-virtual-playstation-vr2/"
    }
   },
   {
@@ -817,6 +878,10 @@
      "https://www.ajnalens.com/products/ajna-xr-enterprise"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "ajnaxr-enterprise-edition.jpg",
+    "u": "https://vr-compare.com/headset/ajnaxrenterpriseedition"
    }
   },
   {
@@ -999,6 +1064,10 @@
      "https://www.apple.com/newsroom/2024/04/apple-vision-pro-brings-a-new-era-of-spatial-computing-to-business/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "apple-vision-pro-m5.png",
+    "u": "https://www.mygsm.me/apple-vision-pro-m5-chip-256gb-price-dubai-uae-saudi-arabia.html?srsltid=AfmBOooZsuUr1EGVcXJtl-G7IrBFUNU28Bh64JIWQ5QbaRPZ58AzxeXP"
    }
   },
   {
@@ -1042,6 +1111,10 @@
      "https://business.vive.com/us/product/vive-focus-vision/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "htc-vive-focus-vision.png",
+    "u": "https://www.ldlc.com/fiche/PB00644013.html"
    }
   },
   {
@@ -1071,6 +1144,10 @@
      "https://business.vive.com/us/product/vive-xr-elite/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "htc-vive-xr-elite.png",
+    "u": "https://www.mobileadvance.com/vive-xr-elite-mixed-reality-headset/"
    }
   },
   {
@@ -1098,6 +1175,11 @@
      "https://www.businesswire.com/news/home/20230530005121/en/5461811/Lenovo-ThinkReality-VRX-is-Now-Available-in-Select-Markets-Worldwide"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "lenovo-thinkreality-vrx.png",
+    "u": "https://psref.lenovo.com/Detail/ThinkReality/ThinkReality_VRX?M=12DE0000GE",
+    "by": "Lenovo"
    }
   },
   {
@@ -1142,6 +1224,10 @@
      "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "lynx-r1-enterprise-edition.png",
+    "u": "https://komete-xr.com/products/lynx-r1-enterprise-edition"
    }
   },
   {
@@ -1193,6 +1279,11 @@
      "https://www.uploadvr.com/lynx-has-entered-liquidation-r2-headset-wont-launch/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "lynx-r2.png",
+    "u": "https://lynx-r.com/shop/",
+    "by": "Lynx"
    }
   },
   {
@@ -1374,6 +1465,10 @@
      "https://developers.meta.com/horizon/documentation/unity/move-eye-tracking/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "meta-quest-pro.png",
+    "u": "https://computer-outlet.cz/gaming/oculus-meta-quest-pro-256gb-cerny-6393?srsltid=AfmBOopz60w9oWl1PUOcJ7sdcDDfP5B3fQeWhEQxA2jt8AQCpISalbHW"
    }
   },
   {
@@ -1461,6 +1556,10 @@
      "https://www.picoxr.com/global/products/pico4-ultra-enterprise"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pico-4-ultra-enterprise.png",
+    "u": "https://redboxvr.co.uk/ar/whats-new-with-the-pico-4-ultra-enterprise/"
    }
   },
   {
@@ -1506,7 +1605,11 @@
      ],
      "d": "2026-12-15"
     }
-   ]
+   ],
+   "th": {
+    "f": "pico-space-pro.png",
+    "u": "https://skarredghost.com/2026/12/02/pico-space-pro-launch-price/"
+   }
   },
   {
    "n": "Play For Dream MR",
@@ -1576,7 +1679,11 @@
     ],
     "d": "2026-12-15"
    },
-   "yn": "launched June 2024, by the maker’s own timeline"
+   "yn": "launched June 2024, by the maker’s own timeline",
+   "th": {
+    "f": "play-for-dream-mr.png",
+    "u": "https://www.flatpanels.dk/nyhed.php?id=1745229519&subaction=showfull"
+   }
   },
   {
    "n": "Samsung Galaxy XR",
@@ -1649,6 +1756,10 @@
      "https://developer.android.com/develop/xr/permissions"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "samsung-galaxy-xr.png",
+    "u": "https://www.computerbase.de/news/wearables/samsung-galaxy-xr-mixed-reality-headset-mit-android-xr-startet-fuer-1-799-usd.94745/"
    }
   },
   {
@@ -1703,6 +1814,10 @@
      "https://www.roadtovr.com/sony-xyn-mr-headset-price-release/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-xyn-headset.jpg",
+    "u": "https://www.tomsguide.com/computing/vr-ar/i-just-tried-sonys-new-xr-headset-concept-at-ces-2025-but-its-not-what-youd-expect"
    }
   },
   {
@@ -1784,6 +1899,11 @@
      "https://developer.varjo.com/docs/native/eye-tracking"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "varjo-xr-3.png",
+    "u": "https://varjo.com/blog/the-ultimate-remote-work-experience-i-wore-the-varjo-xr-3-headset-for-an-entire-workday",
+    "by": "Varjo"
    }
   },
   {
@@ -1856,6 +1976,10 @@
      "https://developer.varjo.com/docs/native/eye-tracking"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "varjo-xr-4.png",
+    "u": "https://www.ask-corp.jp/products/varjo/xr-vr-device/varjo-xr-4-enterprise.html"
    }
   },
   {
@@ -1928,6 +2052,11 @@
      "https://developer.varjo.com/docs/native/eye-tracking"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "varjo-xr-4-focal-edition.png",
+    "u": "https://varjo.com/case-studies/beyond-the-headset-how-varjo-alpha-helped-entrol-maximize-their-xr-simulators-performance",
+    "by": "Varjo"
    }
   },
   {
@@ -1955,7 +2084,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "acer-ar-vision-gr0.png",
+    "u": "https://www.oled-info.com/acer-ar-vision-gr0"
+   }
   },
   {
    "n": "ASUS ROG XREAL R1",
@@ -1984,7 +2117,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "asus-rog-xreal-r1.png",
+    "u": "https://wccftech.com/asus-worlds-first-240hz-micro-oled-rog-xreal-r1-ar-gaming-glasses-171-inch-screen/"
+   }
   },
   {
    "n": "Brilliant Labs Frame",
@@ -2055,7 +2192,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "brilliant-labs-frame.png",
+    "u": "https://www.vrtuoluo.cn/539993.html"
+   }
   },
   {
    "n": "Brilliant Labs Halo",
@@ -2098,7 +2239,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "brilliant-labs-halo.png",
+    "u": "https://orecen.com/x-reality/brilliant-labs-launch-ai-smartglass-halo/"
+   }
   },
   {
    "n": "DigiLens ARGO",
@@ -2125,7 +2270,11 @@
    "k": "s",
    "ku": [
     "https://kognitivspark-support.freshdesk.com/support/solutions/articles/73000655541-what-are-the-technical-specs-argo-"
-   ]
+   ],
+   "th": {
+    "f": "digilens-argo.png",
+    "u": "https://madeinlocal.jp/area/kanagawa/companies/news/021"
+   }
   },
   {
    "n": "Epson Moverio BT-35E",
@@ -2155,7 +2304,12 @@
     "d": "2026-12-15"
    },
    "st": "discontinued, says Epson Ireland",
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "epson-moverio-bt-35e.png",
+    "u": "https://www.epson.be/fr_BE/produits/casque-de-r%C3%A9alit%C3%A9-augment%C3%A9e/lunettes-vid%C3%A9o-transparentes/moverio-bt-35e-solution-pack/p/34454",
+    "by": "Epson"
+   }
   },
   {
    "n": "Epson Moverio BT-40S",
@@ -2199,7 +2353,11 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "epson-moverio-bt-40s.png",
+    "u": "https://www.edion.com/detail.html?p_cd=00066990673"
+   }
   },
   {
    "n": "Epson Moverio BT-45CS",
@@ -2246,7 +2404,12 @@
    "k": "w",
    "ku": [
     "https://www.epson.eu/p/36980"
-   ]
+   ],
+   "th": {
+    "f": "epson-moverio-bt-45cs.png",
+    "u": "https://news.epson.com/multimedia/augmented-reality-smart-glasses/moverio-bt-45cs",
+    "by": "Epson"
+   }
   },
   {
    "n": "Even Realities G1",
@@ -2276,7 +2439,11 @@
     "d": "2026-12-15"
    },
    "st": "maker ended direct sales on 15 September 2026",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "even-realities-g1.png",
+    "u": "https://ifdesign.com/en/winner-ranking/project/even-realities-g1/680098"
+   }
   },
   {
    "n": "Even Realities G2",
@@ -2301,7 +2468,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "even-realities-g2.png",
+    "u": "https://www.theeyepiece.com.au/products/even-realities-g2"
+   }
   },
   {
    "n": "Google Glass Enterprise Edition 2",
@@ -2347,7 +2518,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "google-glass-enterprise-edition-2.png",
+    "u": "https://www.robertcouto.com/google-glass-enterprise-edition-2"
+   }
   },
   {
    "n": "Halliday Glasses",
@@ -2372,7 +2547,12 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "halliday-glasses.png",
+    "u": "https://hallidayglobal.com/products/halliday-glasses",
+    "by": "Halliday"
+   }
   },
   {
    "n": "INMO Air 3",
@@ -2400,7 +2580,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "inmo-air-3.png",
+    "u": "https://gizmodo.com/these-1080p-smart-glasses-can-be-controlled-with-a-touch-sensitive-ring-2000653198"
+   }
   },
   {
    "n": "Lenovo Legion Glasses",
@@ -2428,7 +2612,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "lenovo-legion-glasses.png",
+    "u": "https://www.smarty.cz/Lenovo-Legion-Glasses-4p126019"
+   }
   },
   {
    "n": "Lenovo Legion Glasses Gen 2",
@@ -2457,7 +2645,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "lenovo-legion-glasses-gen-2.png",
+    "u": "https://www.jbhifi.com.au/products/lenovo-legion-glasses-gen-2"
+   }
   },
   {
    "n": "Lenovo ThinkReality A3",
@@ -2485,7 +2677,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "lenovo-thinkreality-a3.png",
+    "u": "https://www.notebookswieneu.de/Lenovo-ThinkReality-A3-industrial-HW-only-XXXX008177/18028237?srsltid=AfmBOorKAdNYBZpP4UQBL7Ba9r2RT7Ic8jXUWYNGbQRHHgtfi8Yn17ku"
+   }
   },
   {
    "n": "Lenovo ThinkReality A6",
@@ -2516,7 +2712,11 @@
    "k": "s",
    "ku": [
     "https://support.lenovo.com/fr/en/solutions/pd500393"
-   ]
+   ],
+   "th": {
+    "f": "lenovo-thinkreality-a6.png",
+    "u": "https://www.shi.ca/Product/41492304/Lenovo-ThinkReality-A6"
+   }
   },
   {
    "n": "Magic Leap 2",
@@ -2567,7 +2767,11 @@
    "k": "s",
    "ku": [
     "https://developer-docs.magicleap.cloud/docs/guides/features/spaces/spatial-anchors/"
-   ]
+   ],
+   "th": {
+    "f": "magic-leap-2.png",
+    "u": "https://www.knoxlabs.com/products/magic-leap-2"
+   }
   },
   {
    "n": "Meta Ray-Ban Display",
@@ -2601,7 +2805,11 @@
     "d": "2026-12-15"
    },
    "mk": "US, Canada and the UK; France, Italy and Germany from October 2026. Ireland and India not named",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "meta-ray-ban-display.jpg",
+    "u": "https://www.happyconsole.com/category/119/ray-ban-meta/meta-ray-ban-display"
+   }
   },
   {
    "n": "Microsoft HoloLens 2",
@@ -2781,7 +2989,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "rayneo-air-3s.png",
+    "u": "https://bydji.com/products/rayneo-air-3s-smart-ar-glasses"
+   }
   },
   {
    "n": "RayNeo Air 3s Pro",
@@ -2808,7 +3020,12 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "rayneo-air-3s-pro.png",
+    "u": "https://uk.rayneo.com/products/cinema-unleashed-air-3s-pro-pocket-tv",
+    "by": "RayNeo"
+   }
   },
   {
    "n": "RayNeo X2",
@@ -2861,7 +3078,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "rayneo-x2.png",
+    "u": "https://www.tcl.com/global/en/news/tcl-announces-a-series-of-new-connected-products-that-improve-display-experiences-at-ces-2023"
+   }
   },
   {
    "n": "RayNeo X2 Lite",
@@ -2872,7 +3093,11 @@
    "w": null,
    "wb": "",
    "px": null,
-   "s": []
+   "s": [],
+   "th": {
+    "f": "rayneo-x2-lite.png",
+    "u": "https://www.inkl.com/news/the-best-ar-glasses-of-ces-2024-so-far"
+   }
   },
   {
    "n": "RayNeo X3 Pro",
@@ -2902,7 +3127,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "rayneo-x3-pro.jpg",
+    "u": "https://prtimes.jp/main/html/rd/p/000000034.000090434.html"
+   }
   },
   {
    "n": "RealWear Navigator 520",
@@ -2933,7 +3162,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "realwear-navigator-520.png",
+    "u": "https://www.mavreality.com/product/The-RealWear-NavigatorTM-520"
+   }
   },
   {
    "n": "RealWear Navigator Z1",
@@ -2990,7 +3223,12 @@
     "d": "2026-12-15"
    },
    "yn": "announced August 2023, with pre orders",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "realwear-navigator-z1.png",
+    "u": "https://www.realwear.com/press-releases/realwear-receives-industry-support-for-intrinsically-safe-realwear-navigator-z1",
+    "by": "RealWear"
+   }
   },
   {
    "n": "Rokid Air Pro",
@@ -3012,6 +3250,10 @@
      "https://www.fieldtechnologiesonline.com/doc/rokid-shared-its-vanguard-ar-total-solution-at-field-service-palm-springs-0001"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "rokid-air-pro.png",
+    "u": "https://rokid.vizzion.ru/rokid-air-pro"
    }
   },
   {
@@ -3055,7 +3297,11 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "rokid-ar-lite.png",
+    "u": "https://news.cnyes.com/news/id/5870409"
+   }
   },
   {
    "n": "Rokid Glasses",
@@ -3083,7 +3329,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "rokid-glasses.png",
+    "u": "https://www.momoshop.com.tw/TP/TP0003401/goodsDetail/TP00034010000469"
+   }
   },
   {
    "n": "Rokid Max",
@@ -3110,7 +3360,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "rokid-max.png",
+    "u": "https://www.daraz.com.bd/products/newest-rokid-max-smart-glasses-portable-viewing-large-screen-high-definition-display-play-3d-game-watch-movies-ar-glasses-i320629952.html"
+   }
   },
   {
    "n": "Rokid x-Craft",
@@ -3132,6 +3386,10 @@
      "https://www.auganix.org/rokid-and-china-national-petroleum-corporation-announce-x-craft-augmented-reality-solution-for-oil-gas-workers"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "rokid-x-craft.png",
+    "u": "https://ifdesign.com/en/winner-ranking/project/x-craft/329604"
    }
   },
   {
@@ -3211,7 +3469,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "snap-spectacles-fifth-generation.jpg",
+    "u": "https://www.thearshow.com/podcast"
+   }
   },
   {
    "n": "Snap Specs",
@@ -3310,7 +3572,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "snap-specs.png",
+    "u": "https://x.com/SadlyItsBradley/status/2066929028792000630"
+   }
   },
   {
    "n": "ThirdEye Razor MR",
@@ -3338,7 +3604,11 @@
    "k": "w",
    "ku": [
     "https://siliconangle.com/2022/01/03/thirdeye-announces-lightweight-mixed-reality-smartglasses-consumers/"
-   ]
+   ],
+   "th": {
+    "f": "thirdeye-razor-mr.png",
+    "u": "https://tech.udn.com/tech/story/123151/6020291"
+   }
   },
   {
    "n": "VITURE Beast",
@@ -3397,7 +3667,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "viture-beast.png",
+    "u": "https://www.happyconsole.com/product/3376/viture-beast-%E0%B9%81%E0%B8%A7%E0%B9%88%E0%B8%99-xr-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%98%E0%B8%87-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1-%E0%B8%88%E0%B8%AD-sony-174-%E0%B8%99%E0%B8%B4%E0%B9%89%E0%B8%A7-%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B8%87-harman-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%87%E0%B9%89%E0%B8%AD%E0%B9%81%E0%B8%AD%E0%B8%9B%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1-%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%88%E0%B8%9A%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87"
+   }
   },
   {
    "n": "VITURE Luma",
@@ -3425,7 +3699,12 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "viture-luma.png",
+    "u": "https://www.viture.com/product/viture-luma-xr-glasses",
+    "by": "VITURE"
+   }
   },
   {
    "n": "VITURE Luma Pro",
@@ -3455,7 +3734,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "viture-luma-pro.png",
+    "u": "https://www.happyconsole.com/product/3079/viture-luma-glasses-%E0%B8%94%E0%B8%B7%E0%B9%88%E0%B8%A1%E0%B8%94%E0%B9%88%E0%B8%B3%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%9E-micro-oled-%E0%B8%84%E0%B8%A1%E0%B8%81%E0%B8%A3%E0%B8%B4%E0%B8%9A-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B8%87-spatial-sound-%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%B6%E0%B9%88%E0%B8%A1"
+   }
   },
   {
    "n": "VITURE Luma Ultra",
@@ -3483,7 +3766,12 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "viture-luma-ultra.png",
+    "u": "https://shop.viture.com/products/viture-luma-ultra-xr-glasses",
+    "by": "VITURE"
+   }
   },
   {
    "n": "VITURE One",
@@ -3510,7 +3798,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "viture-one.png",
+    "u": "https://chizaizukan.com/news/2wI8ZQZOm8aby5CAZ7M0dG/"
+   }
   },
   {
    "n": "VITURE Pro",
@@ -3540,7 +3832,11 @@
     "d": "2026-12-15"
    },
    "pn": "sold at $459 at launch",
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "viture-pro.png",
+    "u": "https://www.ebay.com/itm/389249194940"
+   }
   },
   {
    "n": "Vuzix Blade 2",
@@ -3585,7 +3881,11 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-blade-2.png",
+    "u": "https://vr-store.com.ua/ochky-dopolnennoi-realnosty-vuzix-blade-2?srsltid=AfmBOopQt4_rlaYrBdlvV-ISiZH3tqZC9DRIQUKDVgza6SWp60dYumMq"
+   }
   },
   {
    "n": "Vuzix LX1",
@@ -3612,7 +3912,12 @@
     "d": "2026-12-15"
    },
    "yn": "announced August 2025, shipped February 2026",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-lx1.png",
+    "u": "https://www.vuzix.com/products/vuzix-lx1-smart-glasses",
+    "by": "Vuzix"
+   }
   },
   {
    "n": "Vuzix M400",
@@ -3658,7 +3963,11 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-m400.png",
+    "u": "https://www.prnewswire.com/news-releases/vuzix-receives-follow-on-volume-order-for-smart-glasses-to-further-support-logistics-operations-at-a-fortune-100-retailer-301580546.html"
+   }
   },
   {
    "n": "Vuzix M4000",
@@ -3702,7 +4011,12 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-m4000.png",
+    "u": "https://www.vuzix.com/products/m4000-smart-glasses",
+    "by": "Vuzix"
+   }
   },
   {
    "n": "Vuzix Shield",
@@ -3750,7 +4064,12 @@
      "d": "2026-12-15"
     }
    ],
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-shield.jpg",
+    "u": "https://www.vuzix.com/products/vuzix-shield-smart-glasses",
+    "by": "Vuzix"
+   }
   },
   {
    "n": "Vuzix Ultralite",
@@ -3777,7 +4096,11 @@
    "k": "h",
    "ku": [
     "https://www.vuzix.com/pages/vuzix-ultralite-oem-platform"
-   ]
+   ],
+   "th": {
+    "f": "vuzix-ultralite.png",
+    "u": "https://www.techradar.com/news/eyes-on-with-vuzix-ultralite-affordable-and-amazing-ar-glasses-for-everyone"
+   }
   },
   {
    "n": "Vuzix Ultralite Pro",
@@ -3803,7 +4126,11 @@
    "k": "h",
    "ku": [
     "https://www.vuzix.com/pages/vuzix-ultralite-oem-platform"
-   ]
+   ],
+   "th": {
+    "f": "vuzix-ultralite-pro.png",
+    "u": "https://www.value-press.com/pressrelease/367838"
+   }
   },
   {
    "n": "Vuzix Z100",
@@ -3836,7 +4163,12 @@
    },
    "pn": "at general availability, November 2024",
    "yn": "introduced January 2024, general sale November 2024",
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "vuzix-z100.png",
+    "u": "https://support.vuzix.com/",
+    "by": "Vuzix"
+   }
   },
   {
    "n": "XREAL 1S",
@@ -3893,7 +4225,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-1s.png",
+    "u": "https://24h.pchome.com.tw/prod/DSBE20-A900JV5PV"
+   }
   },
   {
    "n": "XREAL Air 2",
@@ -3921,7 +4257,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-air-2.png",
+    "u": "https://www.laptopmag.com/reviews/xreal-air-2-ar-glasses"
+   }
   },
   {
    "n": "XREAL Air 2 Pro",
@@ -3949,7 +4289,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-air-2-pro.jpg",
+    "u": "https://www.ebay.com/itm/386629811135"
+   }
   },
   {
    "n": "XREAL Air 2 Ultra",
@@ -4007,7 +4351,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "xreal-air-2-ultra.png",
+    "u": "https://www.4gamer.net/games/740/G074096/20240109021/"
+   }
   },
   {
    "n": "XREAL Aura",
@@ -4093,7 +4441,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "xreal-aura.png",
+    "u": "https://virtualnyeochki.ru/dopolnennaya-realnost/avtonomnyie-ar-ochki-xreal-project-aura"
+   }
   },
   {
    "n": "XREAL One",
@@ -4120,7 +4472,12 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-one.png",
+    "u": "https://jp.shop.xreal.com/collections/ar-glassess",
+    "by": "XREAL"
+   }
   },
   {
    "n": "XREAL One Pro",
@@ -4147,7 +4504,12 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "xreal-one-pro.png",
+    "u": "https://jp.shop.xreal.com/products/xreal-one-pro",
+    "by": "XREAL"
+   }
   },
   {
    "n": "Oakley Meta HSTN",
@@ -4170,6 +4532,10 @@
      "https://www.meta.com/blog/oakley-meta-ai-glasses-sports-wearables-hstn/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "oakley-meta-hstn.png",
+    "u": "https://momentumshop.ca/products/meta-hstn-sunglasses-black-frame-w-prizm-black-polarized-lens"
    }
   },
   {
@@ -4193,6 +4559,10 @@
      "https://techcrunch.com/2025/09/17/meta-unveils-its-new-oakley-meta-vanguard-smart-glasses-for-athletes/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "oakley-meta-vanguard.png",
+    "u": "https://180by2.co.za/products/oakley-meta-vanguard-f-black-l-prizm%E2%84%A2-24k"
    }
   },
   {
@@ -4245,6 +4615,10 @@
      "https://www.tomsguide.com/computing/smart-glasses/ray-ban-meta-gen-2-review"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "ray-ban-meta-gen-2.png",
+    "u": "https://kaspi.kz/shop/p/smart-ochki-ray-ban-meta-wayfarer-gen-2-graphite-rw4012-601st3-53-22-chernyi-148128626/"
    }
   },
   {
@@ -4268,6 +4642,10 @@
      "https://www.engadget.com/wearables/rokid-introduces-display-free-ai-smartglasses-at-ces-2026-010017906.html"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "rokid-ai-glasses-style.png",
+    "u": "https://thewearify.com/best-augmented-reality-glasses/"
    }
   },
   {
@@ -4292,6 +4670,10 @@
      "https://www.gizmochina.com/2025/06/26/xiaomi-launches-its-first-ai-glasses-with-2k-video-recording-voice-assistant-and-a-1999-yuan-price-tag/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "xiaomi-ai-glasses.png",
+    "u": "https://mtunda.ug/products/xiaomi-ai-glasses-m244g1"
    }
   },
   {
@@ -4322,7 +4704,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "s"
+   "k": "s",
+   "th": {
+    "f": "meta-orion.png",
+    "u": "https://pctuning.cz/article/meta-predstavuje-prototyp-orion-ma-jit-o-nejpokrocilejsi-ar-bryle-na-svete"
+   }
   },
   {
    "n": "CREAL Clarity",
@@ -4350,6 +4736,12 @@
      "https://mixed-news.com/en/creal-clarity/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "creal-clarity.png",
+    "u": "https://creal.com/2025/01/21/one-major-step-towards-ar-glasses/",
+    "by": "CREAL",
+    "n": "the 2021 and 2025 prototypes side by side"
    }
   },
   {
@@ -4379,7 +4771,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "h"
+   "k": "h",
+   "th": {
+    "f": "mojo-lens.png",
+    "u": "https://newatlas.com/wearables/mojo-vision-ar-contact-lens/"
+   }
   },
   {
    "n": "Sightful Spacetop G1",
@@ -4434,7 +4830,11 @@
     ],
     "d": "2026-12-15"
    },
-   "k": "w"
+   "k": "w",
+   "th": {
+    "f": "sightful-spacetop-g1.jpg",
+    "u": "https://www.bgr.com/tech/this-screenless-ar-laptop-is-the-craziest-thing-youll-see-today/"
+   }
   },
   {
    "n": "StarVR One",
@@ -4462,6 +4862,10 @@
      "https://www.roadtovr.com/starvr-one-launch-acer-starbreeze/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "starvr-one.jpg",
+    "u": "https://www.uploadvr.com/starvr-one-3200-developers/"
    }
   },
   {
@@ -4490,6 +4894,10 @@
      "https://uploadvr.com/meta-details-boba-3-ultra-wide-field-of-view-tiramisu-hyperrealistic-vr-headset-prototypes"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "meta-boba-3.png",
+    "u": "https://www.uploadvr.com/meta-boba-3-prototype-hands-on-ultra-wide-field-of-view-without-compromise/"
    }
   },
   {
@@ -4518,6 +4926,10 @@
      "https://uploadvr.com/meta-details-boba-3-ultra-wide-field-of-view-tiramisu-hyperrealistic-vr-headset-prototypes"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "meta-tiramisu.png",
+    "u": "https://www.tomsguide.com/computing/virtual-reality/metas-new-vr-headset-prototype-is-so-advanced-it-passes-the-visual-turing-test-but-would-you-look-at-the-size-of-it"
    }
   },
   {
@@ -4612,6 +5024,11 @@
      "https://roadtovr.com/pimax-steam-frame-crystal-pro-price-release/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pimax-crystal-pro.png",
+    "u": "https://eu.pimax.com/products/crystal-pro",
+    "by": "Pimax"
    }
   },
   {
@@ -4696,6 +5113,10 @@
      "https://www.projectaria.com/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "meta-aria-gen-2.png",
+    "u": "https://particle.news/story/meta-reveals-aria-gen2-research-glasses-packed-with-advanced-ai-sensors"
    }
   },
   {
@@ -4724,6 +5145,11 @@
      "https://techcrunch.com/2024/08/08/looking-glass-new-lineup-includes-a-300-phone-sized-holographic-display/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "looking-glass-go.jpg",
+    "u": "https://checkout.lookingglassfactory.com/products/looking-glass-go",
+    "by": "Looking Glass"
    }
   },
   {
@@ -4750,6 +5176,10 @@
      "https://www.thefpsreview.com/2023/04/04/sony-launches-27-4k-spatial-reality-display-with-glasses-free-3d-technology-and-5000-price/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-spatial-reality-display-elf-sr2.png",
+    "u": "https://online.stereosound.co.jp/_ct/17628722"
    }
   },
   {
@@ -4777,6 +5207,11 @@
      "https://news.acer.com/new-acer-spatiallabs-view-pro-27-display-elevates-glasses-free-stereoscopic-3d-experiences"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "acer-spatiallabs-view-pro-27.png",
+    "u": "https://news.acer.com/new-acer-spatiallabs-view-pro-27-display-elevates-glasses-free-stereoscopic-3d-experiences",
+    "by": "Acer"
    }
   },
   {
@@ -4802,6 +5237,10 @@
      "https://www.roadtovr.com/haptx-haptic-gloves-g1-price-release-date/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "haptx-gloves-g1.png",
+    "u": "https://virtualnyeochki.ru/aksessuary/perchatki-haptic-g1"
    }
   },
   {
@@ -4828,6 +5267,10 @@
      "https://www.senseglove.com/product/nova-2/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "senseglove-nova-2.png",
+    "u": "https://xrshop.store/collections/tecnologia-haptica"
    }
   },
   {
@@ -4852,6 +5295,10 @@
      "https://bhaptics.com/en/shop/tactglove"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "bhaptics-tactglove-dk2.png",
+    "u": "https://unboundxr.eu/b2b/bhaptics-tactglove-dk2?srsltid=AfmBOor5SZXcV3XDcK03k7tqb2P6tnyXrS1dZCJdOtId3oZG0zU-2DIR"
    }
   },
   {
@@ -4877,6 +5324,11 @@
      "https://www.uploadvr.com/bhaptics-tactsuit-pro-tactsuit-air-tactsleeve/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "bhaptics-tactsuit-pro.jpg",
+    "u": "https://www.bhaptics.com/tactsuit/fps-bundle/",
+    "by": "bHaptics"
    }
   },
   {
@@ -4903,6 +5355,10 @@
      "https://teslasuit.io/blog/teslasuit-unveils-xr5-the-next-generation-haptic-interface/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "teslasuit-xr5.png",
+    "u": "https://www.linkedin.com/posts/auganix_teslasuit-unveils-xr5-flagship-haptic-suit-activity-7418373601588076544-KMXA"
    }
   },
   {
@@ -4929,6 +5385,10 @@
      "https://www.auganix.org/emerge-launches-kickstarter-campaign-to-bring-bare-hands-tactile-experiences-to-virtual-reality-with-its-ultrasonic-device"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "emerge-wave-1.png",
+    "u": "https://www.linkedin.com/posts/robcrasco_emerge-unveils-device-that-lets-users-touch-activity-6894817205020958720-JJM4"
    }
   },
   {
@@ -4955,6 +5415,10 @@
      "https://www.gamespress.com/New-Gaming-Kickstarter-The-Omara-Scent-Display"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "ovr-technology-omara.jpg",
+    "u": "https://www.linkedin.com/company/ovr-technology"
    }
   },
   {
@@ -4983,6 +5447,11 @@
      "https://www.freethink.com/ar-vr/galea-beta"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "openbci-galea.png",
+    "u": "https://openbci.com/index.php/downloads",
+    "by": "OpenBCI"
    }
   },
   {
@@ -5008,6 +5477,10 @@
      "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "meta-neural-band.png",
+    "u": "https://www.cronica.com.mx/tecnologia/2025/09/18/meta-ray-ban-asi-son-los-lentes-con-ia-que-buscan-reemplazar-a-los-celulares/"
    }
   },
   {
@@ -5034,6 +5507,10 @@
      "https://www.media.mit.edu/projects/alterego/overview/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "alterego.png",
+    "u": "https://www.infobae.com/tecno/2025/09/20/un-dispositivo-con-ia-logra-que-dos-personas-se-comuniquen-por-telepatia-asi-funciona/"
    }
   },
   {
@@ -5065,6 +5542,10 @@
      "https://www.virtuix.com/defense"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "virtuix-omni-one.jpg",
+    "u": "https://chizaizukan.com/news/1eL5H6Jok9khCEzHGlL55B/"
    }
   },
   {
@@ -5091,6 +5572,11 @@
      "https://www.sportsvideo.org/2023/07/06/sony-electronics-announces-mobile-motion-capture-system-mocopi-in-the-u-s-market/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-mocopi.png",
+    "u": "https://store.sony.com.sg/products/mocopi",
+    "by": "Sony"
    }
   },
   {
@@ -5116,6 +5602,10 @@
      "https://roadtovr.com/htc-vive-ultimate-tracker-price-release/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "htc-vive-ultimate-tracker.png",
+    "u": "https://prtimes.jp/main/html/rd/p/000000211.000033579.html"
    }
   },
   {
@@ -5141,6 +5631,10 @@
      "https://www.ultraleap.com/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "ultraleap-leap-motion-controller-2.png",
+    "u": "https://botland.com.pl/produkty-wycofane/23818-leap-motion-controller-2-precyzyjny-czujnik-gestow-ultraleap-5060925710021.html"
    }
   },
   {
@@ -5248,6 +5742,10 @@
      "https://www.picoxr.com/uk/products/pico-motion-tracker"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "pico-motion-tracker.png",
+    "u": "https://www.red-dot.org/project/pico-motion-tracker-70424"
    }
   },
   {
@@ -5277,6 +5775,11 @@
      "https://news.siemens.com/en-us/siemens-sony-ces-2025/"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "sony-srh-s1.png",
+    "u": "https://www.sony.com/ja/SonyInfo/design/gallery/SRH-S1/",
+    "by": "Sony"
    }
   },
   {
@@ -5306,7 +5809,11 @@
     ],
     "d": "2026-12-15"
    },
-   "mk": "US, UK, EU and South Korea"
+   "mk": "US, UK, EU and South Korea",
+   "th": {
+    "f": "shiftall-meganex-8k-mark-ii.jpg",
+    "u": "https://news.livedoor.com/topics/detail/29775344/"
+   }
   },
   {
    "n": "RealWear Arc 3",
@@ -5337,6 +5844,10 @@
      "https://www.realwear.com/devices/arc-3"
     ],
     "d": "2026-12-15"
+   },
+   "th": {
+    "f": "realwear-arc-3.png",
+    "u": "https://itbrief.co.uk/story/realwear-launches-arc-3-headset-ari-os-for-safer-frontline-work"
    }
   },
   {
@@ -5365,7 +5876,11 @@
     ],
     "d": "2026-12-15"
    },
-   "mk": "Taiwan, North America, Europe, the UK and Australia"
+   "mk": "Taiwan, North America, Europe, the UK and Australia",
+   "th": {
+    "f": "htc-vive-eagle.png",
+    "u": "https://vr.org/ar-glasses"
+   }
   },
   {
    "n": "Gentle Monster Intelligent Eyewear",
@@ -5396,7 +5911,11 @@
     ],
     "d": "2026-12-15"
    },
-   "mk": "US and South Korea"
+   "mk": "US and South Korea",
+   "th": {
+    "f": "gentle-monster-intelligent-eyewear.png",
+    "u": "https://hypebeast.com/2026/7/gentle-monster-intelligent-eyewear-collection-second-design-google-and-samsung-electronics-co-ltd-campaign-release-info"
+   }
   },
   {
    "n": "Warby Parker Intelligent Eyewear",
@@ -5427,7 +5946,12 @@
     ],
     "d": "2026-12-15"
    },
-   "mk": "US"
+   "mk": "US",
+   "th": {
+    "f": "warby-parker-intelligent-eyewear.png",
+    "u": "https://www.warbyparker.com/intelligent-eyewear",
+    "by": "Google, Samsung and Warby Parker"
+   }
   }
  ],
  "reviewed": "2026-12-15"

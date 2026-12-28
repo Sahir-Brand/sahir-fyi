@@ -1001,6 +1001,8 @@ async function boot() {
     loadTerrain(import.meta.env.BASE_URL),
   ]);
   campus = campusData;
+  // a building that can be walked through is always on the map, with the main ones in the list
+  for (const b of campus.buildings) if (hasInside(b.id)) b.featured = true;
   terrain = ground;
   api.campus = campus;
   api.terrain = terrain;
