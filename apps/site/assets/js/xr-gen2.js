@@ -60,7 +60,9 @@
     year: { label: "Released", opts: [
       ["", "Any year"], ["2025-", "2025 or later"], ["2023-2024", "2023 to 2024"], ["-2022", "2022 or earlier"]] },
     buy: { label: "Can you buy it?", opts: [
-      ["", "Any"], ["sale", "On sale, or was sold"], ["soon", "Announced, not shipping yet"], ["proto", "Prototype, or never sold"], ["unk", "Not confirmed yet"]] }
+      ["", "Any"], ["sale", "On sale, or was sold"], ["soon", "Announced, not shipping yet"], ["proto", "Prototype, or never sold"], ["unk", "Not confirmed yet"]] },
+    photo: { label: "Photo", opts: [
+      ["", "Any"], ["has", "Has a photo"], ["open", "Free licence"], ["unk", "Licence not confirmed"]] }
   };
   function avail(d) {
     if (d.proto || /will not launch|cancelled/.test(d.st || "")) return "proto";
@@ -82,12 +84,11 @@
   }
   var TOGGLES = [
     ["ai", "Has an AI assistant", function (d) { return !!d.ai || (d.g === "none" && !d.proto); }],
-    ["photo", "Has a real photo", function (d) { return !!d.ph; }],
     ["g1", "Also in Gen 1 (2022)", function (d) { return !!d.g1; }]
   ];
 
   var data = [], view = "price";
-  var F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", ai: false, photo: false, g1: false };
+  var F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", photo: "", ai: false, g1: false };
   var sel = [];
   var plot = root.querySelector(".xrv__plot");
   var foot = root.querySelector(".xrv__foot");
@@ -138,6 +139,10 @@
     if (k === "weight") return inBand(d.w, v);
     if (k === "year") return inYear(d.y, v);
     if (k === "buy") return avail(d) === v;
+    if (k === "photo") { // ph and a th with lic have a confirmed open licence
+      var open = !!(d.ph || (d.th && d.th.lic));
+      return v === "has" ? !!(d.ph || d.th) : v === "open" ? open : !open && !!d.th;
+    }
     return true;
   }
   /* skip leaves one filter out, so its own menu can count what each choice would give */
@@ -330,6 +335,10 @@
   }
   function host(u) { try { return new URL(u).hostname.replace(/^www\d?\./, ""); } catch (e) { return u; } }
   function links(us) { return us.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host(u)) + "</a>"; }).join(", "); }
+  function credit(t) {
+    return "Picture" + (t.n ? " (" + esc(t.n) + ")" : "") + ": " + (t.by ? esc(t.by) + ", " : "from ") + '<a href="' + esc(t.u) + '" target="_blank" rel="noopener">' + esc(host(t.u)) + "</a>. Licence: " +
+      (t.lic ? '<a href="' + esc(t.lu) + '" target="_blank" rel="noopener">' + esc(t.lic) + "</a>." : "not confirmed, rights stay with the owner.");
+  }
   function evNotes(d) {
     var h = "";
     if (d.ev && d.ev.length) {
@@ -361,9 +370,10 @@
     ];
     var isSel = sel.indexOf(d.n) >= 0;
     var h = "";
+    if (d.th && !d.ph) h += '<figure class="xrv-card__photo xrv-card__photo--th"><img src="assets/img/xr-thumbs/' + esc(d.th.f) + '" alt="' + esc(d.n) + '" loading="lazy"></figure>';
     if (d.ph) h += '<figure class="xrv-card__photo"><img src="assets/img/xr-devices/' + esc(d.ph.f) + '" alt="' + esc(d.n) + '" loading="lazy"></figure>';
-    h += '<div class="xrv-card__top' + (d.ph ? " xrv-card__top--photo" : "") + '">' +
-      (d.ph ? "" : '<div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + "</div>") + "<div>" +
+    h += '<div class="xrv-card__top' + (d.ph || d.th ? " xrv-card__top--photo" : "") + '">' +
+      (d.ph || d.th ? "" : '<div class="xrv-card__art xrv-card__art--' + d.g + '">' + art(d) + "</div>") + "<div>" +
       '<b class="xrv-card__name">' + esc(d.n) + '</b><span class="xrv-card__sub"><span class="xrx__key xrx__key--' + d.g + '"></span>' +
       esc(d.m) + ", " + esc(GROUPS[GI[d.g]].label.toLowerCase()) + (d.g === "optical" ? ": " + esc(kindOf(d)) : "") + "</span>" +
       (tags.length ? '<span class="xrv-card__tags">' + tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") + "</span>" : "") +
@@ -384,6 +394,7 @@
     if (d.s.length) h += '<p class="xrv-card__src">Source: ' + d.s.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(new URL(u).hostname.replace(/^www\d?\./, "")) + "</a>"; }).join(", ") + "</p>";
     else h += '<p class="xrv-card__src">No maker or launch source confirmed yet.</p>';
     if (d.ph) h += '<p class="xrv-card__src">Photo: <a href="' + esc(d.ph.u) + '" target="_blank" rel="noopener">' + esc(d.ph.by) + "</a>, " + esc(d.ph.lic) + "</p>";
+    if (d.th && !d.ph) h += '<p class="xrv-card__src">' + credit(d.th) + "</p>";
     card.innerHTML = h;
     card.querySelector(".xrv-card__x").addEventListener("click", function () { pinned = false; hide(); });
     card.querySelector(".xrv-card__hl").addEventListener("click", function (e) { e.stopPropagation(); toggleSel(d.n); fill(d); });
@@ -539,7 +550,7 @@
   });
 
   var bandsRow = panel.querySelector(".xrv__frow--bands");
-  ["price", "weight", "year", "buy"].forEach(function (k) {
+  ["price", "weight", "year", "buy", "photo"].forEach(function (k) {
     var lab = document.createElement("label"); lab.className = "xrv__band";
     var s = document.createElement("span"); s.className = "xrv__flab"; s.textContent = BANDS[k].label;
     var select = document.createElement("select"); select.className = "xrv__sel"; select.dataset.band = k;
@@ -563,7 +574,7 @@
     if (v && F.makers.indexOf(v) < 0) { F.makers.push(v); refresh(); }
   });
   panel.querySelector(".xrv__clear").addEventListener("click", function () {
-    F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", ai: false, photo: false, g1: false };
+    F = { makers: [], types: [], price: "", weight: "", year: "", buy: "", photo: "", ai: false, g1: false };
     sel = [];
     panel.querySelectorAll("select[data-band]").forEach(function (s) { s.value = ""; });
     refresh();

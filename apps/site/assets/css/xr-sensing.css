@@ -29,6 +29,8 @@
 .xs-bar span{font-size:13px;color:var(--muted);min-width:64px}
 .xs-bar button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--text-2);cursor:pointer}
 .xs-bar button[aria-pressed="true"]{background:var(--accent-wash);border-color:var(--accent);color:var(--text)}
+.xs-count{margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--text)}
+.xs-count[hidden]{display:none}
 .xs-say{margin:4px 0 10px;font-size:15px;line-height:1.5;color:var(--text);max-width:70ch}
 .xs-legend{display:flex;flex-wrap:wrap;gap:5px 16px;margin:0 0 6px;padding:0;list-style:none;font-size:13px;color:var(--text-2)}
 .xs-legend li{display:flex;align-items:center;gap:6px;margin:0}
@@ -54,6 +56,8 @@
 /* Card */
 .xs-card{position:fixed;z-index:1000;width:310px;max-width:calc(100vw - 16px);max-height:80vh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:13px 15px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);font-size:13.5px;line-height:1.5;color:var(--text-2);pointer-events:none}
 .xs-card[hidden]{display:none}
+.xs-card__pic{margin:-13px -15px 10px;padding:10px;height:150px;box-sizing:border-box;border-radius:12px 12px 0 0;background:#fff}
+.xs-card__pic img{display:block;width:100%;height:100%;object-fit:contain}
 .xs-card.is-pinned{pointer-events:auto}
 .xs-card.is-sheet{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-width:none;max-height:62vh}
 .xs-card h4{margin:0 24px 2px 0;font-size:16px;line-height:1.3;color:var(--text)}

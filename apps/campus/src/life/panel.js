@@ -106,13 +106,17 @@ export function createPanel(ctx, night, app) {
   // ------------------------------------------------------------------ day and night
   const nightBtn = button('life-night', { onclick: () => setNight(!night.on) });
   function setNight(on) {
-    night.set(on);
-    const title = on ? 'Switch to day (N)' : 'Switch to night (N)';
+    if (on !== night.on) night.set(on);
+    showNight();
+  }
+  function showNight() {
+    const on = night.on, title = `${on ? 'Switch to day (N)' : 'Switch to night (N)'}${night.manual ? '' : '. It follows the sun at the campus'}`;
     nightBtn.innerHTML = on ? ICON.sun : ICON.moon;
     nightBtn.title = title;
     nightBtn.setAttribute('aria-label', title);
   }
-  setNight(night.on);
+  showNight();
+  night.listen(showNight);
   window.addEventListener('keydown', (e) => { if (e.code === 'KeyN' && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.matches?.('input, textarea')) setNight(!night.on); });
 
   // ------------------------------------------------------------------ the tour
