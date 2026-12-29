@@ -336,7 +336,8 @@
     2880
    ],
    "s": [
-    "https://pimax.com/pages/the-evolution-of-pimax-crystal-series"
+    "https://pimax.com/pages/the-evolution-of-pimax-crystal-series",
+    "https://www.pcgamer.com/pimax-crystal-vr-headset-review/"
    ],
    "acc": {
     "to": [
@@ -899,7 +900,8 @@
    "s": [
     "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/",
     "https://www.apple.com/newsroom/2024/06/apple-vision-pro-arrives-in-new-countries-and-regions-beginning-june-28/",
-    "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro"
+    "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro",
+    "https://support.apple.com/en-us/117810"
    ],
    "pxn": "23 million pixels across two displays",
    "ph": {
@@ -987,7 +989,8 @@
    "px": null,
    "s": [
     "https://www.apple.com/apple-vision-pro/specs/",
-    "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro"
+    "https://www.apple.com/ie/shop/buy-vision/apple-vision-pro",
+    "https://www.apple.com/newsroom/2025/10/apple-vision-pro-upgraded-with-the-m5-chip-and-dual-knit-band/"
    ],
    "pxn": "23 million pixels across two displays",
    "ev": [
@@ -1484,7 +1487,8 @@
     2160
    ],
    "s": [
-    "https://www.picoxr.com/global/about/newsroom/pico-4-ultra-mixed-reality-headset"
+    "https://www.picoxr.com/global/about/newsroom/pico-4-ultra-mixed-reality-headset",
+    "https://www.picoxr.com/global/products/pico4-ultra"
    ],
    "pn": "EUR 599",
    "ph": {
@@ -1699,7 +1703,8 @@
    ],
    "s": [
     "https://news.samsung.com/global/introducing-galaxy-xr-opening-new-worlds",
-    "https://news.samsung.com/uk/galaxy-xr-is-available-to-buy-now-in-the-uk"
+    "https://news.samsung.com/uk/galaxy-xr-is-available-to-buy-now-in-the-uk",
+    "https://news.samsung.com/us/introducing-galaxy-xr-opening-new-worlds/"
    ],
    "ev": [
     {
@@ -2104,7 +2109,8 @@
    ],
    "s": [
     "https://press.asus.com/news/press-releases/rog-xreal-r1-ar-gaming-glasses/",
-    "https://tutorials.xreal.com/docs/glasses/r1/spec/"
+    "https://tutorials.xreal.com/docs/glasses/r1/spec/",
+    "https://www.windowscentral.com/gaming/rogs-new-xreal-r1-glasses-turn-your-handheld-into-a-171-inch-gaming-theater-and-you-can-pre-order-them-today-at-best-buy"
    ],
    "acc": {
     "to": [
@@ -2534,7 +2540,8 @@
    "wb": "",
    "px": null,
    "s": [
-    "https://techcrunch.com/2025/01/08/hallidays-489-smart-glasses-beam-a-tiny-screen-to-your-eye/"
+    "https://techcrunch.com/2025/01/08/hallidays-489-smart-glasses-beam-a-tiny-screen-to-your-eye/",
+    "https://9to5google.com/2025/01/05/halliday-smart-glasses-hands-on/"
    ],
    "ai": 1,
    "acc": {
@@ -2567,7 +2574,9 @@
     1080
    ],
    "s": [
-    "https://www.inmoxr.com/pages/inmo-air3-specs"
+    "https://www.inmoxr.com/pages/inmo-air3-specs",
+    "https://www.gizmodo.jp/article/these-1080p-smart-glasses-can-be-controlled-with-a-touch-sensitive-ring/",
+    "https://www.oled-info.com/inmo-air-3"
    ],
    "ai": 1,
    "acc": {
@@ -2584,7 +2593,8 @@
    "th": {
     "f": "inmo-air-3.png",
     "u": "https://gizmodo.com/these-1080p-smart-glasses-can-be-controlled-with-a-touch-sensitive-ring-2000653198"
-   }
+   },
+   "pn": "regular price; $899 on Kickstarter"
   },
   {
    "n": "Lenovo Legion Glasses",
@@ -3722,7 +3732,8 @@
     1200
    ],
    "s": [
-    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/"
+    "https://www.uploadvr.com/viture-luma-viture-the-beast-display-glasses-announce-preorders/",
+    "https://www.viture.com/product/viture-luma-pro-xr-glasses"
    ],
    "acc": {
     "to": [
@@ -3786,7 +3797,7 @@
     1080
    ],
    "s": [
-    "https://academy.viture.com/xr_glasses/introduction"
+    "https://www.viture.com/academy/xr-glasses/pro-one-series"
    ],
    "acc": {
     "to": [
@@ -3794,7 +3805,7 @@
     ],
     "n": "",
     "u": [
-     "https://academy.viture.com/xr_glasses/introduction"
+     "https://www.viture.com/academy/xr-glasses/pro-one-series"
     ],
     "d": "2026-12-15"
    },
@@ -4024,8 +4035,8 @@
    "g": "optical",
    "y": null,
    "p": null,
-   "w": 140,
-   "wb": "viewer",
+   "w": null,
+   "wb": "",
    "px": [
     640,
     480
@@ -4033,7 +4044,8 @@
    "s": [
     "https://www.vuzix.com/pages/compare-smart-glasses",
     "https://ir.vuzix.com/news-events/press-releases/detail/2072/vuzix-commences-online-sales-of-its-microled-binocular",
-    "https://ir.vuzix.com/news-events/press-releases/detail/1938/vuzix-showcases-its-new-shield-at-ces-2022-as-the"
+    "https://ir.vuzix.com/news-events/press-releases/detail/1938/vuzix-showcases-its-new-shield-at-ces-2022-as-the",
+    "https://support.vuzix.com/docs/overview-21"
    ],
    "g1": 1,
    "acc": {
@@ -4146,7 +4158,8 @@
    ],
    "s": [
     "https://ir.vuzix.com/news-events/press-releases/detail/2060/vuzix-introduces-z100-smart-glasses-to-seamlessly-connect",
-    "https://ir.vuzix.com/news-events/press-releases/detail/2104/vuzix-announces-general-availability-of-z100-smart-glasses"
+    "https://ir.vuzix.com/news-events/press-releases/detail/2104/vuzix-announces-general-availability-of-z100-smart-glasses",
+    "https://www.notebookcheck.net/Vuzix-debuts-ultralight-Z100-smart-glasses-developer-s-edition-to-enterprise-customers-wanting-better-optimized-staff.792371.0.html"
    ],
    "acc": {
     "to": [
@@ -4453,14 +4466,15 @@
    "g": "optical",
    "y": 2024,
    "p": 499,
-   "w": 84,
-   "wb": "",
+   "w": 82,
+   "wb": "maker page; 84 g at launch",
    "px": [
     1920,
     1080
    ],
    "s": [
-    "https://tutorials.xreal.com/docs/glasses/one-series/spec/"
+    "https://tutorials.xreal.com/docs/glasses/one-series/spec/",
+    "https://www.tomshardware.com/peripherals/wearable-tech/hands-on-xreal-one-series-ar-glasses-announced-with-custom-x1-spatial-chip-more-customization-and-wider-fov"
    ],
    "acc": {
     "to": [
@@ -4492,7 +4506,8 @@
     1080
    ],
    "s": [
-    "https://tutorials.xreal.com/docs/glasses/one-series/spec/"
+    "https://tutorials.xreal.com/docs/glasses/one-series/spec/",
+    "https://www.aap.com.au/aapreleases/cision20250618ae12036/"
    ],
    "acc": {
     "to": [
@@ -4509,7 +4524,8 @@
     "f": "xreal-one-pro.png",
     "u": "https://jp.shop.xreal.com/products/xreal-one-pro",
     "by": "XREAL"
-   }
+   },
+   "pn": "general sale, July 2025; $599 in pre-order"
   },
   {
    "n": "Oakley Meta HSTN",
@@ -5283,9 +5299,9 @@
    "wb": "",
    "px": null,
    "s": [
-    "https://bhaptics.com/en/shop/tactglove"
+    "https://www.bhaptics.com/blog/24e6d5724b8b80699ed7c286411dff98/"
    ],
-   "pn": "pair",
+   "pn": "pair; $269 from August 2025",
    "acc": {
     "to": [
      "d"
@@ -5396,14 +5412,15 @@
    "m": "OVR Technology",
    "g": "senses",
    "y": 2026,
-   "p": 549,
+   "p": 649,
    "w": null,
    "wb": "",
    "px": null,
    "s": [
-    "https://www.gamespress.com/New-Gaming-Kickstarter-The-Omara-Scent-Display"
+    "https://www.gamespress.com/New-Gaming-Kickstarter-The-Omara-Scent-Display",
+    "https://ovrtechnology.com/pages/press-kit"
    ],
-   "pn": "launch bundle",
+   "pn": "regular price; from $249 on Kickstarter",
    "wn": "not worn",
    "st": "announced, ships late 2026",
    "acc": {
