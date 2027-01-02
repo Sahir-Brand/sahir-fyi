@@ -17,7 +17,7 @@
     {
       "source": "/todo",
       "has": [{ "type": "host", "value": "test.sahir.fyi" }],
-      "destination": "https://claude.ai/artifact/Qf3ZjxriJu1inb9tbhYG9k",
+      "destination": "https://sahir-todo.web.app",
       "permanent": false
     },
     {
